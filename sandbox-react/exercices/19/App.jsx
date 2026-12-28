@@ -31,7 +31,6 @@ export default function App() {
       })
     return () => request.abort()
   }, [])
-  // TODO Traiter l’attente, l’échec et la liste vide avant les routes.
   return <main>
     <Routes>
       <Route path="/" element={<ul>

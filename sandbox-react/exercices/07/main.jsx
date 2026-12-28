@@ -1,7 +1,3 @@
 import { createRoot } from 'react-dom/client'
-import Counter from './Counter.jsx'
 
-createRoot(document.getElementById('root')).render(<>
-  <Counter name="Ada" />
-  <Counter name="Lin" />
-</>)
+createRoot(document.getElementById('root')).render(<p>Liste de tâches à créer</p>)

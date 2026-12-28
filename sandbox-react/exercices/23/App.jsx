@@ -83,7 +83,6 @@ function Dashboard({ token, setToken, setExpired }) {
       if (!Array.isArray(students)) throw new Error('Liste attendue')
       if (!signal.aborted) setState({ status: 'success', students })
     }).catch(() => {
-      // TODO Une panne réseau ou un refus provoque ici une déconnexion.
       if (!signal.aborted) setToken(null)
     })
     return () => request.abort()

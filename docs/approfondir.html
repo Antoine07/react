@@ -2,6 +2,7 @@
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#f7f8f2"><title>Hooks · Pour aller plus loin · Le labo React</title>
 <link rel="stylesheet" href="assets/site.css"><link rel="stylesheet" href="assets/slides.css"><link rel="stylesheet" href="assets/labo.css">
+
 <noscript><style>.slide-card[hidden]{display:block!important}.slide-card{margin-bottom:24px}.card-controls,.deck-toolbar,.edit-actions,.editor,.qcm-submit{display:none!important}.print-answer{display:block!important}</style></noscript></head>
 <body class="deck-page"><a class="skip-link" href="#contenu">Aller au contenu</a>
 <header class="site-header"><a class="brand" href="index.html"><span class="brand-icon" aria-hidden="true">r.</span> Le labo React <span class="brand-course">/ CODA</span></a>
@@ -22,7 +23,7 @@
 <div class="content-column"><div id="slides">
 <article id="slide-1" class="slide-card" aria-labelledby="titre-0" >
 <p class="question-kicker">Hooks · Pour aller plus loin<span class="pill">01 / 06</span></p>
-<div class="prose"><h2 id="titre-0">useEffect · Quand faut-il arrêter d’écouter ?</h2><p>Le formateur veut compter les reconnexions pendant un cours en ligne et ignorer celles qui surviennent pendant la pause. <strong>Comment dire au navigateur quand commencer et quand arrêter de les compter ?</strong></p>
+<div class="prose"><h2 id="titre-0">useEffect · Quand faut-il arrêter d’écouter ?</h2><p>Comment compter les reconnexions pendant un cours et les ignorer pendant une pause ?</p>
 <h3>1. Essayez avant de lire le code</h3>
 <p>Quand le navigateur détecte un retour en ligne, il envoie un signal appelé <code>online</code>. Le bouton « Simuler une reconnexion » envoie ce même signal dans la démo. Vous pouvez garder votre connexion Internet.</p>
 <div data-lab><iframe title="Compteur de reconnexions" src="exemples/reconnexions.html" class="double"></iframe>
@@ -78,9 +79,9 @@ ReactDOM.createRoot(document.getElementById('root')).render(&lt;ConnectionCounte
 <li>Cliquez sur <strong>Arrêter l’écoute</strong>, puis simulez une reconnexion. Le compteur reste à <strong>1</strong>.</li>
 <li>Cliquez sur <strong>Reprendre l’écoute</strong>, puis simulez une dernière reconnexion. Le compteur passe à <strong>2</strong>.</li>
 </ol>
-<p>Le bouton de simulation envoie toujours le même signal. Le navigateur le transmet aux fonctions qui se sont inscrites pour le recevoir. <strong>Ici, le rôle de <code>useEffect</code> est d’inscrire et de retirer la fonction qui compte les reconnexions.</strong></p>
+<p>À chaque clic, le navigateur envoie le même signal. Le compteur avance seulement quand une fonction écoute ce signal.</p>
 <h3>2. Qui fait quoi ?</h3>
-<p><code>count</code> mémorise le nombre affiché. <code>listening</code> vaut <code>true</code> quand le formateur veut compter les reconnexions et <code>false</code> pendant la pause. Le bouton « Arrêter l’écoute » inverse cette valeur avec <code>setListening(!listening)</code>. Voici la partie du composant qui réagit à ce changement.</p>
+<p><code>count</code> contient le nombre affiché. <code>listening</code> indique si le composant doit écouter les reconnexions.</p>
 <pre><code class="language-jsx"><span class="hljs-keyword">const</span> [listening, setListening] = <span class="hljs-title class_">React</span>.<span class="hljs-title function_">useState</span>(<span class="hljs-literal">true</span>)
 <span class="hljs-keyword">const</span> [count, setCount] = <span class="hljs-title class_">React</span>.<span class="hljs-title function_">useState</span>(<span class="hljs-number">0</span>)
 
@@ -103,9 +104,9 @@ ReactDOM.createRoot(document.getElementById('root')).render(&lt;ConnectionCounte
 </ul>
 <h3>3. Pourquoi y a-t-il deux <code>return</code> ?</h3>
 <p><code>if (!listening) return</code> signifie « on est en pause, je m’arrête ici ».</p>
-<p><code>return () =&gt; window.removeEventListener(...)</code> donne à React <strong>une fonction à appeler plus tard</strong>. Cette fonction retire l’écoute. C’est ce qu’on appelle le <strong>nettoyage</strong> de l’effet. React appelle aussi cette fonction si le composant disparaît de la page.</p>
-<p><strong>Pourquoi ne pas appeler <code>addEventListener</code> directement dans le composant ?</strong> Chaque mise à jour du compteur relancerait la fonction du composant et ajouterait une nouvelle écoute. Une seule reconnexion finirait par compter plusieurs fois.</p>
-<p><strong>Et les crochets ?</strong> <code>[listening]</code> indique à React quelle valeur surveiller pour relancer l’effet. Avec <code>[]</code>, changer <code>listening</code> ne relancerait pas l’effet. Le bouton de pause changerait de texte et le compteur continuerait à avancer.</p>
+<p>La fonction renvoyée par l’effet retire l’écouteur. React l’appelle avant de relancer l’effet et quand le composant disparaît.</p>
+<p><strong>Erreur fréquente</strong> — Installer un nouvel écouteur pendant chaque rendu peut faire compter plusieurs fois la même reconnexion.</p>
+<p>Avec <code>[listening]</code>, l’effet réagit au bouton de pause. Avec <code>[]</code>, il ignore les changements de cette valeur.</p>
 <h3>4. Provoquez l’erreur</h3>
 <p>Dans « Modifier le code et tester », supprimez uniquement la ligne contenant <code>removeEventListener</code>. Cliquez sur « Exécuter » et refaites les trois étapes.</p>
 <div class="table-wrap"><table>
@@ -164,7 +165,7 @@ ReactDOM.createRoot(document.getElementById('root')).render(&lt;ConnectionCounte
 </article>
 <article id="slide-2" class="slide-card" aria-labelledby="titre-1" hidden>
 <p class="question-kicker">Hooks · Pour aller plus loin<span class="pill">02 / 06</span></p>
-<div class="prose"><h2 id="titre-1">useMemo · Quand faut-il refaire le filtre ?</h2><p>Le formateur cherche Lin puis veut voir son score. La saisie détermine <strong>qui apparaît</strong>. Le bouton détermine <strong>ce qu’on affiche à côté du nom</strong>.</p>
+<div class="prose"><h2 id="titre-1">useMemo · Quand faut-il refaire le filtre ?</h2><p>La recherche choisit les personnes visibles. Un bouton affiche ou masque les scores. Changer ce bouton doit-il relancer le filtre ?</p>
 <ol>
 <li>Tapez « Lin ». Seul son nom reste visible.</li>
 <li>Cliquez sur <strong>Voir les scores</strong>. Vous lisez « Lin · 0 / 5 ».</li>
@@ -266,7 +267,7 @@ ReactDOM.createRoot(document.getElementById('root')).render(&lt;StudentList /&gt
 </article>
 <article id="slide-3" class="slide-card" aria-labelledby="titre-2" hidden>
 <p class="question-kicker">Hooks · Pour aller plus loin<span class="pill">03 / 06</span></p>
-<div class="prose"><h2 id="titre-2">useFormStatus · Pourquoi le bouton affiche-t-il « Envoi… » ?</h2><p>Le formateur inscrit Ada à un atelier. Pendant l’attente, il doit voir que la demande est en cours et ne pas pouvoir cliquer deux fois.</p>
+<div class="prose"><h2 id="titre-2">useFormStatus · Pourquoi le bouton affiche-t-il « Envoi… » ?</h2><p>Pendant l’inscription d’Ada, le bouton doit indiquer que la demande est en cours et empêcher un second envoi.</p>
 <ol>
 <li>Tapez « Ada » puis cliquez sur <strong>Inscrire</strong>.</li>
 <li>Le bouton affiche <strong>Envoi…</strong> et devient inactif pendant un peu plus d’une seconde.</li>
@@ -373,7 +374,7 @@ document.addEventListener('click', event => {
 </article>
 <article id="slide-4" class="slide-card" aria-labelledby="titre-3" hidden>
 <p class="question-kicker">Hooks · Pour aller plus loin<span class="pill">04 / 06</span></p>
-<div class="prose"><h2 id="titre-3">useSyncExternalStore · Comment React apprend-il qu’une place a été prise ?</h2><p>Un atelier dispose de deux places. Un système de réservation écrit en JavaScript tient le compte. React doit afficher le nombre de places qu’il reste dans ce système.</p>
+<div class="prose"><h2 id="titre-3">useSyncExternalStore · Comment React apprend-il qu’une place a été prise ?</h2><p>Un service de réservation gère deux places disponibles. Comment mettre à jour l’écran lorsqu’une autre personne réserve une place ?</p>
 <ol>
 <li>Cliquez sur <strong>Réserver une place</strong>. Le nombre passe de <strong>2</strong> à <strong>1</strong>.</li>
 <li>Cliquez à nouveau. Il reste <strong>0</strong> place et le bouton affiche <strong>Complet</strong>.</li>
@@ -480,7 +481,7 @@ ReactDOM.createRoot(document.getElementById('root')).render(&lt;Workshop /&gt;)<
 <article id="slide-5" class="slide-card" aria-labelledby="titre-4" hidden>
 <p class="question-kicker">Hooks · Pour aller plus loin<span class="pill">05 / 06</span></p>
 <div class="prose"><h2 id="titre-4">Versions et imports</h2><p><strong>Dans les fichiers HTML</strong> — Les cinq compteurs et les démonstrations du guide et des compléments utilisent React 18.3.1, sauf le <a href="approfondir.html#3">formulaire de la fiche 3</a> qui embarque React 19.2.8. Dans les éditeurs, écrivez par exemple <code>React.useState</code>.</p>
-<p><strong>Dans Vite</strong> — Le corrigé utilise React 19.2.8. Importez les Hooks depuis <code>react</code>, sauf <code>useFormStatus</code> qui vient de <code>react-dom</code>. <code>useActionState</code> et <code>useOptimistic</code> sont disponibles en version stable depuis React 19, <code>useEffectEvent</code> depuis 19.2.</p>
+<p><strong>Dans Vite</strong> — Importez les Hooks depuis <code>react</code>. <code>useFormStatus</code> vient de <code>react-dom</code>. Vérifiez les versions disponibles dans <code>package.json</code>.</p>
 <ul>
 <li><a href="https://react.dev/blog/2024/12/05/react-19"><code>useFormState</code></a> est l’ancien nom déprécié de <code>useActionState</code>. Utilisez ce dernier dans les nouveaux exemples.</li>
 <li><code>use</code> lit une promesse ou un contexte. Cette API peut être appelée sous condition dans un composant ou un Hook. Les règles habituelles des Hooks restent valables pour <code>useState</code>, <code>useEffect</code> et les autres.</li>
@@ -492,7 +493,7 @@ ReactDOM.createRoot(document.getElementById('root')).render(&lt;Workshop /&gt;)<
 </article>
 <article id="slide-6" class="slide-card" aria-labelledby="titre-5" hidden>
 <p class="question-kicker">Hooks · Pour aller plus loin<span class="pill">06 / 06</span></p>
-<div class="prose"><h2 id="titre-5">Masquer un champ ou retirer son composant ?</h2><p>Un formateur saisit « Lin » dans deux champs, masque les champs puis les fait réapparaître. Dans lequel la recherche sera-t-elle conservée ?</p>
+<div class="prose"><h2 id="titre-5">Masquer un champ ou retirer son composant ?</h2><p>Saisissez « Lin » dans les deux champs. Masquez-les puis réaffichez-les. Lequel conserve la saisie ?</p>
 <ol>
 <li>Tapez <strong>Lin</strong> dans A et dans B.</li>
 <li>Cliquez sur <strong>Masquer les champs</strong>, puis sur <strong>Réafficher les champs</strong>.</li>
@@ -557,7 +558,7 @@ ReactDOM.createRoot(document.getElementById('root')).render(&lt;App /&gt;)</text
 <h3>B · Le parent retire le composant</h3>
 <pre><code class="language-jsx">{visible &amp;&amp; <span class="language-xml"><span class="hljs-tag">&lt;<span class="hljs-name">StudentPanel</span> <span class="hljs-attr">label</span>=<span class="hljs-string">&quot;B · Est retiré&quot;</span> <span class="hljs-attr">visible</span>=<span class="hljs-string">{true}</span> /&gt;</span></span>}
 </code></pre>
-<p>Quand <code>visible</code> vaut <code>false</code>, le parent retire cette instance de <code>StudentPanel</code>. React la <strong>démonte</strong> et supprime son état local. À la réouverture, React crée une nouvelle instance. Son premier appel à <code>useState('')</code> lui donne une saisie vide.</p>
+<p>Quand le parent retire <code>StudentPanel</code>, React supprime son état. À la prochaine ouverture, une nouvelle instance démarre avec la valeur initiale.</p>
 <p><strong>À vous.</strong> Dans l’éditeur, remplacez la ligne du champ B par <code>&lt;StudentPanel label=&quot;B&quot; visible={visible} /&gt;</code>. Relancez la démo puis refaites l’essai. Les deux champs doivent conserver leur saisie.</p>
 <p><strong>Lien avec le projet.</strong> Pour retrouver un filtre quand on revient d’une fiche, placez sa valeur dans un parent qui reste monté pendant la navigation. Vous le ferez dans <a href="recherche.html#2">l’atelier 20</a>.</p>
 <p><a href="guide-hooks.html#3">Revoir l’ordre des appels</a> · <a href="https://fr.react.dev/learn/preserving-and-resetting-state">Préserver et réinitialiser l’état dans React</a></p>

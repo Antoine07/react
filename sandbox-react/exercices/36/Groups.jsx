@@ -7,7 +7,6 @@ const client = new QueryClient()
 function GroupProgress() {
   const [group, setGroup] = useState('A')
   const cache = useQueryClient()
-  // TODO 1 · Donner une clé distincte à chaque groupe.
   const key = ['progress']
   const progress = useQuery({
     queryKey: key,
@@ -17,7 +16,6 @@ function GroupProgress() {
   })
   const validation = useMutation({
     mutationFn: validateExercise,
-    // TODO 2 · Après le succès, invalider seulement le groupe enregistré.
     onSuccess: () => cache.invalidateQueries({ queryKey: ['total'] })
   })
 

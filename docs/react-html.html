@@ -2,6 +2,7 @@
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#f7f8f2"><title>React dans index.html · Le labo React</title>
 <link rel="stylesheet" href="assets/site.css"><link rel="stylesheet" href="assets/slides.css"><link rel="stylesheet" href="assets/labo.css">
+
 <noscript><style>.slide-card[hidden]{display:block!important}.slide-card{margin-bottom:24px}.card-controls,.deck-toolbar,.edit-actions,.editor,.qcm-submit{display:none!important}.print-answer{display:block!important}</style></noscript></head>
 <body class="deck-page"><a class="skip-link" href="#contenu">Aller au contenu</a>
 <header class="site-header"><a class="brand" href="index.html"><span class="brand-icon" aria-hidden="true">r.</span> Le labo React <span class="brand-course">/ CODA</span></a>
@@ -16,13 +17,13 @@
 <a class="slide-link" href="#2" data-slide-link="2"><small>02</small><span>Créer un élément avec createElement et l’afficher avec render</span></a>
 <a class="slide-link" href="#3" data-slide-link="3"><small>03</small><span>Recalculer l’interface après un clic</span></a>
 <a class="slide-link" href="#4" data-slide-link="4"><small>04</small><span>Expérience · Observer le nœud conservé</span></a>
-<a class="slide-link" href="#5" data-slide-link="5"><span>Exercice 02 · Afficher un message de fin</span></a></nav>
+<a class="slide-link" href="#5" data-slide-link="5"><span>Exercice 02 · Créer un compteur avec React</span></a></nav>
 <p class="keyboard-note"><kbd>←</kbd> <kbd>→</kbd> Naviguer · <kbd>F</kbd> Plein écran</p><a class="source-link" href="projet.html">Projet fil rouge ↗</a><a class="source-link" href="ressources.html">Exemples et ressources ↗</a></aside>
 <div class="content-column"><div id="slides">
 <article id="slide-1" class="slide-card" aria-labelledby="titre-0" >
 <p class="question-kicker">React dans index.html<span class="pill">01 / 05</span></p>
 <div class="prose"><h2 id="titre-0">React · Décrire ce que la page doit afficher</h2><p><strong>React est une bibliothèque JavaScript qui aide à construire des interfaces.</strong> Pour une valeur donnée, vous décrivez les éléments à afficher et leurs propriétés. React DOM applique les modifications nécessaires dans la page.</p>
-<p>Reprenons le cinquième clic. Jusqu’ici, votre fonction écrivait directement dans <code>output.textContent</code> et <code>button.disabled</code>. Avec React, la description contient le nombre <code>5</code> et la propriété <code>disabled</code> à <code>true</code>. React DOM retrouve le texte et le bouton à mettre à jour.</p>
+<p>Au cinquième clic, le compteur affiche 5 et le bouton se désactive. Avec React, vous décrivez ces deux propriétés à partir de <code>count</code>.</p>
 <p>Dans cette première version, vous demanderez encore à React de recalculer la vue après le clic. <a href="etat.html">L’état du composant</a> permettra ensuite de déclencher ce calcul automatiquement.</p>
 <p>Téléchargez les <a href="exemples/compteurs.zip">cinq exemples</a>, décompressez l’archive et ouvrez <code>02.html</code> dans un éditeur. Les deux bibliothèques locales fournissent <code>React</code> et <code>ReactDOM</code>. Aucun outil de compilation n’est nécessaire.</p>
 <pre><code class="language-html"><span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;root&quot;</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
@@ -109,20 +110,13 @@ renderCounter()</textarea>
 </div>
 </article>
 <article id="slide-5" class="slide-card exercise" aria-labelledby="titre-4" hidden>
-<p class="question-kicker">Manipulation guidée<span class="pill">Diapo 05 / 05</span></p>
-<div class="prose"><h2 id="titre-4">Exercice 02 · Afficher un message de fin</h2><p class="work-files"><a target="_blank" rel="noopener" href="http://localhost:5173/#02">Ouvrir la fiche 02 dans la sandbox ↗</a> · <a href="ressources.html#2">Démarrer la sandbox</a><br>Dans <code>sandbox-react</code> · <code>exercices/02/main.jsx</code></p><p>Une borne de dépôt accepte cinq colis. L’utilisateur veut savoir si le dépôt est encore en cours ou terminé.</p>
-<p><strong>Objectif</strong> — Afficher deux états de l’interface à partir d’un seul nombre avec <code>createElement</code>.</p>
-<p><strong>Départ</strong> — <code>renderCounter</code> affiche un nombre et un bouton « +1 ». La fonction <code>h</code> est un raccourci pour <code>React.createElement</code>.</p>
-<ol>
-<li>Repérez les deux éléments créés à l’intérieur de <code>section</code>.</li>
-<li>Ajoutez un paragraphe après le bouton avec <code>h</code>.</li>
-<li>Affichez « En cours » ou « Terminé » selon la valeur de <code>count</code>. Laissez React mettre la page à jour.</li>
-</ol>
-<p><strong>Vérification</strong> — Au départ et après quatre clics, le message indique « En cours ». Au cinquième clic, le message devient « Terminé » et le bouton se désactive.</p>
-<p><strong>À rendre</strong> — La fonction modifiée. Expliquez comment le message et le bouton restent cohérents.</p>
-<details><summary>Indices progressifs</summary><ol>
-<li>Quels arguments de <code>h</code> représentent les enfants de la section ?</li>
-<li>Quelle condition du bouton indique que la borne est pleine ?</li>
+<p class="question-kicker">Pratique<span class="pill">Diapo 05 / 05</span></p>
+<div class="prose"><h2 id="titre-4">Exercice 02 · Créer un compteur avec React</h2><p>Créez un compteur avec <code>React.createElement</code>. Il commence à 0 et augmente de 1 à chaque clic sur « +1 ».</p>
+<p>À 5, affichez « Objectif atteint » et désactivez le bouton.</p>
+<p><strong>Essai</strong> — Le message est absent à 4. Il apparaît au cinquième clic et le score reste à 5.</p>
+<p class="work-files"><a target="_blank" rel="noopener" href="http://localhost:5173/#02">Ouvrir la fiche 02 dans la sandbox ↗</a> · <a href="ressources.html#2">Démarrer la sandbox</a><br>Dans <code>sandbox-react</code> · <code>exercices/02/main.jsx</code></p><details><summary>Indices progressifs</summary><ol>
+<li>Qu’est-ce qui détermine à la fois le texte et l’état du bouton ?</li>
+<li>Après une modification de la variable, quand faut-il redécrire la page à React ?</li>
 </ol>
 </details></div>
 <div class="chapter-end"><a class="button primary" href="jsx.html">Introduction au JSX →</a></div></article>

@@ -18,19 +18,16 @@ docker compose up --build
 
 ## Faire un exercice
 
-Chaque activité indique le degré d’aide proposé. Vous pouvez aussi rechercher ces termes dans la sandbox.
+Chaque fiche décrit le résultat à obtenir. Comparez votre réalisation à l’essai proposé. Les bonus sont facultatifs.
 
-- **Manipulation guidée** — Suivez les étapes et observez ce que chaque modification produit.
-- **Application** — Adaptez une technique déjà rencontrée à un nouveau besoin.
-- **Exercice autonome** — Choisissez et justifiez une solution, puis vérifiez le résultat avec le scénario fourni.
-- **Projet fil rouge** — Les ateliers 08, 14, 20, 24, 30 et 34 jalonnent le tableau de bord. Chaque étape fournit une base de travail. Vous pouvez aussi poursuivre dans votre propre projet.
+Les activités de création fournissent un point de départ minimal. Pour le débogage, vous disposez d’une application à corriger. Les ateliers 08, 14, 20, 24, 30 et 34 portent sur le tableau de bord. Chaque dossier est indépendant.
 
 Vous pouvez ouvrir directement une fiche par numéro, par exemple [26 · Deux recherches indépendantes](http://localhost:5173/#26). Chaque fiche présente le besoin, l’objectif, les fichiers fournis et les observations à vérifier. Les mêmes consignes apparaissent dans le cours. Les chemins sont relatifs à `sandbox-react`.
 
 ### Ouvrir les fichiers
 
 - Commencez par le numéro de l’exercice ou recherchez un sujet sur les cinq jours. Chaque fiche indique le chemin à ouvrir dans VS Code. Le bouton de copie facilite la recherche du fichier avec Ctrl+P ou Cmd+P.
-- Pour le 01, ouvrez `exercices/01/index.html` et `exercices/01/main.js`. Essayez le bouton « +1 », ajoutez la remise à zéro demandée, enregistrez et vérifiez la séquence 5 → 0 → 1.
+- Pour le 01, créez le compteur dans `exercices/01/index.html` et `exercices/01/main.js`. Vérifiez la séquence 5 → 0 → 1.
 - Les erreurs de comportement dans certains fichiers de départ font partie de la consigne. Les activités en terminal affichent la commande à exécuter. « Ouvrir seul » permet d’observer le titre de la page, les routes et les requêtes réseau.
 - Chaque dossier numéroté fournit son propre point de départ. Pour les fiches 12, 22 et 34, complétez `reponses.md`. La fiche 30 fournit un composant à réorganiser et des tests.
 

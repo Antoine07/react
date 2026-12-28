@@ -19,7 +19,6 @@ function StudentProfile({ students }) {
 }
 
 function StudentList({ students, validateExercise }) {
-  // TODO Garder la recherche lorsque cette vue disparaît.
   const [query, setQuery] = useState('')
   const visibleStudents = filterStudents(students, query)
   const resultCount = visibleStudents.length

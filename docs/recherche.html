@@ -2,6 +2,7 @@
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#f7f8f2"><title>Retrouver un étudiant · Le labo React</title>
 <link rel="stylesheet" href="assets/site.css"><link rel="stylesheet" href="assets/slides.css"><link rel="stylesheet" href="assets/labo.css">
+
 <noscript><style>.slide-card[hidden]{display:block!important}.slide-card{margin-bottom:24px}.card-controls,.deck-toolbar,.edit-actions,.editor,.qcm-submit{display:none!important}.print-answer{display:block!important}</style></noscript></head>
 <body class="deck-page"><a class="skip-link" href="#contenu">Aller au contenu</a>
 <header class="site-header"><a class="brand" href="index.html"><span class="brand-icon" aria-hidden="true">r.</span> Le labo React <span class="brand-course">/ CODA</span></a>
@@ -13,13 +14,13 @@
 <div class="progress-line"><span id="position" role="status" aria-live="polite">Slide 1 sur 3</span><span id="progress-label"></span></div><progress id="progress" max="3" value="1" aria-label="Progression du chapitre"></progress>
 <div class="learning-layout"><aside class="sidebar" id="outline"><p class="sidebar-title">DANS CE CHAPITRE</p><nav class="slide-list" aria-label="Sommaire des slides">
 <a class="slide-link" href="#1" data-slide-link="1"><small>01</small><span>Conserver la recherche en revenant à la liste</span></a>
-<a class="slide-link" href="#2" data-slide-link="2"><span>Atelier 20 · Retrouver la recherche en revenant d’une fiche</span></a>
+<a class="slide-link" href="#2" data-slide-link="2"><span>Atelier 20 · Retrouver sa recherche au retour d’une fiche</span></a>
 <a class="slide-link" href="#3" data-slide-link="3"><small>03</small><span>Vérifier la navigation en binôme</span></a></nav>
 <p class="keyboard-note"><kbd>←</kbd> <kbd>→</kbd> Naviguer · <kbd>F</kbd> Plein écran</p><a class="source-link" href="projet.html">Projet fil rouge ↗</a><a class="source-link" href="ressources.html">Exemples et ressources ↗</a></aside>
 <div class="content-column"><div id="slides">
 <article id="slide-1" class="slide-card" aria-labelledby="titre-0" >
 <p class="question-kicker">Retrouver un étudiant<span class="pill">01 / 03</span></p>
-<div class="prose"><h2 id="titre-0">Conserver la recherche en revenant à la liste</h2><p>Reprenez les cartes de J1. Le champ filtre la liste, la fiche affiche la même progression et les boutons de validation continuent de fonctionner.</p>
+<div class="prose"><h2 id="titre-0">Conserver la recherche en revenant à la liste</h2><p>La liste affiche uniquement Lin. Vous ouvrez sa fiche, puis revenez. Si la recherche appartient à la liste, React la perd en retirant cette vue. Un parent qui reste affiché peut la conserver.</p>
 <div class="table-wrap"><table>
 <thead>
 <tr>
@@ -51,24 +52,16 @@
 </tr>
 </tbody>
 </table></div>
-<p><strong>Contrainte</strong> — Évitez une seconde copie de <code>students</code>. Il faut remplacer la liste du jalon 1 par celle qui est contenue dans <code>state</code>.</p>
+<p>Conservez une seule liste complète. La recherche détermine les cartes visibles et la fiche retrouve son étudiant dans cette liste.</p>
 </div>
 </article>
 <article id="slide-2" class="slide-card exercise" aria-labelledby="titre-1" hidden>
 <p class="question-kicker">Projet fil rouge<span class="pill">Diapo 02 / 03</span></p>
-<div class="prose"><h2 id="titre-1">Atelier 20 · Retrouver la recherche en revenant d’une fiche</h2><p class="work-files"><a target="_blank" rel="noopener" href="http://localhost:5173/#20">Ouvrir la fiche 20 dans la sandbox ↗</a> · <a href="ressources.html#2">Démarrer la sandbox</a><br>Dans <code>sandbox-react</code> · <code>exercices/20/App.jsx</code></p><p>Le formateur filtre la classe, ouvre une fiche puis revient à la liste. Il doit actuellement retaper sa recherche à chaque retour.</p>
-<p><strong>Objectif</strong> — Conserver une saisie pendant la navigation entre deux vues.</p>
-<p><strong>Départ</strong> — <code>App.jsx</code> contient les deux routes, la lecture locale, la liste et les fiches. Ada commence à 2 / 5 et Lin à 0 / 5. Les validations de cet exercice restent locales au navigateur.</p>
-<ol>
-<li>Rechargez l’aperçu pour repartir des données initiales. Tapez « LIN », validez une fois pour Lin et ouvrez sa fiche.</li>
-<li>Revenez avec « Retour à la liste ». Faites en sorte que la recherche et la progression survivent à cet aller-retour.</li>
-<li>Contrôlez aussi le total de la classe et l’affichage après avoir effacé la recherche.</li>
-</ol>
-<p><strong>Vérification</strong> — La fiche de Lin indique 1 / 5. Au retour, le champ contient toujours « LIN », seule la carte de Lin apparaît et le bilan vaut 3. Effacer réaffiche les deux cartes. Une actualisation complète rétablit les données initiales.</p>
-<p><strong>À rendre</strong> — Le fichier modifié. Expliquez ce qui doit rester en mémoire pendant la consultation d’une fiche.</p>
-<details><summary>Indices progressifs</summary><ol>
-<li>Quel composant disparaît à l’ouverture d’une fiche ? Lequel reste présent ?</li>
-<li>La fiche et le bilan ont-ils besoin des seuls résultats de la recherche ?</li>
+<div class="prose"><h2 id="titre-1">Atelier 20 · Retrouver sa recherche au retour d’une fiche</h2><p>La recherche disparaît lorsqu’on revient à la liste. Corrigez ce comportement et conservez les validations pendant la navigation.</p>
+<p><strong>Essai</strong> — Tapez « LIN », validez une fois pour Lin, ouvrez sa fiche puis revenez. Le champ contient « LIN », seule Lin apparaît avec 1 / 5 et le total vaut 3. Effacez le filtre pour retrouver les deux cartes.</p>
+<p class="work-files"><a target="_blank" rel="noopener" href="http://localhost:5173/#20">Ouvrir la fiche 20 dans la sandbox ↗</a> · <a href="ressources.html#2">Démarrer la sandbox</a><br>Dans <code>sandbox-react</code> · <code>exercices/20/App.jsx</code></p><details><summary>Indices progressifs</summary><ol>
+<li>Quel composant disparaît à l’ouverture d’une fiche ?</li>
+<li>Où le texte peut-il rester en mémoire pendant la navigation ?</li>
 </ol>
 </details></div>
 </article>

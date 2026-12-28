@@ -1,17 +1,7 @@
-# Exercice 33 · Retrouver la note d’Ada après un tri
+# Exercice 33 · Conserver une note après un tri
 
 Fichier de travail · `exercices/33/main.jsx`
 
-Un jury saisit des observations sur deux candidatures. Après un changement d’ordre, le commentaire d’Ada apparaît sur la fiche de Lin.
+Quand on inverse les cartes, la note d’Ada apparaît chez Lin. Corrigez ce défaut et simplifiez le calcul du total pour éviter de le stocker séparément.
 
-**Objectif** — Préserver l’identité d’un composant lors d’un tri et afficher un total cohérent dès le premier rendu.
-
-**Départ** — Deux cartes affichent Ada puis Lin. Les scores valent 2 et 0. Chaque carte contient une note modifiable. Le bouton « Inverser les cartes » est déjà disponible.
-
-1. Saisissez « À revoir » pour Ada et laissez la note de Lin vide. Inversez les cartes. Comparez le résultat avec votre prédiction.
-2. Faites en sorte que chaque note accompagne sa personne. Le total doit également être juste dès le premier rendu sans mise à jour supplémentaire.
-3. Relancez la page, saisissez la note à nouveau et inversez deux fois les cartes.
-
-**Vérification** — Ada conserve « À revoir » en première comme en deuxième position. La note de Lin reste vide et le total vaut toujours 2.
-
-**À rendre** — Le code et un tableau avant/après indiquant la personne associée à la note et le total. Justifiez les deux changements.
+**Essai** — Écrivez « À revoir » pour Ada. Inversez les cartes deux fois. La note doit suivre Ada, le champ de Lin rester vide et le total rester à 2.

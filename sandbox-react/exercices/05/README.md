@@ -1,17 +1,9 @@
-# Exercice 05 · Corriger une validation et repartir de zéro
+# Exercice 05 · Créer deux compteurs indépendants avec useState
 
 Fichier de travail · `exercices/05/main.jsx`
 
-Deux joueurs marquent des points. L’arbitre veut pouvoir annuler un point attribué par erreur ou remettre le score d’un seul joueur à zéro.
+Créez deux compteurs avec `useState`, un pour Ada et un pour Lin. Les deux commencent à zéro.
 
-**Objectif** — Modifier l’état local d’un composant sans toucher à celui de son voisin.
+Chaque compteur possède ses propres boutons « +1 », « −1 » et « Réinitialiser ». Désactivez « −1 » à 0 et « +1 » à 5.
 
-**Départ** — Chaque `Counter` possède son propre `count` et un bouton « +1 ». Ada et Lin commencent à zéro.
-
-1. Dans `Counter`, ajoutez « −1 » à côté de « +1 ». Empêchez le score de devenir négatif.
-2. Ajoutez « Recommencer » pour effacer le score de cette carte.
-3. Donnez deux points à Ada et un à Lin. Retirez un point à Ada puis remettez son score à zéro.
-
-**Vérification** — Ada affiche 0, son bouton « −1 » est désactivé et Lin reste à 1. Ajoutez un point à Ada. Les deux joueurs ont maintenant 1.
-
-**À rendre** — Les deux boutons et les scores observés. Comment chaque joueur conserve-t-il son score ?
+**Essai** — Donnez deux points à Ada et un à Lin. Réinitialisez Ada. Elle revient à 0 et Lin reste à 1.

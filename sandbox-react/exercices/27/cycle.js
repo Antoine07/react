@@ -3,7 +3,6 @@ function reducer(state, action) {
     case 'saving':
       return { ...state, pending: true }
     case 'quantityConfirmed':
-      // TODO La confirmation fait disparaître les lignes du panier.
       return { pending: false }
     default:
       throw new Error('Action inconnue')

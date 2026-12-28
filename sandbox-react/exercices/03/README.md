@@ -1,21 +1,15 @@
-# Exercice 03 · Corriger un bouton qui se déclenche tout seul
+# Exercice 03 · Afficher le nombre d’exercices restants en JSX
 
 Fichier de travail · `exercices/03/main.jsx`
 
-Un animateur valide cinq étapes de jeu. Le bouton doit attendre le clic et indiquer le nombre d’étapes restantes.
+Créez une page en JSX pour suivre cinq exercices. Au départ, aucun exercice n’est validé. Chaque clic sur « Valider un exercice » augmente le nombre réalisé et diminue le nombre restant.
 
-**Objectif** — Distinguer une fonction transmise à React d’une fonction exécutée pendant le rendu.
+**Résultat attendu** après deux clics
 
-**Départ** — Le fichier fourni fonctionne. Un collègue propose de remplacer son bouton par cette ligne. Analysez-la sur papier, sans l’exécuter.
-
-```jsx
-<button disabled="false" onClick={increment()}>Valider</button>
+```text
+Exercices réalisés : 2
+Exercices restants : 3
+[ Valider un exercice ]
 ```
 
-1. Repérez ce qui déclencherait `increment` avant le premier clic et ce qui rendrait le bouton inactif.
-2. Dans le fichier fourni, gardez le nombre d’étapes réalisées dans `output`. Adaptez le bouton pour afficher le nombre restant.
-3. Bloquez la validation à cinq étapes.
-
-**Vérification** — Au départ, lisez 0 et « Valider · 5 à faire ». Après un clic, lisez 1 et « Valider · 4 à faire ». Après cinq clics, lisez 5 et « Valider · 0 à faire » sur un bouton désactivé.
-
-**À rendre** — Le JSX du bouton et une phrase pour chacune des deux erreurs de la proposition.
+À zéro exercice restant, désactivez le bouton.

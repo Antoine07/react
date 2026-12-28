@@ -4,6 +4,8 @@ Ouvrir [index.html](index.html) dans un navigateur. Les supports, les QCM et les
 
 Chaque carte ouvre un chapitre. Utiliser les flèches du clavier, le sommaire ou la lecture continue. La touche F active le plein écran si le navigateur le permet. Les exercices comprennent les consignes, les scénarios de vérification et les indices. Le score de chaque QCM compte le premier essai et disparaît au rechargement.
 
+Les [schémas interactifs](ressources.html#1) illustrent les notions avant les manipulations. Les commandes changent uniquement le schéma affiché. Les exemples de code en dessous se testent séparément.
+
 ## Animation du jour 1
 
 | Étape | Question avant la démonstration |
@@ -24,13 +26,13 @@ Commencez par une prédiction individuelle, puis faites manipuler l’exemple en
 
 | Jour | Question à poser | Vérification |
 |---|---|---|
-| 1 | Pourquoi Ada et Lin avancent-ils ensemble ? | Dans [l’exercice 04](composants.html#5), distinguer la progression commune des deux objectifs. Dans [le compteur suivant](etat.html#2), faire avancer seulement Ada. |
+| 1 | Que reçoit chaque carte ? | Dans [l’exercice 04](composants.html#5), changez le score d’Ada. Dans [les compteurs](etat.html#2), observez ensuite à qui appartient chaque état. |
 | 2 | Que doit arrêter React quand on met le chronomètre en pause ? | Modifier le [chronomètre](guide-hooks.html#6) puis vérifier que le [compte à rebours](guide-hooks.html#7) reprend sans accélérer. |
 | 3 | Quel nom doit rester si A répond après B ? | Reproduire le décalage [entre les deux groupes](api.html#4) et expliquer le rôle du nettoyage. |
 | 4 | Après deux ajouts et un retrait, quelles données faut-il garder ? | Dans [le panier](patterns.html#4), calculer le total puis [modifier une quantité](patterns.html#5) en préservant les autres articles. |
 | 5 | Comment prouver qu’une sixième validation est impossible dans l’interface ? | Comparer les tests [à quatre et à cinq validations](tests.html#6). |
 
-Les [36 activités](ressources.html#exercices) indiquent le degré d’aide. Si le groupe hésite, reprenez une manipulation guidée. S’il peut expliquer le résultat, passez à une application ou à un exercice autonome. Les cinq QCM permettent de repérer les notions à reprendre.
+Les [36 activités](ressources.html#exercices) se font indépendamment. Laissez le groupe chercher avant de proposer un indice. Les cinq QCM permettent de repérer les notions à reprendre.
 
 ## Utiliser le support et la sandbox
 

@@ -2,6 +2,7 @@
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#f7f8f2"><title>Préparer la livraison · Le labo React</title>
 <link rel="stylesheet" href="assets/site.css"><link rel="stylesheet" href="assets/slides.css"><link rel="stylesheet" href="assets/labo.css">
+<link rel="stylesheet" href="assets/diagrams.css"><script defer src="assets/diagrams.js"></script>
 <noscript><style>.slide-card[hidden]{display:block!important}.slide-card{margin-bottom:24px}.card-controls,.deck-toolbar,.edit-actions,.editor,.qcm-submit{display:none!important}.print-answer{display:block!important}</style></noscript></head>
 <body class="deck-page"><a class="skip-link" href="#contenu">Aller au contenu</a>
 <header class="site-header"><a class="brand" href="index.html"><span class="brand-icon" aria-hidden="true">r.</span> Le labo React <span class="brand-course">/ CODA</span></a>
@@ -15,17 +16,14 @@
 <a class="slide-link" href="#1" data-slide-link="1"><small>01</small><span>Vérifier que chaque note reste associée à la bonne carte</span></a>
 <a class="slide-link" href="#2" data-slide-link="2"><small>02</small><span>Vérifier le parcours complet au clavier</span></a>
 <a class="slide-link" href="#3" data-slide-link="3"><small>03</small><span>Vérifier que le projet fonctionne après une nouvelle installation</span></a>
-<a class="slide-link" href="#4" data-slide-link="4"><span>Exercice 33 · Retrouver la note d’Ada après un tri</span></a></nav>
+<a class="slide-link" href="#4" data-slide-link="4"><span>Exercice 33 · Conserver une note après un tri</span></a></nav>
 <p class="keyboard-note"><kbd>←</kbd> <kbd>→</kbd> Naviguer · <kbd>F</kbd> Plein écran</p><a class="source-link" href="projet.html">Projet fil rouge ↗</a><a class="source-link" href="ressources.html">Exemples et ressources ↗</a></aside>
 <div class="content-column"><div id="slides">
 <article id="slide-1" class="slide-card" aria-labelledby="titre-0" >
 <p class="question-kicker">Préparer la livraison<span class="pill">01 / 04</span></p>
-<div class="prose"><h2 id="titre-0">Vérifier que chaque note reste associée à la bonne carte</h2><p>Ada a validé deux exercices, Lin aucun. Chaque carte conserve aussi une note saisie par le formateur. Vérifiez ce qui arrive à cette note quand les deux cartes changent de place.</p>
-<ol>
-<li>Écrivez « À revoir » dans le champ <strong>Ada</strong>. Laissez vide le champ de Lin.</li>
-<li>Cliquez sur <strong>Inverser les cartes</strong>. Lin passe en premier et hérite de la note d’Ada. Le total reste à 2.</li>
-<li>Dans l’éditeur, remplacez <code>key={index}</code> par <code>key={student.id}</code> puis cliquez sur <strong>Exécuter</strong>. Les deux champs sont à nouveau vides. Retapez la note pour Ada et inversez les cartes. La note accompagne maintenant Ada en deuxième position.</li>
-</ol>
+<div class="prose"><h2 id="titre-0">Vérifier que chaque note reste associée à la bonne carte</h2><p>La <strong>clé</strong> aide React à reconnaître un élément parmi ses voisins. Que devient une note saisie dans une carte quand la liste change d’ordre ?</p>
+<figure class="dg" data-diagram="keys"><figcaption>À qui appartient la note « À revoir » ?</figcaption><div class="dg-row"><div class="dg-column"><span class="dg-label">Clé = position</span><div class="dg-node state"><b><strong data-out="pos0">Ada</strong></b><span><strong data-out="posnote0">À revoir</strong></span></div><div class="dg-node "><b><strong data-out="pos1">Lin</strong></b><span><strong data-out="posnote1">Sans note</strong></span></div></div><div class="dg-column"><span class="dg-label">Clé = identifiant</span><div class="dg-node state"><b><strong data-out="id0">Ada</strong></b><span><strong data-out="idnote0">À revoir</strong></span></div><div class="dg-node "><b><strong data-out="id1">Lin</strong></b><span><strong data-out="idnote1">Sans note</strong></span></div></div></div><div class="dg-controls"><button type="button" data-do="sort">Inverser les cartes</button></div><div class="dg-status" role="status">La note a été écrite pour Ada. Inversez les cartes et regardez le nom au-dessus de la note.</div></figure>
+<p><strong>Essayez dans le code</strong> — Écrivez « À revoir » pour Ada puis inversez les cartes. Testez ensuite <code>key={student.id}</code> à la place de <code>key={index}</code>. Relancez et saisissez la note à nouveau.</p>
 <div data-lab><iframe title="À qui appartient la note après le tri ?" src="exemples/notes.html" class="double"></iframe>
 <details><summary>Modifier le code et tester</summary>
 <textarea class="editor" aria-label="Code de la démonstration" rows="17" spellcheck="false">function Card({ student }) {
@@ -68,7 +66,7 @@ ReactDOM.createRoot(document.getElementById('root')).render(&lt;App /&gt;)</text
 <script src="exemples/lib/jsx.js"></script>
 </template>
 <a class="source" href="exemples/notes.html" target="_blank" rel="noopener">Ouvrir l’exemple seul ↗</a></div>
-<p><strong>Pourquoi ?</strong> Chaque <code>Card</code> mémorise sa note dans <code>useState</code>. Avec l’indice, la première carte garde toujours la clé <code>0</code>. Après le tri, React réutilise donc sa note pour le nouveau premier étudiant. Avec <code>student.id</code>, la carte d’Ada garde la clé <code>'ada'</code>, quelle que soit sa place.</p>
+<p>Avec l’indice, la clé <code>0</code> reste en première position. Lin récupère la note de la première carte. Avec l’identifiant <code>'ada'</code>, l’état de la carte suit Ada.</p>
 <h3>Deux points à repérer dans le code d’un collègue</h3>
 <p>Dans cet extrait, la clé suit aussi la position. Le collègue a en plus mis le total dans un état.</p>
 <pre><code class="language-jsx"><span class="hljs-keyword">const</span> [total, setTotal] = <span class="hljs-title function_">useState</span>(<span class="hljs-number">0</span>)
@@ -85,7 +83,7 @@ ReactDOM.createRoot(document.getElementById('root')).render(&lt;App /&gt;)</text
 </article>
 <article id="slide-2" class="slide-card" aria-labelledby="titre-1" hidden>
 <p class="question-kicker">Préparer la livraison<span class="pill">02 / 04</span></p>
-<div class="prose"><h2 id="titre-1">Vérifier le parcours complet au clavier</h2><p>Débranchez la souris. Parcourez le formulaire avec Tab et Shift + Tab, validez avec Entrée et ouvrez une fiche. Vérifiez le focus visible et le retour à la liste.</p>
+<div class="prose"><h2 id="titre-1">Vérifier le parcours complet au clavier</h2><p>Parcourez la page avec Tab et Maj + Tab. Validez le formulaire avec Entrée. Pouvez-vous retrouver le bouton actif à chaque étape ?</p>
 <ul>
 <li>Un champ porte un label explicite et un message d’erreur lisible.</li>
 <li>Un lien change de page. Un bouton déclenche une action.</li>
@@ -108,20 +106,12 @@ npm run preview
 </div>
 </article>
 <article id="slide-4" class="slide-card exercise" aria-labelledby="titre-3" hidden>
-<p class="question-kicker">Exercice autonome<span class="pill">Diapo 04 / 04</span></p>
-<div class="prose"><h2 id="titre-3">Exercice 33 · Retrouver la note d’Ada après un tri</h2><p class="work-files"><a target="_blank" rel="noopener" href="http://localhost:5173/#33">Ouvrir la fiche 33 dans la sandbox ↗</a> · <a href="ressources.html#2">Démarrer la sandbox</a><br>Dans <code>sandbox-react</code> · <code>exercices/33/main.jsx</code></p><p>Un jury saisit des observations sur deux candidatures. Après un changement d’ordre, le commentaire d’Ada apparaît sur la fiche de Lin.</p>
-<p><strong>Objectif</strong> — Préserver l’identité d’un composant lors d’un tri et afficher un total cohérent dès le premier rendu.</p>
-<p><strong>Départ</strong> — Deux cartes affichent Ada puis Lin. Les scores valent 2 et 0. Chaque carte contient une note modifiable. Le bouton « Inverser les cartes » est déjà disponible.</p>
-<ol>
-<li>Saisissez « À revoir » pour Ada et laissez la note de Lin vide. Inversez les cartes. Comparez le résultat avec votre prédiction.</li>
-<li>Faites en sorte que chaque note accompagne sa personne. Le total doit également être juste dès le premier rendu sans mise à jour supplémentaire.</li>
-<li>Relancez la page, saisissez la note à nouveau et inversez deux fois les cartes.</li>
-</ol>
-<p><strong>Vérification</strong> — Ada conserve « À revoir » en première comme en deuxième position. La note de Lin reste vide et le total vaut toujours 2.</p>
-<p><strong>À rendre</strong> — Le code et un tableau avant/après indiquant la personne associée à la note et le total. Justifiez les deux changements.</p>
-<details><summary>Indices progressifs</summary><ol>
-<li>Lors d’un tri, qu’est-ce qui reste stable pour chaque candidat ?</li>
-<li>Avec les scores disponibles, quelle information faut-il encore mémoriser pour obtenir le total ?</li>
+<p class="question-kicker">Débogage<span class="pill">Diapo 04 / 04</span></p>
+<div class="prose"><h2 id="titre-3">Exercice 33 · Conserver une note après un tri</h2><p>Quand on inverse les cartes, la note d’Ada apparaît chez Lin. Corrigez ce défaut et simplifiez le calcul du total pour éviter de le stocker séparément.</p>
+<p><strong>Essai</strong> — Écrivez « À revoir » pour Ada. Inversez les cartes deux fois. La note doit suivre Ada, le champ de Lin rester vide et le total rester à 2.</p>
+<p class="work-files"><a target="_blank" rel="noopener" href="http://localhost:5173/#33">Ouvrir la fiche 33 dans la sandbox ↗</a> · <a href="ressources.html#2">Démarrer la sandbox</a><br>Dans <code>sandbox-react</code> · <code>exercices/33/main.jsx</code></p><details><summary>Indices progressifs</summary><ol>
+<li>Qu’est-ce qui reste identique quand une personne change de position ?</li>
+<li>Le total peut-il se déduire des scores du rendu actuel ?</li>
 </ol>
 </details></div>
 <div class="chapter-end"><a class="button primary" href="soutenance.html">Démonstration et soutenance →</a></div></article>

@@ -2,6 +2,7 @@
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#f7f8f2"><title>Passer à Vite · Le labo React</title>
 <link rel="stylesheet" href="assets/site.css"><link rel="stylesheet" href="assets/slides.css"><link rel="stylesheet" href="assets/labo.css">
+
 <noscript><style>.slide-card[hidden]{display:block!important}.slide-card{margin-bottom:24px}.card-controls,.deck-toolbar,.edit-actions,.editor,.qcm-submit{display:none!important}.print-answer{display:block!important}</style></noscript></head>
 <body class="deck-page"><a class="skip-link" href="#contenu">Aller au contenu</a>
 <header class="site-header"><a class="brand" href="index.html"><span class="brand-icon" aria-hidden="true">r.</span> Le labo React <span class="brand-course">/ CODA</span></a>
@@ -16,7 +17,7 @@
 <a class="slide-link" href="#2" data-slide-link="2"><small>02</small><span>Créer et lancer un projet React avec Vite</span></a>
 <a class="slide-link" href="#3" data-slide-link="3"><small>03</small><span>Exporter le compteur</span></a>
 <a class="slide-link" href="#4" data-slide-link="4"><small>04</small><span>Afficher le composant depuis main.jsx</span></a>
-<a class="slide-link" href="#5" data-slide-link="5"><span>Exercice 07 · Réparer un import et vérifier la version compilée</span></a></nav>
+<a class="slide-link" href="#5" data-slide-link="5"><span>Exercice 07 · Organiser une liste de tâches avec Vite</span></a></nav>
 <p class="keyboard-note"><kbd>←</kbd> <kbd>→</kbd> Naviguer · <kbd>F</kbd> Plein écran</p><a class="source-link" href="projet.html">Projet fil rouge ↗</a><a class="source-link" href="ressources.html">Exemples et ressources ↗</a></aside>
 <div class="content-column"><div id="slides">
 <article id="slide-1" class="slide-card" aria-labelledby="titre-0" >
@@ -32,7 +33,7 @@
 </article>
 <article id="slide-2" class="slide-card" aria-labelledby="titre-1" hidden>
 <p class="question-kicker">Passer à Vite<span class="pill">02 / 05</span></p>
-<div class="prose"><h2 id="titre-1">Créer et lancer un projet React avec Vite</h2><p><strong>Avec la sandbox Docker</strong>, Vite est déjà installé. Ouvrez <a href="http://localhost:5173/#07">l’exercice 07</a> et repérez <code>main.jsx</code> et <code>Counter.jsx</code>. Les commandes suivantes expliquent comment créer un projet indépendant.</p>
+<div class="prose"><h2 id="titre-1">Créer et lancer un projet React avec Vite</h2><p><strong>Dans la sandbox</strong>, Vite est prêt. L’<a href="http://localhost:5173/#07">exercice 07</a> contient <code>main.jsx</code> et <code>Task.jsx</code>. Le compteur ci-dessous illustre le principe de l’import dans un projet séparé.</p>
 <p>Pour cet atelier, utilisez Node.js 24 et npm. Dans un terminal, vérifiez les versions puis créez le projet avec le modèle React JavaScript.</p>
 <pre><code class="language-bash">node -v
 npm -v
@@ -78,20 +79,13 @@ npm run dev
 </div>
 </article>
 <article id="slide-5" class="slide-card exercise" aria-labelledby="titre-4" hidden>
-<p class="question-kicker">Manipulation guidée<span class="pill">Diapo 05 / 05</span></p>
-<div class="prose"><h2 id="titre-4">Exercice 07 · Réparer un import et vérifier la version compilée</h2><p class="work-files"><a target="_blank" rel="noopener" href="http://localhost:5173/#07">Ouvrir la fiche 07 dans la sandbox ↗</a> · <a href="ressources.html#2">Démarrer la sandbox</a><br>Dans <code>sandbox-react</code> · <code>exercices/07/main.jsx</code> · <code>exercices/07/Counter.jsx</code></p><p>Une équipe déplace un compteur dans un fichier séparé. Vous devez diagnostiquer une erreur d’import avant la livraison.</p>
-<p><strong>Objectif</strong> — Relier le type d’export d’un composant à la syntaxe de son import.</p>
-<p><strong>Départ</strong> — <code>main.jsx</code> affiche deux compteurs. <code>Counter.jsx</code> exporte le composant par défaut. Vérifiez que l’aperçu fonctionne avant l’expérience.</p>
-<ol>
-<li>Dans <code>main.jsx</code>, remplacez volontairement l’import de <code>Counter</code> par <code>import { Counter } from './Counter.jsx'</code>. Gardez l’export tel quel.</li>
-<li>Rechargez. Relevez le message de la console et proposez deux façons de rendre les deux fichiers compatibles.</li>
-<li>Appliquez une réparation, puis lancez la compilation avec la commande fournie.</li>
-</ol>
-<p><strong>Vérification</strong> — Après rechargement, un clic pour Ada donne 1 et Lin reste à zéro. La compilation se termine sans erreur et crée <code>dist</code> à la racine de la sandbox.</p>
-<p><strong>À rendre</strong> — Les deux réparations envisagées, celle choisie et le résultat de la compilation.</p>
-<p>Dans un terminal ouvert dans <code>sandbox-react</code></p><pre><code>docker compose exec sandbox npm run build</code></pre><details><summary>Indices progressifs</summary><ol>
-<li>Que signifie <code>default</code> dans la déclaration du composant ?</li>
-<li>Dans quel cas doit-on utiliser des accolades pour importer une valeur ?</li>
+<p class="question-kicker">Pratique<span class="pill">Diapo 05 / 05</span></p>
+<div class="prose"><h2 id="titre-4">Exercice 07 · Organiser une liste de tâches avec Vite</h2><p>Créez un composant <code>Task</code> dans son propre fichier et importez-le dans <code>main.jsx</code>. Affichez deux tâches, « Lire le cours » et « Faire le quiz ».</p>
+<p>Chaque tâche possède une case à cocher. Quand on la coche, son texte est barré.</p>
+<p><strong>Essai</strong> — Cochez puis décochez la première tâche. La seconde reste intacte. Vérifiez aussi que la compilation réussit.</p>
+<p class="work-files"><a target="_blank" rel="noopener" href="http://localhost:5173/#07">Ouvrir la fiche 07 dans la sandbox ↗</a> · <a href="ressources.html#2">Démarrer la sandbox</a><br>Dans <code>sandbox-react</code> · <code>exercices/07/main.jsx</code> · <code>exercices/07/Task.jsx</code></p><p>Dans un terminal ouvert dans <code>sandbox-react</code></p><pre><code>docker compose exec sandbox npm run build</code></pre><details><summary>Indices progressifs</summary><ol>
+<li>Quel fichier définit la tâche ? Quel fichier compose la page ?</li>
+<li>Vérifiez que l’import correspond au type d’export choisi.</li>
 </ol>
 </details></div>
 <div class="chapter-end"><a class="button primary" href="dashboard.html">Les premières cartes du dashboard →</a></div></article>

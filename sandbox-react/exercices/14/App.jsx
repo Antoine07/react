@@ -18,7 +18,6 @@ export default function App() {
   const total = visibleStudents.reduce((sum, student) => sum + student.completed, 0)
   function clearSearch() {
     setQuery('')
-    // TODO Replacer le curseur.
   }
 
   function validateExercise(id) {

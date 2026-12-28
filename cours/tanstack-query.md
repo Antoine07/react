@@ -1,7 +1,7 @@
 ## Quand faut-il redemander les données ?
 Un atelier dispose de trois places. Le navigateur lit la disponibilité. Puis une personne réserve une place. Comment retrouver le nombre confirmé par le serveur ?
 
-Ce chapitre peut se faire indépendamment de Zustand. Il suffit de savoir lire une fonction `async` et distinguer une lecture d’une écriture. Si besoin, reprenez [le chargement d’une fiche](api.html) et [l’exercice 29 sur le cache](optimisation.html#4).
+Une lecture demande combien de places restent. Une écriture réserve une place. La [découverte du cache](optimisation.html#4) permet de revoir ce principe.
 
 **Faites une prédiction.** Après une réservation acceptée, combien reste-t-il de places ? Et si la demande est refusée ? Essayez les deux cas dans cet ordre. Attendez la fin de chaque opération.
 
@@ -16,7 +16,7 @@ Ce chapitre peut se faire indépendamment de Zustand. Il suffit de savoir lire u
 Dans cette démo, les fonctions asynchrones jouent le rôle d’un serveur en mémoire. Un refus intervient avant l’écriture. Rechargez la page pour repartir de trois places.
 
 ## Lire une donnée avec useQuery
-Le **cache** est une copie locale du dernier résultat obtenu. Pour retrouver cette copie, TanStack Query a besoin d’une clé, `queryKey`. Pour obtenir une nouvelle réponse, il a besoin d’une fonction, `queryFn`. Repérez ces deux éléments avant d’étudier les messages de chargement.
+Le **cache** conserve une copie du dernier résultat. `queryKey` identifie cette copie. `queryFn` demande une réponse au serveur.
 
 Ouvrez `src/Bookings.jsx` dans [l’archive des ateliers](exemples/ateliers.zip). TanStack Query 5 est déjà installé.
 
@@ -45,10 +45,14 @@ const list = useQuery({
 - `queryFn` est la fonction à appeler pour obtenir la réponse. On passe `readPlaces` sans parenthèses. Le résultat arrive dans `list.data`.
 - `staleTime` vaut ici 60 000 ms. Pendant une minute, une nouvelle vue peut réutiliser cette réponse fraîche. Le délai écoulé ne lance pas à lui seul une lecture.
 
-Au premier chargement, `list.isPending` permet d’attendre avant de lire `list.data.places`. Pendant une relecture, `list.isFetching` peut être vrai avec l’ancien nombre encore visible. Si la lecture échoue, `list.isError` permet de proposer `list.refetch()`.
+Avant la première réponse, `isPending` permet de montrer l’attente. Pendant une nouvelle lecture, `isFetching` peut être vrai alors que les données précédentes restent visibles.
 
 ## Écrire avec useMutation puis vérifier la réponse
-Repérez ces lignes dans `Workshop`. La fonction `bookPlace` simule une réservation et modifie uniquement le nombre de places côté serveur.
+Une **mutation** envoie un changement au serveur. Le cache contient encore la dernière réponse. Comment lui signaler que cette copie est périmée ?
+
+@schema cache
+
+Dans `Workshop`, `bookPlace` simule la réservation. Après le succès, `invalidateQueries` marque les données concernées comme périmées.
 
 ```jsx
 const cache = useQueryClient()
@@ -70,7 +74,7 @@ const booking = useMutation({
 ## Deux erreurs que le numéro de lecture révèle
 **Le groupe B affiche Ada.** La fonction lit le bon groupe, mais les deux groupes partagent une clé. Ajoutez le groupe dans la clé. Avec l’exemple corrigé, B ouvre sa propre lecture n° 1 et affiche Lin.
 
-**Lin reste à zéro après la validation.** L’écriture a réussi, mais la clé invalidée concerne un autre résultat. Vérifiez la clé de `onSuccess`. Un seul clic doit faire passer la lecture de Lin de 1 à 2. Évitez un second clic pour « voir si ça marche », car il pourrait enregistrer un point supplémentaire.
+**Lin reste à zéro après la validation.** Si le serveur a bien enregistré le point, comparez la clé de la lecture à celle de l’invalidation.
 
 **Dans le projet avec connexion**, une panne peut survenir après une écriture réussie. Relisez la progression avant de retenter une validation incertaine. Ne partagez pas le cache privé entre deux sessions. Le projet évalué conserve son propre système de requêtes et de gestion des accès.
 

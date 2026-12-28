@@ -2,6 +2,7 @@
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#f7f8f2"><title>Protéger les routes · Le labo React</title>
 <link rel="stylesheet" href="assets/site.css"><link rel="stylesheet" href="assets/slides.css"><link rel="stylesheet" href="assets/labo.css">
+
 <noscript><style>.slide-card[hidden]{display:block!important}.slide-card{margin-bottom:24px}.card-controls,.deck-toolbar,.edit-actions,.editor,.qcm-submit{display:none!important}.print-answer{display:block!important}</style></noscript></head>
 <body class="deck-page"><a class="skip-link" href="#contenu">Aller au contenu</a>
 <header class="site-header"><a class="brand" href="index.html"><span class="brand-icon" aria-hidden="true">r.</span> Le labo React <span class="brand-course">/ CODA</span></a>
@@ -16,12 +17,12 @@
 <a class="slide-link" href="#2" data-slide-link="2"><small>02</small><span>Désactiver le formulaire pendant la connexion</span></a>
 <a class="slide-link" href="#3" data-slide-link="3"><small>03</small><span>Envoyer le jeton lors de la lecture des étudiants</span></a>
 <a class="slide-link" href="#4" data-slide-link="4"><small>04</small><span>Distinguer une session expirée d’une panne réseau</span></a>
-<a class="slide-link" href="#5" data-slide-link="5"><span>Exercice 23 · Garder la session pendant une panne réseau</span></a></nav>
+<a class="slide-link" href="#5" data-slide-link="5"><span>Exercice 23 · Conserver la session pendant une panne réseau</span></a></nav>
 <p class="keyboard-note"><kbd>←</kbd> <kbd>→</kbd> Naviguer · <kbd>F</kbd> Plein écran</p><a class="source-link" href="projet.html">Projet fil rouge ↗</a><a class="source-link" href="ressources.html">Exemples et ressources ↗</a></aside>
 <div class="content-column"><div id="slides">
 <article id="slide-1" class="slide-card" aria-labelledby="titre-0" >
 <p class="question-kicker">Protéger les routes<span class="pill">01 / 05</span></p>
-<div class="prose"><h2 id="titre-0">Conserver le jeton dans le composant App</h2><p>Dans <code>main.jsx</code>, conservez <code>BrowserRouter</code>. Renommez l’ancien <code>App</code> en <code>Dashboard</code>. Le nouveau composant <code>App</code> possède le jeton et choisit les pages à rendre.</p>
+<div class="prose"><h2 id="titre-0">Conserver le jeton dans le composant App</h2><p><code>App</code> mémorise le jeton. Sans jeton, l’utilisateur voit le formulaire. Après connexion, il accède à <code>Dashboard</code>. Le routeur entoure les deux vues.</p>
 <pre><code class="language-jsx"><span class="hljs-keyword">function</span> <span class="hljs-title function_">App</span>(<span class="hljs-params"></span>) {
   <span class="hljs-keyword">const</span> [token, setToken] = <span class="hljs-title function_">useState</span>(<span class="hljs-literal">null</span>)
   <span class="hljs-keyword">const</span> [expired, setExpired] = <span class="hljs-title function_">useState</span>(<span class="hljs-literal">false</span>)
@@ -50,7 +51,7 @@
 </article>
 <article id="slide-2" class="slide-card" aria-labelledby="titre-1" hidden>
 <p class="question-kicker">Protéger les routes<span class="pill">02 / 05</span></p>
-<div class="prose"><h2 id="titre-1">Désactiver le formulaire pendant la connexion</h2><p>Reprenez le formulaire contrôlé de J2 avec deux chaînes <code>username</code> et <code>code</code>, un état <code>pending</code> initialisé à <code>false</code> et un message <code>error</code> initialement vide. Dans <code>LoginForm({ onLogin })</code>, le gestionnaire déclenche la requête.</p>
+<div class="prose"><h2 id="titre-1">Désactiver le formulaire pendant la connexion</h2><p><code>LoginForm</code> reçoit <code>onLogin</code>. Les champs <code>username</code> et <code>code</code> contiennent la saisie. Pendant l’envoi, <code>pending</code> empêche une deuxième soumission. En cas d’échec, <code>error</code> explique le problème.</p>
 <pre><code class="language-js"><span class="hljs-keyword">async</span> <span class="hljs-keyword">function</span> <span class="hljs-title function_">handleSubmit</span>(<span class="hljs-params">event</span>) {
   event.<span class="hljs-title function_">preventDefault</span>()
   <span class="hljs-keyword">if</span> (!username.<span class="hljs-title function_">trim</span>() || !code) <span class="hljs-keyword">return</span> <span class="hljs-title function_">setError</span>(<span class="hljs-string">&#x27;Complétez les deux champs.&#x27;</span>)
@@ -98,7 +99,34 @@
 </article>
 <article id="slide-4" class="slide-card" aria-labelledby="titre-3" hidden>
 <p class="question-kicker">Protéger les routes<span class="pill">04 / 05</span></p>
-<div class="prose"><h2 id="titre-3">Distinguer une session expirée d’une panne réseau</h2><pre><code class="language-js">.<span class="hljs-title function_">catch</span>(<span class="hljs-function"><span class="hljs-params">error</span> =&gt;</span> {
+<div class="prose"><h2 id="titre-3">Distinguer une session expirée d’une panne réseau</h2><p>Une connexion coupée ne permet pas de savoir si le jeton est encore valable. La réaction dépend du résultat de la requête.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Résultat</th>
+<th>Ce que voit l’utilisateur</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>401</td>
+<td>Une invitation à se reconnecter</td>
+</tr>
+<tr>
+<td>403</td>
+<td>Un refus d’accès, avec la possibilité de se déconnecter</td>
+</tr>
+<tr>
+<td>Panne réseau</td>
+<td>Un bouton pour réessayer</td>
+</tr>
+<tr>
+<td>Annulation volontaire</td>
+<td>Aucun message supplémentaire</td>
+</tr>
+</tbody>
+</table></div>
+<pre><code class="language-js">.<span class="hljs-title function_">catch</span>(<span class="hljs-function"><span class="hljs-params">error</span> =&gt;</span> {
   <span class="hljs-keyword">if</span> (request.<span class="hljs-property">signal</span>.<span class="hljs-property">aborted</span>) <span class="hljs-keyword">return</span>
   <span class="hljs-keyword">if</span> (error.<span class="hljs-property">status</span> === <span class="hljs-number">401</span>) {
     <span class="hljs-title function_">setExpired</span>(<span class="hljs-literal">true</span>)
@@ -109,25 +137,22 @@
   })
 })
 </code></pre>
-<p>Remplacez le <code>.catch</code> de la <a href="api.html#4">lecture du fichier JSON</a> par ce bloc. Sur une réponse 401, <code>setExpired(true)</code> prépare le message puis <code>setToken(null)</code> déclenche le retour au formulaire. Comparez avec un clic sur « Se déconnecter ». Dans ce second cas, aucun message d’expiration ne doit apparaître. Pour 403, affichez « Accès refusé » avant d’accéder à <code>state.students</code>. Pour un incident réseau, proposez une nouvelle lecture.</p>
+<p>Ce bloc gère les erreurs de lecture. En cas de 401, <code>setExpired(true)</code> prépare le message avant le retour au formulaire. Une déconnexion volontaire n’affiche pas ce message.</p>
 <p><strong>Choix du TP</strong> — Jeton court en mémoire. Un rechargement exige une reconnexion. La déconnexion locale ne révoque pas une copie déjà émise. L’expiration est constatée à la requête suivante. Une faille XSS reste dangereuse. <a href="https://cheatsheetseries.owasp.org/cheatsheets/HTML5_Security_Cheat_Sheet.html">Stockage côté navigateur et limites</a></p>
 </div>
 </article>
 <article id="slide-5" class="slide-card exercise" aria-labelledby="titre-4" hidden>
-<p class="question-kicker">Application<span class="pill">Diapo 05 / 05</span></p>
-<div class="prose"><h2 id="titre-4">Exercice 23 · Garder la session pendant une panne réseau</h2><p class="work-files"><a target="_blank" rel="noopener" href="http://localhost:5173/#23">Ouvrir la fiche 23 dans la sandbox ↗</a> · <a href="ressources.html#2">Démarrer la sandbox</a><br>Dans <code>sandbox-react</code> · <code>exercices/23/App.jsx</code></p><p>Une coupure réseau renvoie le professeur au formulaire de connexion. Il devrait pouvoir réessayer la lecture sans saisir son code une deuxième fois.</p>
-<p><strong>Objectif</strong> — Adapter la réaction de l’interface à la cause d’un échec de lecture.</p>
-<p><strong>Départ</strong> — Dans <code>Dashboard</code>, le bloc <code>catch</code> de la lecture efface systématiquement la session. Les vues d’erreur et le bouton « Réessayer » existent déjà. Les comptes <code>prof</code> et <code>visiteur</code> utilisent <code>atelier</code>. Travaillez sur la lecture de la liste uniquement.</p>
-<ol>
-<li>Distinguez l’annulation volontaire, la session expirée (401), le refus d’accès (403) et la panne réseau.</li>
-<li>Gardez une possibilité de déconnexion après un refus. Après une panne, permettez de relancer uniquement la lecture.</li>
-<li>Ouvrez l’aperçu seul. Essayez <code>visiteur</code> puis déconnectez-vous. Dans les outils réseau, bloquez uniquement <code>/api/eleves</code>, laissez <code>/api/login</code> disponible et connectez-vous avec <code>prof</code>.</li>
-</ol>
-<p><strong>Vérification</strong> — Le visiteur doit voir « Accès refusé » et pouvoir se déconnecter. Le professeur doit voir « Réessayer ». Débloquez la requête et cliquez sur ce bouton. La liste réapparaît sans nouvelle connexion.</p>
-<p><strong>À rendre</strong> — Le traitement des erreurs et le résultat des deux parcours. Dans quel cas faut-il vraiment effacer le jeton ?</p>
-<details><summary>Indices progressifs</summary><ol>
-<li>Une requête annulée doit-elle déclencher une nouvelle vue ?</li>
-<li>Quelle différence y a-t-il entre un statut HTTP de refus et une absence de réponse ?</li>
+<p class="question-kicker">Débogage<span class="pill">Diapo 05 / 05</span></p>
+<div class="prose"><h2 id="titre-4">Exercice 23 · Conserver la session pendant une panne réseau</h2><p>Corrigez la lecture de la liste. Une panne réseau doit permettre de réessayer sans se reconnecter.</p>
+<ul>
+<li>Une session expirée renvoie à la connexion avec un message.</li>
+<li>Un visiteur voit « Accès refusé » et peut se déconnecter.</li>
+<li>Une requête annulée ne doit déclencher ni erreur ni déconnexion.</li>
+</ul>
+<p><strong>Essai</strong> — Bloquez uniquement <code>/api/eleves</code> dans les outils réseau avant de vous connecter avec <code>prof</code> et le code fictif <code>atelier</code>. Débloquez la requête et cliquez sur « Réessayer ». La liste doit apparaître. Testez aussi le compte <code>visiteur</code> avec le même code.</p>
+<p class="work-files"><a target="_blank" rel="noopener" href="http://localhost:5173/#23">Ouvrir la fiche 23 dans la sandbox ↗</a> · <a href="ressources.html#2">Démarrer la sandbox</a><br>Dans <code>sandbox-react</code> · <code>exercices/23/App.jsx</code></p><details><summary>Indices progressifs</summary><ol>
+<li>Une panne réseau donne-t-elle toujours un statut HTTP ?</li>
+<li>Quelle erreur rend le jeton inutilisable ?</li>
 </ol>
 </details></div>
 <div class="chapter-end"><a class="button primary" href="acces.html">Valider une progression privée →</a></div></article>

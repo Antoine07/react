@@ -2,13 +2,17 @@
 
 Les fichiers j1.md à j5.md décrivent les cartes et leurs diapositives. Un titre de niveau 1 contient le nom de fichier, le titre, la pastille et le résumé, séparés par des barres verticales. Chaque titre de niveau 2 ouvre une diapositive. Pour insérer une activité, utilisez uniquement un titre tel que `## @exercice 26`. Les marqueurs `@demo 1` à `@demo 5` insèrent les compteurs définis dans exemples.cjs. Le marqueur `@demo 6` insère la recherche interactive de `search.jsx`. Le marqueur `@demo 7` compare la conservation et la perte d’une saisie dans `student-panel.jsx` (compléments, fiche 6). Le marqueur `@demo 17` du guide utilise `hook-order.jsx` pour déclencher volontairement une erreur d’ordre des Hooks. Le générateur prépare la correction en déplaçant le second appel. `hook-preview.jsx` intercepte l’erreur React dans l’aperçu pour afficher l’explication en français. Le marqueur `@demo 8` insère le compteur de reconnexions de `connection.jsx`. Les démonstrations 9 à 13 utilisent respectivement `progress.jsx`, `fields.jsx`, `filter.jsx`, `registration.jsx` et `seats.jsx`. La démonstration 14 (`notes.jsx`) reproduit volontairement une erreur de clé lors du tri des cartes au jour 5. Les identifiants du code sont en anglais et les textes affichés en français.
 
-Les exemples 18 à 22 couvrent le code masqué (`visibility.jsx`), les deux états d’un profil (`profile.jsx`), le nettoyage d’une requête simulée (`groups.jsx`), le panier (`cart.jsx`) et la recherche avec un seul Hook (`basic-search.jsx`). L’exercice 12 retrouve la recherche complète de `search.jsx`.
+Les exemples 18 à 22 couvrent le code masqué (`visibility.jsx`), les deux états d’un profil (`profile.jsx`), le nettoyage d’une requête simulée (`groups.jsx`), le panier (`cart.jsx`) et la recherche avec un seul Hook (`basic-search.jsx`). Le chapitre sur la recherche présente la démonstration complète de `search.jsx`.
+
+## Schémas interactifs
+
+Placez un marqueur `@schema props` sur sa propre ligne entre deux lignes vides. Les 13 figures sont définies dans `diagrams.cjs`. Leur mise en page et les interactions sont dans `../docs/assets/diagrams.css` et `../docs/assets/diagrams.js`. Elles simulent les étapes de l’exemple en local. Les démonstrations React du cours permettent ensuite de tester le code lui-même.
 
 ## Modifier un énoncé
 
-Modifiez uniquement `../sandbox-react/exercices/NN/README.md`. Le cours et Vite lisent cette même source avec `sandbox-react/src/briefs.js`. La première ligne contient le type, le numéro et le titre. Le paragraphe suivant contient les chemins entre accents graves. La consigne présente le besoin, l’objectif, le départ, les étapes, la vérification et le livrable. Une commande éventuelle se place dans un bloc `bash` en fin de fiche. Les indices du cours se modifient dans `indices.md` sous le numéro de chaque exercice. Les réponses restent dans le dossier privé.
+Modifiez uniquement `../sandbox-react/exercices/NN/README.md`. Le cours et Vite lisent cette même source avec `sandbox-react/src/briefs.js`. La première ligne contient le type, le numéro et le titre. Le paragraphe suivant contient les chemins entre accents graves. Commencez par le résultat à produire. Précisez les limites et donnez un essai observable. Laissez le choix de la démarche à l’étudiant. Les bonus sont facultatifs. Une commande éventuelle se place dans un bloc `bash` en fin de fiche. Les indices du cours se modifient dans `indices.md` sous le numéro de chaque exercice. Les réponses restent dans le dossier privé.
 
-Le fichier `../sandbox-react/src/activities.json` décrit le parcours, le degré d’aide, le caractère facultatif et les aperçus. Pour régénérer les pages après une modification de texte, lancez `node build.cjs` puis `npm test` depuis `cours` avec Node 24. La génération nécessite le dossier voisin `sandbox-react`. Le HTML généré dans `docs` reste autonome. Régénérez aussi l’archive étudiante avec `npm run pack` depuis `sandbox-react`.
+Le fichier `../sandbox-react/src/activities.json` décrit le parcours, le type de travail, le caractère facultatif et les aperçus. Pour régénérer les pages après une modification de texte, lancez `node build.cjs` puis `npm test` depuis `cours` avec Node 24. La génération nécessite le dossier voisin `sandbox-react`. Le HTML généré dans `docs` reste autonome. Régénérez aussi l’archive étudiante avec `npm run pack` depuis `sandbox-react`.
 
 Dans les fichiers qcm, `? ` ouvre une question. Les quatre choix sont séparés par des barres verticales et une étoile marque la bonne réponse. La ligne suivante donne l’explication.
 
@@ -27,7 +31,7 @@ Les démonstrations 15 et 16 sont le chronomètre et le catalogue. Le marqueur `
 
 Le formulaire de la fiche 3 des compléments utilise une copie locale de React 19 et de React DOM avec leurs licences dans `docs/exemples/lib/react19.js`. Pour la mettre à jour, lancez `npm ci` dans `ateliers` puis `node react19.cjs` dans `cours` avant la génération du site.
 
-Les tests du site utilisent jsdom. Les tests publics fonctionnent sans le matériel du formateur. Pour vérifier aussi les réponses aux exercices 04 et 10, indiquez le dossier privé des réponses Markdown dans la variable d’environnement `REACT_ANSWERS_DIR` lors de `npm test`.
+Les tests du site utilisent jsdom. Les tests publics fonctionnent sans le matériel du formateur. Pour vérifier aussi les variantes de démonstration 04 et 10, indiquez le dossier privé des réponses Markdown dans la variable d’environnement `REACT_ANSWERS_DIR` lors de `npm test`.
 
 Les titres des exercices et ateliers suivent une numérotation commune sur les cinq jours, par exemple `Exercice 04 · Personnaliser un composant avec les props`. Le générateur utilise ces titres pour les cartes et le [sommaire des exercices](../docs/ressources.html#exercices). Le numéro de diapositive reste propre à chaque chapitre.
 

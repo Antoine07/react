@@ -2,6 +2,7 @@
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#f7f8f2"><title>Projet fil rouge · Le labo React</title>
 <link rel="stylesheet" href="assets/site.css"><link rel="stylesheet" href="assets/slides.css"><link rel="stylesheet" href="assets/labo.css">
+
 <noscript><style>.slide-card[hidden]{display:block!important}.slide-card{margin-bottom:24px}.card-controls,.deck-toolbar,.edit-actions,.editor,.qcm-submit{display:none!important}.print-answer{display:block!important}</style></noscript></head>
 <body class="deck-page"><a class="skip-link" href="#contenu">Aller au contenu</a>
 <header class="site-header"><a class="brand" href="index.html"><span class="brand-icon" aria-hidden="true">r.</span> Le labo React <span class="brand-course">/ CODA</span></a>
@@ -21,9 +22,9 @@
 <div class="content-column"><div id="slides">
 <article id="slide-1" class="slide-card" aria-labelledby="titre-0" >
 <p class="question-kicker">Projet fil rouge<span class="pill">01 / 05</span></p>
-<div class="prose"><h2 id="titre-0">Suivre les exercices d’une promotion</h2><p><strong>Utilisateur</strong> — Un formateur accompagne Ada et Lin dans un atelier de cinq exercices. Il doit pouvoir retrouver un étudiant, valider son travail et lire le total de la classe sans recompter chaque fiche.</p>
-<p><strong>Problème</strong> — Plusieurs vues représentent les mêmes données. Si Lin passe de zéro à une validation, sa carte, sa fiche et le total doivent tous refléter ce changement. Le filtre ne doit jamais changer le bilan.</p>
-<p><strong>Objectif de la semaine</strong> — Construire et défendre ce flux complet dans un seul projet JavaScript. Le premier jour commence dans un fichier HTML. Après les compteurs, <a href="vite.html">passez à Vite</a>. Le <a href="guide-hooks.html">guide des Hooks</a> ouvre le jour 2.</p>
+<div class="prose"><h2 id="titre-0">Suivre les exercices d’une promotion</h2><p>Créez un tableau de bord pour un formateur. Il doit pouvoir rechercher un étudiant, valider son travail et voir combien d’exercices la classe a terminés.</p>
+<p>Si Lin gagne un point, sa carte, sa fiche et le total changent ensemble. Masquer Ada avec un filtre ne doit jamais retirer ses points du total.</p>
+<p>Vous pouvez construire un projet sur les cinq jours ou travailler séparément sur chaque atelier dans la sandbox.</p>
 <p><a href="dom.html">Commencer par le compteur natif</a> · <a href="ressources.html">Retrouver les fichiers de travail</a></p>
 </div>
 </article>
@@ -56,7 +57,7 @@
 </tbody>
 </table></div>
 <p>Au démarrage, Ada a validé deux exercices et Lin aucun. Le total initial vaut 2. Après une validation de Lin, sa fiche affiche 1 / 5 et le total vaut 3.</p>
-<p>Le périmètre est une promotion et un atelier uniques. Chaque clic correspond à une nouvelle validation. On ne distingue pas encore les exercices par leur identifiant. Le compte visiteur sert à vérifier le refus de lecture.</p>
+<p>Chaque étudiant peut valider cinq exercices. Un clic ajoute un point. Le compte visiteur permet de vérifier le refus d’accès.</p>
 </div>
 </article>
 <article id="slide-3" class="slide-card" aria-labelledby="titre-2" hidden>

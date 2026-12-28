@@ -2,16 +2,8 @@
 
 Fichier de travail · `exercices/14/App.jsx`
 
-Ada a validé deux exercices et Lin aucun. Quand le formateur cherche Lin, le bilan de la classe tombe à zéro, alors qu’aucune validation n’a été annulée.
+Corrigez la recherche du tableau de bord. Le nombre de résultats doit suivre le filtre. Le total des validations doit toujours inclure toute la classe.
 
-**Objectif** — Distinguer les données de toute la classe de celles qui correspondent à un filtre.
+« Effacer » réaffiche toutes les cartes et permet de taper aussitôt une nouvelle recherche.
 
-**Départ** — Le fichier fourni contient les cartes, le champ de recherche et le bouton « Effacer ». Seuls le calcul du bilan et le retour du curseur sont à revoir.
-
-1. Reproduisez le défaut avec « Lin ». Expliquez pourquoi le nombre de cartes et le total des validations doivent évoluer différemment.
-2. Affichez séparément le nombre de personnes visibles et le total de la classe.
-3. Permettez de taper un autre nom après « Effacer » sans cliquer de nouveau dans le champ.
-
-**Vérification** — Sans ajouter de validation, cherchez « Lin », puis « xyz », puis effacez. Vous devez voir une personne, aucune, puis deux. Le bilan reste à 2. Tapez « Ada » immédiatement après avoir effacé.
-
-**À rendre** — Le composant modifié et une phrase expliquant comment retrouver les deux nombres à chaque rendu.
+**Essai** — Cherchez « Lin », puis « xyz », puis effacez. Vous devez voir 1, 0 puis 2 cartes. Le total reste à 2.

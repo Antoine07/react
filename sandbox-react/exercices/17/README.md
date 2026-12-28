@@ -1,20 +1,10 @@
-# Exercice 17 · Tester les limites sans ouvrir le formulaire
+# Exercice 17 · Valider des inscriptions avec Zod
 
 Fichiers de travail · `exercices/17/badge.js` · `exercices/17/check.js`
 
-Un organisateur importe des inscriptions depuis un fichier. Certaines lignes contiennent un âge écrit en texte et certains prénoms dépassent la place disponible sur le badge.
+Écrivez un schéma Zod pour une inscription. Le prénom doit contenir de 2 à 20 caractères après suppression des espaces aux extrémités. L’e-mail doit être valide et l’âge doit être un nombre entier supérieur ou égal à 18.
 
-**Objectif** — Tester un schéma Zod sans navigateur et identifier le champ qui provoque un refus.
-
-**Départ** — `badge.js` définit `studentSchema`. Il vérifie le prénom, l’e-mail et un âge entier de 18 ans minimum. `check.js` exécute déjà un premier essai. Lancez la commande fournie.
-
-1. Dans `badge.js`, limitez le prénom à 20 caractères après nettoyage. Conservez les règles existantes.
-2. Dans `check.js`, testez « Ada » et « ada@example.org » avec les âges `17`, `18`, puis `'18'`.
-3. Testez enfin le prénom `abcdefghijklmnopqrstu` avec l’âge numérique 18. Pour chaque refus, relevez le champ concerné.
-
-**Vérification** — Les quatre essais doivent produire respectivement un refus sur l’âge, une acceptation, un refus sur l’âge et un refus sur le prénom. Relancez le script après vos modifications.
-
-**À rendre** — Les deux fichiers et les quatre résultats. Pourquoi les deux valeurs qui se lisent « 18 » sont-elles traitées différemment ?
+**Essai** — Dans le script fourni, testez successivement `17`, `18`, `'18'`, puis un prénom de 21 lettres avec l’âge `18`. Affichez le champ concerné pour chaque refus.
 
 ```bash
 docker compose exec sandbox node exercices/17/check.js

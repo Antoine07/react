@@ -1,4 +1,4 @@
-## Les cinq compteurs
+## Les cinq compteurs et les schémas interactifs
 Téléchargez et **décompressez** [l’archive des compteurs](exemples/compteurs.zip). Gardez le dossier `lib` à côté des pages HTML. Ouvrez-les par double-clic dans un navigateur et comparez leur code avec un éditeur.
 
 | Étape | Exemple autonome | Point à observer |
@@ -12,6 +12,12 @@ Téléchargez et **décompressez** [l’archive des compteurs](exemples/compteur
 Les fichiers locaux incluent React et React DOM 18.3.1. Le petit transformateur JSX utilise Sucrase. [Licences des bibliothèques](exemples/lib/LICENCES.txt)
 
 [Guide des Hooks et cas d’usage](guide-hooks.html) · [Démo de recherche autonome](exemples/recherche.html)
+
+### Schémas à manipuler
+
+- [DOM](dom.html#2) · [JSX](jsx.html#1) · [Les deux arbres](composants.html#1) · [Les props](dashboard.html#1)
+- [État local](etat.html#2) · [Du clic au rendu](etat.html#4) · [Référence](guide-hooks.html#4) · [Effet](guide-hooks.html#6) · [Mémorisation](guide-hooks.html#8)
+- [Contexte](contexte.html#1) · [Clés de liste](qualite.html#1) · [Zustand](zustand.html#2) · [TanStack Query](tanstack-query.html#3)
 
 ## Fichiers pour la pratique
 Les 36 fiches peuvent être ouvertes directement par numéro. Pour travailler dans les fichiers fournis, décompressez l’archive étudiante et ouvrez un terminal dans `sandbox-react`, à côté de `compose.yaml`.

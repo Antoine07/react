@@ -104,7 +104,21 @@ function Content({ text }) {
 function Activity({ item, done, onToggle, next }) {
   const [revision, setRevision] = useState(0)
 
-  const tall = ['13', '14', '18', '19', '20', '23', '24', '30', '35', '36'].includes(item.id)
+  const tall = [
+    '05',
+    '06',
+    '08',
+    '13',
+    '14',
+    '18',
+    '19',
+    '20',
+    '23',
+    '24',
+    '30',
+    '35',
+    '36',
+  ].includes(item.id)
   return (
     <article className="workspace" id="activity">
       <div className="heading">
@@ -117,6 +131,9 @@ function Activity({ item, done, onToggle, next }) {
           {item.optional && ' · Facultatif'}
         </div>
         <h1>{item.title}</h1>
+        <section className="assignment" aria-label="Consigne">
+          <Content text={item.task} />
+        </section>
         {item.files.map((file) => (
           <div className="file" key={file}>
             <Icon name="code" /> <span>Fichier</span>
@@ -146,7 +163,7 @@ function Activity({ item, done, onToggle, next }) {
             key={revision}
             title={'Aperçu de ' + item.title}
             src={item.url}
-            height={tall ? 420 : item.day === 1 && Number(item.id) < 4 ? 148 : 275}
+            height={tall ? 420 : item.day === 1 && Number(item.id) < 4 ? 210 : 275}
           />
         </section>
       )}
@@ -156,11 +173,6 @@ function Activity({ item, done, onToggle, next }) {
           <Copy value={item.command} label="Copier la commande" />
         </div>
       )}
-      <section className="assignment" aria-label="Consigne">
-        <h2>Consigne</h2>
-        <Content text={item.task} />
-      </section>
-
       <footer>
         <button className="finish" aria-pressed={done} onClick={onToggle}>
           <Icon name="tick" />

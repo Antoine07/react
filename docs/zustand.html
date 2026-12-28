@@ -2,6 +2,7 @@
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#f7f8f2"><title>Zustand · Partager un état · Le labo React</title>
 <link rel="stylesheet" href="assets/site.css"><link rel="stylesheet" href="assets/slides.css"><link rel="stylesheet" href="assets/labo.css">
+<link rel="stylesheet" href="assets/diagrams.css"><script defer src="assets/diagrams.js"></script>
 <noscript><style>.slide-card[hidden]{display:block!important}.slide-card{margin-bottom:24px}.card-controls,.deck-toolbar,.edit-actions,.editor,.qcm-submit{display:none!important}.print-answer{display:block!important}</style></noscript></head>
 <body class="deck-page"><a class="skip-link" href="#contenu">Aller au contenu</a>
 <header class="site-header"><a class="brand" href="index.html"><span class="brand-icon" aria-hidden="true">r.</span> Le labo React <span class="brand-course">/ CODA</span></a>
@@ -15,24 +16,25 @@
 <a class="slide-link" href="#1" data-slide-link="1"><small>01</small><span>Qui doit retenir la sélection ?</span></a>
 <a class="slide-link" href="#2" data-slide-link="2"><small>02</small><span>Une sélection, trois composants</span></a>
 <a class="slide-link" href="#3" data-slide-link="3"><small>03</small><span>Suivre un clic sur Lin</span></a>
-<a class="slide-link" href="#4" data-slide-link="4"><span>Exercice 35 · Partager les favoris avec Zustand</span></a>
+<a class="slide-link" href="#4" data-slide-link="4"><span>Exercice 35 · Partager des favoris avec Zustand</span></a>
 <a class="slide-link" href="#5" data-slide-link="5"><small>05</small><span>Pourquoi le compteur peut-il rester bloqué ?</span></a></nav>
 <p class="keyboard-note"><kbd>←</kbd> <kbd>→</kbd> Naviguer · <kbd>F</kbd> Plein écran</p><a class="source-link" href="projet.html">Projet fil rouge ↗</a><a class="source-link" href="ressources.html">Exemples et ressources ↗</a></aside>
 <div class="content-column"><div id="slides">
 <article id="slide-1" class="slide-card" aria-labelledby="titre-0" >
 <p class="question-kicker">Zustand · Partager un état<span class="pill">01 / 05</span></p>
-<div class="prose"><h2 id="titre-0">Qui doit retenir la sélection ?</h2><p>Un formateur choisit un étudiant sur une carte. Un bandeau, ailleurs dans la page, doit aussitôt afficher le nom choisi. Depuis le bandeau, le formateur peut aussi effacer la sélection.</p>
+<div class="prose"><h2 id="titre-0">Qui doit retenir la sélection ?</h2><p>Une carte permet de choisir Lin. Le bandeau doit afficher ce choix et permettre de l’effacer. Où conserver le prénom pour que les deux vues restent d’accord ?</p>
 <p><strong>Avant de coder</strong>, dessinez les cartes, le bandeau et leur parent. Où placeriez-vous <code>useState</code> pour que les deux cartes et le bandeau voient le même nom ?</p>
 <details><summary>Vérifier mon raisonnement</summary>
 <p>Le parent commun peut conserver <code>selectedName</code>. Il transmet le nom et les fonctions de modification par les props. Pour trois composants proches, cette solution suffit.</p>
-<p>Si des composants intermédiaires se contentent de transmettre ces props sur plusieurs niveaux, un contexte peut distribuer la valeur du parent. Avec Zustand, un magasin partagé, appelé <em>store</em>, fournit directement à chaque composant les valeurs et actions qui l’intéressent.</p>
+<p>Si plusieurs composants intermédiaires transmettent le même choix, le contexte devient utile. Avec Zustand, chaque vue peut aussi lire directement la valeur qui l’intéresse dans un store partagé.</p>
 </details>
 <p>Si la solution avec le parent reste difficile à expliquer, reprenez <a href="etat.html#3">les compteurs indépendants</a> puis <a href="contexte.html">le partage avec un contexte</a>. Vous pouvez revenir ici après la soutenance.</p>
 </div>
 </article>
 <article id="slide-2" class="slide-card" aria-labelledby="titre-1" hidden>
 <p class="question-kicker">Zustand · Partager un état<span class="pill">02 / 05</span></p>
-<div class="prose"><h2 id="titre-1">Une sélection, trois composants</h2><p>Un <strong>store</strong> rassemble les données partagées et les actions qui les modifient. Un <strong>sélecteur</strong> indique quelle partie du store un composant veut lire. Avant de cliquer, repérez les deux endroits qui doivent réagir à une sélection.</p>
+<div class="prose"><h2 id="titre-1">Une sélection, trois composants</h2><p>Un <strong>store</strong> conserve les données partagées et les actions qui les modifient. Un <strong>sélecteur</strong> choisit la valeur lue par un composant.</p>
+<figure class="dg" data-diagram="store"><figcaption>Une sélection partagée dans Zustand</figcaption><div class="dg-tree"><div class="dg-node state"><b>Store</b><span>selectedName · <strong data-out="selected">aucune</strong></span></div><div class="dg-fork"><div><div class="dg-node component"><b>Cartes</b><span>Ada <strong data-out="ada">○</strong> &nbsp; Lin <strong data-out="lin">○</strong></span></div></div><div><div class="dg-node component"><b>Bandeau</b><span><strong data-out="selected">aucune</strong></span></div></div></div></div><div class="dg-controls"><button type="button" data-do="ada">Choisir Ada</button><button type="button" data-do="lin">Choisir Lin</button><button type="button" data-do="clear">Effacer</button></div><div class="dg-status" role="status">Les traits représentent les abonnements. Les cartes et le bandeau consultent le même store.</div></figure>
 <p>Cliquez sur <strong>Ada</strong>, puis sur <strong>Lin</strong>. Observez la coche sur la carte et le texte du bandeau. Cliquez sur <strong>Effacer la sélection</strong>. La coche disparaît et le bandeau indique « aucune ».</p>
 <iframe title="Sélection partagée entre deux cartes et un bandeau" src="exemples/ateliers/index.html?demo=choice" style="height:255px"></iframe><a class="source" href="exemples/ateliers/index.html?demo=choice" target="_blank" rel="noopener">Ouvrir l’atelier seul ↗</a>
 <p>Ouvrez <code>src/StudentChoice.jsx</code> dans <a href="exemples/ateliers.zip">l’archive des ateliers</a>. Zustand 5 y est déjà installé.</p>
@@ -58,7 +60,7 @@
   <span class="hljs-tag">&lt;/<span class="hljs-name">button</span>&gt;</span></span>
 }
 </code></pre>
-<p>La fonction donnée à <code>useSelection</code> s’appelle un <strong>sélecteur</strong>. Pour la carte de Lin, elle répond à la question « Lin est-elle sélectionnée ? ». Le bandeau a besoin du nom lui-même et lit <code>useSelection(state =&gt; state.selectedName)</code>.</p>
+<p>La carte de Lin lit un booléen, <code>state.selectedName === 'Lin'</code>. Le bandeau lit le prénom complet. Ces deux sélecteurs consultent le même store.</p>
 <div class="table-wrap"><table>
 <thead>
 <tr>
@@ -95,19 +97,12 @@
 </article>
 <article id="slide-4" class="slide-card exercise" aria-labelledby="titre-3" hidden>
 <p class="question-kicker">Exercice autonome · Facultatif<span class="pill">Diapo 04 / 05</span></p>
-<div class="prose"><h2 id="titre-3">Exercice 35 · Partager les favoris avec Zustand</h2><p class="work-files"><a target="_blank" rel="noopener" href="http://localhost:5173/#35">Ouvrir la fiche 35 dans la sandbox ↗</a> · <a href="ressources.html#2">Démarrer la sandbox</a><br>Dans <code>sandbox-react</code> · <code>exercices/35/Favorites.jsx</code></p><p>Un formateur veut retrouver rapidement les personnes qu’il suit. Il clique sur « Ajouter Lin », mais le compteur des favoris reste à zéro.</p>
-<p><strong>Objectif</strong> — Faire partager une sélection à plusieurs vues avec Zustand.</p>
-<p><strong>Départ</strong> — <code>Favorites.jsx</code> contient une liste, une vue « Favoris », des boutons et un store. Tout fonctionne localement. Rechargez la page pour repartir sans favoris.</p>
-<ol>
-<li>Permettez d’ajouter et de retirer une personne depuis sa carte, sans doublons.</li>
-<li>Gardez le compteur de navigation, les libellés des boutons et la liste des favoris en accord après chaque clic.</li>
-<li>Permettez de passer de « Classe » à « Favoris » sans perdre la sélection. Prévoyez le cas d’une liste vide.</li>
-</ol>
-<p><strong>Vérification</strong> — Ajoutez Lin, puis Ada. Ouvrez les favoris, retirez Lin, puis Ada. Le compteur suit 0 → 1 → 2 → 1 → 0. Après le premier retrait, seule Ada reste visible. Après le second, lisez « Aucun favori ». Revenez à « Classe » pour retrouver les deux personnes.</p>
-<p><strong>À rendre</strong> — Le fichier modifié. Quelle information doit être partagée ? Pourquoi le choix de la vue peut-il rester local ?</p>
-<details><summary>Indices progressifs</summary><ol>
-<li>Quelles vues lisent la même sélection ?</li>
-<li>Une carte a besoin d’un booléen et la navigation d’un nombre. Peut-on déduire les deux d’une seule liste ?</li>
+<div class="prose"><h2 id="titre-3">Exercice 35 · Partager des favoris avec Zustand</h2><p>Dans la liste de classe, permettez d’ajouter ou de retirer Ada et Lin des favoris. Utilisez Zustand pour synchroniser les cartes, le compteur et la vue « Favoris ».</p>
+<p>Un étudiant ne peut apparaître qu’une fois. Quand la liste est vide, affichez « Aucun favori ».</p>
+<p><strong>Essai</strong> — Ajoutez Lin puis Ada. Ouvrez les favoris et retirez Lin puis Ada. Le compteur passe de 0 à 1, 2, 1 puis 0. Les deux étudiants restent dans la classe.</p>
+<p class="work-files"><a target="_blank" rel="noopener" href="http://localhost:5173/#35">Ouvrir la fiche 35 dans la sandbox ↗</a> · <a href="ressources.html#2">Démarrer la sandbox</a><br>Dans <code>sandbox-react</code> · <code>exercices/35/Favorites.jsx</code></p><details><summary>Indices progressifs</summary><ol>
+<li>Quelle information est commune aux trois vues ?</li>
+<li>Peut-on retrouver à la fois le nombre et l’état de chaque bouton avec une seule liste ?</li>
 </ol>
 </details></div>
 </article>

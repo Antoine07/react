@@ -5,7 +5,7 @@
     "id": "01",
     "topic": "DOM",
     "url": "/exercices/01/",
-    "level": "Manipulation guidée"
+    "level": "Pratique"
   },
   {
     "day": 1,
@@ -13,7 +13,7 @@
     "id": "02",
     "topic": "createElement",
     "url": "/exercices/02/",
-    "level": "Manipulation guidée"
+    "level": "Pratique"
   },
   {
     "day": 1,
@@ -21,7 +21,7 @@
     "id": "03",
     "topic": "JSX",
     "url": "/exercices/03/",
-    "level": "Manipulation guidée"
+    "level": "Pratique"
   },
   {
     "day": 1,
@@ -29,7 +29,7 @@
     "id": "04",
     "topic": "Props",
     "url": "/exercices/04/",
-    "level": "Manipulation guidée"
+    "level": "Pratique"
   },
   {
     "day": 1,
@@ -37,13 +37,13 @@
     "id": "05",
     "topic": "useState",
     "url": "/exercices/05/",
-    "level": "Manipulation guidée"
+    "level": "Pratique"
   },
   {
     "day": 1,
     "chapter": "etat.html#8",
     "id": "06",
-    "topic": "Mises à jour",
+    "topic": "Panier et état",
     "url": "/exercices/06/",
     "level": "Application"
   },
@@ -51,9 +51,9 @@
     "day": 1,
     "chapter": "vite.html#5",
     "id": "07",
-    "topic": "Vite",
+    "topic": "Vite et modules",
     "url": "/exercices/07/",
-    "level": "Manipulation guidée"
+    "level": "Pratique"
   },
   {
     "day": 1,
@@ -69,7 +69,7 @@
     "id": "09",
     "topic": "useRef",
     "url": "/exercices/09/",
-    "level": "Manipulation guidée"
+    "level": "Pratique"
   },
   {
     "day": 2,
@@ -93,7 +93,7 @@
     "id": "12",
     "topic": "Choix du Hook",
     "url": null,
-    "level": "Exercice autonome"
+    "level": "Analyse"
   },
   {
     "day": 2,
@@ -117,7 +117,7 @@
     "id": "15",
     "topic": "Champ contrôlé",
     "url": "/exercices/15/",
-    "level": "Manipulation guidée"
+    "level": "Pratique"
   },
   {
     "day": 2,
@@ -133,7 +133,7 @@
     "id": "17",
     "topic": "Zod",
     "url": null,
-    "level": "Manipulation guidée"
+    "level": "Pratique"
   },
   {
     "day": 2,
@@ -150,7 +150,7 @@
     "id": "19",
     "topic": "Chargement",
     "url": "/exercices/19/eleves/ada",
-    "level": "Manipulation guidée"
+    "level": "Débogage"
   },
   {
     "day": 3,
@@ -166,7 +166,7 @@
     "id": "21",
     "topic": "useContext",
     "url": "/exercices/21/",
-    "level": "Manipulation guidée"
+    "level": "Pratique"
   },
   {
     "day": 3,
@@ -174,7 +174,7 @@
     "id": "22",
     "topic": "HTTP",
     "url": null,
-    "level": "Application"
+    "level": "Analyse"
   },
   {
     "day": 3,
@@ -182,7 +182,7 @@
     "id": "23",
     "topic": "Session",
     "url": "/exercices/23/",
-    "level": "Application"
+    "level": "Débogage"
   },
   {
     "day": 3,
@@ -198,7 +198,7 @@
     "id": "25",
     "topic": "Fonction pure",
     "url": null,
-    "level": "Manipulation guidée"
+    "level": "Pratique"
   },
   {
     "day": 4,
@@ -214,7 +214,7 @@
     "id": "27",
     "topic": "useReducer",
     "url": null,
-    "level": "Application"
+    "level": "Débogage"
   },
   {
     "day": 4,
@@ -230,7 +230,7 @@
     "id": "29",
     "topic": "TanStack Query",
     "url": "/exercices/29/",
-    "level": "Manipulation guidée",
+    "level": "Pratique",
     "optional": true
   },
   {
@@ -247,7 +247,7 @@
     "id": "31",
     "topic": "Vitest",
     "url": null,
-    "level": "Manipulation guidée"
+    "level": "Pratique"
   },
   {
     "day": 5,
@@ -263,7 +263,7 @@
     "id": "33",
     "topic": "Clés de liste",
     "url": "/exercices/33/",
-    "level": "Exercice autonome"
+    "level": "Débogage"
   },
   {
     "day": 5,

@@ -2,6 +2,7 @@
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#f7f8f2"><title>Comprendre une session JWT · Le labo React</title>
 <link rel="stylesheet" href="assets/site.css"><link rel="stylesheet" href="assets/slides.css"><link rel="stylesheet" href="assets/labo.css">
+
 <noscript><style>.slide-card[hidden]{display:block!important}.slide-card{margin-bottom:24px}.card-controls,.deck-toolbar,.edit-actions,.editor,.qcm-submit{display:none!important}.print-answer{display:block!important}</style></noscript></head>
 <body class="deck-page"><a class="skip-link" href="#contenu">Aller au contenu</a>
 <header class="site-header"><a class="brand" href="index.html"><span class="brand-icon" aria-hidden="true">r.</span> Le labo React <span class="brand-course">/ CODA</span></a>
@@ -17,27 +18,28 @@
 <a class="slide-link" href="#3" data-slide-link="3"><small>03</small><span>Lire la réponse du serveur pour chaque requête</span></a>
 <a class="slide-link" href="#4" data-slide-link="4"><small>04</small><span>JWT · Distinguer lecture du contenu et vérification de la signature</span></a>
 <a class="slide-link" href="#5" data-slide-link="5"><small>05</small><span>Lire la vérification côté serveur</span></a>
-<a class="slide-link" href="#6" data-slide-link="6"><span>Exercice 22 · Prédire la réponse du serveur</span></a></nav>
+<a class="slide-link" href="#6" data-slide-link="6"><span>Exercice 22 · Distinguer une erreur de connexion d’un accès refusé</span></a></nav>
 <p class="keyboard-note"><kbd>←</kbd> <kbd>→</kbd> Naviguer · <kbd>F</kbd> Plein écran</p><a class="source-link" href="projet.html">Projet fil rouge ↗</a><a class="source-link" href="ressources.html">Exemples et ressources ↗</a></aside>
 <div class="content-column"><div id="slides">
 <article id="slide-1" class="slide-card" aria-labelledby="titre-0" >
 <p class="question-kicker">Comprendre une session JWT<span class="pill">01 / 06</span></p>
-<div class="prose"><h2 id="titre-0">Pourquoi le serveur doit-il contrôler les accès ?</h2><p>Dans le chapitre sur les routes, toute personne connaissant <code>/eleves.json</code> pouvait lire les données. Retirer un lien du menu ne change rien à cette réponse. Dans cette étape, la liste devient une ressource contrôlée par le serveur.</p>
+<div class="prose"><h2 id="titre-0">Pourquoi le serveur doit-il contrôler les accès ?</h2><p>Masquer un bouton ne protège pas les données. Un visiteur peut demander directement une adresse. Le serveur doit vérifier son identité et ses droits pour chaque opération privée.</p>
 <ul>
 <li><strong>Authentification</strong> — Le service vérifie une identité. Le compte « visiteur » peut réussir cette étape.</li>
 <li><strong>Autorisation</strong> — Pour chaque action, le service décide si cette identité y a droit. Seul « prof » peut consulter ou modifier la classe.</li>
 <li><strong>Interface</strong> — React montre le formulaire, la liste ou le refus reçu.</li>
 </ul>
-<p><strong>Objectif</strong> — Expliquer pourquoi le serveur doit prendre la décision même lorsque l’interface masque les liens.</p>
+<p><strong>Exemple</strong> — Même si un visiteur saisit directement l’adresse de la liste, le serveur doit refuser de la lui transmettre.</p>
 </div>
 </article>
 <article id="slide-2" class="slide-card" aria-labelledby="titre-1" hidden>
 <p class="question-kicker">Comprendre une session JWT<span class="pill">02 / 06</span></p>
-<div class="prose"><h2 id="titre-1">Installer le service local</h2><p>Reprenez votre <a href="recherche.html#2">projet avec les routes</a>. Dans la sandbox, le service est déjà installé et vous pouvez passer à la fiche suivante. Arrêtez Vite. Conservez une copie de votre configuration puis décompressez <a href="exemples/api.zip">l’API du TP</a> à la racine du projet. Elle fournit <code>api.js</code> et <code>vite.config.js</code> pour monter le service local dans Vite.</p>
+<div class="prose"><h2 id="titre-1">Installer le service local</h2><p><strong>Dans la sandbox</strong>, l’API fonctionne déjà. Utilisez les comptes fictifs en bas de page.</p>
+<p><strong>Pour un projet Vite indépendant</strong>, arrêtez Vite, sauvegardez votre configuration et décompressez <a href="exemples/api.zip">l’API du TP</a> à la racine. Elle fournit <code>api.js</code> et <code>vite.config.js</code>.</p>
 <pre><code class="language-bash">npm install jose@5.10.0
 npm run dev
 </code></pre>
-<p>Retirez le fichier de démonstration <code>public/eleves.json</code> de la distribution. Vérifiez dans l’onglet Réseau que l’ancienne adresse ne livre plus de JSON. Une page HTML de repli peut encore renvoyer 200.</p>
+<p>Dans ce projet indépendant, retirez la copie publique <code>public/eleves.json</code>. Vérifiez que l’ancienne adresse ne renvoie plus les données, même si le serveur répond avec une page HTML.</p>
 <p>Les comptes fictifs <code>prof</code> et <code>visiteur</code> utilisent le code <code>atelier</code>. Utilisez exclusivement ce serveur local et ces données fictives. Les comptes sont partagés pour la démonstration.</p>
 </div>
 </article>
@@ -78,7 +80,7 @@ npm run dev
 </article>
 <article id="slide-4" class="slide-card" aria-labelledby="titre-3" hidden>
 <p class="question-kicker">Comprendre une session JWT<span class="pill">04 / 06</span></p>
-<div class="prose"><h2 id="titre-3">JWT · Distinguer lecture du contenu et vérification de la signature</h2><p>Après la connexion, le serveur remet au navigateur une chaîne de caractères appelée <strong>jeton</strong>. Le navigateur la joint aux requêtes suivantes. Dans cet atelier, cette chaîne respecte le format JWT. Qui peut en lire le contenu ? Qui peut vérifier qu’il est authentique ?</p>
+<div class="prose"><h2 id="titre-3">JWT · Distinguer lecture du contenu et vérification de la signature</h2><p>Après la connexion, le serveur envoie un <strong>jeton</strong>. L’application le joint ensuite à ses requêtes privées. Ici, le jeton est un JWT signé.</p>
 <p>Le JWT signé de l’atelier possède trois parties séparées par des points. L’en-tête indique le format, la charge utile contient des déclarations et la dernière partie permet au serveur de vérifier l’intégrité.</p>
 <div class="table-wrap"><table>
 <thead>
@@ -128,21 +130,18 @@ npm run dev
 </div>
 </article>
 <article id="slide-6" class="slide-card exercise" aria-labelledby="titre-5" hidden>
-<p class="question-kicker">Application<span class="pill">Diapo 06 / 06</span></p>
-<div class="prose"><h2 id="titre-5">Exercice 22 · Prédire la réponse du serveur</h2><p class="work-files"><a target="_blank" rel="noopener" href="http://localhost:5173/#22">Ouvrir la fiche 22 dans la sandbox ↗</a> · <a href="ressources.html#2">Démarrer la sandbox</a><br>Dans <code>sandbox-react</code> · <code>exercices/22/reponses.md</code></p><p>Le support reçoit deux signalements. Une personne ne peut pas se connecter, une autre se connecte mais ne peut pas consulter la liste. Faut-il leur proposer la même action ?</p>
-<p><strong>Objectif</strong> — Distinguer authentification et autorisation en lisant les réponses HTTP.</p>
-<p><strong>Départ</strong> — Les comptes fictifs <code>prof</code> et <code>visiteur</code> utilisent le code <code>atelier</code>. Seul <code>prof</code> peut lire la liste. Une connexion réussie renvoie 200 et un jeton valable cinq minutes. Une identité invalide ou expirée donne 401. Un compte reconnu sans autorisation reçoit 403.</p>
-<ol>
-<li>Prévoyez la réponse à une connexion de <code>prof</code> avec un mauvais code.</li>
-<li>Prévoyez la réponse à une connexion de <code>visiteur</code> avec le bon code.</li>
-<li>Ce visiteur demande aussitôt la liste. Prévoyez la réponse à cette autre requête.</li>
-<li>Un professeur s’est connecté correctement. Il demande la liste six minutes plus tard avec le jeton reçu à la connexion.</li>
-</ol>
-<p><strong>Vérification</strong> — Relisez chaque ligne du tableau. Pour une connexion, vérifiez l’identité. Pour une lecture, vérifiez la durée de validité du jeton et le droit d’accès. Comparez vos prévisions en binôme sans utiliser de jeton réel.</p>
-<p><strong>À rendre</strong> — Quatre lignes dans <code>reponses.md</code>. Indiquez l’opération, le code attendu et l’action à proposer. Expliquez les deux réponses du visiteur.</p>
-<details><summary>Indices progressifs</summary><ol>
-<li>Repérez séparément la connexion et la lecture de la liste.</li>
-<li>Une nouvelle connexion résout-elle un manque de droits ?</li>
+<p class="question-kicker">Analyse<span class="pill">Diapo 06 / 06</span></p>
+<div class="prose"><h2 id="titre-5">Exercice 22 · Distinguer une erreur de connexion d’un accès refusé</h2><p>Les comptes <code>prof</code> et <code>visiteur</code> utilisent le code fictif <code>atelier</code>. Seul <code>prof</code> peut lire la liste. Un jeton expire après cinq minutes.</p>
+<p>Dans <code>reponses.md</code>, indiquez pour chaque requête le statut attendu parmi 200, 401 et 403, puis le message ou l’action à proposer.</p>
+<ul>
+<li><code>prof</code> essaie de se connecter avec un mauvais code.</li>
+<li><code>visiteur</code> se connecte avec le bon code.</li>
+<li>Ce visiteur demande aussitôt la liste.</li>
+<li>Un professeur demande la liste six minutes après sa connexion, avec le même jeton.</li>
+</ul>
+<p class="work-files"><a target="_blank" rel="noopener" href="http://localhost:5173/#22">Ouvrir la fiche 22 dans la sandbox ↗</a> · <a href="ressources.html#2">Démarrer la sandbox</a><br>Dans <code>sandbox-react</code> · <code>exercices/22/reponses.md</code></p><details><summary>Indices progressifs</summary><ol>
+<li>Une connexion réussie donne-t-elle accès à toutes les données ?</li>
+<li>Pour chaque requête, vérifiez d’abord l’identité, puis les droits.</li>
 </ol>
 </details></div>
 <div class="chapter-end"><a class="button primary" href="session.html">Protéger les routes →</a></div></article>

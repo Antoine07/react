@@ -370,14 +370,14 @@ iframe {
   font-size: 0.84rem;
   color: var(--lime);
 }
-.assignment h2 {
-  margin: 20px 0 16px;
-  padding-bottom: 12px;
-  border-bottom: 1px solid var(--rule);
-  font-size: 1.05rem;
-  color: var(--green);
+.assignment {
+  margin: 14px 0 20px;
 }
-
+.assignment .prose pre {
+  font-size: 0.95rem;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
 .prose {
   line-height: 1.65;
   overflow-wrap: anywhere;

@@ -2,6 +2,7 @@
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#f7f8f2"><title>Routes et données distantes · Le labo React</title>
 <link rel="stylesheet" href="assets/site.css"><link rel="stylesheet" href="assets/slides.css"><link rel="stylesheet" href="assets/labo.css">
+
 <noscript><style>.slide-card[hidden]{display:block!important}.slide-card{margin-bottom:24px}.card-controls,.deck-toolbar,.edit-actions,.editor,.qcm-submit{display:none!important}.print-answer{display:block!important}</style></noscript></head>
 <body class="deck-page"><a class="skip-link" href="#contenu">Aller au contenu</a>
 <header class="site-header"><a class="brand" href="index.html"><span class="brand-icon" aria-hidden="true">r.</span> Le labo React <span class="brand-course">/ CODA</span></a>
@@ -22,10 +23,10 @@
 <div class="content-column"><div id="slides">
 <article id="slide-1" class="slide-card" aria-labelledby="titre-0" >
 <p class="question-kicker">Routes et données distantes<span class="pill">01 / 06</span></p>
-<div class="prose"><h2 id="titre-0">Associer une adresse à une page avec React Router</h2><p>Une <strong>route</strong> associe un modèle d’adresse à un composant. Si vous copiez l’adresse d’une fiche dans un nouvel onglet, l’application doit savoir quelle fiche montrer, même si vous n’avez cliqué sur aucune carte.</p>
-<p>Essayez de lire <code>/eleves/ada</code> en deux parties. <code>/eleves/</code> indique la collection et <code>ada</code> désigne un étudiant. Pour afficher Lin, quelle partie faut-il changer ?</p>
-<p>Revenez dans le dossier du tableau de bord après les ateliers de formulaires. Le formateur veut ouvrir directement <code>/eleves/ada</code>. Reprenez la liste du <a href="hooks.html#8">jalon 2</a> et regroupez son affichage dans <code>StudentList</code>. Le composant <code>StudentProfile</code> de la diapositive suivante affichera une seule fiche. L’URL détermine laquelle.</p>
-<p>À la racine du projet, exécutez <code>npm install react-router@7</code>. Dans <code>main.jsx</code>, importez <code>BrowserRouter</code> depuis <code>react-router</code> et entourez <code>&lt;App /&gt;</code> de <code>&lt;BrowserRouter&gt;…&lt;/BrowserRouter&gt;</code>.</p>
+<div class="prose"><h2 id="titre-0">Associer une adresse à une page avec React Router</h2><p>Une <strong>route</strong> associe une adresse à un composant. La liste s’ouvre sur <code>/</code>. Sur <code>/eleves/ada</code>, le navigateur doit afficher directement la fiche d’Ada.</p>
+<p>Le chemin <code>/eleves/:id</code> contient une partie variable. Pour afficher Lin, ouvrez <code>/eleves/lin</code>.</p>
+<p><code>StudentList</code> affiche la liste. <code>StudentProfile</code> affiche une seule fiche. Les deux vues utilisent les mêmes données.</p>
+<p>React Router est installé dans la sandbox. Pour un projet Vite indépendant, lancez <code>npm install react-router@7</code> puis placez <code>&lt;App /&gt;</code> dans <code>&lt;BrowserRouter&gt;</code>, importé depuis <code>react-router</code>.</p>
 <pre><code class="language-jsx"><span class="hljs-keyword">import</span> { <span class="hljs-title class_">Routes</span>, <span class="hljs-title class_">Route</span>, <span class="hljs-title class_">Link</span>, useParams } <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;react-router&#x27;</span>
 
 <span class="hljs-keyword">function</span> <span class="hljs-title function_">Pages</span>(<span class="hljs-params">{ students, query, setQuery, validateExercise }</span>) {
@@ -37,7 +38,7 @@
   <span class="hljs-tag">&lt;/<span class="hljs-name">Routes</span>&gt;</span></span>
 }
 </code></pre>
-<p>Dans <code>App</code>, gardez <code>query</code>, <code>setQuery</code> et <code>validateExercise</code>. Passez-les à <code>Pages</code> avec <code>students</code>. Dans <code>StudentList({ students, query, setQuery, validateExercise })</code>, gardez le filtre, le calcul du total, la référence au champ et l’effet qui modifie le titre.</p>
+<p>Le parent transmet la liste et les actions à <code>Pages</code>. React Router choisit ensuite le composant associé à l’adresse.</p>
 <p><code>Routes</code> choisit une branche. <code>:id</code> capture un segment. <code>*</code> couvre les adresses inconnues. Gardez l’état dans le parent qui survit à la navigation.</p>
 </div>
 </article>
@@ -61,8 +62,8 @@
 </article>
 <article id="slide-3" class="slide-card" aria-labelledby="titre-2" hidden>
 <p class="question-kicker">Routes et données distantes<span class="pill">03 / 06</span></p>
-<div class="prose"><h2 id="titre-2">fetch · Demander les données et afficher les noms</h2><p>Jusqu’ici, les données étaient déjà disponibles au moment d’afficher les cartes. Quand elles viennent d’un fichier, la page s’affiche avant leur arrivée. Suivez le trajet d’une réponse, du réseau à l’écran.</p>
-<p>Placez <a href="exemples/eleves.json">eleves.json</a> dans <code>public/</code> du projet Vite. Dans la sandbox, le fichier de l’exercice 19 existe déjà. Utilisez <code>/exercices/19/eleves.json</code> à la place de <code>/eleves.json</code> dans les essais.</p>
+<div class="prose"><h2 id="titre-2">fetch · Demander les données et afficher les noms</h2><p><code>fetch</code> demande une ressource au serveur. La réponse arrive plus tard. Que doit afficher la page en attendant ?</p>
+<p>Dans la sandbox, le fichier est disponible sur <code>/exercices/19/eleves.json</code>. Pour essayer l’exemple avec votre propre projet Vite, placez <a href="exemples/eleves.json">eleves.json</a> dans <code>public/</code>.</p>
 <h3>1 · Demander le fichier</h3>
 <p>Ouvrez la console du navigateur sur la page du projet. Exécutez ces lignes une fois.</p>
 <pre><code class="language-js"><span class="hljs-keyword">const</span> response = <span class="hljs-keyword">await</span> <span class="hljs-title function_">fetch</span>(<span class="hljs-string">&#x27;/eleves.json&#x27;</span>)
@@ -76,7 +77,7 @@
 </code></pre>
 <p><code>response.json()</code> lit le corps de la réponse et convertit le texte JSON en valeurs JavaScript. Le tableau permet maintenant d’obtenir les prénoms. On ne peut lire ce corps qu’une fois. Pour recommencer, rechargez la page et reprenez à l’étape 1.</p>
 <h3>3 · Afficher une liste déjà disponible</h3>
-<p>Dans une copie de <code>App.jsx</code>, créez ce composant en dehors de <code>App</code>. Pour l’essayer, remplacez temporairement le contenu de la fonction <code>App</code> par <code>return &lt;Names students={[{ id: 'lin', name: 'Lin' }]} /&gt;</code>.</p>
+<p><code>Names</code> reçoit un tableau. Pour l’essayer, utilisez <code>&lt;Names students={[{ id: 'lin', name: 'Lin' }]} /&gt;</code> dans votre composant.</p>
 <pre><code class="language-jsx"><span class="hljs-keyword">function</span> <span class="hljs-title function_">Names</span>(<span class="hljs-params">{ students }</span>) {
   <span class="hljs-keyword">return</span> <span class="language-xml"><span class="hljs-tag">&lt;<span class="hljs-name">ul</span>&gt;</span>{students.map(student =&gt;
     <span class="hljs-tag">&lt;<span class="hljs-name">li</span> <span class="hljs-attr">key</span>=<span class="hljs-string">{student.id}</span>&gt;</span>{student.name}<span class="hljs-tag">&lt;/<span class="hljs-name">li</span>&gt;</span>
@@ -89,7 +90,7 @@
 <article id="slide-4" class="slide-card" aria-labelledby="titre-3" hidden>
 <p class="question-kicker">Routes et données distantes<span class="pill">04 / 06</span></p>
 <div class="prose"><h2 id="titre-3">useEffect · Charger la liste et écarter les réponses dépassées</h2><h3>4 · Lancer la lecture à l’apparition du composant</h3>
-<p>Dans la même copie de <code>App.jsx</code>, conservez <code>Names</code> et importez <code>useState</code> et <code>useEffect</code> depuis <code>react</code>. Remplacez la fonction <code>App</code> par celle-ci et essayez avec le fichier valide.</p>
+<p><code>App</code> démarre la lecture quand la page apparaît. Il transmet ensuite les données à <code>Names</code>. Les deux Hooks viennent de <code>react</code>.</p>
 <pre><code class="language-jsx"><span class="hljs-keyword">export</span> <span class="hljs-keyword">default</span> <span class="hljs-keyword">function</span> <span class="hljs-title function_">App</span>(<span class="hljs-params"></span>) {
   <span class="hljs-keyword">const</span> [students, setStudents] = <span class="hljs-title function_">useState</span>(<span class="hljs-literal">null</span>)
   <span class="hljs-title function_">useEffect</span>(<span class="hljs-function">() =&gt;</span> {
@@ -103,7 +104,7 @@
 </code></pre>
 <p><code>null</code> signifie « pas encore de réponse ». Après le premier affichage, l’effet lance la lecture. Chaque <code>.then</code> reçoit le résultat de l’étape précédente. Quand <code>setStudents</code> reçoit le tableau, React relance <code>App</code> et affiche les noms. Que verrait-on si la lecture échouait ? Dans cette version, le message d’attente resterait affiché.</p>
 <h3>5 · Distinguer l’attente, le succès et l’erreur</h3>
-<p>Revenez au fichier <code>App.jsx</code> d’origine du tableau de bord. Définissez cette fonction hors de <code>App</code>. Elle vérifie d’abord le statut HTTP, puis la forme des données. Une réponse 404 peut arriver normalement à <code>fetch</code>. C’est le test de <code>response.ok</code> qui permet ici de signaler l’échec. Le paramètre <code>signal</code> servira à interrompre la lecture.</p>
+<p>Que se passe-t-il si le fichier manque ? <code>fetch</code> peut renvoyer une réponse HTTP 404. Vérifiez <code>response.ok</code>, puis la forme des données reçues. Le paramètre <code>signal</code> permet d’interrompre la lecture.</p>
 <pre><code class="language-js"><span class="hljs-keyword">async</span> <span class="hljs-keyword">function</span> <span class="hljs-title function_">fetchStudents</span>(<span class="hljs-params">signal</span>) {
   <span class="hljs-keyword">const</span> response = <span class="hljs-keyword">await</span> <span class="hljs-title function_">fetch</span>(<span class="hljs-string">&#x27;/eleves.json&#x27;</span>, { signal })
   <span class="hljs-keyword">if</span> (!response.<span class="hljs-property">ok</span>) <span class="hljs-keyword">throw</span> <span class="hljs-keyword">new</span> <span class="hljs-title class_">Error</span>(<span class="hljs-string">&#x27;HTTP &#x27;</span> + response.<span class="hljs-property">status</span>)
@@ -168,8 +169,8 @@ ReactDOM.createRoot(document.getElementById('root')).render(&lt;Group /&gt;)</te
 <script src="exemples/lib/jsx.js"></script>
 </template>
 <a class="source" href="exemples/groups.html" target="_blank" rel="noopener">Ouvrir l’exemple seul ↗</a></div>
-<p><strong>Provoquez l’erreur.</strong> Dans l’éditeur, retirez <code>return () =&gt; clearTimeout(timerId)</code>. Exécutez et refaites les deux clics. Ada finit par apparaître sous « Groupe demandé · B ». Rétablissez le code initial. Ici un minuteur simule le serveur. Quand le groupe change, le nettoyage annule le minuteur précédent.</p>
-<p><strong>Dans le tableau de bord</strong>, la liste est fixe. Quitter la vue peut néanmoins rendre la requête inutile. Dans <code>App</code>, remplacez la déclaration de l’état qui contenait la liste locale par le bloc suivant. <code>request.signal</code> relie la lecture à son contrôleur. Le nettoyage appelle <code>abort()</code>. Les retours de JSX sont sur la fiche suivante.</p>
+<p><strong>Erreur à essayer</strong> — Retirez la ligne <code>return () =&gt; clearTimeout(timerId)</code>. Refaites les deux clics. La réponse tardive du groupe A remplace celle du groupe B. Rétablissez le nettoyage pour annuler le premier minuteur.</p>
+<p>Pour une vraie requête, <code>AbortController</code> joue ce rôle. Passez son signal à <code>fetch</code> et appelez <code>abort()</code> lorsque le composant disparaît.</p>
 <pre><code class="language-jsx"><span class="hljs-keyword">const</span> [state, setState] = <span class="hljs-title function_">useState</span>({ <span class="hljs-attr">status</span>: <span class="hljs-string">&#x27;loading&#x27;</span> })
 <span class="hljs-title function_">useEffect</span>(<span class="hljs-function">() =&gt;</span> {
   <span class="hljs-keyword">const</span> request = <span class="hljs-keyword">new</span> <span class="hljs-title class_">AbortController</span>()
@@ -204,51 +205,38 @@ ReactDOM.createRoot(document.getElementById('root')).render(&lt;Group /&gt;)</te
 </div>
 </article>
 <article id="slide-6" class="slide-card exercise" aria-labelledby="titre-5" hidden>
-<p class="question-kicker">Manipulation guidée<span class="pill">Diapo 06 / 06</span></p>
-<div class="prose"><h2 id="titre-5">Exercice 19 · Attendre les données avant d’annoncer une fiche absente</h2><p class="work-files"><a target="_blank" rel="noopener" href="http://localhost:5173/#19">Ouvrir la fiche 19 dans la sandbox ↗</a> · <a href="ressources.html#2">Démarrer la sandbox</a><br>Dans <code>sandbox-react</code> · <code>exercices/19/App.jsx</code> · <code>public/exercices/19/eleves.json</code></p><p>Pendant le chargement de la fiche d’Ada, le site annonce brièvement « Étudiant introuvable ». Ada est pourtant inscrite.</p>
-<p><strong>Objectif</strong> — Différencier une attente, une erreur de lecture, une classe vide et une fiche absente.</p>
-<p><strong>Départ</strong> — Les routes et la lecture du fichier JSON fonctionnent. Dans <code>App</code>, <code>state.status</code> indique l’état de la requête. Utilisez « Ouvrir seul ». Le fichier de données indiqué sert uniquement aux essais. Conservez son contenu original.</p>
-<ol>
-<li>Ralentissez le réseau dans les outils du navigateur et rechargez <code>/exercices/19/eleves/ada</code>. Notez le premier message.</li>
-<li>Dans <code>App</code>, décidez quand les routes disposent de suffisamment d’informations pour afficher une fiche. Prévoyez un message distinct pour chaque situation.</li>
-<li>Rejouez les quatre cas ci-dessous. Rechargez à chaque essai. Restaurez ensuite le fichier initial et la vitesse normale.</li>
-</ol>
-<p><strong>Vérification</strong> — Chaque essai commence par un message d’attente.</p>
+<p class="question-kicker">Débogage<span class="pill">Diapo 06 / 06</span></p>
+<div class="prose"><h2 id="titre-5">Exercice 19 · Attendre les données avant d’annoncer une fiche absente</h2><p>Corrigez la page d’Ada. Elle affiche brièvement « Étudiant introuvable » avant de recevoir les données. Affichez un message de chargement pendant l’attente.</p>
+<p><strong>Essais</strong> — Ouvrez <code>/exercices/19/eleves/ada</code> et rechargez la page pour chaque cas. Restaurez le fichier JSON après les essais.</p>
 <div class="table-wrap"><table>
 <thead>
 <tr>
-<th>Fin de l’adresse</th>
-<th>Contenu du fichier</th>
-<th>Résultat final</th>
+<th>Cas</th>
+<th>Affichage attendu après chargement</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><code>/ada</code></td>
-<td>Initial</td>
+<td>Fichier initial</td>
 <td>Fiche d’Ada</td>
 </tr>
 <tr>
-<td><code>/inconnu</code></td>
-<td>Initial</td>
+<td>Adresse terminée par <code>/inconnu</code></td>
 <td>Étudiant introuvable</td>
 </tr>
 <tr>
-<td><code>/ada</code></td>
-<td><code>[]</code></td>
+<td>Fichier contenant <code>[]</code></td>
 <td>Aucune inscription</td>
 </tr>
 <tr>
-<td><code>/ada</code></td>
-<td>Un seul caractère <code>[</code></td>
+<td>Fichier contenant uniquement <code>[</code></td>
 <td>Données indisponibles</td>
 </tr>
 </tbody>
 </table></div>
-<p><strong>À rendre</strong> — Le composant et un tableau des quatre essais avec le premier message et le résultat final.</p>
-<details><summary>Indices progressifs</summary><ol>
-<li>Une liste vide provisoire prouve-t-elle que le fichier est vide ?</li>
-<li>À quel moment <code>StudentProfile</code> peut-il vraiment conclure que l’identifiant est absent ?</li>
+<p class="work-files"><a target="_blank" rel="noopener" href="http://localhost:5173/#19">Ouvrir la fiche 19 dans la sandbox ↗</a> · <a href="ressources.html#2">Démarrer la sandbox</a><br>Dans <code>sandbox-react</code> · <code>exercices/19/App.jsx</code> · <code>public/exercices/19/eleves.json</code></p><details><summary>Indices progressifs</summary><ol>
+<li>Une liste provisoirement vide prouve-t-elle qu’Ada est absente ?</li>
+<li>Dans quel état de la requête peut-on enfin chercher une fiche ?</li>
 </ol>
 </details></div>
 <div class="chapter-end"><a class="button primary" href="recherche.html">Retrouver un étudiant →</a></div></article>

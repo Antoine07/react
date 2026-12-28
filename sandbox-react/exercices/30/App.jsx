@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react'
 
-// TODO Répartir les responsabilités de ce composant sans changer son comportement.
 export default function App() {
   const [students, setStudents] = useState([])
   const [query, setQuery] = useState('')

@@ -1,5 +1,5 @@
 ## Qui doit retenir la sélection ?
-Un formateur choisit un étudiant sur une carte. Un bandeau, ailleurs dans la page, doit aussitôt afficher le nom choisi. Depuis le bandeau, le formateur peut aussi effacer la sélection.
+Une carte permet de choisir Lin. Le bandeau doit afficher ce choix et permettre de l’effacer. Où conserver le prénom pour que les deux vues restent d’accord ?
 
 **Avant de coder**, dessinez les cartes, le bandeau et leur parent. Où placeriez-vous `useState` pour que les deux cartes et le bandeau voient le même nom ?
 
@@ -7,14 +7,16 @@ Un formateur choisit un étudiant sur une carte. Un bandeau, ailleurs dans la pa
 
 Le parent commun peut conserver `selectedName`. Il transmet le nom et les fonctions de modification par les props. Pour trois composants proches, cette solution suffit.
 
-Si des composants intermédiaires se contentent de transmettre ces props sur plusieurs niveaux, un contexte peut distribuer la valeur du parent. Avec Zustand, un magasin partagé, appelé *store*, fournit directement à chaque composant les valeurs et actions qui l’intéressent.
+Si plusieurs composants intermédiaires transmettent le même choix, le contexte devient utile. Avec Zustand, chaque vue peut aussi lire directement la valeur qui l’intéresse dans un store partagé.
 
 </details>
 
 Si la solution avec le parent reste difficile à expliquer, reprenez [les compteurs indépendants](etat.html#3) puis [le partage avec un contexte](contexte.html). Vous pouvez revenir ici après la soutenance.
 
 ## Une sélection, trois composants
-Un **store** rassemble les données partagées et les actions qui les modifient. Un **sélecteur** indique quelle partie du store un composant veut lire. Avant de cliquer, repérez les deux endroits qui doivent réagir à une sélection.
+Un **store** conserve les données partagées et les actions qui les modifient. Un **sélecteur** choisit la valeur lue par un composant.
+
+@schema store
 
 Cliquez sur **Ada**, puis sur **Lin**. Observez la coche sur la carte et le texte du bandeau. Cliquez sur **Effacer la sélection**. La coche disparaît et le bandeau indique « aucune ».
 
@@ -47,7 +49,7 @@ function StudentCard({ name }) {
 }
 ```
 
-La fonction donnée à `useSelection` s’appelle un **sélecteur**. Pour la carte de Lin, elle répond à la question « Lin est-elle sélectionnée ? ». Le bandeau a besoin du nom lui-même et lit `useSelection(state => state.selectedName)`.
+La carte de Lin lit un booléen, `state.selectedName === 'Lin'`. Le bandeau lit le prénom complet. Ces deux sélecteurs consultent le même store.
 
 | Action | Carte Ada | Carte Lin | Bandeau |
 |---|---|---|---|

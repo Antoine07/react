@@ -1,17 +1,9 @@
-# Exercice 35 · Partager les favoris avec Zustand
+# Exercice 35 · Partager des favoris avec Zustand
 
 Fichier de travail · `exercices/35/Favorites.jsx`
 
-Un formateur veut retrouver rapidement les personnes qu’il suit. Il clique sur « Ajouter Lin », mais le compteur des favoris reste à zéro.
+Dans la liste de classe, permettez d’ajouter ou de retirer Ada et Lin des favoris. Utilisez Zustand pour synchroniser les cartes, le compteur et la vue « Favoris ».
 
-**Objectif** — Faire partager une sélection à plusieurs vues avec Zustand.
+Un étudiant ne peut apparaître qu’une fois. Quand la liste est vide, affichez « Aucun favori ».
 
-**Départ** — `Favorites.jsx` contient une liste, une vue « Favoris », des boutons et un store. Tout fonctionne localement. Rechargez la page pour repartir sans favoris.
-
-1. Permettez d’ajouter et de retirer une personne depuis sa carte, sans doublons.
-2. Gardez le compteur de navigation, les libellés des boutons et la liste des favoris en accord après chaque clic.
-3. Permettez de passer de « Classe » à « Favoris » sans perdre la sélection. Prévoyez le cas d’une liste vide.
-
-**Vérification** — Ajoutez Lin, puis Ada. Ouvrez les favoris, retirez Lin, puis Ada. Le compteur suit 0 → 1 → 2 → 1 → 0. Après le premier retrait, seule Ada reste visible. Après le second, lisez « Aucun favori ». Revenez à « Classe » pour retrouver les deux personnes.
-
-**À rendre** — Le fichier modifié. Quelle information doit être partagée ? Pourquoi le choix de la vue peut-il rester local ?
+**Essai** — Ajoutez Lin puis Ada. Ouvrez les favoris et retirez Lin puis Ada. Le compteur passe de 0 à 1, 2, 1 puis 0. Les deux étudiants restent dans la classe.

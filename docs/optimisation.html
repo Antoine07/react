@@ -2,6 +2,7 @@
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#f7f8f2"><title>Rendus et données en cache · Le labo React</title>
 <link rel="stylesheet" href="assets/site.css"><link rel="stylesheet" href="assets/slides.css"><link rel="stylesheet" href="assets/labo.css">
+
 <noscript><style>.slide-card[hidden]{display:block!important}.slide-card{margin-bottom:24px}.card-controls,.deck-toolbar,.edit-actions,.editor,.qcm-submit{display:none!important}.print-answer{display:block!important}</style></noscript></head>
 <body class="deck-page"><a class="skip-link" href="#contenu">Aller au contenu</a>
 <header class="site-header"><a class="brand" href="index.html"><span class="brand-icon" aria-hidden="true">r.</span> Le labo React <span class="brand-course">/ CODA</span></a>
@@ -13,36 +14,31 @@
 <div class="progress-line"><span id="position" role="status" aria-live="polite">Slide 1 sur 4</span><span id="progress-label"></span></div><progress id="progress" max="4" value="1" aria-label="Progression du chapitre"></progress>
 <div class="learning-layout"><aside class="sidebar" id="outline"><p class="sidebar-title">DANS CE CHAPITRE</p><nav class="slide-list" aria-label="Sommaire des slides">
 <a class="slide-link" href="#1" data-slide-link="1"><small>01</small><span>useCallback · Conserver une fonction entre deux rendus</span></a>
-<a class="slide-link" href="#2" data-slide-link="2"><span>Exercice 28 · Éviter des rendus inutiles dans un carnet d’adresses</span></a>
+<a class="slide-link" href="#2" data-slide-link="2"><span>Exercice 28 · Éviter les rendus inutiles des contacts</span></a>
 <a class="slide-link" href="#3" data-slide-link="3"><small>03</small><span>TanStack Query · Faut-il relire une liste à chaque retour ?</span></a>
-<a class="slide-link" href="#4" data-slide-link="4"><span>Exercice 29 · Vérifier quand la liste est relue</span></a></nav>
+<a class="slide-link" href="#4" data-slide-link="4"><span>Exercice 29 · Réutiliser une liste pendant trois secondes</span></a></nav>
 <p class="keyboard-note"><kbd>←</kbd> <kbd>→</kbd> Naviguer · <kbd>F</kbd> Plein écran</p><a class="source-link" href="projet.html">Projet fil rouge ↗</a><a class="source-link" href="ressources.html">Exemples et ressources ↗</a></aside>
 <div class="content-column"><div id="slides">
 <article id="slide-1" class="slide-card" aria-labelledby="titre-0" >
 <p class="question-kicker">Rendus et données en cache<span class="pill">01 / 04</span></p>
-<div class="prose"><h2 id="titre-0">useCallback · Conserver une fonction entre deux rendus</h2><p><code>useMemo</code> peut conserver le résultat d’un calcul. <code>useCallback</code> conserve la fonction elle-même tant que ses dépendances ne changent pas. Pourquoi la différence compte-t-elle pour un bouton ? Quand son parent recrée une fonction, le bouton reçoit une nouvelle prop même si le texte de la fonction est identique.</p>
-<p>Dans <a href="exemples/ateliers.zip">le projet des ateliers</a>, ouvrez <code>src/Selection.jsx</code> et l’onglet <strong>useCallback</strong> avec la console du navigateur ouverte. Faites apparaître puis disparaître l’aide. La console signale un nouveau rendu pour Ada et pour Lin à chaque clic.</p>
+<div class="prose"><h2 id="titre-0">useCallback · Conserver une fonction entre deux rendus</h2><p>Afficher l’aide provoque un rendu du parent. Pourquoi les cartes de contact se mettent-elles aussi à jour alors que leurs noms restent identiques ?</p>
+<p>Ouvrez la console et basculez l’aide deux fois. Comptez les rendus d’Ada et de Lin. Le code se trouve dans <code>src/Selection.jsx</code> de <a href="exemples/ateliers.zip">l’archive</a>.</p>
 <iframe title="Sélection et aide" src="exemples/ateliers/index.html?demo=selection" style="height:300px"></iframe><a class="source" href="exemples/ateliers/index.html?demo=selection" target="_blank" rel="noopener">Ouvrir l’atelier seul ↗</a>
-<p>Les cartes sont enveloppées dans <code>memo</code>. React peut éviter un nouveau rendu si leurs props restent identiques. Leur nom reste le même. Chaque exécution du parent crée cependant une nouvelle fonction avec <code>const selectStudent = name =&gt; setSelected(name)</code>. La prop <code>onSelect</code> change donc à chaque rendu.</p>
-<p><strong>Question</strong> — La fonction lit-elle le texte de l’aide ? Si elle n’en dépend pas, le parent peut fournir la même fonction aux cartes pendant que l’aide change.</p>
-<p><code>useMemo</code> peut conserver le résultat d’un calcul. <code>useCallback</code> peut conserver une fonction. <a href="https://react.dev/reference/react/useCallback">Lire la documentation de useCallback</a>.</p>
+<p><code>memo</code> permet de sauter le rendu d’une carte quand ses props restent identiques. Ici le parent crée une nouvelle fonction <code>selectStudent</code> à chaque rendu. Pour React, la prop <code>onSelect</code> a donc changé.</p>
+<p><code>useCallback</code> permet de conserver la même fonction tant que ses dépendances ne changent pas.</p>
+<pre><code class="language-jsx"><span class="hljs-keyword">const</span> selectStudent = <span class="hljs-title function_">useCallback</span>(<span class="hljs-function"><span class="hljs-params">name</span> =&gt;</span> <span class="hljs-title function_">setSelected</span>(name), [])
+</code></pre>
+<p>Ici, <code>setSelected</code> est stable. Si la fonction lit aussi une prop, cette prop doit figurer dans les dépendances.</p>
+<p>Pour une fonction, utilisez <code>useCallback</code>. Pour le résultat d’un calcul coûteux, envisagez <code>useMemo</code>. <a href="https://react.dev/reference/react/useCallback">Lire la documentation de useCallback</a>.</p>
 </div>
 </article>
 <article id="slide-2" class="slide-card exercise" aria-labelledby="titre-1" hidden>
 <p class="question-kicker">Application<span class="pill">Diapo 02 / 04</span></p>
-<div class="prose"><h2 id="titre-1">Exercice 28 · Éviter des rendus inutiles dans un carnet d’adresses</h2><p class="work-files"><a target="_blank" rel="noopener" href="http://localhost:5173/#28">Ouvrir la fiche 28 dans la sandbox ↗</a> · <a href="ressources.html#2">Démarrer la sandbox</a><br>Dans <code>sandbox-react</code> · <code>exercices/28/Selection.jsx</code></p><p>Dans un carnet d’adresses, ouvrir l’aide déclenche un nouveau rendu de chaque contact. Pourtant les noms et la sélection n’ont pas changé.</p>
-<p><strong>Objectif</strong> — Vérifier si <code>useCallback</code> évite des rendus de composants déjà optimisés avec <code>memo</code>.</p>
-<p><strong>Départ</strong> — Dans <code>Selection.jsx</code>, deux cartes reçoivent un nom et une fonction de sélection. Ouvrez l’exercice seul et affichez la console. Chaque carte signale ses rendus avec <code>console.count</code>.</p>
-<ol>
-<li>Affichez puis masquez l’aide. Comptez les rendus supplémentaires de chaque carte en excluant le chargement.</li>
-<li>Utilisez <code>useCallback</code> pour stabiliser la fonction de sélection. Gardez <code>memo</code> et les traces pour comparer.</li>
-<li>Rechargez, rejouez les deux clics puis sélectionnez Lin et Ada successivement.</li>
-</ol>
-<p><strong>Vérification</strong> — Les deux clics sur l’aide ne doivent plus provoquer de rendu des cartes. Les boutons de sélection fonctionnent toujours et la dernière sélection est Ada.</p>
-<p><strong>À rendre</strong> — La déclaration modifiée et un relevé avant/après pour chaque carte. Quelle prop changeait lorsque l’aide apparaissait ?</p>
-<details><summary>Indices progressifs</summary><ol>
-<li>À chaque exécution du parent, quels objets ou fonctions sont recréés ?</li>
-<li>Quelles valeurs le gestionnaire lit-il en dehors de ses paramètres ?</li>
+<div class="prose"><h2 id="titre-1">Exercice 28 · Éviter les rendus inutiles des contacts</h2><p>Afficher l’aide provoque un nouveau rendu des deux cartes de contact. Évitez ces rendus tout en conservant la sélection.</p>
+<p><strong>Essai</strong> — Ouvrez la console, choisissez Lin puis ouvrez et fermez l’aide. Les compteurs de rendu des cartes doivent rester stables. Vérifiez ensuite que vous pouvez choisir Ada.</p>
+<p class="work-files"><a target="_blank" rel="noopener" href="http://localhost:5173/#28">Ouvrir la fiche 28 dans la sandbox ↗</a> · <a href="ressources.html#2">Démarrer la sandbox</a><br>Dans <code>sandbox-react</code> · <code>exercices/28/Selection.jsx</code></p><details><summary>Indices progressifs</summary><ol>
+<li>Quelle prop change alors que le prénom reste identique ?</li>
+<li>Que compare React quand le composant est entouré de <code>memo</code> ?</li>
 </ol>
 </details></div>
 </article>
@@ -56,7 +52,7 @@
 <li>Cliquez sur <strong>Actualiser</strong>. Cette demande explicite fait apparaître <strong>Lecture n° 2</strong>.</li>
 </ol>
 <iframe title="Cache des inscriptions" src="exemples/ateliers/index.html?demo=cache" style="height:300px"></iframe><a class="source" href="exemples/ateliers/index.html?demo=cache" target="_blank" rel="noopener">Ouvrir l’atelier seul ↗</a>
-<p>Dans <code>src/Cache.jsx</code> de l’archive, un seul <code>QueryClient</code> est créé hors du composant. <code>QueryClientProvider</code> le conserve pendant que <code>StudentList</code> apparaît ou disparaît. Pour un autre projet, la commande d’installation est <code>npm install @tanstack/react-query@5</code>.</p>
+<p><code>QueryClient</code> gère le cache. Il reste présent quand la liste disparaît. <code>QueryClientProvider</code> le rend accessible à la liste. TanStack Query est déjà installé dans la sandbox.</p>
 <pre><code class="language-jsx"><span class="hljs-keyword">const</span> { data, isPending, isError, isFetching, refetch } = <span class="hljs-title function_">useQuery</span>({
   <span class="hljs-attr">queryKey</span>: [<span class="hljs-string">&#x27;students&#x27;</span>],
   <span class="hljs-attr">queryFn</span>: fetchStudents,
@@ -64,25 +60,18 @@
   <span class="hljs-attr">refetchOnWindowFocus</span>: <span class="hljs-literal">false</span>
 })
 </code></pre>
-<p><code>queryKey</code> identifie la donnée. <code>queryFn</code> indique comment la charger. Pendant 60 secondes, la donnée est considérée comme fraîche. Une fois ce délai écoulé, un remontage peut provoquer une nouvelle lecture. Le délai seul ne lance aucun minuteur de rechargement.</p>
-<p><code>isPending</code> sert à montrer l’attente initiale. <code>isError</code> permet de proposer un nouvel essai. <code>isFetching</code> signale une lecture en cours, même si les anciennes données restent visibles. <code>refetch()</code> demande une actualisation explicite. <a href="https://tanstack.com/query/latest/docs/framework/react/guides/important-defaults">Comportement du cache</a>.</p>
+<p><code>queryKey</code> identifie la liste. <code>queryFn</code> effectue la lecture. Avec <code>staleTime: 60000</code>, le résultat reste frais une minute. Passé ce délai, rouvrir la liste peut lancer une lecture. Attendre seul ne déclenche rien.</p>
+<p><code>isPending</code> indique l’attente initiale. <code>isFetching</code> signale une lecture en cours, même si l’ancienne liste reste visible. <code>refetch()</code> relance la lecture. <a href="https://tanstack.com/query/latest/docs/framework/react/guides/important-defaults">Comportement du cache</a>.</p>
 </div>
 </article>
 <article id="slide-4" class="slide-card exercise" aria-labelledby="titre-3" hidden>
-<p class="question-kicker">Manipulation guidée · Facultatif<span class="pill">Diapo 04 / 04</span></p>
-<div class="prose"><h2 id="titre-3">Exercice 29 · Vérifier quand la liste est relue</h2><p class="work-files"><a target="_blank" rel="noopener" href="http://localhost:5173/#29">Ouvrir la fiche 29 dans la sandbox ↗</a> · <a href="ressources.html#2">Démarrer la sandbox</a><br>Dans <code>sandbox-react</code> · <code>exercices/29/Cache.jsx</code></p><p>Une billetterie permet de masquer la liste des inscrits. Quand l’agent la rouvre, faut-il demander une nouvelle liste au serveur ?</p>
-<p><strong>Objectif</strong> — Observer comment TanStack Query traite la fraîcheur d’une donnée et l’actualisation manuelle.</p>
-<p><strong>Départ</strong> — <code>Cache.jsx</code> simule une lecture réseau. « Lecture n° » compte les appels terminés. Le délai <code>staleTime</code> est exprimé en millisecondes. Attendez la fin de chaque actualisation pour noter le numéro.</p>
-<ol>
-<li>Remplacez <code>60000</code> par <code>3000</code> et rechargez l’aperçu. Dès que la liste apparaît, masquez-la puis réaffichez-la immédiatement.</li>
-<li>Masquez-la de nouveau pendant au moins quatre secondes avant de la réafficher.</li>
-<li>Laissez la liste visible quatre secondes sans intervenir, puis cliquez sur « Actualiser ».</li>
-</ol>
-<p><strong>Vérification</strong> — Relevez le numéro à l’ouverture, après chaque retour, après l’attente sans clic et après l’actualisation. Le retour immédiat doit conserver le premier numéro. Le bouton doit provoquer une lecture supplémentaire.</p>
-<p><strong>À rendre</strong> — Un tableau des cinq observations. Le seul écoulement du délai provoque-t-il une requête ?</p>
-<details><summary>Indices progressifs</summary><ol>
-<li>À quel moment la liste réapparaît-elle dans la page ?</li>
-<li>Un ancien résultat peut rester visible pendant une nouvelle lecture.</li>
+<p class="question-kicker">Pratique · Facultatif<span class="pill">Diapo 04 / 04</span></p>
+<div class="prose"><h2 id="titre-3">Exercice 29 · Réutiliser une liste pendant trois secondes</h2><p>Configurez TanStack Query pour que la liste reste fraîche pendant trois secondes. Le bouton « Actualiser » doit toujours permettre une nouvelle lecture.</p>
+<p><strong>Essai</strong> — Masquez la liste et rouvrez-la aussitôt. Le numéro de lecture reste identique. Masquez-la quatre secondes puis rouvrez-la. Le numéro doit augmenter après la réponse.</p>
+<p><strong>Bonus</strong> — Laissez la liste visible quatre secondes sans intervenir. Une nouvelle lecture se produit-elle ?</p>
+<p class="work-files"><a target="_blank" rel="noopener" href="http://localhost:5173/#29">Ouvrir la fiche 29 dans la sandbox ↗</a> · <a href="ressources.html#2">Démarrer la sandbox</a><br>Dans <code>sandbox-react</code> · <code>exercices/29/Cache.jsx</code></p><details><summary>Indices progressifs</summary><ol>
+<li>Quel réglage détermine la durée de fraîcheur ?</li>
+<li>Quelle différence faites-vous entre une donnée périmée et une demande de lecture ?</li>
 </ol>
 </details></div>
 <div class="chapter-end"><a class="button primary" href="refactorisation.html">Refactoriser sans régression →</a></div></article>

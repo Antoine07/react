@@ -9,13 +9,11 @@ const students = [
 const useFavorites = create(set => ({
   ids: [],
   toggleFavorite: id => set(state => ({
-    // TODO 1 · Un second clic doit retirer cet identifiant.
     ids: [...state.ids, id]
   }))
 }))
 
 function Navigation({ onChange }) {
-  // TODO 2 · Abonnez la navigation au nombre de favoris.
   const count = 0
   return <nav aria-label="Vues">
     <button onClick={() => onChange(false)}>Classe</button>
@@ -24,7 +22,6 @@ function Navigation({ onChange }) {
 }
 
 function StudentCard({ student }) {
-  // TODO 3 · Sélectionnez le booléen correspondant à cette carte.
   const favorite = false
   const toggleFavorite = useFavorites(state => state.toggleFavorite)
   return <p>

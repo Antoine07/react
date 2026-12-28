@@ -117,7 +117,6 @@ function Dashboard({ token, setToken, setExpired }) {
   }
 
   function validateExercise(id) {
-    // TODO Passer de cette mise à jour locale à la validation par l’API.
     setState(previous => ({
       ...previous,
       students: previous.students.map(student => student.id === id

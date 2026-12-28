@@ -1,17 +1,9 @@
-# Exercice 02 · Afficher un message de fin
+# Exercice 02 · Créer un compteur avec React
 
 Fichier de travail · `exercices/02/main.jsx`
 
-Une borne de dépôt accepte cinq colis. L’utilisateur veut savoir si le dépôt est encore en cours ou terminé.
+Créez un compteur avec `React.createElement`. Il commence à 0 et augmente de 1 à chaque clic sur « +1 ».
 
-**Objectif** — Afficher deux états de l’interface à partir d’un seul nombre avec `createElement`.
+À 5, affichez « Objectif atteint » et désactivez le bouton.
 
-**Départ** — `renderCounter` affiche un nombre et un bouton « +1 ». La fonction `h` est un raccourci pour `React.createElement`.
-
-1. Repérez les deux éléments créés à l’intérieur de `section`.
-2. Ajoutez un paragraphe après le bouton avec `h`.
-3. Affichez « En cours » ou « Terminé » selon la valeur de `count`. Laissez React mettre la page à jour.
-
-**Vérification** — Au départ et après quatre clics, le message indique « En cours ». Au cinquième clic, le message devient « Terminé » et le bouton se désactive.
-
-**À rendre** — La fonction modifiée. Expliquez comment le message et le bouton restent cohérents.
+**Essai** — Le message est absent à 4. Il apparaît au cinquième clic et le score reste à 5.

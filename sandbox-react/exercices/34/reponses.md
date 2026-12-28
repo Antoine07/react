@@ -1,4 +1,4 @@
-# Présenter et justifier le fonctionnement du tableau de bord
+# Présenter le tableau de bord
 
 | Étape | Manipulation | Résultat attendu | Résultat observé, si testé |
 |---|---|---|---|

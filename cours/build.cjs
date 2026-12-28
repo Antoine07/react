@@ -10,7 +10,7 @@ const runtime = Object.fromEntries(['react','react-dom','jsx','react19'].map(nam
 write('assets/runtime-local.js','window.demoRuntime = '+JSON.stringify(runtime)+';\n')
 const pad = n=>String(n).padStart(2,'0')
 const days = [
-  ['Fondamentaux','Du DOM aux composants','Pourquoi le nombre affiché peut-il être faux après un clic ? Construisez cinq versions du compteur, isolez chaque état avec useState puis réunissez les cartes dans Vite.'],
+  ['Fondamentaux','Du DOM aux composants','Pourquoi le nombre affiché peut-il être faux après un clic ? Créez un compteur, un panier et une liste de tâches. Réunissez ensuite les scores d’Ada et de Lin.'],
   ['Interactions','Hooks et formulaires','Ciblez un champ, arrêtez un minuteur et mesurez les tris du catalogue. Construisez ensuite une inscription avec Zod et React Hook Form.'],
   ['Routes et accès','Des routes à l’API privée','Ouvrez une fiche par son URL, partagez un thème avec useContext puis vérifiez les droits sur le serveur.'],
   ['Architecture','Refactoriser le dashboard','Réutilisez la recherche, testez un reducer puis réorganisez le code. L’expérience sur le cache peut attendre la fin du parcours.'],
@@ -22,6 +22,7 @@ function page(title,body,chapter) {
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#f7f8f2"><title>${title} · Le labo React</title>
 <link rel="stylesheet" href="assets/site.css"><link rel="stylesheet" href="assets/slides.css"><link rel="stylesheet" href="assets/labo.css">
+${body.includes('data-diagram=')?'<link rel="stylesheet" href="assets/diagrams.css"><script defer src="assets/diagrams.js"></script>':''}
 <noscript><style>.slide-card[hidden]{display:block!important}.slide-card{margin-bottom:24px}.card-controls,.deck-toolbar,.edit-actions,.editor,.qcm-submit{display:none!important}.print-answer{display:block!important}</style></noscript></head>
 <body${chapter?' class="deck-page"':''}><a class="skip-link" href="#contenu">Aller au contenu</a>
 <header class="site-header"><a class="brand" href="index.html"><span class="brand-icon" aria-hidden="true">r.</span> Le labo React <span class="brand-course">/ CODA</span></a>
@@ -39,6 +40,7 @@ function render(src) {
       const url='exemples/ateliers/index.html?demo='+id
       return `<iframe title="${title}" src="${url}" style="height:${height}px"></iframe><a class="source" href="${url}" target="_blank" rel="noopener">Ouvrir l’atelier seul ↗</a>`
     })
+    .replace(/<p>@schema ([a-z-]+)<\/p>/g, (_,id)=>require('./diagrams.cjs')(id))
     .replace(/<p>@demo (\d+)<\/p>/g, (_,i)=>require('./exemples.cjs')(Number(i),esc))
 }
 const { readBrief } = require('../sandbox-react/src/briefs.js')
@@ -63,8 +65,7 @@ function exerciseSlide(id) {
     'Dans <code>sandbox-react</code> · ' + paths + '</p>'
   const command = item.command ? '<p>Dans un terminal ouvert dans <code>sandbox-react</code></p><pre><code>' +
     esc(item.command) + '</code></pre>' : ''
-  const demo = id === '12' ? render('@demo 6') : ''
-  const html = setup + render(item.task) + command + demo +
+  const html = render(item.task) + setup + command +
     '<details><summary>Indices progressifs</summary>' + render(item.hints) + '</details>'
   return { title: item.heading, html, practice: true, level: item.level + (item.optional ? ' · Facultatif' : '') }
 }
@@ -119,7 +120,7 @@ exerciseIndex.push('<h3>Approfondissements facultatifs</h3><ul>' + extensions.fl
     ? `<li><a href="${chapter.slug}.html#${index + 1}">${esc(item.title)}</a></li>` : '')).join('') + '</ul>')
 other.find(deck => deck.slug === 'ressources').items.push({
   title: 'Exercices et ateliers par numéro',
-  html: '<div id="exercices"><p>En <strong>manipulation guidée</strong>, suivez les étapes et observez le résultat. En <strong>application</strong>, adaptez l’exemple à un nouveau besoin. En <strong>exercice autonome</strong>, choisissez et justifiez la solution. Le <strong>projet fil rouge</strong> réunit les étapes du tableau de bord. Chaque fiche fournit aussi son propre point de départ. Essayez avant d’ouvrir les indices, puis vérifiez le résultat avec le scénario de la fiche.</p>' + exerciseIndex.join('') + '</div>'
+  html: '<div id="exercices"><p>Choisissez une fiche, réalisez la consigne puis essayez le résultat. Chaque exercice possède ses propres fichiers. Les indices restent accessibles dans le cours.</p>' + exerciseIndex.join('') + '</div>'
 })
 const decks=chapters.concat(other,extensions)
 for(const [idx,c] of decks.entries()){

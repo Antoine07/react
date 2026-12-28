@@ -8,10 +8,6 @@ export default function Manual() {
   function handleSubmit(event) {
     event.preventDefault()
     const value = name.trim()
-    if (value.length < 2) {
-      setError('Saisissez au moins deux caractères.')
-      return
-    }
     setError('')
     setConfirmed(value)
   }

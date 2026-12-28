@@ -1,143 +1,145 @@
+# Indices réservés au cours
+
 ## 01
-1. Donnez un identifiant distinct au nouveau bouton.
-2. Après avoir changé la valeur en mémoire, quelle fonction sait aussi réactiver « +1 » ?
+1. Quel nombre mémorisez-vous en JavaScript ?
+2. Après une remise à zéro, quels éléments de la page doivent changer ?
 
 ## 02
-1. Quels arguments de `h` représentent les enfants de la section ?
-2. Quelle condition du bouton indique que la borne est pleine ?
+1. Qu’est-ce qui détermine à la fois le texte et l’état du bouton ?
+2. Après une modification de la variable, quand faut-il redécrire la page à React ?
 
 ## 03
-1. Quelle différence y a-t-il entre `increment` et `increment()` ?
-2. La chaîne `"false"` et le booléen `false` ont-ils le même type ?
+1. De combien de nombres avez-vous besoin en mémoire ?
+2. Entre les balises, les accolades permettent de calculer une valeur.
 
 ## 04
-1. Repérez la limite fixe utilisée par le bouton.
-2. Comparez les valeurs de `value` et de `max` reçues par les deux cartes.
+1. Quelles informations varient entre les deux cartes ?
+2. Un appel JSX transmet un nombre entre accolades. Chaque appel peut fournir un objectif différent.
 
 ## 05
-1. Placez les nouveaux boutons dans la section du joueur.
-2. Quelle fonction de mise à jour est déjà disponible dans cette instance ?
+1. Que doit mémoriser chaque carte ?
+2. Que se passe-t-il si vous affichez deux fois un composant qui déclare son propre état ?
 
 ## 06
-1. Quelle valeur de `count` le gestionnaire a-t-il reçue lors du rendu ?
-2. Comment prendre la plus petite valeur entre le nouveau score et le plafond ?
+1. Quelles valeurs changent lors d’un clic et lesquelles pouvez-vous recalculer ?
+2. Chaque ligne contribue au total par son prix multiplié par sa quantité.
 
 ## 07
-1. Que signifie `default` dans la déclaration du composant ?
-2. Dans quel cas doit-on utiliser des accolades pour importer une valeur ?
+1. Quel fichier définit la tâche ? Quel fichier compose la page ?
+2. Vérifiez que l’import correspond au type d’export choisi.
 
 ## 08
-1. Quel composant a besoin des deux progressions ?
-2. Le total peut-il changer indépendamment des deux cartes ?
+1. Quel composant a besoin des deux scores ?
+2. Le total doit-il être mémorisé séparément si vous connaissez les deux scores ?
 
 ## 09
-1. Suivez la prop `ref` du champ jusqu’à l’objet créé dans le composant.
-2. Quelle méthode du navigateur donne le focus à un champ ?
+1. Quelle différence y a-t-il entre le texte saisi et le champ dans la page ?
+2. Une référence par champ permet de retrouver le bon élément pour lui donner le focus.
 
 ## 10
-1. À quels moments faut-il qu’un intervalle existe ?
-2. Que doit devenir l’ancien intervalle lorsque le décompte atteint zéro ?
+1. Dans quels cas le navigateur doit-il encore compter les secondes ?
+2. Lors d’une pause ou du retrait du composant, que devient le minuteur précédent ?
 
 ## 11
-1. Quelles données `searchProducts` utilise-t-elle réellement ?
-2. Le thème change-t-il les produits qui correspondent au texte ?
+1. Quelle valeur change la liste des produits ?
+2. Le thème intervient-il dans le calcul effectué par la fonction de recherche ?
 
 ## 12
-1. Quelle information est déjà déductible des scores ?
-2. Quelle action est liée à un clic précis ? Laquelle doit aussi suivre une frappe au clavier ?
+1. Quel résultat dépend uniquement des données déjà disponibles ?
+2. Quelle action doit aussi se produire quand la liste change sans clic ?
 
 ## 13
-1. Quelle valeur doit provoquer une nouvelle synchronisation ?
-2. Quand et où récupérer le titre à restaurer ?
+1. Le titre de l’onglet appartient-il au contenu rendu par le composant ?
+2. À quel moment faut-il mémoriser le titre que vous comptez restaurer ?
 
 ## 14
-1. Quel tableau contient encore Ada quand vous cherchez Lin ?
-2. À quel moment faut-il replacer le curseur dans le champ ?
+1. Quelles cartes contribuent à chaque nombre ?
+2. Après avoir effacé la recherche, quel élément reçoit les frappes du clavier ?
 
 ## 15
-1. Quel état alimente le champ contrôlé ?
-2. Quel est le comportement par défaut d’un bouton dans un formulaire ?
+1. La saisie et la dernière confirmation peuvent-elles être différentes ?
+2. Le bouton d’annulation doit-il soumettre le formulaire ?
 
 ## 16
-1. Quelle variable contient le prénom sans les espaces extérieurs ?
-2. Quelle partie du gestionnaire doit rester inaccessible quand le prénom est trop long ?
+1. Sur quelle version du texte faut-il mesurer la longueur ?
+2. À quel moment est-il possible de remplacer la dernière confirmation ?
 
 ## 17
-1. Quelle méthode de Zod permet de fixer une longueur maximale ?
-2. Que trouve-t-on dans `error.issues` quand `safeParse` échoue ?
+1. Le nombre 18 et le texte « 18 » ont-ils le même type ?
+2. Où Zod indique-t-il le champ responsable de l’erreur ?
 
 ## 18
-1. À quel moment les deux valeurs sont-elles disponibles ensemble ?
-2. Comment associer une erreur de l’objet à un champ précis ? Quelle opération du formulaire le remet dans son état initial ?
+1. Quelles règles portent sur un seul champ ? Laquelle exige de comparer deux champs ?
+2. Un champ numérique peut fournir du texte. Vérifiez la valeur transmise au schéma.
 
 ## 19
-1. Une liste vide provisoire prouve-t-elle que le fichier est vide ?
-2. À quel moment `StudentProfile` peut-il vraiment conclure que l’identifiant est absent ?
+1. Une liste provisoirement vide prouve-t-elle qu’Ada est absente ?
+2. Dans quel état de la requête peut-on enfin chercher une fiche ?
 
 ## 20
-1. Quel composant disparaît à l’ouverture d’une fiche ? Lequel reste présent ?
-2. La fiche et le bilan ont-ils besoin des seuls résultats de la recherche ?
+1. Quel composant disparaît à l’ouverture d’une fiche ?
+2. Où le texte peut-il rester en mémoire pendant la navigation ?
 
 ## 21
-1. Où se trouve le parent commun des cartes ?
-2. Comment fournir deux valeurs différentes au même ensemble de composants ?
+1. Quelles informations concernent toute la classe ?
+2. Comment donner la même préférence aux deux cartes sans la recopier dans chacune ?
 
 ## 22
-1. Repérez séparément la connexion et la lecture de la liste.
-2. Une nouvelle connexion résout-elle un manque de droits ?
+1. Une connexion réussie donne-t-elle accès à toutes les données ?
+2. Pour chaque requête, vérifiez d’abord l’identité, puis les droits.
 
 ## 23
-1. Une requête annulée doit-elle déclencher une nouvelle vue ?
-2. Quelle différence y a-t-il entre un statut HTTP de refus et une absence de réponse ?
+1. Une panne réseau donne-t-elle toujours un statut HTTP ?
+2. Quelle erreur rend le jeton inutilisable ?
 
 ## 24
-1. Quel préfixe la fonction `http` ajoute-t-elle déjà au chemin ?
-2. Quelle réponse permet de connaître la progression effectivement enregistrée ?
+1. Quelle réponse donne le nouveau score confirmé ?
+2. Si la réponse disparaît, le serveur a-t-il pu enregistrer le point ?
 
 ## 25
-1. Que faut-il comparer pour que « L » et « l » soient équivalents ?
-2. Quelle méthode de tableau conserve les éléments qui répondent à une condition ?
+1. Quelles transformations permettent de comparer deux textes ?
+2. Comment obtenir une sélection sans modifier la liste reçue ?
 
 ## 26
-1. Quelle partie de l’interface se répète ? Quelle information distingue les deux groupes ?
-2. Combien de valeurs de recherche faut-il pouvoir conserver en même temps ?
+1. Quelle partie de l’interface se répète ?
+2. Que mémorise chaque appel du Hook ?
 
 ## 27
-1. Le retour d’un reducer remplace-t-il tout l’état ou seulement les propriétés mentionnées ?
-2. Quelle donnée permet d’identifier la ligne à remplacer sans se fier à sa position ?
+1. Quelles propriétés doivent survivre à la confirmation ?
+2. Quel identifiant permet de reconnaître l’article concerné ?
 
 ## 28
-1. À chaque exécution du parent, quels objets ou fonctions sont recréés ?
-2. Quelles valeurs le gestionnaire lit-il en dehors de ses paramètres ?
+1. Quelle prop change alors que le prénom reste identique ?
+2. Que compare React quand le composant est entouré de `memo` ?
 
 ## 29
-1. À quel moment la liste réapparaît-elle dans la page ?
-2. Un ancien résultat peut rester visible pendant une nouvelle lecture.
+1. Quel réglage détermine la durée de fraîcheur ?
+2. Quelle différence faites-vous entre une donnée périmée et une demande de lecture ?
 
 ## 30
 1. Quelles fonctions pourraient être testées sans navigateur ?
-2. Quelle information doit rester inchangée quand le score de Lin augmente ?
+2. Quel état doit rester indépendant du score ?
 
 ## 31
-1. Une erreur sur l’âge suffirait-elle à faire passer un test trop général ?
-2. Où Zod indique-t-il le chemin du champ refusé ?
+1. Comment éviter qu’un autre champ provoque le refus ?
+2. Quel résultat du schéma indique le chemin du champ invalide ?
 
 ## 32
-1. Quelle fonction de test permet de compter les appels ?
-2. Comment retrouver le bouton à partir du texte accessible à l’utilisateur ?
+1. Comment retrouver le bouton comme le ferait un utilisateur ?
+2. Que pouvez-vous mesurer sur la fonction fournie au composant ?
 
 ## 33
-1. Lors d’un tri, qu’est-ce qui reste stable pour chaque candidat ?
-2. Avec les scores disponibles, quelle information faut-il encore mémoriser pour obtenir le total ?
+1. Qu’est-ce qui reste identique quand une personne change de position ?
+2. Le total peut-il se déduire des scores du rendu actuel ?
 
 ## 34
-1. Quel total la classe devrait-elle conserver quand une carte est masquée ?
-2. Comment un test utilisant des données fixes peut-il rendre votre démonstration reproductible ?
+1. Quel défaut chaque manipulation permet-elle de repérer ?
+2. Comment reproduire une démonstration si les scores ont changé ?
 
 ## 35
-1. Quelles vues lisent la même sélection ?
-2. Une carte a besoin d’un booléen et la navigation d’un nombre. Peut-on déduire les deux d’une seule liste ?
+1. Quelle information est commune aux trois vues ?
+2. Peut-on retrouver à la fois le nombre et l’état de chaque bouton avec une seule liste ?
 
 ## 36
-1. Comment le cache distingue-t-il les résultats de deux appels ayant des paramètres différents ?
-2. À la fin d’une écriture, comment retrouver le groupe concerné même si la sélection a changé ?
+1. Comment le cache distingue-t-il deux groupes ?
+2. Quelle information la mutation reçoit-elle au moment de la validation ?

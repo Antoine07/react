@@ -1,4 +1,4 @@
-# Choisir entre un calcul, un clic et un effet
+# Choisir entre calcul, clic et effet
 
 | Besoin | Choix | Moment | Vérification |
 |---|---|---|---|

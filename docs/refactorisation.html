@@ -2,6 +2,7 @@
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#f7f8f2"><title>Refactoriser sans régression · Le labo React</title>
 <link rel="stylesheet" href="assets/site.css"><link rel="stylesheet" href="assets/slides.css"><link rel="stylesheet" href="assets/labo.css">
+
 <noscript><style>.slide-card[hidden]{display:block!important}.slide-card{margin-bottom:24px}.card-controls,.deck-toolbar,.edit-actions,.editor,.qcm-submit{display:none!important}.print-answer{display:block!important}</style></noscript></head>
 <body class="deck-page"><a class="skip-link" href="#contenu">Aller au contenu</a>
 <header class="site-header"><a class="brand" href="index.html"><span class="brand-icon" aria-hidden="true">r.</span> Le labo React <span class="brand-course">/ CODA</span></a>
@@ -13,7 +14,7 @@
 <div class="progress-line"><span id="position" role="status" aria-live="polite">Slide 1 sur 3</span><span id="progress-label"></span></div><progress id="progress" max="3" value="1" aria-label="Progression du chapitre"></progress>
 <div class="learning-layout"><aside class="sidebar" id="outline"><p class="sidebar-title">DANS CE CHAPITRE</p><nav class="slide-list" aria-label="Sommaire des slides">
 <a class="slide-link" href="#1" data-slide-link="1"><small>01</small><span>Décrire les comportements à conserver avant de réorganiser le code</span></a>
-<a class="slide-link" href="#2" data-slide-link="2"><span>Atelier 30 · Réorganiser le code sans perdre la recherche</span></a>
+<a class="slide-link" href="#2" data-slide-link="2"><span>Atelier 30 · Réorganiser une liste sans changer son comportement</span></a>
 <a class="slide-link" href="#3" data-slide-link="3"><small>03</small><span>Relecture croisée</span></a></nav>
 <p class="keyboard-note"><kbd>←</kbd> <kbd>→</kbd> Naviguer · <kbd>F</kbd> Plein écran</p><a class="source-link" href="projet.html">Projet fil rouge ↗</a><a class="source-link" href="ressources.html">Exemples et ressources ↗</a></aside>
 <div class="content-column"><div id="slides">
@@ -57,26 +58,19 @@
 </article>
 <article id="slide-2" class="slide-card exercise" aria-labelledby="titre-1" hidden>
 <p class="question-kicker">Projet fil rouge<span class="pill">Diapo 02 / 03</span></p>
-<div class="prose"><h2 id="titre-1">Atelier 30 · Réorganiser le code sans perdre la recherche</h2><p class="work-files"><a target="_blank" rel="noopener" href="http://localhost:5173/#30">Ouvrir la fiche 30 dans la sandbox ↗</a> · <a href="ressources.html#2">Démarrer la sandbox</a><br>Dans <code>sandbox-react</code> · <code>exercices/30/App.jsx</code></p><p>Dans le tableau de bord, les requêtes, la recherche et l’affichage sont réunis dans un même fichier. L’équipe veut pouvoir changer l’adresse de l’API sans modifier les cartes.</p>
-<p><strong>Objectif</strong> — Réorganiser une application existante en préservant ses comportements.</p>
-<p><strong>Départ</strong> — La fiche fournit une liste réduite à la recherche et aux validations locales. Dans <code>App.jsx</code>, tout le code est mélangé. La liste est chargée depuis un fichier JSON. Les tests de <code>App.test.jsx</code> servent à repérer les régressions pendant le découpage.</p>
-<ol>
-<li>Lancez les tests avec la commande fournie. Essayez le parcours ci-dessous et relevez les résultats.</li>
-<li>Séparez la lecture du fichier, la recherche et la présentation. Regroupez la lecture, la nouvelle tentative et la validation locale dans un Hook <code>useStudents</code>. Créez un reducer pour organiser les changements d’état.</li>
-<li>Relancez les tests après chaque extraction. Gardez le filtre actif pendant une validation.</li>
-</ol>
-<p><strong>Vérification</strong> — Tapez « lin ». Seule Lin doit rester visible. Validez une fois. Le score de Lin passe de 0 à 1 et la saisie reste « lin ». Videz le champ et vérifiez qu’Ada reste à 2. Un rechargement complet rétablit les valeurs du fichier.</p>
-<p><strong>À rendre</strong> — Les modules et un tableau des comportements avant et après. Dans quel fichier changeriez-vous l’adresse de l’API ? Et le libellé du bouton ?</p>
-<p>Dans un terminal ouvert dans <code>sandbox-react</code></p><pre><code>docker compose exec sandbox npm test -- exercices/30</code></pre><details><summary>Indices progressifs</summary><ol>
+<div class="prose"><h2 id="titre-1">Atelier 30 · Réorganiser une liste sans changer son comportement</h2><p>Le fichier <code>App.jsx</code> contient la lecture des données, la recherche, la validation locale et l’affichage. Séparez ces responsabilités pour pouvoir changer l’adresse de lecture sans toucher aux cartes.</p>
+<p>Regroupez le chargement, la nouvelle tentative et la validation dans un Hook <code>useStudents</code> avec un reducer.</p>
+<p><strong>Essai</strong> — Les tests doivent réussir avant et après le découpage. Recherchez « lin », validez un point puis videz le champ. Lin a 1 point, Ada en a toujours 2. Un rechargement complet rétablit les scores initiaux.</p>
+<p class="work-files"><a target="_blank" rel="noopener" href="http://localhost:5173/#30">Ouvrir la fiche 30 dans la sandbox ↗</a> · <a href="ressources.html#2">Démarrer la sandbox</a><br>Dans <code>sandbox-react</code> · <code>exercices/30/App.jsx</code> · <code>exercices/30/App.test.jsx</code></p><p>Dans un terminal ouvert dans <code>sandbox-react</code></p><pre><code>docker compose exec sandbox npm test -- exercices/30</code></pre><details><summary>Indices progressifs</summary><ol>
 <li>Quelles fonctions pourraient être testées sans navigateur ?</li>
-<li>Quelle information doit rester inchangée quand le score de Lin augmente ?</li>
+<li>Quel état doit rester indépendant du score ?</li>
 </ol>
 </details></div>
 </article>
 <article id="slide-3" class="slide-card" aria-labelledby="titre-2" hidden>
 <p class="question-kicker">Refactoriser sans régression<span class="pill">03 / 03</span></p>
 <div class="prose"><h2 id="titre-2">Relecture croisée</h2><p>Échangez le code avec un binôme. Retrouvez où changer l’adresse de lecture, où le bouton est désactivé et où la validation met à jour le score.</p>
-<p><strong>À discuter</strong> — Un contexte global serait-il utile ? Ici, la liste et les actions traversent peu de niveaux. Les props suffisent. Un contexte devient intéressant si des branches éloignées ont besoin des mêmes informations. Exposez alors le strict nécessaire.</p>
+<p>Pour cette liste, quelques props suffisent. Un contexte devient utile lorsque plusieurs branches éloignées ont besoin des mêmes données.</p>
 <p><strong>Bilan</strong> — Le Hook organise les interactions avec l’extérieur, le reducer décrit les transitions, la vue affiche le résultat.</p>
 </div>
 <div class="chapter-end"><a class="button primary" href="qcm-4.html">Bilan du jour 4 →</a></div></article>

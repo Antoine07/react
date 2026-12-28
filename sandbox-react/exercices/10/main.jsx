@@ -1,23 +1,9 @@
-import * as ReactDOM from 'react-dom/client'
-import React from 'react'
-function Stopwatch() {
-  const [seconds, setSeconds] = React.useState(0)
-  const [running, setRunning] = React.useState(false)
+import { createRoot } from 'react-dom/client'
 
-  React.useEffect(() => {
-    if (!running) return
-    const timerId = setInterval(() => {
-      setSeconds(previous => previous + 1)
-    }, 1000)
-    return () => clearInterval(timerId)
-  }, [running])
+const root = createRoot(document.getElementById('root'))
 
-  return <main>
-    <p>Temps écoulé · <output>{seconds}</output> s</p>
-    <button onClick={() => setRunning(!running)}>
-      {running ? 'Pause' : seconds ? 'Reprendre' : 'Démarrer'}
-    </button>
-  </main>
+function Countdown() {
+  return <p>Compte à rebours · à créer</p>
 }
 
-ReactDOM.createRoot(document.getElementById('root')).render(<Stopwatch />)
+root.render(<Countdown />)

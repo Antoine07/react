@@ -1,17 +1,11 @@
-# Exercice 06 · Ajouter deux points sans dépasser cinq
+# Exercice 06 · Calculer le montant d’un panier
 
 Fichier de travail · `exercices/06/main.jsx`
 
-Dans un quiz, une bonne réponse rapporte deux points. Le score maximal est cinq, même si le joueur part de quatre.
+Créez un panier contenant un clavier à 50 €, une souris à 25 € et un écran à 200 €.
 
-**Objectif** — Calculer un nouvel état à partir du score en cours et respecter une limite.
+Les quantités commencent à zéro. Permettez de les augmenter, de les diminuer sans passer sous zéro et de vider le panier. Affichez le total après chaque modification.
 
-**Départ** — Les deux compteurs indépendants d’Ada et de Lin commencent à zéro. Chacun possède un bouton « +1 ».
+**Essai** — Un clavier et deux souris coûtent 100 €. Vider le panier ramène toutes les quantités et le total à zéro.
 
-1. Avant de coder, prédisez le score après deux appels à `setCount(count + 1)` dans un même clic en partant de zéro.
-2. Remplacez « +1 » par « +2 ». Faites respecter le barème à chaque clic.
-3. Désactivez le bouton du joueur qui atteint le plafond.
-
-**Vérification** — Trois clics pour Ada donnent 0 → 2 → 4 → 5. Lin reste à zéro et peut encore marquer.
-
-**À rendre** — Le gestionnaire et votre prédiction. Pourquoi deux mises à jour identiques ne donnent-elles pas forcément deux points ?
+**Bonus** — Appliquez 10 % de réduction au-delà de 300 €. À 300 € exactement, le prix reste inchangé.

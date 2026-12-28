@@ -1,20 +1,12 @@
-# Exercice 27 · Mettre à jour une seule ligne du panier
+# Exercice 27 · Modifier une seule ligne du panier
 
 Fichier de travail · `exercices/27/cycle.js`
 
-Une papeterie vend des carnets et des stylos. Le serveur confirme une nouvelle quantité de stylos. Le panier perd alors toutes ses lignes.
+Corrigez le reducer du panier. À la confirmation d’une quantité, les autres articles disparaissent.
 
-**Objectif** — Calculer le prochain état avec un reducer sans modifier les données d’origine.
+La confirmation doit terminer l’attente, conserver le statut de réussite et remplacer seulement l’article concerné. L’ancien panier doit rester intact.
 
-**Départ** — `cycle.js` contient un panier de deux carnets et d’un stylo, une action `quantityConfirmed` qui porte la quantité de stylos à trois et un appel au reducer. Tout se teste dans le terminal.
-
-1. Lancez le script et relevez les propriétés disparues après la confirmation.
-2. Réparez le traitement de l’action. Conservez le statut du panier, terminez l’attente et remplacez uniquement la ligne confirmée.
-3. Vérifiez que l’ancien panier est intact et que la ligne des carnets conserve sa référence.
-
-**Vérification** — Le panier obtenu a le statut `success` et `pending` vaut `false`. Il contient deux carnets et trois stylos. Le panier initial contient toujours un seul stylo. Les quatre contrôles du script doivent afficher `true`.
-
-**À rendre** — La branche modifiée, les quatre résultats et une phrase expliquant pourquoi le reducer n’envoie aucune requête.
+**Essai** — Le panier passe de deux carnets et un stylo à deux carnets et trois stylos. Les quatre contrôles du terminal doivent afficher `true`.
 
 ```bash
 docker compose exec sandbox node exercices/27/cycle.js

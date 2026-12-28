@@ -2,6 +2,7 @@
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#f7f8f2"><title>Introduction au JSX · Le labo React</title>
 <link rel="stylesheet" href="assets/site.css"><link rel="stylesheet" href="assets/slides.css"><link rel="stylesheet" href="assets/labo.css">
+<link rel="stylesheet" href="assets/diagrams.css"><script defer src="assets/diagrams.js"></script>
 <noscript><style>.slide-card[hidden]{display:block!important}.slide-card{margin-bottom:24px}.card-controls,.deck-toolbar,.edit-actions,.editor,.qcm-submit{display:none!important}.print-answer{display:block!important}</style></noscript></head>
 <body class="deck-page"><a class="skip-link" href="#contenu">Aller au contenu</a>
 <header class="site-header"><a class="brand" href="index.html"><span class="brand-icon" aria-hidden="true">r.</span> Le labo React <span class="brand-course">/ CODA</span></a>
@@ -16,13 +17,14 @@
 <a class="slide-link" href="#2" data-slide-link="2"><small>02</small><span>Comment le JSX devient du JavaScript</span></a>
 <a class="slide-link" href="#3" data-slide-link="3"><small>03</small><span>Erreurs à éviter · Le bouton ne réagit pas</span></a>
 <a class="slide-link" href="#4" data-slide-link="4"><small>04</small><span>Expérience · Vérifier l’équivalence</span></a>
-<a class="slide-link" href="#5" data-slide-link="5"><span>Exercice 03 · Corriger un bouton qui se déclenche tout seul</span></a></nav>
+<a class="slide-link" href="#5" data-slide-link="5"><span>Exercice 03 · Afficher le nombre d’exercices restants en JSX</span></a></nav>
 <p class="keyboard-note"><kbd>←</kbd> <kbd>→</kbd> Naviguer · <kbd>F</kbd> Plein écran</p><a class="source-link" href="projet.html">Projet fil rouge ↗</a><a class="source-link" href="ressources.html">Exemples et ressources ↗</a></aside>
 <div class="content-column"><div id="slides">
 <article id="slide-1" class="slide-card" aria-labelledby="titre-0" >
 <p class="question-kicker">Introduction au JSX<span class="pill">01 / 05</span></p>
-<div class="prose"><h2 id="titre-0">JSX · Insérer une valeur JavaScript dans une balise</h2><p>Comparez <code>h('output', null, count)</code> et <code>&lt;output&gt;{count}&lt;/output&gt;</code>. Si <code>count</code> vaut 3, les deux expressions décrivent le même élément qui affiche 3. Dans <code>&lt;output&gt;count&lt;/output&gt;</code>, le navigateur afficherait le mot « count ». C’est le rôle des accolades de demander la valeur de la variable.</p>
-<p>À trois niveaux d’imbrication, repérer la parenté des éléments dans les appels à <code>h</code> devient difficile. Le <strong>JSX</strong> permet d’écrire une description de l’interface avec des balises dans JavaScript.</p>
+<div class="prose"><h2 id="titre-0">JSX · Insérer une valeur JavaScript dans une balise</h2><p>Le <strong>JSX</strong> permet d’écrire des balises dans du JavaScript. Les accolades indiquent une expression à évaluer.</p>
+<figure class="dg" data-diagram="jsx"><figcaption>Une valeur, trois représentations</figcaption><div class="dg-flow"><div class="dg-node component"><b>JSX</b><span>&lt;output&gt;{count}&lt;/output&gt;</span></div><svg class="dg-link" width="32" height="22" aria-hidden="true" viewBox="0 0 32 22"><path d="M3 11H28M21 4L28 11L21 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="dg-node props"><b>Description React</b><span>type · output<br>enfant · <strong data-out="n">2</strong></span></div><svg class="dg-link" width="32" height="22" aria-hidden="true" viewBox="0 0 32 22"><path d="M3 11H28M21 4L28 11L21 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="dg-node dom"><b>DOM</b><span>&lt;output&gt;<strong data-out="n">2</strong>&lt;/output&gt;</span></div></div><div class="dg-controls"><button type="button" data-do="change">Changer count</button>count = <strong data-out="n">2</strong></div><div class="dg-status" role="status">Au rendu, React lit le nombre entre accolades. Le navigateur affiche ce nombre.</div></figure>
+<p><strong>Erreur fréquente</strong> — <code>&lt;output&gt;count&lt;/output&gt;</code> affiche le mot « count ». Pour afficher le nombre, écrivez <code>&lt;output&gt;{count}&lt;/output&gt;</code>.</p>
 <pre><code class="language-jsx"><span class="hljs-keyword">const</span> view = (
   <span class="language-xml"><span class="hljs-tag">&lt;<span class="hljs-name">section</span>&gt;</span>
     <span class="hljs-tag">&lt;<span class="hljs-name">output</span>&gt;</span>{count}<span class="hljs-tag">&lt;/<span class="hljs-name">output</span>&gt;</span>
@@ -31,7 +33,7 @@
 )
 root.<span class="hljs-title function_">render</span>(view)
 </code></pre>
-<p>Lisez-le de haut en bas. La section contient deux enfants. Les accolades réintroduisent des expressions JavaScript. Évaluez ce bloc dans <code>renderCounter</code> pour que <code>view</code> soit recalculée après chaque clic.</p>
+<p>La section regroupe le nombre et le bouton. Au clic, <code>renderCounter</code> doit recalculer la vue avec le nouveau nombre.</p>
 </div>
 </article>
 <article id="slide-2" class="slide-card" aria-labelledby="titre-1" hidden>
@@ -117,22 +119,17 @@ renderCounter()</textarea>
 </div>
 </article>
 <article id="slide-5" class="slide-card exercise" aria-labelledby="titre-4" hidden>
-<p class="question-kicker">Manipulation guidée<span class="pill">Diapo 05 / 05</span></p>
-<div class="prose"><h2 id="titre-4">Exercice 03 · Corriger un bouton qui se déclenche tout seul</h2><p class="work-files"><a target="_blank" rel="noopener" href="http://localhost:5173/#03">Ouvrir la fiche 03 dans la sandbox ↗</a> · <a href="ressources.html#2">Démarrer la sandbox</a><br>Dans <code>sandbox-react</code> · <code>exercices/03/main.jsx</code></p><p>Un animateur valide cinq étapes de jeu. Le bouton doit attendre le clic et indiquer le nombre d’étapes restantes.</p>
-<p><strong>Objectif</strong> — Distinguer une fonction transmise à React d’une fonction exécutée pendant le rendu.</p>
-<p><strong>Départ</strong> — Le fichier fourni fonctionne. Un collègue propose de remplacer son bouton par cette ligne. Analysez-la sur papier, sans l’exécuter.</p>
-<pre><code class="language-jsx">&lt;button disabled=<span class="hljs-string">&quot;false&quot;</span> onClick={<span class="hljs-title function_">increment</span>()}&gt;<span class="hljs-title class_">Valider</span>&lt;/button&gt;
+<p class="question-kicker">Pratique<span class="pill">Diapo 05 / 05</span></p>
+<div class="prose"><h2 id="titre-4">Exercice 03 · Afficher le nombre d’exercices restants en JSX</h2><p>Créez une page en JSX pour suivre cinq exercices. Au départ, aucun exercice n’est validé. Chaque clic sur « Valider un exercice » augmente le nombre réalisé et diminue le nombre restant.</p>
+<p><strong>Résultat attendu</strong> après deux clics</p>
+<pre><code class="language-text">Exercices réalisés : 2
+Exercices restants : 3
+[ Valider un exercice ]
 </code></pre>
-<ol>
-<li>Repérez ce qui déclencherait <code>increment</code> avant le premier clic et ce qui rendrait le bouton inactif.</li>
-<li>Dans le fichier fourni, gardez le nombre d’étapes réalisées dans <code>output</code>. Adaptez le bouton pour afficher le nombre restant.</li>
-<li>Bloquez la validation à cinq étapes.</li>
-</ol>
-<p><strong>Vérification</strong> — Au départ, lisez 0 et « Valider · 5 à faire ». Après un clic, lisez 1 et « Valider · 4 à faire ». Après cinq clics, lisez 5 et « Valider · 0 à faire » sur un bouton désactivé.</p>
-<p><strong>À rendre</strong> — Le JSX du bouton et une phrase pour chacune des deux erreurs de la proposition.</p>
-<details><summary>Indices progressifs</summary><ol>
-<li>Quelle différence y a-t-il entre <code>increment</code> et <code>increment()</code> ?</li>
-<li>La chaîne <code>&quot;false&quot;</code> et le booléen <code>false</code> ont-ils le même type ?</li>
+<p>À zéro exercice restant, désactivez le bouton.</p>
+<p class="work-files"><a target="_blank" rel="noopener" href="http://localhost:5173/#03">Ouvrir la fiche 03 dans la sandbox ↗</a> · <a href="ressources.html#2">Démarrer la sandbox</a><br>Dans <code>sandbox-react</code> · <code>exercices/03/main.jsx</code></p><details><summary>Indices progressifs</summary><ol>
+<li>De combien de nombres avez-vous besoin en mémoire ?</li>
+<li>Entre les balises, les accolades permettent de calculer une valeur.</li>
 </ol>
 </details></div>
 <div class="chapter-end"><a class="button primary" href="composants.html">Composants et props →</a></div></article>

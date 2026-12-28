@@ -2,6 +2,7 @@
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#f7f8f2"><title>La recherche du tableau de bord · Le labo React</title>
 <link rel="stylesheet" href="assets/site.css"><link rel="stylesheet" href="assets/slides.css"><link rel="stylesheet" href="assets/labo.css">
+
 <noscript><style>.slide-card[hidden]{display:block!important}.slide-card{margin-bottom:24px}.card-controls,.deck-toolbar,.edit-actions,.editor,.qcm-submit{display:none!important}.print-answer{display:block!important}</style></noscript></head>
 <body class="deck-page"><a class="skip-link" href="#contenu">Aller au contenu</a>
 <header class="site-header"><a class="brand" href="index.html"><span class="brand-icon" aria-hidden="true">r.</span> Le labo React <span class="brand-course">/ CODA</span></a>
@@ -17,15 +18,75 @@
 <a class="slide-link" href="#3" data-slide-link="3"><small>03</small><span>Distinguer la saisie de la soumission du formulaire</span></a>
 <a class="slide-link" href="#4" data-slide-link="4"><small>04</small><span>Retrouver le focus avec useRef</span></a>
 <a class="slide-link" href="#5" data-slide-link="5"><small>05</small><span>Mettre à jour le titre de l’onglet avec useEffect</span></a>
-<a class="slide-link" href="#6" data-slide-link="6"><span>Exercice 13 · Suivre la recherche dans le titre de l’onglet</span></a>
+<a class="slide-link" href="#6" data-slide-link="6"><span>Exercice 13 · Afficher le nombre de résultats dans l’onglet</span></a>
 <a class="slide-link" href="#7" data-slide-link="7"><small>07</small><span>Erreurs à éviter · Une recherche incohérente</span></a>
 <a class="slide-link" href="#8" data-slide-link="8"><span>Atelier 14 · Filtrer les cartes sans modifier le total</span></a></nav>
 <p class="keyboard-note"><kbd>←</kbd> <kbd>→</kbd> Naviguer · <kbd>F</kbd> Plein écran</p><a class="source-link" href="projet.html">Projet fil rouge ↗</a><a class="source-link" href="ressources.html">Exemples et ressources ↗</a></aside>
 <div class="content-column"><div id="slides">
 <article id="slide-1" class="slide-card" aria-labelledby="titre-0" >
 <p class="question-kicker">La recherche du tableau de bord<span class="pill">01 / 08</span></p>
-<div class="prose"><h2 id="titre-0">Filtrer une liste sans modifier les données originales</h2><p><a href="guide-hooks.html">Revoir les quatre Hooks</a> · <a href="guide-hooks.html#2">Tester la recherche</a></p>
-<p>Le formateur cherche Lin. S’il remplace la liste par le résultat de la recherche, comment retrouver Ada quand le champ est vidé ?</p>
+<div class="prose"><h2 id="titre-0">Filtrer une liste sans modifier les données originales</h2><p>Cherchez « Lin » puis effacez le champ. Observez le total de la classe et le nombre de lignes.</p>
+<div data-lab><iframe title="Recherche dans la promotion" src="exemples/recherche.html" class="double"></iframe>
+<details><summary>Modifier le code et tester</summary>
+<textarea class="editor" aria-label="Code de la démonstration" rows="17" spellcheck="false">const students = [
+  { id: 'ada', name: 'Ada', completed: 2 },
+  { id: 'lin', name: 'Lin', completed: 0 }
+]
+
+function StudentSearch() {
+  const [query, setQuery] = React.useState('')
+  const inputRef = React.useRef(null)
+  const searchTerm = query.trim().toLowerCase()
+  const visibleStudents = students.filter(student =&gt;
+    student.name.toLowerCase().includes(searchTerm)
+  )
+  const total = students.reduce((sum, student) =&gt; sum + student.completed, 0)
+  const resultCount = visibleStudents.length
+
+  React.useEffect(() =&gt; {
+    const previousTitle = document.title
+    document.title = resultCount + ' résultat(s)'
+    return () =&gt; { document.title = previousTitle }
+  }, [resultCount])
+
+  function clearSearch() {
+    setQuery('')
+    inputRef.current?.focus()
+  }
+
+  return &lt;main&gt;
+    &lt;label htmlFor=&quot;search&quot;&gt;Chercher un étudiant&lt;/label&gt;
+    &lt;div&gt;
+      &lt;input id=&quot;search&quot; ref={inputRef} value={query}
+        onChange={event =&gt; setQuery(event.target.value)} /&gt;
+      &lt;button onClick={clearSearch}&gt;Effacer&lt;/button&gt;
+    &lt;/div&gt;
+    &lt;p role=&quot;status&quot;&gt;{resultCount === 0 ? 'Aucun résultat' :
+      resultCount + (resultCount === 1 ? ' résultat' : ' résultats')}&lt;/p&gt;
+    &lt;ul&gt;{visibleStudents.map(student =&gt;
+      &lt;li key={student.id}&gt;{student.name} · {student.completed} / 5&lt;/li&gt;
+    )}&lt;/ul&gt;
+    &lt;strong&gt;Total de la classe · &lt;output&gt;{total}&lt;/output&gt;&lt;/strong&gt;
+  &lt;/main&gt;
+}
+
+ReactDOM.createRoot(document.getElementById('root')).render(&lt;StudentSearch /&gt;)</textarea>
+<div class="edit-actions"><button class="button primary" data-run>Exécuter →</button><button class="button" data-reset>Réinitialiser</button></div>
+</details><template>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recherche dans la promotion</title><style>body{font:1rem system-ui;color:#203b36;background:#f7f8f2;display:grid;place-content:center;min-height:94vh;margin:0}section{display:flex;align-items:center;justify-content:center;gap:clamp(8px,4vw,25px);padding:10px}output{font-size:2rem;font-weight:650;min-width:1ch}button{background:#275c47;color:white;border:0;border-radius:12px;padding:12px 20px;font:inherit;cursor:pointer}button:disabled{opacity:.45}#erreur{color:#943623;max-width:80vw;overflow-wrap:anywhere}main{width:min(92vw,26rem);padding:10px 0}main div{display:flex;gap:.5rem;margin-top:8px}input{min-width:0;flex:1;font:inherit;border:1px solid #718478;border-radius:10px;padding:8px}main button{padding:10px}ul{padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin:6px 0;min-height:32px}li{padding:6px 10px;background:#e2f299;border-radius:10px}main p{margin:10px 0 0}main output{font-size:1.15rem}</style>
+
+<div id="root"></div>
+<p id="erreur" role="alert"></p>
+<script>window.addEventListener("error",event=>document.getElementById("erreur").textContent=event.message)</script>
+<script src="exemples/lib/react.js"></script><script src="exemples/lib/react-dom.js"></script>
+<script type="text/jsx">
+/* SOURCE */
+</script>
+<script src="exemples/lib/jsx.js"></script>
+</template>
+<a class="source" href="exemples/recherche.html" target="_blank" rel="noopener">Ouvrir l’exemple seul ↗</a></div>
+<p>Si on remplace la liste d’origine par le résultat de la recherche, Ada disparaît des données. Comment la retrouver au prochain affichage ?</p>
 <p>Gardez les étudiants dans <code>App</code>. Stockez uniquement la saisie et <strong>calculez</strong> la liste visible pendant chaque rendu.</p>
 <pre><code class="language-jsx"><span class="hljs-keyword">const</span> [query, setQuery] = <span class="hljs-title function_">useState</span>(<span class="hljs-string">&#x27;&#x27;</span>)
 <span class="hljs-keyword">const</span> searchTerm = query.<span class="hljs-title function_">trim</span>().<span class="hljs-title function_">toLowerCase</span>()
@@ -38,7 +99,7 @@
 </article>
 <article id="slide-2" class="slide-card" aria-labelledby="titre-1" hidden>
 <p class="question-kicker">La recherche du tableau de bord<span class="pill">02 / 08</span></p>
-<div class="prose"><h2 id="titre-1">Relier la valeur du champ à l’état React</h2><p>Un <strong>champ contrôlé</strong> affiche la valeur que React lui transmet. Quand vous tapez « L », le navigateur signale le nouveau texte à <code>onChange</code>. Le gestionnaire demande la mise à jour de <code>query</code>. Au rendu suivant, <code>value={query}</code> affiche « L » et la liste se filtre à partir de la même valeur.</p>
+<div class="prose"><h2 id="titre-1">Relier la valeur du champ à l’état React</h2><p>Un champ est <strong>contrôlé</strong> lorsque React lui donne sa valeur. À chaque frappe, <code>onChange</code> transmet la nouvelle saisie à <code>setQuery</code>. Le champ affiche alors le nouvel état.</p>
 <p>Ajoutez ce bloc avant les cartes et remplacez <code>students.map</code> par <code>visibleStudents.map</code>.</p>
 <pre><code class="language-jsx">&lt;label htmlFor=<span class="hljs-string">&quot;search&quot;</span>&gt;<span class="hljs-title class_">Chercher</span> un étudiant&lt;/label&gt;
 <span class="language-xml"><span class="hljs-tag">&lt;<span class="hljs-name">input</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;search&quot;</span> <span class="hljs-attr">value</span>=<span class="hljs-string">{query}</span>
@@ -51,7 +112,7 @@
 </article>
 <article id="slide-3" class="slide-card" aria-labelledby="titre-2" hidden>
 <p class="question-kicker">La recherche du tableau de bord<span class="pill">03 / 08</span></p>
-<div class="prose"><h2 id="titre-2">Distinguer la saisie de la soumission du formulaire</h2><p>Dans la recherche précédente, la liste change à chaque frappe. Essayez maintenant de lancer la recherche uniquement avec Entrée ou le bouton. Dans <code>App.jsx</code>, importez <code>useState</code> depuis <code>react</code> et ajoutez ce composant en dehors de <code>App</code>.</p>
+<div class="prose"><h2 id="titre-2">Distinguer la saisie de la soumission du formulaire</h2><p>Une recherche instantanée filtre à chaque frappe. Pour attendre la validation du formulaire, distinguez le texte en cours de saisie du texte confirmé.</p>
 <pre><code class="language-jsx"><span class="hljs-keyword">function</span> <span class="hljs-title function_">SearchForm</span>(<span class="hljs-params">{ onConfirm }</span>) {
   <span class="hljs-keyword">const</span> [query, setQuery] = <span class="hljs-title function_">useState</span>(<span class="hljs-string">&#x27;&#x27;</span>)
   <span class="hljs-keyword">const</span> [error, setError] = <span class="hljs-title function_">useState</span>(<span class="hljs-string">&#x27;&#x27;</span>)
@@ -71,7 +132,7 @@
   <span class="hljs-tag">&lt;/<span class="hljs-name">form</span>&gt;</span></span>
 }
 </code></pre>
-<p>Dans <code>App</code>, remplacez le champ de la fiche précédente par <code>&lt;SearchForm onConfirm={setQuery} /&gt;</code>. Le champ garde le texte en cours de saisie. Le parent garde le dernier nom validé. Tapez « Lin ». Les deux cartes restent visibles jusqu’à Entrée. Soumettez ensuite trois espaces. Le message « Saisissez un nom. » apparaît et Lin reste affiché.</p>
+<p>Dans <code>App</code>, <code>&lt;SearchForm onConfirm={setQuery} /&gt;</code> applique la recherche à la confirmation. Avant cela, le texte reste dans le formulaire.</p>
 <p>Entrée et le bouton passent par le même gestionnaire. <code>preventDefault</code> empêche le rechargement. Une chaîne d’espaces produit une erreur. La validation du navigateur améliore l’expérience, le serveur vérifie ses propres entrées.</p>
 </div>
 </article>
@@ -104,19 +165,11 @@
 </article>
 <article id="slide-6" class="slide-card exercise" aria-labelledby="titre-5" hidden>
 <p class="question-kicker">Application<span class="pill">Diapo 06 / 08</span></p>
-<div class="prose"><h2 id="titre-5">Exercice 13 · Suivre la recherche dans le titre de l’onglet</h2><p class="work-files"><a target="_blank" rel="noopener" href="http://localhost:5173/#13">Ouvrir la fiche 13 dans la sandbox ↗</a> · <a href="ressources.html#2">Démarrer la sandbox</a><br>Dans <code>sandbox-react</code> · <code>exercices/13/App.jsx</code></p><p>Un formateur surveille une recherche pendant qu’il travaille dans un autre onglet. Il veut lire le nombre de résultats directement dans le titre.</p>
-<p><strong>Objectif</strong> — Synchroniser un élément du navigateur avec React et rétablir sa valeur au démontage.</p>
-<p><strong>Départ</strong> — La liste contient Ada et Lin. Le champ filtre les noms, « Effacer » rétablit la liste et <code>resultCount</code> donne le nombre visible. Le bouton « Masquer la liste » retire le composant de la page. Ouvrez l’aperçu seul et notez son titre initial avant de modifier le code.</p>
-<ol>
-<li>Faites afficher « 2 résultat(s) » dans le titre au départ. Le titre doit suivre les changements du nombre de résultats.</li>
-<li>Cherchez « Lin », remplacez par « xyz », puis cliquez sur « Effacer ». Observez l’onglet à chaque étape.</li>
-<li>Essayez une liste de dépendances vide, puis corrigez le problème. Quand la liste est retirée de la page, restaurez le titre initial.</li>
-</ol>
-<p><strong>Vérification</strong> — Les trois actions donnent « 1 résultat(s) », « 0 résultat(s) » et « 2 résultat(s) ». Cliquez sur « Masquer la liste ». Le titre initial doit revenir. Réaffichez la liste pour vérifier que la synchronisation reprend.</p>
-<p><strong>À rendre</strong> — L’effet, les trois titres et une explication du résultat avec <code>[]</code>.</p>
-<details><summary>Indices progressifs</summary><ol>
-<li>Quelle valeur doit provoquer une nouvelle synchronisation ?</li>
-<li>Quand et où récupérer le titre à restaurer ?</li>
+<div class="prose"><h2 id="titre-5">Exercice 13 · Afficher le nombre de résultats dans l’onglet</h2><p>Faites suivre au titre de l’onglet le nombre de résultats de la recherche. Lorsque la liste disparaît, rétablissez le titre initial.</p>
+<p><strong>Essai</strong> — Ouvrez l’exercice seul. Notez le titre de départ, cherchez « Lin », puis « xyz ». L’onglet doit indiquer 1 résultat, puis 0. Cliquez sur « Masquer la liste » et vérifiez le retour au titre initial.</p>
+<p class="work-files"><a target="_blank" rel="noopener" href="http://localhost:5173/#13">Ouvrir la fiche 13 dans la sandbox ↗</a> · <a href="ressources.html#2">Démarrer la sandbox</a><br>Dans <code>sandbox-react</code> · <code>exercices/13/App.jsx</code></p><details><summary>Indices progressifs</summary><ol>
+<li>Le titre de l’onglet appartient-il au contenu rendu par le composant ?</li>
+<li>À quel moment faut-il mémoriser le titre que vous comptez restaurer ?</li>
 </ol>
 </details></div>
 </article>
@@ -153,24 +206,17 @@
 </article>
 <article id="slide-8" class="slide-card exercise" aria-labelledby="titre-7" hidden>
 <p class="question-kicker">Projet fil rouge<span class="pill">Diapo 08 / 08</span></p>
-<div class="prose"><h2 id="titre-7">Atelier 14 · Filtrer les cartes sans modifier le total</h2><p class="work-files"><a target="_blank" rel="noopener" href="http://localhost:5173/#14">Ouvrir la fiche 14 dans la sandbox ↗</a> · <a href="ressources.html#2">Démarrer la sandbox</a><br>Dans <code>sandbox-react</code> · <code>exercices/14/App.jsx</code></p><p>Ada a validé deux exercices et Lin aucun. Quand le formateur cherche Lin, le bilan de la classe tombe à zéro, alors qu’aucune validation n’a été annulée.</p>
-<p><strong>Objectif</strong> — Distinguer les données de toute la classe de celles qui correspondent à un filtre.</p>
-<p><strong>Départ</strong> — Le fichier fourni contient les cartes, le champ de recherche et le bouton « Effacer ». Seuls le calcul du bilan et le retour du curseur sont à revoir.</p>
-<ol>
-<li>Reproduisez le défaut avec « Lin ». Expliquez pourquoi le nombre de cartes et le total des validations doivent évoluer différemment.</li>
-<li>Affichez séparément le nombre de personnes visibles et le total de la classe.</li>
-<li>Permettez de taper un autre nom après « Effacer » sans cliquer de nouveau dans le champ.</li>
-</ol>
-<p><strong>Vérification</strong> — Sans ajouter de validation, cherchez « Lin », puis « xyz », puis effacez. Vous devez voir une personne, aucune, puis deux. Le bilan reste à 2. Tapez « Ada » immédiatement après avoir effacé.</p>
-<p><strong>À rendre</strong> — Le composant modifié et une phrase expliquant comment retrouver les deux nombres à chaque rendu.</p>
-<details><summary>Indices progressifs</summary><ol>
-<li>Quel tableau contient encore Ada quand vous cherchez Lin ?</li>
-<li>À quel moment faut-il replacer le curseur dans le champ ?</li>
+<div class="prose"><h2 id="titre-7">Atelier 14 · Filtrer les cartes sans modifier le total</h2><p>Corrigez la recherche du tableau de bord. Le nombre de résultats doit suivre le filtre. Le total des validations doit toujours inclure toute la classe.</p>
+<p>« Effacer » réaffiche toutes les cartes et permet de taper aussitôt une nouvelle recherche.</p>
+<p><strong>Essai</strong> — Cherchez « Lin », puis « xyz », puis effacez. Vous devez voir 1, 0 puis 2 cartes. Le total reste à 2.</p>
+<p class="work-files"><a target="_blank" rel="noopener" href="http://localhost:5173/#14">Ouvrir la fiche 14 dans la sandbox ↗</a> · <a href="ressources.html#2">Démarrer la sandbox</a><br>Dans <code>sandbox-react</code> · <code>exercices/14/App.jsx</code></p><details><summary>Indices progressifs</summary><ol>
+<li>Quelles cartes contribuent à chaque nombre ?</li>
+<li>Après avoir effacé la recherche, quel élément reçoit les frappes du clavier ?</li>
 </ol>
 </details></div>
 <div class="chapter-end"><a class="button primary" href="formulaires.html">De la saisie à Zod et React Hook Form →</a></div></article>
 </div><nav class="card-controls" aria-label="Navigation des slides"><button class="button" id="previous" disabled>← Précédente</button><span class="page-number" id="page-number"></span><button class="button primary" id="next">Suivante →</button></nav>
 </div></div></main>
 <footer class="site-footer"><span>Le labo React / CODA</span><a href="index.html#j2">Retour au parcours ↑</a></footer>
-
+<script defer src="assets/runtime-local.js"></script>
 <script defer src="assets/slides.js"></script></body></html>

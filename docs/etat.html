@@ -2,6 +2,7 @@
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#f7f8f2"><title>État, rendu et effets de bord · Le labo React</title>
 <link rel="stylesheet" href="assets/site.css"><link rel="stylesheet" href="assets/slides.css"><link rel="stylesheet" href="assets/labo.css">
+<link rel="stylesheet" href="assets/diagrams.css"><script defer src="assets/diagrams.js"></script>
 <noscript><style>.slide-card[hidden]{display:block!important}.slide-card{margin-bottom:24px}.card-controls,.deck-toolbar,.edit-actions,.editor,.qcm-submit{display:none!important}.print-answer{display:block!important}</style></noscript></head>
 <body class="deck-page"><a class="skip-link" href="#contenu">Aller au contenu</a>
 <header class="site-header"><a class="brand" href="index.html"><span class="brand-icon" aria-hidden="true">r.</span> Le labo React <span class="brand-course">/ CODA</span></a>
@@ -14,19 +15,19 @@
 <div class="learning-layout"><aside class="sidebar" id="outline"><p class="sidebar-title">DANS CE CHAPITRE</p><nav class="slide-list" aria-label="Sommaire des slides">
 <a class="slide-link" href="#1" data-slide-link="1"><small>01</small><span>useState · Conserver une valeur entre deux rendus</span></a>
 <a class="slide-link" href="#2" data-slide-link="2"><small>02</small><span>Donner un état indépendant à chaque compteur</span></a>
-<a class="slide-link" href="#3" data-slide-link="3"><span>Exercice 05 · Corriger une validation et repartir de zéro</span></a>
+<a class="slide-link" href="#3" data-slide-link="3"><span>Exercice 05 · Créer deux compteurs indépendants avec useState</span></a>
 <a class="slide-link" href="#4" data-slide-link="4"><small>04</small><span>Du clic au rendu puis à la mise à jour du DOM</span></a>
 <a class="slide-link" href="#5" data-slide-link="5"><small>05</small><span>Comprendre deux appels successifs à setCount</span></a>
 <a class="slide-link" href="#6" data-slide-link="6"><small>06</small><span>Rendu, événement ou effet ?</span></a>
 <a class="slide-link" href="#7" data-slide-link="7"><small>07</small><span>Mettre à jour une propriété sans modifier l’objet initial</span></a>
-<a class="slide-link" href="#8" data-slide-link="8"><span>Exercice 06 · Ajouter deux points sans dépasser cinq</span></a></nav>
+<a class="slide-link" href="#8" data-slide-link="8"><span>Exercice 06 · Calculer le montant d’un panier</span></a></nav>
 <p class="keyboard-note"><kbd>←</kbd> <kbd>→</kbd> Naviguer · <kbd>F</kbd> Plein écran</p><a class="source-link" href="projet.html">Projet fil rouge ↗</a><a class="source-link" href="ressources.html">Exemples et ressources ↗</a></aside>
 <div class="content-column"><div id="slides">
 <article id="slide-1" class="slide-card" aria-labelledby="titre-0" >
 <p class="question-kicker">État, rendu et effets de bord<span class="pill">01 / 08</span></p>
-<div class="prose"><h2 id="titre-0">useState · Conserver une valeur entre deux rendus</h2><p><strong>L’état</strong> est une information que React conserve pour un composant entre deux rendus. Un <strong>rendu</strong> est l’exécution du composant pour calculer ce qu’il doit afficher. Un <strong>Hook</strong> est une fonction React, comme <code>useState</code>, qu’on appelle pendant ce calcul.</p>
+<div class="prose"><h2 id="titre-0">useState · Conserver une valeur entre deux rendus</h2><p>React exécute le composant pour calculer l’affichage. C’est le <strong>rendu</strong>. Avec le Hook <code>useState</code>, React garde une valeur entre deux rendus. Cette valeur est l’<strong>état</strong> du composant.</p>
 <h3>Un premier état avec deux valeurs possibles</h3>
-<p>Un champ contient déjà un code fictif. Pour le lire, cliquez sur <strong>Afficher</strong>. Cliquez ensuite sur <strong>Masquer</strong>. Le texte du bouton et la présentation du champ changent ensemble. Quelle information suffit pour commander ces deux changements ?</p>
+<p>Un seul choix suffit pour afficher ou masquer le code. Essayez les deux boutons successifs et observez le champ.</p>
 <div data-lab><iframe title="Afficher ou masquer un code fictif" src="exemples/visibility.html" class="double"></iframe>
 <details><summary>Modifier le code et tester</summary>
 <textarea class="editor" aria-label="Code de la démonstration" rows="17" spellcheck="false">function SecretField() {
@@ -83,15 +84,16 @@ ReactDOM.createRoot(document.getElementById('root')).render(&lt;SecretField /&gt
   <span class="hljs-tag">&lt;/<span class="hljs-name">section</span>&gt;</span></span>
 }
 </code></pre>
-<p>Cette fois, la valeur initiale est le nombre <code>0</code>. Dans <code>setCount(previousCount =&gt; previousCount + 1)</code>, React donne à la fonction le nombre à mettre à jour. Si ce nombre vaut 2, elle renvoie 3. React rappelle alors <code>Counter</code> avec <code>count</code> à 3.</p>
-<p><strong>Comment choisir ?</strong> Une information qui change ce que l’on voit et que les données existantes ne permettent pas de retrouver mérite un état. Quand <code>count</code> vaut 3, le nombre restant se calcule déjà avec <code>5 - count</code>. Un deuxième état risquerait de se désynchroniser.</p>
+<p>Au départ, <code>count</code> vaut 0. Si la valeur précédente vaut 2, <code>previousCount =&gt; previousCount + 1</code> renvoie 3.</p>
+<p><strong>À retenir</strong> — Mémorisez le score. Calculez le nombre restant avec <code>5 - count</code>. Vous évitez ainsi deux valeurs qui pourraient se contredire.</p>
 <p>Appelez <code>useState</code> au premier niveau du composant. <a href="guide-hooks.html#3">Pourquoi cet ordre est important</a> · <a href="https://fr.react.dev/learn/state-a-components-memory">L’état dans React</a>.</p>
-<p><strong>Repère</strong> — Commencez par manipuler les deux compteurs. Le <a href="guide-hooks.html">guide des Hooks du jour 2</a> reprend ce mécanisme dans une recherche.</p>
 </div>
 </article>
 <article id="slide-2" class="slide-card" aria-labelledby="titre-1" hidden>
 <p class="question-kicker">État, rendu et effets de bord<span class="pill">02 / 08</span></p>
-<div class="prose"><h2 id="titre-1">Donner un état indépendant à chaque compteur</h2><p>Prédisez le score de chaque personne après deux clics pour Ada et un pour Lin. Testez votre réponse. À la différence de l’exercice précédent, les deux objectifs valent ici 5. Observez surtout quel compteur change à chaque clic.</p>
+<div class="prose"><h2 id="titre-1">Donner un état indépendant à chaque compteur</h2><p>Comparez les deux versions. Dans la première, les deux cartes lisent le même nombre. Dans la seconde, chaque carte mémorise son propre score.</p>
+<figure class="dg" data-diagram="state"><figcaption>Le même clic avec deux organisations de l’état</figcaption><div class="dg-row"><div class="dg-column"><span class="dg-label">Un nombre commun</span><div class="dg-tree"><div class="dg-node state"><b>count</b><span><strong data-out="shared">0</strong></span></div><div class="dg-fork dg-down"><div><div class="dg-node component"><b>Counter · Ada</b><span><strong data-out="shared">0</strong></span></div></div><div><div class="dg-node component"><b>Counter · Lin</b><span><strong data-out="shared">0</strong></span></div></div></div></div></div><div class="dg-column"><span class="dg-label">Un état par carte</span><div class="dg-row"><div class="dg-node component"><b>Counter · Ada</b><span>count = <strong data-out="ada">0</strong></span></div><div class="dg-node component"><b>Counter · Lin</b><span>count = <strong data-out="lin">0</strong></span></div></div></div></div><div class="dg-controls"><button type="button" data-do="ada">+1 pour Ada</button><button type="button" data-do="lin">+1 pour Lin</button></div><div class="dg-status" role="status">Cliquez pour Ada. Observez le score de Lin dans chaque version.</div></figure>
+<p>Dans le composant React ci-dessous, ajoutez deux points à Ada et un à Lin.</p>
 <div data-lab><iframe title="Compteur · Étape 5" src="exemples/05.html" class="double"></iframe>
 <details><summary>Modifier le code et tester</summary>
 <textarea class="editor" aria-label="Code de la démonstration" rows="16" spellcheck="false">function Counter({ name }) {
@@ -125,63 +127,27 @@ root.render(&lt;&gt;
 <script src="exemples/lib/jsx.js"></script>
 </template>
 <a class="source" href="exemples/05.html" target="_blank" rel="noopener">Ouvrir l’exemple seul ↗</a></div>
-<p>Après ces trois clics, Ada affiche 2 et Lin 1. Les deux cartes exécutent la même fonction <code>Counter</code>. React conserve une valeur pour la carte d’Ada et une autre pour celle de Lin. Le bouton d’Ada utilise le <code>setCount</code> associé à sa propre carte.</p>
+<p>Ada affiche 2 et Lin 1. Chaque instance de <code>Counter</code> possède son propre état, même si les deux utilisent la même fonction.</p>
 <p><strong>Vérifiez votre raisonnement.</strong> Si vous cliquiez encore sur Lin, quelle valeur React donnerait-il à <code>previousCount</code> ? La valeur 1 de Lin. Les deux cartes afficheraient alors 2.</p>
 </div>
 </article>
 <article id="slide-3" class="slide-card exercise" aria-labelledby="titre-2" hidden>
-<p class="question-kicker">Manipulation guidée<span class="pill">Diapo 03 / 08</span></p>
-<div class="prose"><h2 id="titre-2">Exercice 05 · Corriger une validation et repartir de zéro</h2><p class="work-files"><a target="_blank" rel="noopener" href="http://localhost:5173/#05">Ouvrir la fiche 05 dans la sandbox ↗</a> · <a href="ressources.html#2">Démarrer la sandbox</a><br>Dans <code>sandbox-react</code> · <code>exercices/05/main.jsx</code></p><p>Deux joueurs marquent des points. L’arbitre veut pouvoir annuler un point attribué par erreur ou remettre le score d’un seul joueur à zéro.</p>
-<p><strong>Objectif</strong> — Modifier l’état local d’un composant sans toucher à celui de son voisin.</p>
-<p><strong>Départ</strong> — Chaque <code>Counter</code> possède son propre <code>count</code> et un bouton « +1 ». Ada et Lin commencent à zéro.</p>
-<ol>
-<li>Dans <code>Counter</code>, ajoutez « −1 » à côté de « +1 ». Empêchez le score de devenir négatif.</li>
-<li>Ajoutez « Recommencer » pour effacer le score de cette carte.</li>
-<li>Donnez deux points à Ada et un à Lin. Retirez un point à Ada puis remettez son score à zéro.</li>
-</ol>
-<p><strong>Vérification</strong> — Ada affiche 0, son bouton « −1 » est désactivé et Lin reste à 1. Ajoutez un point à Ada. Les deux joueurs ont maintenant 1.</p>
-<p><strong>À rendre</strong> — Les deux boutons et les scores observés. Comment chaque joueur conserve-t-il son score ?</p>
-<details><summary>Indices progressifs</summary><ol>
-<li>Placez les nouveaux boutons dans la section du joueur.</li>
-<li>Quelle fonction de mise à jour est déjà disponible dans cette instance ?</li>
+<p class="question-kicker">Pratique<span class="pill">Diapo 03 / 08</span></p>
+<div class="prose"><h2 id="titre-2">Exercice 05 · Créer deux compteurs indépendants avec useState</h2><p>Créez deux compteurs avec <code>useState</code>, un pour Ada et un pour Lin. Les deux commencent à zéro.</p>
+<p>Chaque compteur possède ses propres boutons « +1 », « −1 » et « Réinitialiser ». Désactivez « −1 » à 0 et « +1 » à 5.</p>
+<p><strong>Essai</strong> — Donnez deux points à Ada et un à Lin. Réinitialisez Ada. Elle revient à 0 et Lin reste à 1.</p>
+<p class="work-files"><a target="_blank" rel="noopener" href="http://localhost:5173/#05">Ouvrir la fiche 05 dans la sandbox ↗</a> · <a href="ressources.html#2">Démarrer la sandbox</a><br>Dans <code>sandbox-react</code> · <code>exercices/05/main.jsx</code></p><details><summary>Indices progressifs</summary><ol>
+<li>Que doit mémoriser chaque carte ?</li>
+<li>Que se passe-t-il si vous affichez deux fois un composant qui déclare son propre état ?</li>
 </ol>
 </details></div>
 </article>
 <article id="slide-4" class="slide-card" aria-labelledby="titre-3" hidden>
 <p class="question-kicker">État, rendu et effets de bord<span class="pill">04 / 08</span></p>
-<div class="prose"><h2 id="titre-3">Du clic au rendu puis à la mise à jour du DOM</h2><p>Ada a déjà deux validations. Elle clique une fois sur « +1 ». Distinguez le moment où le code calcule « 3 » du moment où ce nombre devient visible.</p>
-<div class="table-wrap"><table>
-<thead>
-<tr>
-<th>Moment</th>
-<th>Ce qui se passe</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Événement</td>
-<td>Le clic appelle le gestionnaire qui demande <code>previousCount =&gt; previousCount + 1</code>.</td>
-</tr>
-<tr>
-<td>État</td>
-<td>React applique la fonction à 2. La prochaine valeur vaut 3.</td>
-</tr>
-<tr>
-<td>Rendu</td>
-<td>React appelle le composant avec cette valeur et calcule une vue.</td>
-</tr>
-<tr>
-<td>Commit</td>
-<td>React reporte les changements nécessaires dans le DOM.</td>
-</tr>
-<tr>
-<td>Affichage</td>
-<td>Le navigateur peint le résultat.</td>
-</tr>
-</tbody>
-</table></div>
-<p>Le <strong>commit</strong> est l’étape où React applique le résultat du calcul à la page. Si le résultat visible est identique, le DOM peut rester intact.</p>
-<p>Le calcul du rendu doit rester <strong>pur</strong>. Avec les mêmes données, il doit décrire la même interface sans modifier le monde extérieur. Imaginez un envoi de courriel dans le corps de <code>Counter</code>. Un nouveau rendu pourrait envoyer un deuxième courriel sans nouveau clic. Déclenchez cet envoi dans le gestionnaire du bouton prévu pour cette action.</p>
+<div class="prose"><h2 id="titre-3">Du clic au rendu puis à la mise à jour du DOM</h2><p>Ada passe de 2 à 3 validations. Le <strong>rendu</strong> calcule l’interface. Le <strong>commit</strong> est le moment où React applique les changements au DOM. Le navigateur peut alors les afficher.</p>
+<figure class="dg" data-diagram="render"><figcaption>À quel moment voit-on le 3 ?</figcaption><div class="dg-flow"><div class="dg-node event"><b>1 · Clic</b><span>+1 pour Ada</span></div><svg class="dg-link" width="32" height="22" aria-hidden="true" viewBox="0 0 32 22"><path d="M3 11H28M21 4L28 11L21 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="dg-node state"><b>2 · État</b><span>Score · <strong data-out="score">2</strong></span></div><svg class="dg-link" width="32" height="22" aria-hidden="true" viewBox="0 0 32 22"><path d="M3 11H28M21 4L28 11L21 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="dg-node component"><b>3 · Rendu</b><span>Vue · <strong data-out="view">2</strong></span></div><svg class="dg-link" width="32" height="22" aria-hidden="true" viewBox="0 0 32 22"><path d="M3 11H28M21 4L28 11L21 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="dg-node dom"><b>4 · Commit</b><span>DOM · <strong data-out="dom">2</strong></span></div><svg class="dg-link" width="32" height="22" aria-hidden="true" viewBox="0 0 32 22"><path d="M3 11H28M21 4L28 11L21 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="dg-node dom"><b>5 · Écran</b><span>Affiché · <strong data-out="screen">2</strong></span></div></div><div class="dg-controls"><button type="button" data-do="step">Étape suivante</button></div><div class="dg-status" role="status">Avant le clic, le DOM contient 2 et l’écran affiche 2. Avancez étape par étape.</div></figure>
+<p>Si le texte calculé reste identique, React peut laisser ce nœud du DOM intact.</p>
+<p><strong>Erreur à éviter</strong> — Un composant peut être exécuté plusieurs fois. Envoyer un courriel pendant le rendu risque de le faire partir plusieurs fois. Déclenchez l’envoi dans le gestionnaire du bouton.</p>
 <p><a href="https://react.dev/learn/render-and-commit">Approfondir le rendu et le commit</a></p>
 </div>
 </article>
@@ -199,7 +165,7 @@ root.render(&lt;&gt;
 }
 </code></pre>
 <p>Le premier gestionnaire affiche 0 dans la console et demande deux fois de remplacer l’état par 1. Le second met deux fonctions en file. La première transforme 0 en 1, la seconde reçoit 1 et renvoie 2.</p>
-<p><strong>À essayer dans le <a href="etat.html#2">compteur 05</a></strong> — Collez ces deux fonctions dans <code>Counter</code>, juste après <code>useState</code>. Remplacez le gestionnaire du bouton par <code>onClick={replaceTwice}</code>, puis cliquez sur <strong>Exécuter</strong> et une fois sur « +1 » pour Ada. Vous lisez 1. Remplacez ensuite le gestionnaire par <code>onClick={incrementTwice}</code> et cliquez de nouveau sur <strong>Exécuter</strong> pour repartir de 0. Un clic affiche maintenant 2. Réinitialisez avant de continuer.</p>
+<p><strong>Essai</strong> — Dans le <a href="etat.html#2">compteur</a>, ajoutez ces fonctions dans <code>Counter</code> après <code>useState</code>. Comparez <code>onClick={replaceTwice}</code> et <code>onClick={incrementTwice}</code>. Relancez la démo avant chaque essai. Un clic donne 1 dans le premier cas et 2 dans le second.</p>
 </div>
 </article>
 <article id="slide-6" class="slide-card" aria-labelledby="titre-5" hidden>
@@ -262,24 +228,24 @@ root.render(&lt;&gt;
 <span class="hljs-title class_">ReactDOM</span>.<span class="hljs-title function_">createRoot</span>(<span class="hljs-variable language_">document</span>.<span class="hljs-title function_">getElementById</span>(<span class="hljs-string">&#x27;root&#x27;</span>)).<span class="hljs-title function_">render</span>(<span class="language-xml"><span class="hljs-tag">&lt;<span class="hljs-name">StudentCard</span> /&gt;</span></span>)
 </code></pre>
 <p><code>...previous</code> copie les propriétés du premier niveau. La dernière propriété écrase la valeur copiée. Le nouvel objet garde l’identité métier <code>'ada'</code> et affiche 3 validations. Le précédent reste à 2.</p>
-<p>Supprimez la ligne <code>...previous,</code> puis relancez. Au premier clic, le nom disparaît. Le nouvel objet contient seulement <code>completed</code>. Remettez la ligne pour recopier aussi <code>name</code> et <code>id</code>. Cliquez sur <strong>Réinitialiser</strong> avant l’exercice suivant.</p>
+<p><strong>Essai</strong> — Retirez <code>...previous,</code> puis cliquez. Le prénom disparaît, car le nouvel objet contient seulement le score. Rétablissez la copie des autres propriétés.</p>
+<h3>Un autre exemple avec un prix</h3>
+<p>Pour une quantité de 2 et un prix de 25 €, le total vaut 50 €. Le total se recalcule après chaque changement de quantité.</p>
+<pre><code class="language-jsx"><span class="hljs-keyword">const</span> [quantity, setQuantity] = <span class="hljs-title class_">React</span>.<span class="hljs-title function_">useState</span>(<span class="hljs-number">2</span>)
+<span class="hljs-keyword">const</span> total = quantity * <span class="hljs-number">25</span>
+</code></pre>
+<p>Avec plusieurs articles, additionnez les montants des lignes. En JavaScript, <code>[50, 25, 25].reduce((sum, price) =&gt; sum + price, 0)</code> donne 100.</p>
 </div>
 </article>
 <article id="slide-8" class="slide-card exercise" aria-labelledby="titre-7" hidden>
 <p class="question-kicker">Application<span class="pill">Diapo 08 / 08</span></p>
-<div class="prose"><h2 id="titre-7">Exercice 06 · Ajouter deux points sans dépasser cinq</h2><p class="work-files"><a target="_blank" rel="noopener" href="http://localhost:5173/#06">Ouvrir la fiche 06 dans la sandbox ↗</a> · <a href="ressources.html#2">Démarrer la sandbox</a><br>Dans <code>sandbox-react</code> · <code>exercices/06/main.jsx</code></p><p>Dans un quiz, une bonne réponse rapporte deux points. Le score maximal est cinq, même si le joueur part de quatre.</p>
-<p><strong>Objectif</strong> — Calculer un nouvel état à partir du score en cours et respecter une limite.</p>
-<p><strong>Départ</strong> — Les deux compteurs indépendants d’Ada et de Lin commencent à zéro. Chacun possède un bouton « +1 ».</p>
-<ol>
-<li>Avant de coder, prédisez le score après deux appels à <code>setCount(count + 1)</code> dans un même clic en partant de zéro.</li>
-<li>Remplacez « +1 » par « +2 ». Faites respecter le barème à chaque clic.</li>
-<li>Désactivez le bouton du joueur qui atteint le plafond.</li>
-</ol>
-<p><strong>Vérification</strong> — Trois clics pour Ada donnent 0 → 2 → 4 → 5. Lin reste à zéro et peut encore marquer.</p>
-<p><strong>À rendre</strong> — Le gestionnaire et votre prédiction. Pourquoi deux mises à jour identiques ne donnent-elles pas forcément deux points ?</p>
-<details><summary>Indices progressifs</summary><ol>
-<li>Quelle valeur de <code>count</code> le gestionnaire a-t-il reçue lors du rendu ?</li>
-<li>Comment prendre la plus petite valeur entre le nouveau score et le plafond ?</li>
+<div class="prose"><h2 id="titre-7">Exercice 06 · Calculer le montant d’un panier</h2><p>Créez un panier contenant un clavier à 50 €, une souris à 25 € et un écran à 200 €.</p>
+<p>Les quantités commencent à zéro. Permettez de les augmenter, de les diminuer sans passer sous zéro et de vider le panier. Affichez le total après chaque modification.</p>
+<p><strong>Essai</strong> — Un clavier et deux souris coûtent 100 €. Vider le panier ramène toutes les quantités et le total à zéro.</p>
+<p><strong>Bonus</strong> — Appliquez 10 % de réduction au-delà de 300 €. À 300 € exactement, le prix reste inchangé.</p>
+<p class="work-files"><a target="_blank" rel="noopener" href="http://localhost:5173/#06">Ouvrir la fiche 06 dans la sandbox ↗</a> · <a href="ressources.html#2">Démarrer la sandbox</a><br>Dans <code>sandbox-react</code> · <code>exercices/06/main.jsx</code></p><details><summary>Indices progressifs</summary><ol>
+<li>Quelles valeurs changent lors d’un clic et lesquelles pouvez-vous recalculer ?</li>
+<li>Chaque ligne contribue au total par son prix multiplié par sa quantité.</li>
 </ol>
 </details></div>
 <div class="chapter-end"><a class="button primary" href="vite.html">Passer à Vite →</a></div></article>

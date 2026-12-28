@@ -2,6 +2,7 @@
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#f7f8f2"><title>Démonstration et soutenance · Le labo React</title>
 <link rel="stylesheet" href="assets/site.css"><link rel="stylesheet" href="assets/slides.css"><link rel="stylesheet" href="assets/labo.css">
+
 <noscript><style>.slide-card[hidden]{display:block!important}.slide-card{margin-bottom:24px}.card-controls,.deck-toolbar,.edit-actions,.editor,.qcm-submit{display:none!important}.print-answer{display:block!important}</style></noscript></head>
 <body class="deck-page"><a class="skip-link" href="#contenu">Aller au contenu</a>
 <header class="site-header"><a class="brand" href="index.html"><span class="brand-icon" aria-hidden="true">r.</span> Le labo React <span class="brand-course">/ CODA</span></a>
@@ -13,14 +14,14 @@
 <div class="progress-line"><span id="position" role="status" aria-live="polite">Slide 1 sur 4</span><span id="progress-label"></span></div><progress id="progress" max="4" value="1" aria-label="Progression du chapitre"></progress>
 <div class="learning-layout"><aside class="sidebar" id="outline"><p class="sidebar-title">DANS CE CHAPITRE</p><nav class="slide-list" aria-label="Sommaire des slides">
 <a class="slide-link" href="#1" data-slide-link="1"><small>01</small><span>Livrables de l’équipe</span></a>
-<a class="slide-link" href="#2" data-slide-link="2"><span>Atelier 34 · Présenter et justifier le fonctionnement du tableau de bord</span></a>
+<a class="slide-link" href="#2" data-slide-link="2"><span>Atelier 34 · Présenter le tableau de bord</span></a>
 <a class="slide-link" href="#3" data-slide-link="3"><small>03</small><span>Grille proposée sur 20</span></a>
 <a class="slide-link" href="#4" data-slide-link="4"><small>04</small><span>Ce qui a changé depuis le premier clic</span></a></nav>
 <p class="keyboard-note"><kbd>←</kbd> <kbd>→</kbd> Naviguer · <kbd>F</kbd> Plein écran</p><a class="source-link" href="projet.html">Projet fil rouge ↗</a><a class="source-link" href="ressources.html">Exemples et ressources ↗</a></aside>
 <div class="content-column"><div id="slides">
 <article id="slide-1" class="slide-card" aria-labelledby="titre-0" >
 <p class="question-kicker">Démonstration et soutenance<span class="pill">01 / 04</span></p>
-<div class="prose"><h2 id="titre-0">Livrables de l’équipe</h2><p>Fournissez un seul dépôt exécutable avec son historique de progression. Le fichier README doit permettre à un autre groupe de reproduire la démonstration.</p>
+<div class="prose"><h2 id="titre-0">Livrables de l’équipe</h2><p>Un autre groupe doit pouvoir démarrer le projet en suivant le README. Prévoyez un dépôt exécutable avec l’historique de votre travail.</p>
 <ol>
 <li>Précisez la version de Node, les commandes, les comptes de démonstration et les limites du service local.</li>
 <li>Donnez le rôle de trois modules et les propriétaires du filtre, de la sélection et des progressions.</li>
@@ -32,19 +33,12 @@
 </article>
 <article id="slide-2" class="slide-card exercise" aria-labelledby="titre-1" hidden>
 <p class="question-kicker">Projet fil rouge<span class="pill">Diapo 02 / 04</span></p>
-<div class="prose"><h2 id="titre-1">Atelier 34 · Présenter et justifier le fonctionnement du tableau de bord</h2><p class="work-files"><a target="_blank" rel="noopener" href="http://localhost:5173/#34">Ouvrir la fiche 34 dans la sandbox ↗</a> · <a href="ressources.html#2">Démarrer la sandbox</a><br>Dans <code>sandbox-react</code> · <code>exercices/34/reponses.md</code></p><p>Vous présentez à un formateur un tableau de bord qui suit les validations de sa classe. Il veut vérifier la fiabilité des scores et les droits des utilisateurs.</p>
-<p><strong>Objectif</strong> — Défendre des choix de conception à partir d’une démonstration reproductible.</p>
-<p><strong>Départ</strong> — Utilisez votre propre projet et la trame <code>reponses.md</code>. Si vous travaillez sur la présentation seule, préparez un scénario sur papier avec Ada à 2 / 5 et Lin à 0 / 5. Dans ce cas, distinguez les résultats attendus de ceux que vous avez réellement observés.</p>
-<ol>
-<li>Présentez le besoin du formateur et le total initial de la classe.</li>
-<li>Décrivez ou montrez la recherche de Lin, la validation d’un exercice, l’ouverture de sa fiche et le retour à la liste.</li>
-<li>Expliquez comment contrôler l’accès d’un visiteur. Choisissez un test à présenter et justifiez une décision technique.</li>
-</ol>
-<p><strong>Vérification</strong> — Pour chaque étape, votre binôme doit pouvoir identifier l’action à réaliser, le résultat attendu et un défaut que cette action permet de détecter.</p>
-<p><strong>À préparer</strong> — Votre scénario, une trace de test si vous disposez d’un projet, une explication du contrôle des droits et une limite de votre application.</p>
-<details><summary>Indices progressifs</summary><ol>
-<li>Quel total la classe devrait-elle conserver quand une carte est masquée ?</li>
-<li>Comment un test utilisant des données fixes peut-il rendre votre démonstration reproductible ?</li>
+<div class="prose"><h2 id="titre-1">Atelier 34 · Présenter le tableau de bord</h2><p>Préparez une démonstration du suivi des exercices. Utilisez votre projet ou décrivez le scénario dans <code>reponses.md</code> avec Ada à 2 / 5 et Lin à 0 / 5. Seul le professeur peut consulter les scores.</p>
+<p>Montrez le total, la recherche de Lin, une validation, le retour depuis sa fiche et le refus d’accès du visiteur.</p>
+<p><strong>Critère de réussite</strong> — Un binôme peut reproduire votre scénario. Distinguez les résultats attendus des observations réelles. Expliquez un choix technique, une limite et le rôle d’un test.</p>
+<p class="work-files"><a target="_blank" rel="noopener" href="http://localhost:5173/#34">Ouvrir la fiche 34 dans la sandbox ↗</a> · <a href="ressources.html#2">Démarrer la sandbox</a><br>Dans <code>sandbox-react</code> · <code>exercices/34/reponses.md</code></p><details><summary>Indices progressifs</summary><ol>
+<li>Quel défaut chaque manipulation permet-elle de repérer ?</li>
+<li>Comment reproduire une démonstration si les scores ont changé ?</li>
 </ol>
 </details></div>
 </article>

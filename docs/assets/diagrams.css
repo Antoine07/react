@@ -1,0 +1,346 @@
+.dg {
+  --wire: #72867c;
+  --blue: #205b92;
+  margin: 22px 0 26px;
+  padding: clamp(12px, 3%, 24px);
+  background: #f7f9f4;
+  border: 1px solid #d5e0d1;
+  border-radius: 17px;
+  color: #203b36;
+  line-height: 1.45;
+  container-type: inline-size;
+  font-size: 0.94rem;
+  font-variant-numeric: tabular-nums;
+  break-inside: avoid;
+}
+.dg figcaption {
+  font-size: 1.04rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin-bottom: 17px;
+}
+.dg-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: center;
+  gap: 14px;
+}
+.dg-column {
+  display: grid;
+  gap: 8px;
+  align-content: center;
+  align-self: stretch;
+  text-align: center;
+  min-width: 0;
+}
+.dg-label {
+  font-size: 0.77rem;
+  letter-spacing: 0.055em;
+  text-transform: uppercase;
+  font-weight: 700;
+  color: #416150;
+}
+.dg-node {
+  min-width: 0;
+  display: grid;
+  gap: 4px;
+  padding: 10px 6px;
+  background: #fff;
+  border: 1px solid #b2c2b9;
+  border-radius: 11px;
+  overflow-wrap: anywhere;
+  text-align: center;
+  align-content: center;
+}
+.dg-node b,
+.dg-code,
+.dg-leaves {
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-size: 0.88em;
+}
+.dg-node.component {
+  background: #e7f3e7;
+  border-color: #84b395;
+  color: #184933;
+}
+.dg-node.state {
+  background: #f2ecff;
+  border-color: #b6a0d7;
+  color: #553583;
+}
+.dg-node.props {
+  background: #e5f2ff;
+  color: #184c7b;
+  border-color: #89afd6;
+}
+.dg-node.dom {
+  background: #eef1f3;
+  border-color: #a6b0bd;
+  color: #324652;
+}
+.dg-node.event {
+  background: #fff0df;
+  border-color: #e1a571;
+  color: #823e12;
+}
+.dg-code {
+  display: inline-block;
+  text-align: left;
+  color: var(--blue);
+  font-size: 0.93em;
+}
+.dg-node strong {
+  font-size: 1.1em;
+}
+.dg .dg-node input {
+  width: 100%;
+  padding: 5px;
+  border: 1px solid #94aba0;
+  border-radius: 6px;
+  color: inherit;
+  background: white;
+}
+.dg input:focus {
+  outline: 3px solid var(--blue);
+  outline-offset: 1px;
+}
+.dg-tree > .dg-node {
+  width: fit-content;
+  max-width: 100%;
+  min-width: 42%;
+  padding-inline: 14px;
+  margin: auto;
+}
+.dg-fork {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  position: relative;
+  padding-top: 34px;
+}
+.dg-fork > div {
+  padding: 0 4px;
+  position: relative;
+  min-width: 0;
+}
+.dg-fork:before,
+.dg-fork:after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 50%;
+  height: 17px;
+  border-left: 1.5px solid var(--wire);
+}
+.dg-fork:after {
+  left: 25%;
+  right: 25%;
+  top: 16px;
+  border: 1.5px solid var(--wire);
+  border-bottom: 0;
+  border-radius: 8px 8px 0 0;
+}
+.dg-down {
+  --wire: var(--blue);
+}
+.dg-down > div:before {
+  content: '';
+  position: absolute;
+  top: -11px;
+  left: calc(50% - 4px);
+  width: 7px;
+  height: 7px;
+  transform: rotate(45deg);
+  border-right: 2px solid var(--wire);
+  border-bottom: 2px solid var(--wire);
+}
+.dg .dg-leaves {
+  text-align: left;
+  list-style: none;
+  padding: 6px 0 0 14px;
+  margin: 0 auto;
+  width: fit-content;
+  font-size: 0.82rem;
+}
+.slide-card .dg .dg-leaves li {
+  padding: 0;
+  margin: 6px 0;
+  position: relative;
+}
+.dg-leaves li:before {
+  content: '';
+  position: absolute;
+  left: -13px;
+  top: -16px;
+  height: calc(50% + 16px);
+  width: 9px;
+  border-left: 1px solid var(--wire);
+  border-bottom: 1px solid var(--wire);
+}
+.dg-leaves li:first-child:before {
+  top: -12px;
+  height: calc(50% + 12px);
+}
+.dg-leaves b {
+  color: #265643;
+}
+.dg .dg-highlight {
+  outline: 2px solid var(--blue);
+  outline-offset: 1px;
+  border-radius: 10px;
+  box-shadow: 0 3px 0 #b9d1ea;
+}
+.dg-flow {
+  display: flex;
+  align-items: stretch;
+}
+.dg-flow .dg-node {
+  flex: 1;
+}
+.dg-link {
+  align-self: center;
+  flex: none;
+  color: var(--wire);
+}
+.dg-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  margin: 15px 0 0;
+  font-size: 0.9rem;
+}
+.dg button {
+  border: 1px solid var(--green);
+  background: var(--green);
+  color: white;
+  min-height: 40px;
+  padding: 7px 13px;
+  border-radius: 9px;
+  font-weight: 600;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+.dg button:hover:enabled {
+  background: #193e32;
+}
+.dg button[aria-pressed='true'] {
+  background: var(--lime);
+  color: var(--ink);
+}
+.dg-status {
+  font-size: 0.92em;
+  line-height: 1.55;
+  border-top: 1px solid #cedbc9;
+  margin-top: 16px;
+  padding-top: 12px;
+}
+.dg-pass {
+  font-size: 0.84rem;
+  color: var(--blue);
+  font-weight: 600;
+  line-height: 1.6;
+}
+.dg-provider {
+  border: 1.5px dashed var(--blue);
+  border-radius: 10px;
+  background: #edf5ff;
+  padding: 10px;
+  overflow-wrap: anywhere;
+}
+.dg-provider .dg-node {
+  margin: 5px 0;
+}
+.dg[data-diagram='trees'] .dg-column {
+  align-content: start;
+}
+.dg[data-diagram='trees'] .dg-row {
+  grid-template-columns: 0.94fr 1.06fr;
+}
+.dg[data-diagram='trees'] .dg-node b {
+  font-family: inherit;
+}
+.dg[data-diagram='store'] .dg-fork:after,
+.dg[data-diagram='store'] .dg-fork:before {
+  border-style: dashed;
+  border-width: 1.5px 0 0 1.5px;
+}
+.dg[data-diagram='store'] .dg-fork:after {
+  border-width: 1.5px 1.5px 0;
+}
+@container (max-width:690px) {
+  .dg[data-diagram='render'] .dg-flow {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .dg[data-diagram='render'] .dg-link {
+    transform: rotate(90deg);
+    height: 24px;
+  }
+  .dg[data-diagram='render'] .dg-node {
+    display: flex;
+    gap: 10px;
+    padding: 7px;
+    align-items: center;
+    justify-content: center;
+  }
+  .dg[data-diagram='trees'] .dg-row,
+  .dg[data-diagram='state'] .dg-column > .dg-row {
+    grid-template-columns: 1fr;
+  }
+}
+@container (max-width:540px) {
+  .dg > .dg-row,
+  .dg[data-diagram='trees'] .dg-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .dg[data-diagram='state'] .dg-column > .dg-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .dg-flow {
+    flex-direction: column;
+  }
+  .dg-link {
+    transform: rotate(90deg);
+    height: 24px;
+  }
+  .dg-node {
+    font-size: 0.85rem;
+  }
+  .dg-code {
+    font-family: inherit;
+  }
+  .dg button {
+    min-height: 44px;
+    font-size: 0.85rem;
+    padding: 6px;
+  }
+}
+@media print {
+  .dg-controls button {
+    display: none;
+  }
+  .dg {
+    print-color-adjust: exact;
+  }
+}
+
+.dg button[data-do='restart'] {
+  display: block;
+  margin: 10px auto 0;
+  background: transparent;
+  color: var(--green);
+  border: 0;
+  min-height: 30px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  font-size: 0.81rem;
+}
+.dg button[data-do='restart']:hover {
+  background: #e8f0df;
+}
+@media print {
+  .dg button[data-do='restart'] {
+    display: none;
+  }
+}

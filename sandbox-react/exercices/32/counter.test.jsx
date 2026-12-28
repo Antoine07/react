@@ -12,5 +12,3 @@ test('Ada peut encore valider à quatre', async () => {
   await user.click(button)
   expect(increment).toHaveBeenCalledTimes(1)
 })
-
-// TODO Tester la limite de cinq validations.

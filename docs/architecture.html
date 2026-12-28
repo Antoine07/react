@@ -2,6 +2,7 @@
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#f7f8f2"><title>Découper par responsabilité · Le labo React</title>
 <link rel="stylesheet" href="assets/site.css"><link rel="stylesheet" href="assets/slides.css"><link rel="stylesheet" href="assets/labo.css">
+
 <noscript><style>.slide-card[hidden]{display:block!important}.slide-card{margin-bottom:24px}.card-controls,.deck-toolbar,.edit-actions,.editor,.qcm-submit{display:none!important}.print-answer{display:block!important}</style></noscript></head>
 <body class="deck-page"><a class="skip-link" href="#contenu">Aller au contenu</a>
 <header class="site-header"><a class="brand" href="index.html"><span class="brand-icon" aria-hidden="true">r.</span> Le labo React <span class="brand-course">/ CODA</span></a>
@@ -16,14 +17,14 @@
 <a class="slide-link" href="#2" data-slide-link="2"><small>02</small><span>Ranger les fichiers par fonctionnalité</span></a>
 <a class="slide-link" href="#3" data-slide-link="3"><small>03</small><span>Décider où conserver chaque donnée</span></a>
 <a class="slide-link" href="#4" data-slide-link="4"><small>04</small><span>Regrouper les appels au serveur dans une fonction</span></a>
-<a class="slide-link" href="#5" data-slide-link="5"><span>Exercice 25 · Tester la recherche sans afficher de composant</span></a></nav>
+<a class="slide-link" href="#5" data-slide-link="5"><span>Exercice 25 · Écrire une recherche indépendante de React</span></a></nav>
 <p class="keyboard-note"><kbd>←</kbd> <kbd>→</kbd> Naviguer · <kbd>F</kbd> Plein écran</p><a class="source-link" href="projet.html">Projet fil rouge ↗</a><a class="source-link" href="ressources.html">Exemples et ressources ↗</a></aside>
 <div class="content-column"><div id="slides">
 <article id="slide-1" class="slide-card" aria-labelledby="titre-0" >
 <p class="question-kicker">Découper par responsabilité<span class="pill">01 / 05</span></p>
-<div class="prose"><h2 id="titre-0">Séparer les règles métier, les requêtes et l’affichage</h2><p>Le service réseau modifie le préfixe de ses routes. Si chaque bouton construit son URL, ajoute les en-têtes et traduit les codes HTTP, la même correction se répète. Si tout se trouve dans <code>App.jsx</code>, une modification du formulaire risque de toucher la liste.</p>
-<p><strong>Objectif</strong> — Déplacer le code sans modifier son comportement observable. Avant chaque extraction, rejouez le scénario « prof, recherche Lin, validation, retour ».</p>
-<p>Notez au départ les endroits qui lisent le jeton et ceux qui décident comment afficher un refus. Ces responsabilités vont être séparées.</p>
+<div class="prose"><h2 id="titre-0">Séparer les règles métier, les requêtes et l’affichage</h2><p>L’adresse de l’API change. Combien de fichiers devez-vous modifier ? Si chaque bouton construit sa propre adresse, une seule modification du serveur peut obliger à corriger toutes les vues.</p>
+<p>Une organisation simple sépare trois responsabilités. La vue affiche les données, le service communique avec le serveur et les fonctions métier calculent les résultats.</p>
+<p><strong>Exemple</strong> — Changer le libellé d’un bouton concerne la vue. Changer le chemin <code>/api/eleves</code> concerne le service. Changer la limite de cinq validations concerne la règle métier.</p>
 </div>
 </article>
 <article id="slide-2" class="slide-card" aria-labelledby="titre-1" hidden>
@@ -107,20 +108,12 @@
 </div>
 </article>
 <article id="slide-5" class="slide-card exercise" aria-labelledby="titre-4" hidden>
-<p class="question-kicker">Manipulation guidée<span class="pill">Diapo 05 / 05</span></p>
-<div class="prose"><h2 id="titre-4">Exercice 25 · Tester la recherche sans afficher de composant</h2><p class="work-files"><a target="_blank" rel="noopener" href="http://localhost:5173/#25">Ouvrir la fiche 25 dans la sandbox ↗</a> · <a href="ressources.html#2">Démarrer la sandbox</a><br>Dans <code>sandbox-react</code> · <code>exercices/25/model.js</code> · <code>exercices/25/check.js</code></p><p>Dans un annuaire d’inscriptions, chercher « LIN » ne retrouve pas « Lin ». Le même filtre doit aussi servir à préparer un export sans ouvrir le site.</p>
-<p><strong>Objectif</strong> — Tester une fonction JavaScript indépendamment de React et préserver ses données d’entrée.</p>
-<p><strong>Départ</strong> — <code>model.js</code> exporte déjà <code>filterStudents</code>. La fonction exige une égalité exacte. Le script <code>check.js</code> contient deux fiches, Ada puis Lin, et affiche plusieurs résultats dans le terminal.</p>
-<ol>
-<li>Lancez le script fourni et relevez le résultat de chaque appel.</li>
-<li>Modifiez le filtre pour reconnaître une partie du prénom, sans tenir compte de la casse ni des espaces extérieurs de la saisie.</li>
-<li>Ajoutez un essai avec <code>'in'</code>. Comparez le tableau d’origine avant et après les recherches.</li>
-</ol>
-<p><strong>Vérification</strong> — <code>' LIN '</code> et <code>'in'</code> retrouvent seulement Lin. La chaîne vide retrouve Ada et Lin. Le tableau d’origine garde les deux mêmes fiches dans le même ordre.</p>
-<p><strong>À rendre</strong> — La fonction et le relevé des trois essais. Pourquoi vérifier aussi le tableau d’origine ?</p>
-<p>Dans un terminal ouvert dans <code>sandbox-react</code></p><pre><code>docker compose exec sandbox node exercices/25/check.js</code></pre><details><summary>Indices progressifs</summary><ol>
-<li>Que faut-il comparer pour que « L » et « l » soient équivalents ?</li>
-<li>Quelle méthode de tableau conserve les éléments qui répondent à une condition ?</li>
+<p class="question-kicker">Pratique<span class="pill">Diapo 05 / 05</span></p>
+<div class="prose"><h2 id="titre-4">Exercice 25 · Écrire une recherche indépendante de React</h2><p>Écrivez une fonction <code>filterStudents(students, query)</code> qui retrouve les prénoms contenant le texte recherché. Ignorez la casse et les espaces autour de la saisie. Préservez le tableau d’origine.</p>
+<p><strong>Essai</strong> — Avec Ada et Lin, <code>' LIN '</code> et <code>'in'</code> renvoient uniquement Lin. Une saisie vide renvoie les deux étudiants.</p>
+<p class="work-files"><a target="_blank" rel="noopener" href="http://localhost:5173/#25">Ouvrir la fiche 25 dans la sandbox ↗</a> · <a href="ressources.html#2">Démarrer la sandbox</a><br>Dans <code>sandbox-react</code> · <code>exercices/25/model.js</code> · <code>exercices/25/check.js</code></p><p>Dans un terminal ouvert dans <code>sandbox-react</code></p><pre><code>docker compose exec sandbox node exercices/25/check.js</code></pre><details><summary>Indices progressifs</summary><ol>
+<li>Quelles transformations permettent de comparer deux textes ?</li>
+<li>Comment obtenir une sélection sans modifier la liste reçue ?</li>
 </ol>
 </details></div>
 <div class="chapter-end"><a class="button primary" href="patterns.html">Hooks et reducer →</a></div></article>

@@ -15,7 +15,6 @@ export default function App() {
   )
   const resultCount = visibleStudents.length
   const total = students.reduce((sum, student) => sum + student.completed, 0)
-  // TODO Synchroniser le titre de l’onglet puis restaurer le titre précédent.
 
   function clearSearch() {
     setQuery('')

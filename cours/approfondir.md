@@ -1,5 +1,5 @@
 ## useEffect · Quand faut-il arrêter d’écouter ?
-Le formateur veut compter les reconnexions pendant un cours en ligne et ignorer celles qui surviennent pendant la pause. **Comment dire au navigateur quand commencer et quand arrêter de les compter ?**
+Comment compter les reconnexions pendant un cours et les ignorer pendant une pause ?
 
 ### 1. Essayez avant de lire le code
 
@@ -11,11 +11,11 @@ Quand le navigateur détecte un retour en ligne, il envoie un signal appelé `on
 2. Cliquez sur **Arrêter l’écoute**, puis simulez une reconnexion. Le compteur reste à **1**.
 3. Cliquez sur **Reprendre l’écoute**, puis simulez une dernière reconnexion. Le compteur passe à **2**.
 
-Le bouton de simulation envoie toujours le même signal. Le navigateur le transmet aux fonctions qui se sont inscrites pour le recevoir. **Ici, le rôle de `useEffect` est d’inscrire et de retirer la fonction qui compte les reconnexions.**
+À chaque clic, le navigateur envoie le même signal. Le compteur avance seulement quand une fonction écoute ce signal.
 
 ### 2. Qui fait quoi ?
 
-`count` mémorise le nombre affiché. `listening` vaut `true` quand le formateur veut compter les reconnexions et `false` pendant la pause. Le bouton « Arrêter l’écoute » inverse cette valeur avec `setListening(!listening)`. Voici la partie du composant qui réagit à ce changement.
+`count` contient le nombre affiché. `listening` indique si le composant doit écouter les reconnexions.
 
 ```jsx
 const [listening, setListening] = React.useState(true)
@@ -42,11 +42,11 @@ React.useEffect(() => {
 
 `if (!listening) return` signifie « on est en pause, je m’arrête ici ».
 
-`return () => window.removeEventListener(...)` donne à React **une fonction à appeler plus tard**. Cette fonction retire l’écoute. C’est ce qu’on appelle le **nettoyage** de l’effet. React appelle aussi cette fonction si le composant disparaît de la page.
+La fonction renvoyée par l’effet retire l’écouteur. React l’appelle avant de relancer l’effet et quand le composant disparaît.
 
-**Pourquoi ne pas appeler `addEventListener` directement dans le composant ?** Chaque mise à jour du compteur relancerait la fonction du composant et ajouterait une nouvelle écoute. Une seule reconnexion finirait par compter plusieurs fois.
+**Erreur fréquente** — Installer un nouvel écouteur pendant chaque rendu peut faire compter plusieurs fois la même reconnexion.
 
-**Et les crochets ?** `[listening]` indique à React quelle valeur surveiller pour relancer l’effet. Avec `[]`, changer `listening` ne relancerait pas l’effet. Le bouton de pause changerait de texte et le compteur continuerait à avancer.
+Avec `[listening]`, l’effet réagit au bouton de pause. Avec `[]`, il ignore les changements de cette valeur.
 
 ### 4. Provoquez l’erreur
 
@@ -73,7 +73,7 @@ Cliquez sur **Réinitialiser** pour retrouver la version corrigée et repartir d
 </details>
 
 ## useMemo · Quand faut-il refaire le filtre ?
-Le formateur cherche Lin puis veut voir son score. La saisie détermine **qui apparaît**. Le bouton détermine **ce qu’on affiche à côté du nom**.
+La recherche choisit les personnes visibles. Un bouton affiche ou masque les scores. Changer ce bouton doit-il relancer le filtre ?
 
 1. Tapez « Lin ». Seul son nom reste visible.
 2. Cliquez sur **Voir les scores**. Vous lisez « Lin · 0 / 5 ».
@@ -112,7 +112,7 @@ const visibleStudents = React.useMemo(() => {
 </details>
 
 ## useFormStatus · Pourquoi le bouton affiche-t-il « Envoi… » ?
-Le formateur inscrit Ada à un atelier. Pendant l’attente, il doit voir que la demande est en cours et ne pas pouvoir cliquer deux fois.
+Pendant l’inscription d’Ada, le bouton doit indiquer que la demande est en cours et empêcher un second envoi.
 
 1. Tapez « Ada » puis cliquez sur **Inscrire**.
 2. Le bouton affiche **Envoi…** et devient inactif pendant un peu plus d’une seconde.
@@ -160,7 +160,7 @@ Dans Vite, importez `useActionState` depuis `react` et `useFormStatus` depuis `r
 </details>
 
 ## useSyncExternalStore · Comment React apprend-il qu’une place a été prise ?
-Un atelier dispose de deux places. Un système de réservation écrit en JavaScript tient le compte. React doit afficher le nombre de places qu’il reste dans ce système.
+Un service de réservation gère deux places disponibles. Comment mettre à jour l’écran lorsqu’une autre personne réserve une place ?
 
 1. Cliquez sur **Réserver une place**. Le nombre passe de **2** à **1**.
 2. Cliquez à nouveau. Il reste **0** place et le bouton affiche **Complet**.
@@ -207,7 +207,7 @@ const available = React.useSyncExternalStore(subscribe, getSnapshot)
 ## Versions et imports
 **Dans les fichiers HTML** — Les cinq compteurs et les démonstrations du guide et des compléments utilisent React 18.3.1, sauf le [formulaire de la fiche 3](approfondir.html#3) qui embarque React 19.2.8. Dans les éditeurs, écrivez par exemple `React.useState`.
 
-**Dans Vite** — Le corrigé utilise React 19.2.8. Importez les Hooks depuis `react`, sauf `useFormStatus` qui vient de `react-dom`. `useActionState` et `useOptimistic` sont disponibles en version stable depuis React 19, `useEffectEvent` depuis 19.2.
+**Dans Vite** — Importez les Hooks depuis `react`. `useFormStatus` vient de `react-dom`. Vérifiez les versions disponibles dans `package.json`.
 
 - [`useFormState`](https://react.dev/blog/2024/12/05/react-19) est l’ancien nom déprécié de `useActionState`. Utilisez ce dernier dans les nouveaux exemples.
 - `use` lit une promesse ou un contexte. Cette API peut être appelée sous condition dans un composant ou un Hook. Les règles habituelles des Hooks restent valables pour `useState`, `useEffect` et les autres.
@@ -217,7 +217,7 @@ const available = React.useSyncExternalStore(subscribe, getSnapshot)
 [Hooks de React](https://react.dev/reference/react/hooks) · [Hooks de React DOM](https://react.dev/reference/react-dom/hooks) · [API use](https://react.dev/reference/react/use) · [React 19.2](https://react.dev/blog/2025/10/01/react-19-2)
 
 ## Masquer un champ ou retirer son composant ?
-Un formateur saisit « Lin » dans deux champs, masque les champs puis les fait réapparaître. Dans lequel la recherche sera-t-elle conservée ?
+Saisissez « Lin » dans les deux champs. Masquez-les puis réaffichez-les. Lequel conserve la saisie ?
 
 1. Tapez **Lin** dans A et dans B.
 2. Cliquez sur **Masquer les champs**, puis sur **Réafficher les champs**.
@@ -248,7 +248,7 @@ if (!visible) return null
 {visible && <StudentPanel label="B · Est retiré" visible={true} />}
 ```
 
-Quand `visible` vaut `false`, le parent retire cette instance de `StudentPanel`. React la **démonte** et supprime son état local. À la réouverture, React crée une nouvelle instance. Son premier appel à `useState('')` lui donne une saisie vide.
+Quand le parent retire `StudentPanel`, React supprime son état. À la prochaine ouverture, une nouvelle instance démarre avec la valeur initiale.
 
 **À vous.** Dans l’éditeur, remplacez la ligne du champ B par `<StudentPanel label="B" visible={visible} />`. Relancez la démo puis refaites l’essai. Les deux champs doivent conserver leur saisie.
 

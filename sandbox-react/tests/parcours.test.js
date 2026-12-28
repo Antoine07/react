@@ -20,11 +20,10 @@ test('les 34 activités des cinq jours précèdent les deux approfondissements',
 })
 
 test.each(activities)('la fiche $id se suffit à elle-même', ({ id, task, files, url, command }) => {
-  for (const section of ['Objectif', 'Départ', 'Vérification']) {
-    expect(task).toContain('**' + section + '**')
-  }
-  expect(task).toMatch(/\*\*À (rendre|préparer)\*\*/)
-  expect(task).toMatch(/^1\. /m)
+  expect(task.trim().length).toBeGreaterThan(70)
+  expect(task).not.toMatch(/\*\*(?:Objectif|Départ|Vérification|À rendre|À préparer)\*\*|^1\. /m)
+  if (!['12', '22'].includes(id))
+    expect(task).toMatch(/\*\*(Essai[s]?|Résultat attendu|Critère de réussite)\*\*/)
   expect(task).not.toMatch(/^## /m)
   expect(task).not.toMatch(
     /\b(?:exercice|jalon|fiche|jour) \d+|fiche précédente|chapitre précédent|\.html#|\]\(#\d+/i,

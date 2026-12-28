@@ -500,7 +500,75 @@ async function checkSharedCounter(path, page) {
     demo.close()
   }
 }
+function checkDiagram(figure) {
+  const name = figure.dataset.diagram
+  const get = selector => figure.querySelector(selector)
+  const click = action => get('[data-do="' + action + '"]').click()
+  const check = (key, value) => {
+    const fields = figure.querySelectorAll('[data-out="' + key + '"]')
+    assert(fields.length, name + ' · ' + key)
+    for (const field of fields) assert.equal(field.textContent, String(value), name + ' · ' + key)
+  }
+  assert(get('figcaption') && get('[role=status]'), name)
+  switch (name) {
+    case 'dom':
+      click('add'); check('count', 3); check('shown', 0)
+      click('write'); check('shown', 3)
+      click('restart'); check('count', 2); check('shown', 0)
+      break
+    case 'jsx':
+      click('change'); check('n', 3)
+      break
+    case 'trees':
+      click('lin')
+      assert.equal(figure.querySelectorAll('.dg-fork > div:nth-child(2).dg-highlight').length, 2)
+      break
+    case 'state':
+      click('ada'); check('shared', 1); check('ada', 1); check('lin', 0)
+      break
+    case 'render':
+      for(let i=0;i<3;i++) click('step')
+      check('view', 3); check('dom', 2)
+      click('step'); check('dom', 3); check('screen', 2)
+      click('step'); check('screen', 3)
+      break
+    case 'props':
+      click('lin'); check('ada', 2); check('lin', 1); check('total', 3)
+      for(let i=0;i<6;i++) click('lin')
+      check('lin', 5); check('total', 7)
+      break
+    case 'ref':
+      click('toggle'); assert(!get('input'))
+      click('toggle'); click('focus'); assert.equal(figure.ownerDocument.activeElement, get('input'))
+      break
+    case 'effect':
+      for(const value of [1,0,0,0]) { click('step'); check('active',value) }
+      break
+    case 'memo':
+      click('theme'); check('memo', 1); check('all', 2)
+      click('query'); check('memo', 2)
+      break
+    case 'context':
+      click('mode'); check('mode', '4 restants')
+      break
+    case 'keys':
+      click('sort'); check('pos0', 'Lin'); check('posnote0','À revoir'); check('idnote1','À revoir')
+      break
+    case 'store':
+      click('lin'); check('selected','Lin')
+      click('clear'); check('selected','aucune')
+      break
+    case 'cache':
+      click('step'); check('server',2); check('cached',3)
+      click('step'); check('reads',1)
+      click('step'); check('cached',2); check('reads',2)
+      break
+    default: throw new Error('Schéma sans test · ' + name)
+  }
+}
+
 async function verify() {
+  const diagrams = new Set()
   let total=0, quiz=0, links=0
   const exercises = new Map()
   const index = new Map()
@@ -521,6 +589,10 @@ async function verify() {
       }
       links++
     }
+    for (const figure of all('[data-diagram]')) {
+      checkDiagram(figure)
+      diagrams.add(figure.dataset.diagram)
+    }
     if(file==='index.html'){
       assert.equal(all('.path-card').length,30)
       assert.deepEqual(all('#suite .path-card').map(a=>a.getAttribute('href')), ['zustand.html','tanstack-query.html'])
@@ -533,8 +605,8 @@ async function verify() {
       total+=slides.length
       for(const slide of all('article.exercise')){
         assert.deepEqual([...slide.querySelectorAll('.prose > details > summary')].map(el => el.textContent), ['Indices progressifs'])
-        assert(slide.querySelector('ol'),file)
-        assert.match(slide.textContent,/À rendre|À préparer/)
+        assert.equal(slide.querySelectorAll('details ol li').length,2,file)
+        assert.doesNotMatch(slide.textContent,/À rendre|À préparer|Départ —/)
         const number = slide.id.slice('slide-'.length)
         const title = slide.querySelector('h2').textContent
         assert.equal($(`[data-slide-link="${number}"]`).textContent, title)
@@ -547,8 +619,8 @@ async function verify() {
         assert.equal(slide.querySelector('.question-kicker').firstChild.textContent, activity.level + (activity.optional ? ' · Facultatif' : ''))
         for (const path of activity.files) assert(slide.textContent.includes(path),path)
         if (activity.command) assert(slide.textContent.includes(activity.command))
-        assert.match(slide.textContent, /Objectif/)
-        assert.match(slide.textContent, /Vérification/)
+        const firstLine = activity.task.split('\n')[0].replaceAll('`','')
+        assert.equal(slide.querySelector('.prose > p').textContent, firstLine, title)
 
         exercises.set(file+'#'+number, title)
       }
@@ -601,10 +673,11 @@ async function verify() {
           assert.deepEqual(hooks.sort(),expected.sort())
           await checkSearch(doc, false)
           await runExample(path, $('#slide-3 [data-lab]'), checkProfile)
-          await runExample(path, $('#slide-10 [data-lab]'), checkSearch)
           await checkGuideExamples(path, w.document, [[5,4]])
           await checkPractice(w.document, path)
           await checkHookOrder(path, $('#slide-3'))
+        } else if (file === 'hooks.html') {
+          await checkSearch(doc)
         } else if (file === 'api.html') {
           await checkGroups(doc)
           await runExample(path, primary, w => checkGroups(w, true),
@@ -663,6 +736,7 @@ async function verify() {
   assert.equal(index.size,36)
   assert.deepEqual(index,exercises)
   if(errors.length)throw errors[0]
-  console.log({total,quiz,links,compteurs:5,exercices:index.size})
+  assert.equal(diagrams.size,13)
+  console.log({total,quiz,links,compteurs:5,exercices:index.size,schemas:diagrams.size})
 }
 verify().catch(e=>{ console.error(errors[0], e); process.exitCode=1 })

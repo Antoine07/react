@@ -1,20 +1,12 @@
-# Exercice 32 · Vérifier que le sixième clic est impossible
+# Exercice 32 · Tester la limite de cinq validations
 
 Fichiers de travail · `exercices/32/counter.test.jsx` · `exercices/32/Counter.jsx`
 
-Un étudiant qui a déjà cinq validations ne doit pas pouvoir en demander une sixième. Un test doit protéger ce comportement.
+Ajoutez un test qui vérifie qu’à 5 / 5, le bouton « Valider pour Ada » est désactivé et qu’un clic ne déclenche aucun appel à `increment`.
 
-**Objectif** — Vérifier à la fois l’état d’un bouton et les appels qu’un clic peut déclencher.
+Conservez le test existant à 4 / 5.
 
-**Départ** — `counter.test.jsx` contient un test qui clique sur « Valider pour Ada » à 4 / 5. Les imports et le nettoyage sont prêts. `Counter.jsx` contient le composant testé.
-
-1. Ajoutez un test distinct pour Ada à 5 / 5. Vérifiez le bouton puis simulez un clic et contrôlez si la fonction de validation a été appelée.
-2. Lancez les deux tests avec la commande fournie.
-3. Changez temporairement `value >= 5` en `value > 5` dans le composant. Relancez les tests, puis restaurez la condition et recommencez.
-
-**Vérification** — À 4 / 5, un clic déclenche un appel. À 5 / 5, le bouton est désactivé et aucun appel ne doit partir. Le changement de seuil fait échouer le nouveau test.
-
-**À rendre** — Le second test et le message observé lors de l’échec volontaire. Pourquoi faut-il aussi contrôler la limite sur le serveur ?
+**Essai** — Décalez temporairement le plafond à 6 dans le composant. Votre nouveau test doit échouer. Rétablissez ensuite le plafond à 5.
 
 ```bash
 docker compose exec sandbox npm test -- exercices/32

@@ -1,9 +1,9 @@
 ## Suivre les exercices d’une promotion
-**Utilisateur** — Un formateur accompagne Ada et Lin dans un atelier de cinq exercices. Il doit pouvoir retrouver un étudiant, valider son travail et lire le total de la classe sans recompter chaque fiche.
+Créez un tableau de bord pour un formateur. Il doit pouvoir rechercher un étudiant, valider son travail et voir combien d’exercices la classe a terminés.
 
-**Problème** — Plusieurs vues représentent les mêmes données. Si Lin passe de zéro à une validation, sa carte, sa fiche et le total doivent tous refléter ce changement. Le filtre ne doit jamais changer le bilan.
+Si Lin gagne un point, sa carte, sa fiche et le total changent ensemble. Masquer Ada avec un filtre ne doit jamais retirer ses points du total.
 
-**Objectif de la semaine** — Construire et défendre ce flux complet dans un seul projet JavaScript. Le premier jour commence dans un fichier HTML. Après les compteurs, [passez à Vite](vite.html). Le [guide des Hooks](guide-hooks.html) ouvre le jour 2.
+Vous pouvez construire un projet sur les cinq jours ou travailler séparément sur chaque atelier dans la sandbox.
 
 [Commencer par le compteur natif](dom.html) · [Retrouver les fichiers de travail](ressources.html)
 
@@ -16,7 +16,7 @@
 
 Au démarrage, Ada a validé deux exercices et Lin aucun. Le total initial vaut 2. Après une validation de Lin, sa fiche affiche 1 / 5 et le total vaut 3.
 
-Le périmètre est une promotion et un atelier uniques. Chaque clic correspond à une nouvelle validation. On ne distingue pas encore les exercices par leur identifiant. Le compte visiteur sert à vérifier le refus de lecture.
+Chaque étudiant peut valider cinq exercices. Un clic ajoute un point. Le compte visiteur permet de vérifier le refus d’accès.
 
 ## Cinq jalons dans le même dépôt
 | Jour | Travail à réaliser | Comment vérifier le résultat |

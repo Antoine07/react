@@ -2,6 +2,7 @@
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#f7f8f2"><title>Quatre Hooks en pratique · Le labo React</title>
 <link rel="stylesheet" href="assets/site.css"><link rel="stylesheet" href="assets/slides.css"><link rel="stylesheet" href="assets/labo.css">
+<link rel="stylesheet" href="assets/diagrams.css"><script defer src="assets/diagrams.js"></script>
 <noscript><style>.slide-card[hidden]{display:block!important}.slide-card{margin-bottom:24px}.card-controls,.deck-toolbar,.edit-actions,.editor,.qcm-submit{display:none!important}.print-answer{display:block!important}</style></noscript></head>
 <body class="deck-page"><a class="skip-link" href="#contenu">Aller au contenu</a>
 <header class="site-header"><a class="brand" href="index.html"><span class="brand-icon" aria-hidden="true">r.</span> Le labo React <span class="brand-course">/ CODA</span></a>
@@ -16,19 +17,19 @@
 <a class="slide-link" href="#2" data-slide-link="2"><small>02</small><span>useState · Mémoriser la saisie et calculer les résultats</span></a>
 <a class="slide-link" href="#3" data-slide-link="3"><small>03</small><span>Les règles d’utilisation des Hooks</span></a>
 <a class="slide-link" href="#4" data-slide-link="4"><small>04</small><span>useRef · Replacer le curseur dans un champ</span></a>
-<a class="slide-link" href="#5" data-slide-link="5"><span>Exercice 09 · Effacer la saisie et replacer le curseur</span></a>
+<a class="slide-link" href="#5" data-slide-link="5"><span>Exercice 09 · Effacer un champ et retrouver le curseur</span></a>
 <a class="slide-link" href="#6" data-slide-link="6"><small>06</small><span>useEffect · Démarrer et arrêter un intervalle</span></a>
-<a class="slide-link" href="#7" data-slide-link="7"><span>Exercice 10 · Créer un compte à rebours de 30 secondes</span></a>
+<a class="slide-link" href="#7" data-slide-link="7"><span>Exercice 10 · Créer un compte à rebours</span></a>
 <a class="slide-link" href="#8" data-slide-link="8"><small>08</small><span>useMemo · Éviter de refaire un tri coûteux</span></a>
-<a class="slide-link" href="#9" data-slide-link="9"><span>Exercice 11 · Éviter de retrier un catalogue de produits</span></a>
-<a class="slide-link" href="#10" data-slide-link="10"><span>Exercice 12 · Choisir entre un calcul, un clic et un effet</span></a>
+<a class="slide-link" href="#9" data-slide-link="9"><span>Exercice 11 · Éviter un tri inutile avec useMemo</span></a>
+<a class="slide-link" href="#10" data-slide-link="10"><span>Exercice 12 · Choisir entre calcul, clic et effet</span></a>
 <a class="slide-link" href="#11" data-slide-link="11"><small>11</small><span>Récapitulatif · Quel Hook choisir ?</span></a></nav>
 <p class="keyboard-note"><kbd>←</kbd> <kbd>→</kbd> Naviguer · <kbd>F</kbd> Plein écran</p><a class="source-link" href="projet.html">Projet fil rouge ↗</a><a class="source-link" href="ressources.html">Exemples et ressources ↗</a></aside>
 <div class="content-column"><div id="slides">
 <article id="slide-1" class="slide-card" aria-labelledby="titre-0" >
 <p class="question-kicker">Quatre Hooks en pratique<span class="pill">01 / 11</span></p>
-<div class="prose"><h2 id="titre-0">Quel problème chaque Hook résout-il ?</h2><p>Un <strong>Hook</strong> est une fonction que vous appelez dans un composant pour utiliser une fonctionnalité de React. Vous connaissez déjà <code>useState</code>. Il conserve le score entre deux rendus. Faut-il aussi un état pour le total de la classe ? Si vous connaissez tous les scores, une addition suffit.</p>
-<p>Commencez par distinguer ce que la page peut <strong>calculer</strong>, ce qu’elle doit <strong>retenir</strong> et ce qu’elle doit <strong>faire dans le navigateur</strong>.</p>
+<div class="prose"><h2 id="titre-0">Quel problème chaque Hook résout-il ?</h2><p>Un <strong>Hook</strong> est une fonction qui donne accès à une fonctionnalité de React depuis un composant ou un autre Hook. Pour choisir le bon, partez de ce que la page doit faire.</p>
+<p>Le score d’Ada doit être mémorisé. Le total de la classe se calcule à partir des scores. Il n’a pas besoin de son propre état.</p>
 <div class="table-wrap"><table>
 <thead>
 <tr>
@@ -55,7 +56,7 @@
 </tr>
 </tbody>
 </table></div>
-<p><strong>Mode d’emploi</strong> — Prédisez le résultat, faites l’essai, puis modifiez le code. Dans chaque exercice, ouvrez d’abord les indices si vous bloquez. Comparez ensuite le résultat au comportement attendu. Les exemples intégrés utilisent <code>React.useState</code>. Dans Vite, on importe <code>useState</code> depuis <code>react</code>.</p>
+<p>Les exemples utilisent <code>React.useState</code>. Dans Vite, vous pouvez aussi écrire <code>import { useState } from 'react'</code>.</p>
 <p><a href="etat.html#2">Revoir les compteurs du jour 1</a> · <a href="guide-hooks.html#3">Règles des Hooks</a> · <a href="guide-hooks.html#11">Retrouver les 19 Hooks en fin de chapitre</a></p>
 </div>
 </article>
@@ -140,7 +141,7 @@ ReactDOM.createRoot(document.getElementById('root')).render(&lt;StudentSearch /&
 </tr>
 </tbody>
 </table></div>
-<p>Seule la saisie change indépendamment. Le nombre de résultats vient de <code>visibleStudents.length</code>. Le total vient des scores de <strong>toute la classe</strong> dans <code>students</code>. Les recalculer évite de devoir synchroniser trois états à chaque frappe.</p>
+<p>Mémorisez la recherche. Calculez le nombre de résultats avec <code>visibleStudents.length</code> et le total avec la liste complète.</p>
 <p><strong>À vous.</strong> Dans l’éditeur, remplacez <code>students.reduce</code> par <code>visibleStudents.reduce</code>. Cliquez sur <strong>Exécuter</strong> puis cherchez Lin. Pourquoi le total tombe-t-il à zéro ?</p>
 <details><summary>Vérifier mon explication</summary>
 <p>Ada a les deux validations. La nouvelle addition ignore sa fiche parce que la recherche la masque. Réinitialisez l’exemple et recommencez. Lin doit apparaître seul avec un total de classe de 2.</p>
@@ -213,7 +214,7 @@ ReactDOM.createRoot(document.getElementById('root')).render(&lt;Profile /&gt;)</
 </tr>
 </tbody>
 </table></div>
-<p><strong>La règle.</strong> Pour une même instance du composant, React retrouve les états grâce à l’ordre des appels. Les noms <code>name</code> et <code>age</code> sont des variables JavaScript locales. Vous pourriez les renommer sans changer les positions. Il faut donc appeler les Hooks du guide dans le même ordre à chaque rendu, avant tout retour conditionnel.</p>
+<p>React retrouve chaque état grâce à l’ordre des appels. Dans <code>Profile</code>, le premier <code>useState</code> correspond au prénom et le deuxième à l’âge. Cet ordre doit rester stable.</p>
 <h3>Que se passe-t-il si on saute le deuxième appel ?</h3>
 <p>Cliquez sur <strong>Afficher le compteur</strong>. Un nombre et le bouton <strong>+1</strong> devraient apparaître. Le code de cet exemple contient volontairement une erreur. Repérez la ligne surlignée, puis comparez les deux rendus.</p>
 <div data-lab><iframe title="Ordre des appels à useState dans Counter" src="exemples/hook-order.html" class="double"></iframe><div class="edit-actions"><button type="button" class="button primary" data-fix>Essayer la correction</button>
@@ -313,10 +314,28 @@ ReactDOM.createRoot(document.getElementById('root')).render(<CounterPreview />)
 <script src="exemples/lib/jsx.js"></script>
 </template>
 <a class="source" href="exemples/hook-order.html" target="_blank" rel="noopener">Ouvrir l’exemple seul ↗</a></div>
-<ol>
-<li><strong>Au départ</strong>, <code>visible</code> vaut <code>false</code>. La condition <code>!visible</code> est vraie. Le <code>return</code> renvoie le bouton et termine la fonction. Seul le premier <code>useState</code> a été appelé.</li>
-<li><strong>Après le clic</strong>, <code>setVisible(true)</code> provoque un nouveau rendu. React reprend <code>Counter</code> depuis le début. Cette fois, la condition est fausse. React rencontre un deuxième appel à <code>useState</code> alors qu’au rendu précédent il n’y en avait qu’un.</li>
-</ol>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Rendu</th>
+<th>Premier appel</th>
+<th>Deuxième appel</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Compteur masqué</td>
+<td><code>visible</code></td>
+<td>Aucun, le <code>return</code> a terminé la fonction</td>
+</tr>
+<tr>
+<td>Après le clic</td>
+<td><code>visible</code></td>
+<td><code>count</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>React rencontre soudain deux Hooks au lieu d’un. Le changement de nombre provoque l’erreur.</p>
 <h3>Corrigez une seule ligne</h3>
 <p>Ouvrez <strong>Modifier le code et tester</strong>. Déplacez la déclaration de <code>count</code> juste après celle de <code>visible</code>, au-dessus du <code>if</code>. Cliquez sur <strong>Exécuter</strong>. Le bouton <strong>Essayer la correction</strong> permet aussi de vérifier la solution.</p>
 <p>Cliquez sur <strong>Afficher le compteur</strong>, puis deux fois sur <strong>+1</strong>. Vous devez lire <strong>0, puis 1, puis 2</strong>. Les deux états existent désormais dès le premier rendu, même si le nombre est encore masqué.</p>
@@ -360,21 +379,17 @@ ReactDOM.createRoot(document.getElementById('root')).render(<CounterPreview />)
 }
 </code></pre>
 </details>
-<p><strong>À retenir.</strong> Appelez <code>useState</code> et les autres Hooks du guide au premier niveau d’un composant fonctionnel ou d’un Hook personnalisé, avant tout retour conditionnel. Gardez les conditions pour choisir ce que le composant affiche. Dans un gestionnaire, appelez la fonction de mise à jour, par exemple <code>setVisible(true)</code>.</p>
+<p><strong>À retenir</strong> — Appelez les Hooks du guide au début d’un composant ou d’un Hook personnalisé. Placez les conditions après ces appels. Au clic, utilisez la fonction de mise à jour.</p>
 <p><a href="https://fr.react.dev/reference/rules/rules-of-hooks">Règles des Hooks dans la documentation React</a> · <a href="approfondir.html#6">Fiche facultative · Quand une saisie disparaît-elle ?</a></p>
 </div>
 </article>
 <article id="slide-4" class="slide-card" aria-labelledby="titre-3" hidden>
 <p class="question-kicker">Quatre Hooks en pratique<span class="pill">04 / 11</span></p>
-<div class="prose"><h2 id="titre-3">useRef · Replacer le curseur dans un champ</h2><p>Quand vous cliquez sur « Effacer », le texte disparaît. Pour pouvoir retaper aussitôt, il faut aussi <strong>donner le focus</strong> au champ, c’est-à-dire lui envoyer les prochaines frappes du clavier. Comment retrouver le bon élément dans la page ?</p>
-<p><code>useRef</code> conserve le même objet entre deux rendus. Sa propriété <code>current</code> peut contenir un élément du DOM. Modifier cette propriété ne demande aucun nouveau rendu. On peut ainsi retrouver un champ, faire défiler une zone ou piloter une vidéo.</p>
+<div class="prose"><h2 id="titre-3">useRef · Replacer le curseur dans un champ</h2><p>Après un clic sur « Effacer », comment taper un nouveau prénom sans cliquer de nouveau dans le champ ? Il faut rendre le <strong>focus</strong> au champ.</p>
+<p><code>useRef</code> conserve le même objet entre les rendus. Quand vous reliez cette référence à un champ, <code>inputRef.current</code> donne accès à l’élément du DOM. Modifier <code>current</code> ne déclenche aucun rendu.</p>
+<figure class="dg" data-diagram="ref"><figcaption>Quel champ la référence désigne-t-elle ?</figcaption><div class="dg-flow"><div class="dg-node state"><b>useRef</b><span>inputRef.current</span></div><svg class="dg-link" width="32" height="22" aria-hidden="true" viewBox="0 0 32 22"><path d="M3 11H28M21 4L28 11L21 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="dg-node dom"><b>Élément du DOM</b><span>&lt;input&gt;</span></div><svg class="dg-link" width="32" height="22" aria-hidden="true" viewBox="0 0 32 22"><path d="M3 11H28M21 4L28 11L21 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="dg-node dom"><b>Champ visible</b><span><input aria-label="Prénom de démonstration" value="Ada"></span></div></div><div class="dg-controls"><button type="button" data-do="focus">Placer le curseur</button><button type="button" data-do="toggle">Retirer le champ</button></div><div class="dg-status" role="status">Donnez le focus au champ puis retirez-le. Le composant reste présent.</div></figure>
 <h3>Effacer puis saisir sans second clic</h3>
-<p>Deux groupes ont chacun un champ de recherche. Vous devez pouvoir cliquer sur le nom d’un groupe pour écrire dans son champ et effacer une recherche sans toucher à l’autre.</p>
-<ol>
-<li>Cliquez sur le texte <strong>Groupe A</strong> et tapez « Ada ».</li>
-<li>Cliquez sur le texte <strong>Groupe B</strong> et tapez « Lin ».</li>
-<li>Cliquez sur le deuxième bouton <strong>Effacer</strong>. Tapez « Léa » sans cliquer ailleurs. Le premier champ contient toujours « Ada » et le second contient « Léa ».</li>
-</ol>
+<p>Saisissez « Ada » dans A et « Lin » dans B. Effacez B puis tapez « Léa » sans cliquer ailleurs.</p>
 <div data-lab><iframe title="Deux champs de recherche" src="exemples/fields.html" class="double"></iframe>
 <details><summary>Modifier le code et tester</summary>
 <textarea class="editor" aria-label="Code de la démonstration" rows="17" spellcheck="false">function SearchField({ label }) {
@@ -430,7 +445,7 @@ ReactDOM.createRoot(document.getElementById('root')).render(
   <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
 <span class="hljs-tag">&lt;/<span class="hljs-name">article</span>&gt;</span></span>
 </code></pre>
-<p><strong>Quand vous cliquez sur « Effacer »</strong>, le bouton prend la main. <code>setQuery('')</code> vide le champ. Grâce à <code>ref={inputRef}</code>, <code>inputRef.current</code> désigne le champ de ce groupe. <code>focus()</code> y replace le curseur.</p>
+<p><code>setQuery('')</code> vide la saisie. <code>focus()</code> rend le curseur au champ.</p>
 <pre><code class="language-jsx"><span class="hljs-keyword">function</span> <span class="hljs-title function_">clearSearch</span>(<span class="hljs-params"></span>) {
   <span class="hljs-title function_">setQuery</span>(<span class="hljs-string">&#x27;&#x27;</span>)
   inputRef.<span class="hljs-property">current</span>.<span class="hljs-title function_">focus</span>()
@@ -438,8 +453,8 @@ ReactDOM.createRoot(document.getElementById('root')).render(
 </code></pre>
 <p><strong>À vous.</strong> Retirez seulement la ligne <code>inputRef.current.focus()</code> et relancez. Effacez le contenu du groupe B puis tapez « Lin ». Le texte a bien été vidé mais le champ ne reçoit plus les frappes. Réinitialisez l’exemple.</p>
 <details><summary>Pourquoi le clic sur « Groupe B » cible-t-il le bon champ ?</summary>
-<p>Le navigateur associe le <code>htmlFor</code> de l’étiquette au <code>id</code> du champ. <code>React.useId()</code> crée un identifiant propre à chaque exemplaire de <code>SearchField</code>.</p>
-<p><strong>Erreur à essayer</strong> — Remplacez <code>React.useId()</code> par <code>'search'</code> et cliquez sur <strong>Exécuter</strong>. Cliquez sur le texte « Groupe B » puis tapez « Lin ». Les deux champs ont maintenant le même identifiant. Le navigateur trouve le premier et écrit dans le groupe A. Cliquez sur <strong>Réinitialiser</strong> pour les distinguer à nouveau.</p>
+<p>En JSX, <code>htmlFor</code> relie une étiquette à l’identifiant <code>id</code> du champ. <code>React.useId()</code> crée un identifiant propre à chaque exemplaire de <code>SearchField</code>.</p>
+<p><strong>Erreur à essayer</strong> — Remplacez <code>React.useId()</code> par <code>'search'</code>. Relancez puis cliquez sur l’étiquette B. Le curseur arrive dans A, car les deux champs ont le même identifiant. Réinitialisez la démo.</p>
 </details>
 <details><summary>Quel Hook choisir pour agir sur un champ ?</summary>
 <div class="table-wrap"><table class="hook-guide"><thead><tr><th>Hook</th>
@@ -468,26 +483,20 @@ ReactDOM.createRoot(document.getElementById('root')).render(
 </details></div>
 </article>
 <article id="slide-5" class="slide-card exercise" aria-labelledby="titre-4" hidden>
-<p class="question-kicker">Manipulation guidée<span class="pill">Diapo 05 / 11</span></p>
-<div class="prose"><h2 id="titre-4">Exercice 09 · Effacer la saisie et replacer le curseur</h2><p class="work-files"><a target="_blank" rel="noopener" href="http://localhost:5173/#09">Ouvrir la fiche 09 dans la sandbox ↗</a> · <a href="ressources.html#2">Démarrer la sandbox</a><br>Dans <code>sandbox-react</code> · <code>exercices/09/main.jsx</code></p><p>À l’accueil d’un événement, deux guichets recherchent des participants. Après avoir effacé un prénom, l’agent veut saisir le suivant immédiatement.</p>
-<p><strong>Objectif</strong> — Utiliser <code>useRef</code> pour redonner le focus au bon champ.</p>
-<p><strong>Départ</strong> — Chaque groupe possède son propre champ. Le bouton « Effacer » le vide déjà. Dans <code>SearchField</code>, la fonction <code>clearSearch</code> et la référence <code>inputRef</code> sont fournies.</p>
-<ol>
-<li>Tapez « Ada » dans le groupe A et « Lin » dans le groupe B. Effacez B puis tapez « Léa » sans cliquer ailleurs. Observez où va la saisie.</li>
-<li>Complétez <code>clearSearch</code> pour que le curseur revienne dans le champ du groupe concerné.</li>
-<li>Inversez les groupes. Essayez aussi d’activer le bouton avec Tab puis Entrée.</li>
-</ol>
-<p><strong>Vérification</strong> — Après le premier scénario, A contient « Ada » et B « Léa ». Effacer A laisse B intact.</p>
-<p><strong>À rendre</strong> — Le gestionnaire modifié. Comment retrouvez-vous le bon champ alors que les deux boutons ont le même texte ?</p>
-<details><summary>Indices progressifs</summary><ol>
-<li>Suivez la prop <code>ref</code> du champ jusqu’à l’objet créé dans le composant.</li>
-<li>Quelle méthode du navigateur donne le focus à un champ ?</li>
+<p class="question-kicker">Pratique<span class="pill">Diapo 05 / 11</span></p>
+<div class="prose"><h2 id="titre-4">Exercice 09 · Effacer un champ et retrouver le curseur</h2><p>Créez deux champs de recherche, « Groupe A » et « Groupe B ». Ajoutez un bouton « Effacer » à côté de chacun. Utilisez <code>useRef</code> pour gérer le focus.</p>
+<p>Un clic vide uniquement le champ concerné. Le curseur doit y revenir immédiatement.</p>
+<p><strong>Essai</strong> — Saisissez « Ada » dans A et « Lin » dans B. Effacez B puis tapez « Léa » sans cliquer ailleurs. A contient toujours « Ada ».</p>
+<p class="work-files"><a target="_blank" rel="noopener" href="http://localhost:5173/#09">Ouvrir la fiche 09 dans la sandbox ↗</a> · <a href="ressources.html#2">Démarrer la sandbox</a><br>Dans <code>sandbox-react</code> · <code>exercices/09/main.jsx</code></p><details><summary>Indices progressifs</summary><ol>
+<li>Quelle différence y a-t-il entre le texte saisi et le champ dans la page ?</li>
+<li>Une référence par champ permet de retrouver le bon élément pour lui donner le focus.</li>
 </ol>
 </details></div>
 </article>
 <article id="slide-6" class="slide-card" aria-labelledby="titre-5" hidden>
 <p class="question-kicker">Quatre Hooks en pratique<span class="pill">06 / 11</span></p>
-<div class="prose"><h2 id="titre-5">useEffect · Démarrer et arrêter un intervalle</h2><p>Un <strong>effet</strong> sert à maintenir un système extérieur à React en accord avec le composant. Le navigateur peut par exemple déclencher une action toutes les secondes. Si vous démarrez ce minuteur directement dans le corps du composant, chaque rendu risque d’en démarrer un de plus.</p>
+<div class="prose"><h2 id="titre-5">useEffect · Démarrer et arrêter un intervalle</h2><p>Un <strong>effet</strong> relie un composant à un système extérieur. Par exemple, le navigateur peut appeler une fonction chaque seconde. Le chronomètre doit lui demander de commencer, puis de s’arrêter.</p>
+<figure class="dg" data-diagram="effect"><figcaption>Quand le minuteur fonctionne-t-il ?</figcaption><div class="dg-flow"><div class="dg-node component"><b>Montage</b><span>running = false</span></div><svg class="dg-link" width="32" height="22" aria-hidden="true" viewBox="0 0 32 22"><path d="M3 11H28M21 4L28 11L21 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="dg-node event"><b>Démarrage</b><span>1 intervalle</span></div><svg class="dg-link" width="32" height="22" aria-hidden="true" viewBox="0 0 32 22"><path d="M3 11H28M21 4L28 11L21 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="dg-node event"><b>Pause</b><span>Nettoyage</span></div><svg class="dg-link" width="32" height="22" aria-hidden="true" viewBox="0 0 32 22"><path d="M3 11H28M21 4L28 11L21 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="dg-node dom"><b>Démontage</b><span>0 intervalle</span></div></div><div class="dg-controls"><button type="button" data-do="step">Démarrer</button>Intervalles actifs · <strong data-out="active">0</strong></div><div class="dg-status" role="status">Au montage, l’effet voit que running vaut false. Il ne lance rien.</div></figure>
 <h3>Où écrire chaque instruction ?</h3>
 <div class="table-wrap"><table>
 <thead>
@@ -571,65 +580,29 @@ ReactDOM.createRoot(document.getElementById('root')).render(&lt;Stopwatch /&gt;)
   <span class="hljs-keyword">return</span> <span class="hljs-function">() =&gt;</span> <span class="hljs-built_in">clearInterval</span>(timerId)
 }, [running])
 </code></pre>
-<p><strong>Lire l’effet.</strong> Le premier argument est la fonction que React exécute après la mise à jour de la page. Le tableau <code>[running]</code> contient sa dépendance. Chaque seconde, <code>seconds</code> change, mais <code>running</code> reste identique. React peut donc laisser fonctionner le même intervalle.</p>
-<p><strong>Deux <code>return</code>, deux rôles.</strong> Si le chronomètre est arrêté, <code>if (!running) return</code> termine immédiatement la fonction de l’effet. Quand il fonctionne, <code>return () =&gt; clearInterval(timerId)</code> donne à React une fonction à appeler plus tard. Ce <strong>nettoyage</strong> a lieu avant la prochaine exécution de l’effet ou quand le composant est retiré.</p>
-<div class="table-wrap"><table>
-<thead>
-<tr>
-<th>Moment</th>
-<th>Ce que React et le navigateur font</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Au départ</td>
-<td><code>running</code> vaut <code>false</code>. L’effet s’arrête à la première ligne.</td>
-</tr>
-<tr>
-<td>Démarrer</td>
-<td><code>running</code> passe à <code>true</code>. Le navigateur lance un intervalle. <code>timerId</code> permet de le retrouver.</td>
-</tr>
-<tr>
-<td>Chaque seconde</td>
-<td>La fonction reçoit le dernier nombre et ajoute 1. <code>running</code> reste identique, l’intervalle continue.</td>
-</tr>
-<tr>
-<td>Pause</td>
-<td>React appelle la fonction de nettoyage précédente. <code>clearInterval(timerId)</code> arrête l’intervalle. Le nouvel effet trouve <code>running</code> à <code>false</code>.</td>
-</tr>
-<tr>
-<td>Reprendre</td>
-<td>Un nouvel intervalle prend la suite. Si le composant disparaît, React retire aussi cet intervalle.</td>
-</tr>
-</tbody>
-</table></div>
-<p><strong>Erreur à reproduire</strong> — Enlevez uniquement la ligne contenant <code>clearInterval</code> et cliquez sur <strong>Exécuter</strong>. Après « Pause », le nombre continue d’augmenter. Si vous reprenez, deux intervalles fonctionnent ensemble. <strong>Réinitialisez</strong> l’éditeur pour les arrêter.</p>
-<p><strong>À retenir</strong> — Le clic décide de démarrer ou d’arrêter. L’effet maintient le minuteur du navigateur en accord avec ce choix. Le nettoyage met fin au travail précédent. <a href="https://fr.react.dev/learn/synchronizing-with-effects">Synchroniser avec un effet</a> · <a href="approfondir.html#1">Autre exemple avec une écoute de reconnexion</a>.</p>
+<p><code>[running]</code> indique à React quand relancer l’effet. Le passage de 2 à 3 secondes ne change pas <code>running</code>. Le même intervalle continue donc de fonctionner.</p>
+<p><code>if (!running) return</code> quitte l’effet en pause. Quand le minuteur tourne, la fonction renvoyée par l’effet arrête l’intervalle avant la prochaine exécution ou au démontage.</p>
+<p><strong>Erreur à essayer</strong> — Retirez <code>clearInterval</code> et cliquez sur « Exécuter ». En pause, le compteur continue. À la reprise, deux intervalles tournent. Réinitialisez la démo.</p>
+<p><a href="https://fr.react.dev/reference/react/useEffect">Comprendre le nettoyage d’un effet</a></p>
 </div>
 </article>
 <article id="slide-7" class="slide-card exercise" aria-labelledby="titre-6" hidden>
 <p class="question-kicker">Application<span class="pill">Diapo 07 / 11</span></p>
-<div class="prose"><h2 id="titre-6">Exercice 10 · Créer un compte à rebours de 30 secondes</h2><p class="work-files"><a target="_blank" rel="noopener" href="http://localhost:5173/#10">Ouvrir la fiche 10 dans la sandbox ↗</a> · <a href="ressources.html#2">Démarrer la sandbox</a><br>Dans <code>sandbox-react</code> · <code>exercices/10/main.jsx</code></p><p>Un jeu laisse trente secondes pour répondre à une question. L’animateur peut suspendre la partie, la reprendre ou relancer une manche.</p>
-<p><strong>Objectif</strong> — Piloter un intervalle avec <code>useEffect</code> et l’arrêter au bon moment.</p>
-<p><strong>Départ</strong> — Le fichier contient un chronomètre <code>Stopwatch</code> qui compte en montant. Il possède déjà un bouton de démarrage et de pause.</p>
-<ol>
-<li>Transformez-le en <code>Countdown</code> et affichez ce composant à la place du chronomètre. Commencez à 30 en pause.</li>
-<li>Retirez une seconde par intervalle. À zéro, affichez « Temps écoulé » et bloquez le démarrage.</li>
-<li>Ajoutez « Recommencer » pour revenir à 30 en pause, même pendant une manche.</li>
-</ol>
-<p><strong>Vérification</strong> — Réglez provisoirement la durée à 3. Faites deux pauses et reprises. Le décompte doit rester fixe en pause, reprendre sans accélérer et s’arrêter à zéro. Essayez « Recommencer » en cours de jeu, puis rétablissez 30.</p>
-<p><strong>À rendre</strong> — Le composant et une explication du rôle du nettoyage lors d’une pause.</p>
-<details><summary>Indices progressifs</summary><ol>
-<li>À quels moments faut-il qu’un intervalle existe ?</li>
-<li>Que doit devenir l’ancien intervalle lorsque le décompte atteint zéro ?</li>
+<div class="prose"><h2 id="titre-6">Exercice 10 · Créer un compte à rebours</h2><p>Avec <code>useEffect</code>, créez un compte à rebours de 30 secondes avec les commandes « Démarrer », « Pause », « Reprendre » et « Recommencer ».</p>
+<p>À zéro, le décompte s’arrête et affiche « Temps écoulé ». « Recommencer » revient à 30 secondes, en pause.</p>
+<p><strong>Essai</strong> — Après plusieurs pauses, le décompte doit toujours avancer d’une seconde à la fois. Il ne descend jamais sous zéro.</p>
+<p class="work-files"><a target="_blank" rel="noopener" href="http://localhost:5173/#10">Ouvrir la fiche 10 dans la sandbox ↗</a> · <a href="ressources.html#2">Démarrer la sandbox</a><br>Dans <code>sandbox-react</code> · <code>exercices/10/main.jsx</code></p><details><summary>Indices progressifs</summary><ol>
+<li>Dans quels cas le navigateur doit-il encore compter les secondes ?</li>
+<li>Lors d’une pause ou du retrait du composant, que devient le minuteur précédent ?</li>
 </ol>
 </details></div>
 </article>
 <article id="slide-8" class="slide-card" aria-labelledby="titre-7" hidden>
 <p class="question-kicker">Quatre Hooks en pratique<span class="pill">08 / 11</span></p>
-<div class="prose"><h2 id="titre-7">useMemo · Éviter de refaire un tri coûteux</h2><p>Un changement de couleur suffit à faire exécuter de nouveau le composant. Or changer la couleur de la page ne change ni les titres des cours ni leur ordre. Comment vérifier que le tri est vraiment refait ?</p>
-<p><strong><code>useMemo</code> peut réutiliser le résultat d’un calcul entre deux rendus</strong> tant que les données utilisées pour ce calcul restent les mêmes. Avant d’ajouter ce Hook, repérez le calcul à éviter et vérifiez que le résultat est déjà correct.</p>
-<p>Sur les deux fiches d’Ada et de Lin, un filtre direct suffit. Essayons maintenant un catalogue de <strong>20 000 cours</strong>. La page affiche le nombre de correspondances et les trois premiers titres.</p>
+<div class="prose"><h2 id="titre-7">useMemo · Éviter de refaire un tri coûteux</h2><p>Un catalogue contient 20 000 cours. Une recherche exige un filtre et un tri. Faut-il les refaire quand seule la couleur de la page change ?</p>
+<p><code>useMemo</code> peut réutiliser le résultat d’un calcul tant que ses dépendances ne changent pas.</p>
+<figure class="dg" data-diagram="memo"><figcaption>Quel changement oblige à refaire le tri ?</figcaption><div class="dg-node state"><b>Catalogue</b><span>Recherche · <strong data-out="query">SQL</strong> &nbsp; Thème · <strong data-out="theme">clair</strong></span></div><div class="dg-fork dg-down"><div><div class="dg-node component"><b>Sans useMemo</b><span>Tris · <strong data-out="all">1</strong></span></div></div><div><div class="dg-node component"><b>Avec useMemo</b><span>Tris · <strong data-out="memo">1</strong></span></div></div></div><div class="dg-controls"><button type="button" data-do="theme">Changer le thème</button><button type="button" data-do="query">Changer la recherche</button></div><div class="dg-status" role="status">Simulation d’un rendu par action. Le tri dépend uniquement de la recherche.</div></figure>
+<p>Pour une petite liste, un filtre direct suffit souvent. Dans le catalogue, comparez les calculs avec la console du navigateur.</p>
 <ol>
 <li>Ouvrez la console du navigateur sur cette page, ou <a href="exemples/catalog.html">ouvrez le catalogue seul</a> et affichez sa console.</li>
 <li>Tapez « SQL ». Il reste 5 000 résultats. Chaque frappe déclenche un filtre et un tri.</li>
@@ -693,102 +666,31 @@ ReactDOM.createRoot(document.getElementById('root')).render(&lt;Catalog /&gt;)</
 <p>Le thème conserve la même recherche. Le nouveau texte change les titres à afficher, même si les deux listes ont la même longueur. Testez cette idée sur le catalogue de produits de l’exercice 11.</p>
 </details>
 <p><strong>Si la liste vient du parent.</strong> Avec une liste reçue en prop, le calcul devrait aussi dépendre de cette liste.</p>
-<p><strong>Erreur fréquente</strong> — Avec <code>[]</code>, le champ change mais la sélection reste celle du départ. Pour une petite liste, gardez un calcul direct. Vérifiez le coût du calcul avant d’ajouter <a href="https://react.dev/reference/react/useMemo">useMemo</a>.</p>
+<p><strong>Erreur fréquente</strong> — Avec <code>[]</code>, la recherche ne relance plus le filtre. Avec <code>[query]</code>, le calcul suit la saisie. <a href="https://react.dev/reference/react/useMemo">Référence de useMemo</a>.</p>
 </div>
 </article>
 <article id="slide-9" class="slide-card exercise" aria-labelledby="titre-8" hidden>
 <p class="question-kicker">Application<span class="pill">Diapo 09 / 11</span></p>
-<div class="prose"><h2 id="titre-8">Exercice 11 · Éviter de retrier un catalogue de produits</h2><p class="work-files"><a target="_blank" rel="noopener" href="http://localhost:5173/#11">Ouvrir la fiche 11 dans la sandbox ↗</a> · <a href="ressources.html#2">Démarrer la sandbox</a><br>Dans <code>sandbox-react</code> · <code>exercices/11/main.jsx</code></p><p>Dans une boutique, le catalogue compte 20 000 produits. Le passage au thème sombre relance le tri, alors que le client conserve sa recherche.</p>
-<p><strong>Objectif</strong> — Mesurer les calculs évitables et mémoriser le résultat d’un filtre avec <code>useMemo</code>.</p>
-<p><strong>Départ</strong> — Dans <code>Catalog</code>, <code>searchProducts</code> filtre puis trie les produits. Ouvrez l’aperçu seul et affichez la console. La ligne « Calcul du filtre » compte les exécutions.</p>
-<ol>
-<li>Cherchez « Souris », puis changez deux fois de thème. Notez le nombre de calculs supplémentaires provoqués par les deux clics.</li>
-<li>Utilisez <code>useMemo</code> pour éviter de retrier les produits lors d’un changement de thème. Refaites la mesure.</li>
-<li>Remplacez « Souris » par « Clavier », puis « XYZ ». Essayez ensuite une liste de dépendances vide, observez l’anomalie et rétablissez votre version.</li>
-</ol>
-<p><strong>Vérification</strong> — Les deux changements de thème ne déclenchent plus de tri. « Souris » et « Clavier » donnent chacun 5 000 produits, avec des premiers titres différents. « XYZ » donne zéro résultat.</p>
-<p><strong>À rendre</strong> — La ligne modifiée et les deux mesures. Pourquoi contrôler aussi le premier titre ?</p>
-<details><summary>Indices progressifs</summary><ol>
-<li>Quelles données <code>searchProducts</code> utilise-t-elle réellement ?</li>
-<li>Le thème change-t-il les produits qui correspondent au texte ?</li>
+<div class="prose"><h2 id="titre-8">Exercice 11 · Éviter un tri inutile avec useMemo</h2><p>Dans le catalogue fourni, changer de thème relance le filtre et le tri. Utilisez <code>useMemo</code> pour éviter ce travail quand la recherche reste identique.</p>
+<p><strong>Essai</strong> — Cherchez « Souris ». La page affiche 5 000 résultats. Changez deux fois de thème. Le compteur « Calcul du filtre » dans la console doit rester stable. Cherchez ensuite « XYZ » et vérifiez que la liste est vide.</p>
+<p class="work-files"><a target="_blank" rel="noopener" href="http://localhost:5173/#11">Ouvrir la fiche 11 dans la sandbox ↗</a> · <a href="ressources.html#2">Démarrer la sandbox</a><br>Dans <code>sandbox-react</code> · <code>exercices/11/main.jsx</code></p><details><summary>Indices progressifs</summary><ol>
+<li>Quelle valeur change la liste des produits ?</li>
+<li>Le thème intervient-il dans le calcul effectué par la fonction de recherche ?</li>
 </ol>
 </details></div>
 </article>
 <article id="slide-10" class="slide-card exercise" aria-labelledby="titre-9" hidden>
-<p class="question-kicker">Exercice autonome<span class="pill">Diapo 10 / 11</span></p>
-<div class="prose"><h2 id="titre-9">Exercice 12 · Choisir entre un calcul, un clic et un effet</h2><p class="work-files"><a target="_blank" rel="noopener" href="http://localhost:5173/#12">Ouvrir la fiche 12 dans la sandbox ↗</a> · <a href="ressources.html#2">Démarrer la sandbox</a><br>Dans <code>sandbox-react</code> · <code>exercices/12/reponses.md</code></p><p>Une équipe prépare une page de suivi. Elle veut savoir quelles tâches effectuer pendant l’affichage, après un clic ou lors d’un changement de données.</p>
-<p><strong>Objectif</strong> — Justifier le choix entre calcul, gestionnaire d’événement et effet.</p>
-<p><strong>Départ</strong> — Imaginez une liste avec Ada (2 validations) et Lin (0) sur un objectif de 5 chacun. Le filtre doit permettre de retrouver un prénom. Un bouton « Effacer » vide la recherche. Complétez le tableau de <code>reponses.md</code> en décrivant le comportement attendu, sans écrire de composant.</p>
-<ol>
-<li>Proposez une façon d’afficher le travail restant pour chaque étudiant.</li>
-<li>Expliquez comment permettre une nouvelle saisie immédiatement après « Effacer ».</li>
-<li>Décidez comment synchroniser le titre de l’onglet avec le nombre de résultats et restaurer le titre initial quand la liste disparaît.</li>
-</ol>
-<p><strong>Vérification</strong> — Votre proposition doit expliquer les trois observations attendues. Il reste 3 exercices à Ada et 5 à Lin. Chercher Lin donne un résultat. Après « Effacer », les deux noms reviennent et le champ accepte la frappe suivante.</p>
-<p><strong>À rendre</strong> — Trois lignes dans <code>reponses.md</code>. Pour chacune, indiquez votre choix, le moment où le code intervient et un test.</p>
-<div data-lab><iframe title="Recherche dans la promotion" src="exemples/recherche.html" class="double"></iframe>
-<details><summary>Modifier le code et tester</summary>
-<textarea class="editor" aria-label="Code de la démonstration" rows="17" spellcheck="false">const students = [
-  { id: 'ada', name: 'Ada', completed: 2 },
-  { id: 'lin', name: 'Lin', completed: 0 }
-]
-
-function StudentSearch() {
-  const [query, setQuery] = React.useState('')
-  const inputRef = React.useRef(null)
-  const searchTerm = query.trim().toLowerCase()
-  const visibleStudents = students.filter(student =&gt;
-    student.name.toLowerCase().includes(searchTerm)
-  )
-  const total = students.reduce((sum, student) =&gt; sum + student.completed, 0)
-  const resultCount = visibleStudents.length
-
-  React.useEffect(() =&gt; {
-    const previousTitle = document.title
-    document.title = resultCount + ' résultat(s)'
-    return () =&gt; { document.title = previousTitle }
-  }, [resultCount])
-
-  function clearSearch() {
-    setQuery('')
-    inputRef.current?.focus()
-  }
-
-  return &lt;main&gt;
-    &lt;label htmlFor=&quot;search&quot;&gt;Chercher un étudiant&lt;/label&gt;
-    &lt;div&gt;
-      &lt;input id=&quot;search&quot; ref={inputRef} value={query}
-        onChange={event =&gt; setQuery(event.target.value)} /&gt;
-      &lt;button onClick={clearSearch}&gt;Effacer&lt;/button&gt;
-    &lt;/div&gt;
-    &lt;p role=&quot;status&quot;&gt;{resultCount === 0 ? 'Aucun résultat' :
-      resultCount + (resultCount === 1 ? ' résultat' : ' résultats')}&lt;/p&gt;
-    &lt;ul&gt;{visibleStudents.map(student =&gt;
-      &lt;li key={student.id}&gt;{student.name} · {student.completed} / 5&lt;/li&gt;
-    )}&lt;/ul&gt;
-    &lt;strong&gt;Total de la classe · &lt;output&gt;{total}&lt;/output&gt;&lt;/strong&gt;
-  &lt;/main&gt;
-}
-
-ReactDOM.createRoot(document.getElementById('root')).render(&lt;StudentSearch /&gt;)</textarea>
-<div class="edit-actions"><button class="button primary" data-run>Exécuter →</button><button class="button" data-reset>Réinitialiser</button></div>
-</details><template>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Recherche dans la promotion</title><style>body{font:1rem system-ui;color:#203b36;background:#f7f8f2;display:grid;place-content:center;min-height:94vh;margin:0}section{display:flex;align-items:center;justify-content:center;gap:clamp(8px,4vw,25px);padding:10px}output{font-size:2rem;font-weight:650;min-width:1ch}button{background:#275c47;color:white;border:0;border-radius:12px;padding:12px 20px;font:inherit;cursor:pointer}button:disabled{opacity:.45}#erreur{color:#943623;max-width:80vw;overflow-wrap:anywhere}main{width:min(92vw,26rem);padding:10px 0}main div{display:flex;gap:.5rem;margin-top:8px}input{min-width:0;flex:1;font:inherit;border:1px solid #718478;border-radius:10px;padding:8px}main button{padding:10px}ul{padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin:6px 0;min-height:32px}li{padding:6px 10px;background:#e2f299;border-radius:10px}main p{margin:10px 0 0}main output{font-size:1.15rem}</style>
-
-<div id="root"></div>
-<p id="erreur" role="alert"></p>
-<script>window.addEventListener("error",event=>document.getElementById("erreur").textContent=event.message)</script>
-<script src="exemples/lib/react.js"></script><script src="exemples/lib/react-dom.js"></script>
-<script type="text/jsx">
-/* SOURCE */
-</script>
-<script src="exemples/lib/jsx.js"></script>
-</template>
-<a class="source" href="exemples/recherche.html" target="_blank" rel="noopener">Ouvrir l’exemple seul ↗</a></div>
-<details><summary>Indices progressifs</summary><ol>
-<li>Quelle information est déjà déductible des scores ?</li>
-<li>Quelle action est liée à un clic précis ? Laquelle doit aussi suivre une frappe au clavier ?</li>
+<p class="question-kicker">Analyse<span class="pill">Diapo 10 / 11</span></p>
+<div class="prose"><h2 id="titre-9">Exercice 12 · Choisir entre calcul, clic et effet</h2><p>Une page affiche les étudiants et leur progression sur cinq exercices. Pour chaque besoin, indiquez dans <code>reponses.md</code> quand le code doit s’exécuter et pourquoi.</p>
+<ul>
+<li>Afficher le nombre d’exercices restants pour chaque étudiant.</li>
+<li>Vider la recherche et replacer le curseur au clic sur « Effacer ».</li>
+<li>Afficher le nombre de résultats dans le titre de l’onglet et restaurer le titre initial quand la liste disparaît.</li>
+</ul>
+<p>Proposez un test pour chacun des trois comportements.</p>
+<p class="work-files"><a target="_blank" rel="noopener" href="http://localhost:5173/#12">Ouvrir la fiche 12 dans la sandbox ↗</a> · <a href="ressources.html#2">Démarrer la sandbox</a><br>Dans <code>sandbox-react</code> · <code>exercices/12/reponses.md</code></p><details><summary>Indices progressifs</summary><ol>
+<li>Quel résultat dépend uniquement des données déjà disponibles ?</li>
+<li>Quelle action doit aussi se produire quand la liste change sans clic ?</li>
 </ol>
 </details></div>
 </article>
@@ -804,7 +706,7 @@ ReactDOM.createRoot(document.getElementById('root')).render(&lt;StudentSearch /&
 <tr>
 <td><code>useState</code></td>
 <td>Que faut-il garder entre deux rendus ?</td>
-<td><a href="etat.html#3">Annuler un point</a></td>
+<td><a href="etat.html#3">Créer deux compteurs</a></td>
 </tr>
 <tr>
 <td><code>useRef</code></td>
