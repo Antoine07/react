@@ -2,7 +2,7 @@
 
 Ouvrir [index.html](index.html) dans un navigateur. Les supports, les QCM et les cinq compteurs utilisent des fichiers locaux. Le dossier peut être diffusé tel quel sur un hébergement statique. Conserver les sous-dossiers assets et exemples.
 
-Chaque carte ouvre un chapitre. Utiliser les flèches du clavier, le sommaire ou la lecture continue. La touche F active le plein écran si le navigateur le permet. Les exercices comprennent les consignes, les scénarios de vérification et les indices. Le score de chaque QCM compte le premier essai et disparaît au rechargement.
+Chaque carte ouvre un chapitre. Utiliser les flèches du clavier, le sommaire ou la lecture continue. La touche F active le plein écran si le navigateur le permet. Les exercices comprennent les consignes et les scénarios de vérification. Le score de chaque QCM compte le premier essai et disparaît au rechargement.
 
 Les [schémas interactifs](ressources.html#1) illustrent les notions avant les manipulations. Les commandes changent uniquement le schéma affiché. Les exemples de code en dessous se testent séparément.
 
@@ -36,7 +36,7 @@ Les [36 activités](ressources.html#exercices) se font indépendamment. Laissez 
 
 ## Utiliser le support et la sandbox
 
-Ouvrez le support dans `docs`. Dans un terminal, ouvrez le dossier `sandbox-react` et lancez `docker compose up --build`. Chaque exercice du cours renvoie à la fiche de même numéro sur le port 5173. Les fiches du cours et de la sandbox sont issues du même énoncé. Tous les chemins se lisent depuis `sandbox-react`. Les exercices peuvent être ouverts directement par numéro. Pour travailler séparément avec Node.js 24 et npm, utilisez les [archives du cours](ressources.html).
+La carte [Installation](index.html#installation) présente l’environnement de travail. Les exercices portent les mêmes numéros dans le cours et dans la sandbox.
 
 Les corrigés des exercices sont conservés à part. Seule la sandbox étudiante est distribuée. Les QCM conservent leur retour pédagogique. L’API utilise des données fictives en mémoire. La [grille sur 20](soutenance.html#3) peut servir à évaluer le [projet fil rouge](projet.html).
 

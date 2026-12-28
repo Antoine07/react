@@ -259,7 +259,6 @@ async function checkStateExamples(path, page) {
   editor.value = original
 }
 
-
 async function checkGuideDemo(w, slide, broken = false) {
   const doc = w.document
   const pause = () => new Promise(resolve => setTimeout(resolve, 25))
@@ -415,7 +414,6 @@ async function checkPractice(page, path) {
   }
 }
 
-
 async function checkGuideExamples(path, page, targets) {
   const changes = new Map([
     [4, ['5 - count', '5']],
@@ -449,7 +447,6 @@ async function checkGuideExamples(path, page, targets) {
     }
   }
 }
-
 
 async function checkEffectEditor(path, lab) {
   const editor = lab.querySelector('textarea')
@@ -595,30 +592,36 @@ async function verify() {
     }
     if(file==='index.html'){
       assert.equal(all('.path-card').length,30)
+      assert.equal(all('#installation').length,1)
+      assert.equal($('#installation h2').textContent,'Installation')
+      assert.equal(all('a[href*="localhost:5173"]').length,1)
+      assert($('#installation a[href="http://localhost:5173/"]'))
+      assert.match($('#installation').textContent,/docker compose up --build/)
       assert.deepEqual(all('#suite .path-card').map(a=>a.getAttribute('href')), ['zustand.html','tanstack-query.html'])
       for(let i=0;i<6;i++) $('[data-plus]').click()
       assert.equal($('output').textContent,'5')
       $('.reset').click()
       assert.equal($('output').textContent,'0')
     } else {
+      assert.equal(all('a[href*="localhost:5173"], .work-files').length,0,file)
+      assert.doesNotMatch(w.document.body.textContent,/sandbox|docker compose|Ouvrir la fiche \d+/i,file)
       const slides = all('article.slide-card')
       total+=slides.length
       for(const slide of all('article.exercise')){
-        assert.deepEqual([...slide.querySelectorAll('.prose > details > summary')].map(el => el.textContent), ['Indices progressifs'])
-        assert.equal(slide.querySelectorAll('details ol li').length,2,file)
-        assert.doesNotMatch(slide.textContent,/À rendre|À préparer|Départ —/)
+        assert.equal(slide.querySelector('details, .work-files'),null,file)
+        assert.doesNotMatch(slide.textContent,/À rendre|À préparer|Départ —|Indices progressifs|exercices\/\d{2}\//)
         const number = slide.id.slice('slide-'.length)
         const title = slide.querySelector('h2').textContent
         assert.equal($(`[data-slide-link="${number}"]`).textContent, title)
         const id = title.match(/\d+/)[0]
-        assert(slide.querySelector(`a[href="http://localhost:5173/#${id}"]`), title)
+
         const activity = activities.find(row => row.id === id)
         assert(activity, title)
         assert.equal(activity.chapter, file+'#'+number)
         assert.equal(title, `${activity.kind} ${id} · ${activity.title}`)
         assert.equal(slide.querySelector('.question-kicker').firstChild.textContent, activity.level + (activity.optional ? ' · Facultatif' : ''))
-        for (const path of activity.files) assert(slide.textContent.includes(path),path)
-        if (activity.command) assert(slide.textContent.includes(activity.command))
+        for (const path of activity.files) assert(!slide.textContent.includes(path),path)
+        if (activity.command) assert(!slide.textContent.includes(activity.command))
         const firstLine = activity.task.split('\n')[0].replaceAll('`','')
         assert.equal(slide.querySelector('.prose > p').textContent, firstLine, title)
 

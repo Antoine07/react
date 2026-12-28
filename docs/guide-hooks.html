@@ -487,11 +487,7 @@ ReactDOM.createRoot(document.getElementById('root')).render(
 <div class="prose"><h2 id="titre-4">Exercice 09 · Effacer un champ et retrouver le curseur</h2><p>Créez deux champs de recherche, « Groupe A » et « Groupe B ». Ajoutez un bouton « Effacer » à côté de chacun. Utilisez <code>useRef</code> pour gérer le focus.</p>
 <p>Un clic vide uniquement le champ concerné. Le curseur doit y revenir immédiatement.</p>
 <p><strong>Essai</strong> — Saisissez « Ada » dans A et « Lin » dans B. Effacez B puis tapez « Léa » sans cliquer ailleurs. A contient toujours « Ada ».</p>
-<p class="work-files"><a target="_blank" rel="noopener" href="http://localhost:5173/#09">Ouvrir la fiche 09 dans la sandbox ↗</a> · <a href="ressources.html#2">Démarrer la sandbox</a><br>Dans <code>sandbox-react</code> · <code>exercices/09/main.jsx</code></p><details><summary>Indices progressifs</summary><ol>
-<li>Quelle différence y a-t-il entre le texte saisi et le champ dans la page ?</li>
-<li>Une référence par champ permet de retrouver le bon élément pour lui donner le focus.</li>
-</ol>
-</details></div>
+</div>
 </article>
 <article id="slide-6" class="slide-card" aria-labelledby="titre-5" hidden>
 <p class="question-kicker">Quatre Hooks en pratique<span class="pill">06 / 11</span></p>
@@ -591,11 +587,7 @@ ReactDOM.createRoot(document.getElementById('root')).render(&lt;Stopwatch /&gt;)
 <div class="prose"><h2 id="titre-6">Exercice 10 · Créer un compte à rebours</h2><p>Avec <code>useEffect</code>, créez un compte à rebours de 30 secondes avec les commandes « Démarrer », « Pause », « Reprendre » et « Recommencer ».</p>
 <p>À zéro, le décompte s’arrête et affiche « Temps écoulé ». « Recommencer » revient à 30 secondes, en pause.</p>
 <p><strong>Essai</strong> — Après plusieurs pauses, le décompte doit toujours avancer d’une seconde à la fois. Il ne descend jamais sous zéro.</p>
-<p class="work-files"><a target="_blank" rel="noopener" href="http://localhost:5173/#10">Ouvrir la fiche 10 dans la sandbox ↗</a> · <a href="ressources.html#2">Démarrer la sandbox</a><br>Dans <code>sandbox-react</code> · <code>exercices/10/main.jsx</code></p><details><summary>Indices progressifs</summary><ol>
-<li>Dans quels cas le navigateur doit-il encore compter les secondes ?</li>
-<li>Lors d’une pause ou du retrait du composant, que devient le minuteur précédent ?</li>
-</ol>
-</details></div>
+</div>
 </article>
 <article id="slide-8" class="slide-card" aria-labelledby="titre-7" hidden>
 <p class="question-kicker">Quatre Hooks en pratique<span class="pill">08 / 11</span></p>
@@ -673,26 +665,18 @@ ReactDOM.createRoot(document.getElementById('root')).render(&lt;Catalog /&gt;)</
 <p class="question-kicker">Application<span class="pill">Diapo 09 / 11</span></p>
 <div class="prose"><h2 id="titre-8">Exercice 11 · Éviter un tri inutile avec useMemo</h2><p>Dans le catalogue fourni, changer de thème relance le filtre et le tri. Utilisez <code>useMemo</code> pour éviter ce travail quand la recherche reste identique.</p>
 <p><strong>Essai</strong> — Cherchez « Souris ». La page affiche 5 000 résultats. Changez deux fois de thème. Le compteur « Calcul du filtre » dans la console doit rester stable. Cherchez ensuite « XYZ » et vérifiez que la liste est vide.</p>
-<p class="work-files"><a target="_blank" rel="noopener" href="http://localhost:5173/#11">Ouvrir la fiche 11 dans la sandbox ↗</a> · <a href="ressources.html#2">Démarrer la sandbox</a><br>Dans <code>sandbox-react</code> · <code>exercices/11/main.jsx</code></p><details><summary>Indices progressifs</summary><ol>
-<li>Quelle valeur change la liste des produits ?</li>
-<li>Le thème intervient-il dans le calcul effectué par la fonction de recherche ?</li>
-</ol>
-</details></div>
+</div>
 </article>
 <article id="slide-10" class="slide-card exercise" aria-labelledby="titre-9" hidden>
 <p class="question-kicker">Analyse<span class="pill">Diapo 10 / 11</span></p>
-<div class="prose"><h2 id="titre-9">Exercice 12 · Choisir entre calcul, clic et effet</h2><p>Une page affiche les étudiants et leur progression sur cinq exercices. Pour chaque besoin, indiquez dans <code>reponses.md</code> quand le code doit s’exécuter et pourquoi.</p>
+<div class="prose"><h2 id="titre-9">Exercice 12 · Choisir entre calcul, clic et effet</h2><p>Une page affiche les étudiants et leur progression sur cinq exercices. Pour chaque besoin, indiquez quand le code doit s’exécuter et pourquoi.</p>
 <ul>
 <li>Afficher le nombre d’exercices restants pour chaque étudiant.</li>
 <li>Vider la recherche et replacer le curseur au clic sur « Effacer ».</li>
 <li>Afficher le nombre de résultats dans le titre de l’onglet et restaurer le titre initial quand la liste disparaît.</li>
 </ul>
 <p>Proposez un test pour chacun des trois comportements.</p>
-<p class="work-files"><a target="_blank" rel="noopener" href="http://localhost:5173/#12">Ouvrir la fiche 12 dans la sandbox ↗</a> · <a href="ressources.html#2">Démarrer la sandbox</a><br>Dans <code>sandbox-react</code> · <code>exercices/12/reponses.md</code></p><details><summary>Indices progressifs</summary><ol>
-<li>Quel résultat dépend uniquement des données déjà disponibles ?</li>
-<li>Quelle action doit aussi se produire quand la liste change sans clic ?</li>
-</ol>
-</details></div>
+</div>
 </article>
 <article id="slide-11" class="slide-card" aria-labelledby="titre-10" hidden>
 <p class="question-kicker">Quatre Hooks en pratique<span class="pill">11 / 11</span></p>

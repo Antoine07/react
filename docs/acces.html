@@ -35,12 +35,8 @@
 <p class="question-kicker">Projet fil rouge<span class="pill">Diapo 02 / 04</span></p>
 <div class="prose"><h2 id="titre-1">Atelier 24 · Enregistrer une validation sur le serveur</h2><p>Faites persister les points après déconnexion. Chaque clic doit envoyer une seule requête <code>POST /api/eleves/:id/validation</code> avec le jeton. L’API renvoie la fiche actualisée.</p>
 <p>Bloquez les clics pendant l’envoi. Si la réponse se perd, proposez de relire la liste avant une nouvelle validation.</p>
-<p><strong>Essai</strong> — Connectez-vous avec <code>prof</code> et le code fictif <code>atelier</code>. Validez un point sous le plafond de 5 puis reconnectez-vous. La carte, la fiche et le total doivent refléter ce point. Le compte <code>visiteur</code> ne doit voir aucun score. Si les deux scores sont à 5, <code>docker compose restart sandbox</code> réinitialise les données fictives et ferme les sessions.</p>
-<p class="work-files"><a target="_blank" rel="noopener" href="http://localhost:5173/#24">Ouvrir la fiche 24 dans la sandbox ↗</a> · <a href="ressources.html#2">Démarrer la sandbox</a><br>Dans <code>sandbox-react</code> · <code>exercices/24/App.jsx</code></p><details><summary>Indices progressifs</summary><ol>
-<li>Quelle réponse donne le nouveau score confirmé ?</li>
-<li>Si la réponse disparaît, le serveur a-t-il pu enregistrer le point ?</li>
-</ol>
-</details></div>
+<p><strong>Essai</strong> — Connectez-vous avec <code>prof</code> et le code fictif <code>atelier</code>. Validez un point sous le plafond de 5 puis reconnectez-vous. La carte, la fiche et le total doivent refléter ce point. Le compte <code>visiteur</code> ne doit voir aucun score.</p>
+</div>
 </article>
 <article id="slide-3" class="slide-card" aria-labelledby="titre-2" hidden>
 <p class="question-kicker">Valider une progression privée<span class="pill">03 / 04</span></p>

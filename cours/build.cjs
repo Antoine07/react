@@ -46,27 +46,15 @@ function render(src) {
 const { readBrief } = require('../sandbox-react/src/briefs.js')
 const catalog = require('../sandbox-react/src/activities.json')
 
-const hints = new Map(fs.readFileSync('indices.md','utf8').trim().split(/^## /m).slice(1).map(block => {
-  const [id,...lines] = block.split('\n')
-  return [id,lines.join('\n').trim()]
-}))
 const activities = new Map(catalog.map(row => {
   const source = fs.readFileSync('../sandbox-react/exercices/' + row.id + '/README.md', 'utf8')
-  if (!hints.get(row.id)) throw new Error('Indices absents · ' + row.id)
-  return [row.id, { ...readBrief(row, source), hints: hints.get(row.id) }]
+  return [row.id, readBrief(row, source)]
 }))
 
 function exerciseSlide(id) {
   const item = activities.get(id)
   if (!item) throw new Error('Fiche introuvable · ' + id)
-  const paths = item.files.map(file => '<code>' + esc(file) + '</code>').join(' · ')
-  const setup = '<p class="work-files"><a target="_blank" rel="noopener" href="http://localhost:5173/#' +
-    id + '">Ouvrir la fiche ' + id + ' dans la sandbox ↗</a> · <a href="ressources.html#2">Démarrer la sandbox</a><br>' +
-    'Dans <code>sandbox-react</code> · ' + paths + '</p>'
-  const command = item.command ? '<p>Dans un terminal ouvert dans <code>sandbox-react</code></p><pre><code>' +
-    esc(item.command) + '</code></pre>' : ''
-  const html = render(item.task) + setup + command +
-    '<details><summary>Indices progressifs</summary>' + render(item.hints) + '</details>'
+  const html = render(item.task)
   return { title: item.heading, html, practice: true, level: item.level + (item.optional ? ' · Facultatif' : '') }
 }
 
@@ -120,7 +108,7 @@ exerciseIndex.push('<h3>Approfondissements facultatifs</h3><ul>' + extensions.fl
     ? `<li><a href="${chapter.slug}.html#${index + 1}">${esc(item.title)}</a></li>` : '')).join('') + '</ul>')
 other.find(deck => deck.slug === 'ressources').items.push({
   title: 'Exercices et ateliers par numéro',
-  html: '<div id="exercices"><p>Choisissez une fiche, réalisez la consigne puis essayez le résultat. Chaque exercice possède ses propres fichiers. Les indices restent accessibles dans le cours.</p>' + exerciseIndex.join('') + '</div>'
+  html: '<div id="exercices">' + exerciseIndex.join('') + '</div>'
 })
 const decks=chapters.concat(other,extensions)
 for(const [idx,c] of decks.entries()){
@@ -155,7 +143,12 @@ write('index.html',page('React · 3ᵉ année',`<main class="home" id="contenu">
 <h1>Apprendre React.<br>Du compteur<br><span>au dashboard.</span></h1>
 <p class="hero-description">Un clic valide un exercice. Comment garder le compteur, la fiche de l’étudiant et le bilan de la classe à jour&nbsp;?</p>
 <div class="actions"><a class="button primary" href="dom.html">Commencer le parcours →</a><a class="button" href="projet.html">Découvrir le projet</a></div>
-<p class="hero-note">5 jours · ${chapters.flatMap(c=>c.items).filter(item=>item.practice).length} activités · 2 approfondissements facultatifs</p></div>
+<p class="hero-note">5 jours · ${chapters.flatMap(c=>c.items).filter(item=>item.practice).length} activités · 2 approfondissements facultatifs</p>
+<aside class="install-card" id="installation" aria-labelledby="installation-title">
+<h2 id="installation-title">Installation</h2>
+<p>Vous disposez d’une <a href="http://localhost:5173/" target="_blank" rel="noopener">sandbox React ↗</a> pour les 36 exercices.</p>
+<p>Dans <code>sandbox-react</code>, lancez <code>docker compose up --build</code>.</p>
+</aside></div>
 <div class="hero-illustration hero-demo"><div class="diagram-heading"><span class="mini-label">Le compteur d’Ada</span><span class="pill">Démo interactive</span></div>
 <div class="flow-step"><div><small>01 / ÉVÉNEMENT</small><strong>Valider un exercice</strong></div><button class="button primary" data-plus>+1</button></div>
 <div class="flow-connector" aria-hidden="true">↓</div>

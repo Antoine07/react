@@ -20,18 +20,6 @@ Les fichiers locaux incluent React et React DOM 18.3.1. Le petit transformateur 
 - [Contexte](contexte.html#1) · [Clés de liste](qualite.html#1) · [Zustand](zustand.html#2) · [TanStack Query](tanstack-query.html#3)
 
 ## Fichiers pour la pratique
-Les 36 fiches peuvent être ouvertes directement par numéro. Pour travailler dans les fichiers fournis, décompressez l’archive étudiante et ouvrez un terminal dans `sandbox-react`, à côté de `compose.yaml`.
-
-```bash
-docker compose up --build
-```
-
-Une fois Vite démarré, ouvrez [la sandbox](http://localhost:5173/) ou le lien de la fiche dans le cours. Les chemins partent de `sandbox-react`. Gardez ce terminal ouvert. Pour une commande d’exercice, ouvrez un second terminal au même endroit.
-
-**Avec Node 24 installé localement**, vous pouvez aussi exécuter `npm ci` puis `npm run dev` dans `sandbox-react`. Utilisez l’adresse indiquée par Vite et omettez `docker compose exec sandbox` dans les commandes des fiches.
-
-**Projet fil rouge.** Chaque étape du tableau de bord fournit un point de départ. Conservez une copie à chaque jalon si vous poursuivez votre propre projet. Les archives suivantes permettent d’explorer les démonstrations séparément.
-
 - [Compteur prêt pour Vite](exemples/depart.zip) · Départ de l’atelier J1.
 - [Données de démonstration](exemples/eleves.json) · À placer dans `public/` au début du jour 3.
 - [Ateliers des jours 2 et 4 et approfondissements](exemples/ateliers.zip) · Dossier séparé. Lancez `npm ci` puis `npm run dev`. [Ouvrir les démonstrations](exemples/ateliers/index.html) · [Licences](exemples/ateliers/licences.md).
@@ -43,8 +31,6 @@ Une fois Vite démarré, ouvrez [la sandbox](http://localhost:5173/) ou le lien 
 
 - [Zustand · exercice 35](zustand.html) pour retrouver ses favoris dans une autre vue.
 - [TanStack Query · exercice 36](tanstack-query.html) pour relire les scores du groupe modifié.
-
-Faites les exercices dans la sandbox. Depuis `sandbox-react`, lancez `docker compose up --build`. Les démonstrations restent dans le cours. Pour en modifier le code séparément, décompressez [les ateliers Vite](exemples/ateliers.zip) et suivez leur README.
 
 ## Questions de révision
 Répondez de mémoire en dessinant le trajet d’une validation, puis confrontez votre réponse aux bilans.

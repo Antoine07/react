@@ -34,8 +34,7 @@
 </article>
 <article id="slide-2" class="slide-card" aria-labelledby="titre-1" hidden>
 <p class="question-kicker">Comprendre une session JWT<span class="pill">02 / 06</span></p>
-<div class="prose"><h2 id="titre-1">Installer le service local</h2><p><strong>Dans la sandbox</strong>, l’API fonctionne déjà. Utilisez les comptes fictifs en bas de page.</p>
-<p><strong>Pour un projet Vite indépendant</strong>, arrêtez Vite, sauvegardez votre configuration et décompressez <a href="exemples/api.zip">l’API du TP</a> à la racine. Elle fournit <code>api.js</code> et <code>vite.config.js</code>.</p>
+<div class="prose"><h2 id="titre-1">Installer le service local</h2><p><strong>Pour un projet Vite indépendant</strong>, arrêtez Vite, sauvegardez votre configuration et décompressez <a href="exemples/api.zip">l’API du TP</a> à la racine. Elle fournit <code>api.js</code> et <code>vite.config.js</code>.</p>
 <pre><code class="language-bash">npm install jose@5.10.0
 npm run dev
 </code></pre>
@@ -132,18 +131,14 @@ npm run dev
 <article id="slide-6" class="slide-card exercise" aria-labelledby="titre-5" hidden>
 <p class="question-kicker">Analyse<span class="pill">Diapo 06 / 06</span></p>
 <div class="prose"><h2 id="titre-5">Exercice 22 · Distinguer une erreur de connexion d’un accès refusé</h2><p>Les comptes <code>prof</code> et <code>visiteur</code> utilisent le code fictif <code>atelier</code>. Seul <code>prof</code> peut lire la liste. Un jeton expire après cinq minutes.</p>
-<p>Dans <code>reponses.md</code>, indiquez pour chaque requête le statut attendu parmi 200, 401 et 403, puis le message ou l’action à proposer.</p>
+<p>Pour chaque requête, indiquez le statut attendu parmi 200, 401 et 403, puis le message ou l’action à proposer.</p>
 <ul>
 <li><code>prof</code> essaie de se connecter avec un mauvais code.</li>
 <li><code>visiteur</code> se connecte avec le bon code.</li>
 <li>Ce visiteur demande aussitôt la liste.</li>
 <li>Un professeur demande la liste six minutes après sa connexion, avec le même jeton.</li>
 </ul>
-<p class="work-files"><a target="_blank" rel="noopener" href="http://localhost:5173/#22">Ouvrir la fiche 22 dans la sandbox ↗</a> · <a href="ressources.html#2">Démarrer la sandbox</a><br>Dans <code>sandbox-react</code> · <code>exercices/22/reponses.md</code></p><details><summary>Indices progressifs</summary><ol>
-<li>Une connexion réussie donne-t-elle accès à toutes les données ?</li>
-<li>Pour chaque requête, vérifiez d’abord l’identité, puis les droits.</li>
-</ol>
-</details></div>
+</div>
 <div class="chapter-end"><a class="button primary" href="session.html">Protéger les routes →</a></div></article>
 </div><nav class="card-controls" aria-label="Navigation des slides"><button class="button" id="previous" disabled>← Précédente</button><span class="page-number" id="page-number"></span><button class="button primary" id="next">Suivante →</button></nav>
 </div></div></main>

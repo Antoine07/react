@@ -37,7 +37,7 @@
 <p class="question-kicker">Hooks et reducer<span class="pill">02 / 06</span></p>
 <div class="prose"><h2 id="titre-1">Créer un Hook personnalisé pour réutiliser une recherche</h2><p>Un <strong>Hook personnalisé</strong> est une fonction dont le nom commence par <code>use</code>. Il regroupe une logique React réutilisable. Ici, deux groupes utilisent la même recherche.</p>
 <p>Chaque appel de <code>useSearch</code> possède sa propre saisie. Si un seul champ doit filtrer les deux listes, placez cet appel dans le parent.</p>
-<p>Dans <code>exercices/26/useSearch.js</code>, <code>query</code> contient la saisie. <code>filterStudents</code> calcule les personnes à afficher.</p>
+<p>Dans ce Hook, <code>query</code> contient la saisie. <code>filterStudents</code> calcule les personnes à afficher.</p>
 <pre><code class="language-jsx"><span class="hljs-keyword">export</span> <span class="hljs-keyword">function</span> <span class="hljs-title function_">useSearch</span>(<span class="hljs-params">students</span>) {
   <span class="hljs-keyword">const</span> [query, setQuery] = <span class="hljs-title function_">useState</span>(<span class="hljs-string">&#x27;&#x27;</span>)
   <span class="hljs-keyword">const</span> visibleStudents = <span class="hljs-title function_">filterStudents</span>(students, query)
@@ -50,13 +50,9 @@
 </article>
 <article id="slide-3" class="slide-card exercise" aria-labelledby="titre-2" hidden>
 <p class="question-kicker">Application<span class="pill">Diapo 03 / 06</span></p>
-<div class="prose"><h2 id="titre-2">Exercice 26 · Afficher deux recherches indépendantes</h2><p>Créez deux groupes A et B contenant chacun Ada et Lin. Chaque groupe possède son propre champ de recherche. Utilisez le Hook <code>useSearch</code> fourni dans <code>useSearch.js</code>. Il recherche le début du prénom et distingue majuscules et minuscules.</p>
+<div class="prose"><h2 id="titre-2">Exercice 26 · Afficher deux recherches indépendantes</h2><p>Créez deux groupes A et B contenant chacun Ada et Lin. Chaque groupe possède son propre champ de recherche. Utilisez le Hook <code>useSearch</code> fourni. Il recherche le début du prénom et distingue majuscules et minuscules.</p>
 <p><strong>Essai</strong> — Tapez « Lin » dans A et « Ada » dans B. Effacez A. Les deux étudiants réapparaissent dans A et seule Ada reste dans B.</p>
-<p class="work-files"><a target="_blank" rel="noopener" href="http://localhost:5173/#26">Ouvrir la fiche 26 dans la sandbox ↗</a> · <a href="ressources.html#2">Démarrer la sandbox</a><br>Dans <code>sandbox-react</code> · <code>exercices/26/App.jsx</code></p><details><summary>Indices progressifs</summary><ol>
-<li>Quelle partie de l’interface se répète ?</li>
-<li>Que mémorise chaque appel du Hook ?</li>
-</ol>
-</details></div>
+</div>
 </article>
 <article id="slide-4" class="slide-card" aria-labelledby="titre-3" hidden>
 <p class="question-kicker">Hooks et reducer<span class="pill">04 / 06</span></p>
@@ -140,11 +136,7 @@ ReactDOM.createRoot(document.getElementById('root')).render(&lt;Cart /&gt;)</tex
 <div class="prose"><h2 id="titre-4">Exercice 27 · Modifier une seule ligne du panier</h2><p>Corrigez le reducer du panier. À la confirmation d’une quantité, les autres articles disparaissent.</p>
 <p>La confirmation doit terminer l’attente, conserver le statut de réussite et remplacer seulement l’article concerné. L’ancien panier doit rester intact.</p>
 <p><strong>Essai</strong> — Le panier passe de deux carnets et un stylo à deux carnets et trois stylos. Les quatre contrôles du terminal doivent afficher <code>true</code>.</p>
-<p class="work-files"><a target="_blank" rel="noopener" href="http://localhost:5173/#27">Ouvrir la fiche 27 dans la sandbox ↗</a> · <a href="ressources.html#2">Démarrer la sandbox</a><br>Dans <code>sandbox-react</code> · <code>exercices/27/cycle.js</code></p><p>Dans un terminal ouvert dans <code>sandbox-react</code></p><pre><code>docker compose exec sandbox node exercices/27/cycle.js</code></pre><details><summary>Indices progressifs</summary><ol>
-<li>Quelles propriétés doivent survivre à la confirmation ?</li>
-<li>Quel identifiant permet de reconnaître l’article concerné ?</li>
-</ol>
-</details></div>
+</div>
 </article>
 <article id="slide-6" class="slide-card" aria-labelledby="titre-5" hidden>
 <p class="question-kicker">Hooks et reducer<span class="pill">06 / 06</span></p>

@@ -152,3 +152,18 @@ body{min-width:320px}
   details{break-inside:avoid}.table-wrap{overflow:visible}article{print-color-adjust:exact;-webkit-print-color-adjust:exact}
   @page{size:A4;margin:16mm}
 }
+
+/* Point d’entrée unique pour l’environnement de travail. */
+.install-card {
+  margin-top: 24px;
+  max-width: 520px;
+  padding: 18px 22px;
+  border: 1px solid #cbd8b7;
+  border-radius: 16px;
+  background: #edf1e3;
+}
+.install-card h2 { font-size: 1.15rem; margin-bottom: 8px; }
+.install-card p { margin: 4px 0 0; font-size: .9rem; }
+.install-card a { color: var(--green); font-weight: 650; }
+.install-card code { background: #fff; padding: 2px 4px; }
+.install-card code:last-child { display: inline-block; }

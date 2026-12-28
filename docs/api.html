@@ -26,7 +26,7 @@
 <div class="prose"><h2 id="titre-0">Associer une adresse à une page avec React Router</h2><p>Une <strong>route</strong> associe une adresse à un composant. La liste s’ouvre sur <code>/</code>. Sur <code>/eleves/ada</code>, le navigateur doit afficher directement la fiche d’Ada.</p>
 <p>Le chemin <code>/eleves/:id</code> contient une partie variable. Pour afficher Lin, ouvrez <code>/eleves/lin</code>.</p>
 <p><code>StudentList</code> affiche la liste. <code>StudentProfile</code> affiche une seule fiche. Les deux vues utilisent les mêmes données.</p>
-<p>React Router est installé dans la sandbox. Pour un projet Vite indépendant, lancez <code>npm install react-router@7</code> puis placez <code>&lt;App /&gt;</code> dans <code>&lt;BrowserRouter&gt;</code>, importé depuis <code>react-router</code>.</p>
+<p>Pour un projet Vite indépendant, lancez <code>npm install react-router@7</code> puis placez <code>&lt;App /&gt;</code> dans <code>&lt;BrowserRouter&gt;</code>, importé depuis <code>react-router</code>.</p>
 <pre><code class="language-jsx"><span class="hljs-keyword">import</span> { <span class="hljs-title class_">Routes</span>, <span class="hljs-title class_">Route</span>, <span class="hljs-title class_">Link</span>, useParams } <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;react-router&#x27;</span>
 
 <span class="hljs-keyword">function</span> <span class="hljs-title function_">Pages</span>(<span class="hljs-params">{ students, query, setQuery, validateExercise }</span>) {
@@ -63,7 +63,7 @@
 <article id="slide-3" class="slide-card" aria-labelledby="titre-2" hidden>
 <p class="question-kicker">Routes et données distantes<span class="pill">03 / 06</span></p>
 <div class="prose"><h2 id="titre-2">fetch · Demander les données et afficher les noms</h2><p><code>fetch</code> demande une ressource au serveur. La réponse arrive plus tard. Que doit afficher la page en attendant ?</p>
-<p>Dans la sandbox, le fichier est disponible sur <code>/exercices/19/eleves.json</code>. Pour essayer l’exemple avec votre propre projet Vite, placez <a href="exemples/eleves.json">eleves.json</a> dans <code>public/</code>.</p>
+<p>Pour essayer l’exemple avec votre propre projet Vite, placez <a href="exemples/eleves.json">eleves.json</a> dans <code>public/</code>.</p>
 <h3>1 · Demander le fichier</h3>
 <p>Ouvrez la console du navigateur sur la page du projet. Exécutez ces lignes une fois.</p>
 <pre><code class="language-js"><span class="hljs-keyword">const</span> response = <span class="hljs-keyword">await</span> <span class="hljs-title function_">fetch</span>(<span class="hljs-string">&#x27;/eleves.json&#x27;</span>)
@@ -207,7 +207,7 @@ ReactDOM.createRoot(document.getElementById('root')).render(&lt;Group /&gt;)</te
 <article id="slide-6" class="slide-card exercise" aria-labelledby="titre-5" hidden>
 <p class="question-kicker">Débogage<span class="pill">Diapo 06 / 06</span></p>
 <div class="prose"><h2 id="titre-5">Exercice 19 · Attendre les données avant d’annoncer une fiche absente</h2><p>Corrigez la page d’Ada. Elle affiche brièvement « Étudiant introuvable » avant de recevoir les données. Affichez un message de chargement pendant l’attente.</p>
-<p><strong>Essais</strong> — Ouvrez <code>/exercices/19/eleves/ada</code> et rechargez la page pour chaque cas. Restaurez le fichier JSON après les essais.</p>
+<p><strong>Essais</strong> — Testez la fiche d’Ada dans les quatre situations suivantes. Restaurez le fichier JSON après les essais.</p>
 <div class="table-wrap"><table>
 <thead>
 <tr>
@@ -234,11 +234,7 @@ ReactDOM.createRoot(document.getElementById('root')).render(&lt;Group /&gt;)</te
 </tr>
 </tbody>
 </table></div>
-<p class="work-files"><a target="_blank" rel="noopener" href="http://localhost:5173/#19">Ouvrir la fiche 19 dans la sandbox ↗</a> · <a href="ressources.html#2">Démarrer la sandbox</a><br>Dans <code>sandbox-react</code> · <code>exercices/19/App.jsx</code> · <code>public/exercices/19/eleves.json</code></p><details><summary>Indices progressifs</summary><ol>
-<li>Une liste provisoirement vide prouve-t-elle qu’Ada est absente ?</li>
-<li>Dans quel état de la requête peut-on enfin chercher une fiche ?</li>
-</ol>
-</details></div>
+</div>
 <div class="chapter-end"><a class="button primary" href="recherche.html">Retrouver un étudiant →</a></div></article>
 </div><nav class="card-controls" aria-label="Navigation des slides"><button class="button" id="previous" disabled>← Précédente</button><span class="page-number" id="page-number"></span><button class="button primary" id="next">Suivante →</button></nav>
 </div></div></main>

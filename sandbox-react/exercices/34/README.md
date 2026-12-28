@@ -2,7 +2,7 @@
 
 Fichier de travail · `exercices/34/reponses.md`
 
-Préparez une démonstration du suivi des exercices. Utilisez votre projet ou décrivez le scénario dans `reponses.md` avec Ada à 2 / 5 et Lin à 0 / 5. Seul le professeur peut consulter les scores.
+Préparez une démonstration du suivi des exercices. Utilisez votre projet ou décrivez le scénario avec Ada à 2 / 5 et Lin à 0 / 5. Seul le professeur peut consulter les scores.
 
 Montrez le total, la recherche de Lin, une validation, le retour depuis sa fiche et le refus d’accès du visiteur.
 
