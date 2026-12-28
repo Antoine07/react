@@ -15,8 +15,3 @@ En projection, le formateur veut passer toutes les cartes en mode sombre sans pe
 **Vérification** — Validez une fois pour Ada. Changez de thème puis cliquez sur « Voir le reste ». Les deux cartes affichent respectivement 4 et 5. Revenez au thème clair. Les nombres restent inchangés.
 
 **À rendre** — Le code et une phrase distinguant le rôle de `useState` et celui de `useContext`.
-
-## Indices
-
-1. Où se trouve le parent commun des cartes ?
-2. Comment fournir deux valeurs différentes au même ensemble de composants ?

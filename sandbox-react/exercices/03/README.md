@@ -19,8 +19,3 @@ Un animateur valide cinq étapes de jeu. Le bouton doit attendre le clic et indi
 **Vérification** — Au départ, lisez 0 et « Valider · 5 à faire ». Après un clic, lisez 1 et « Valider · 4 à faire ». Après cinq clics, lisez 5 et « Valider · 0 à faire » sur un bouton désactivé.
 
 **À rendre** — Le JSX du bouton et une phrase pour chacune des deux erreurs de la proposition.
-
-## Indices
-
-1. Quelle différence y a-t-il entre `increment` et `increment()` ?
-2. La chaîne `"false"` et le booléen `false` ont-ils le même type ?

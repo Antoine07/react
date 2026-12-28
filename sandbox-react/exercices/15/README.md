@@ -15,8 +15,3 @@ Sur une borne d’impression de badges, une personne commence à corriger son pr
 **Vérification** — Dans le premier cas, le champ, l’aperçu et la confirmation indiquent « Ada » après annulation. Dans le second, tapez « Lin » et annulez. Le champ redevient vide et la confirmation reste « aucune ».
 
 **À rendre** — Le bouton et les résultats des deux essais. Quelle valeur doit rester intacte lors de l’annulation ?
-
-## Indices
-
-1. Quel état alimente le champ contrôlé ?
-2. Quel est le comportement par défaut d’un bouton dans un formulaire ?

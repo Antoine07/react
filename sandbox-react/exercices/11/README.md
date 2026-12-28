@@ -15,8 +15,3 @@ Dans une boutique, le catalogue compte 20 000 produits. Le passage au thème som
 **Vérification** — Les deux changements de thème ne déclenchent plus de tri. « Souris » et « Clavier » donnent chacun 5 000 produits, avec des premiers titres différents. « XYZ » donne zéro résultat.
 
 **À rendre** — La ligne modifiée et les deux mesures. Pourquoi contrôler aussi le premier titre ?
-
-## Indices
-
-1. Quelles données `searchProducts` utilise-t-elle réellement ?
-2. Le thème change-t-il les produits qui correspondent au texte ?

@@ -6,21 +6,12 @@ Vous présentez à un formateur un tableau de bord qui suit les validations de s
 
 **Objectif** — Défendre des choix de conception à partir d’une démonstration reproductible.
 
-**Départ** — La sandbox contient un tableau de bord utilisable dans `dashboard`, les tests de parcours et une trame de présentation dans `reponses.md`. Les comptes `prof` et `visiteur` utilisent le code `atelier`. Vous pouvez également présenter votre propre version du projet.
+**Départ** — Utilisez votre propre projet et la trame `reponses.md`. Si vous travaillez sur la présentation seule, préparez un scénario sur papier avec Ada à 2 / 5 et Lin à 0 / 5. Dans ce cas, distinguez les résultats attendus de ceux que vous avez réellement observés.
 
-1. Connectez-vous comme professeur. Présentez le besoin, relevez le total actuel et choisissez une personne sous le plafond de cinq.
-2. Filtrez son nom, annoncez le prochain total, validez, ouvrez sa fiche et revenez à la liste. Comparez le résultat à votre prévision.
-3. Montrez le refus de lecture du visiteur. Présentez un test de parcours fourni, puis justifiez un choix technique et une limite du prototype.
+1. Présentez le besoin du formateur et le total initial de la classe.
+2. Décrivez ou montrez la recherche de Lin, la validation d’un exercice, l’ouverture de sa fiche et le retour à la liste.
+3. Expliquez comment contrôler l’accès d’un visiteur. Choisissez un test à présenter et justifiez une décision technique.
 
-**Vérification** — Le filtre persiste, la validation ajoute exactement un point au total et le visiteur ne voit aucun score. Si les deux personnes sont au plafond, utilisez le scénario de validation simulé par les tests.
+**Vérification** — Pour chaque étape, votre binôme doit pouvoir identifier l’action à réaliser, le résultat attendu et un défaut que cette action permet de détecter.
 
-**À préparer** — Une démonstration, le tableau des résultats observés et une trace de test de secours. Expliquez comment le serveur contrôle les accès.
-
-```bash
-docker compose exec sandbox npm test -- tests/dashboard.test.jsx
-```
-
-## Indices
-
-1. Quel total la classe devrait-elle conserver quand une carte est masquée ?
-2. Quel test permet de montrer le parcours même si les données de démonstration ont changé ?
+**À préparer** — Votre scénario, une trace de test si vous disposez d’un projet, une explication du contrôle des droits et une limite de votre application.

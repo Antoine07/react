@@ -38,7 +38,7 @@ Une fois Vite démarré, ouvrez [la sandbox](http://localhost:5173/) ou le lien 
 - [Zustand · exercice 35](zustand.html) pour retrouver ses favoris dans une autre vue.
 - [TanStack Query · exercice 36](tanstack-query.html) pour relire les scores du groupe modifié.
 
-Les démonstrations fonctionnent dans ces pages. Pour modifier le code, ouvrez la sandbox avec `docker compose up --build` depuis `sandbox-react`, ou décompressez [les ateliers Vite](exemples/ateliers.zip) et suivez leur README.
+Faites les exercices dans la sandbox. Depuis `sandbox-react`, lancez `docker compose up --build`. Les démonstrations restent dans le cours. Pour en modifier le code séparément, décompressez [les ateliers Vite](exemples/ateliers.zip) et suivez leur README.
 
 ## Questions de révision
 Répondez de mémoire en dessinant le trajet d’une validation, puis confrontez votre réponse aux bilans.

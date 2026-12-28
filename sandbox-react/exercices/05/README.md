@@ -15,8 +15,3 @@ Deux joueurs marquent des points. L’arbitre veut pouvoir annuler un point attr
 **Vérification** — Ada affiche 0, son bouton « −1 » est désactivé et Lin reste à 1. Ajoutez un point à Ada. Les deux joueurs ont maintenant 1.
 
 **À rendre** — Les deux boutons et les scores observés. Comment chaque joueur conserve-t-il son score ?
-
-## Indices
-
-1. Placez les nouveaux boutons dans la section du joueur.
-2. Quelle fonction de mise à jour est déjà disponible dans cette instance ?

@@ -1,6 +1,6 @@
 # Sandbox React · 5 jours, 34 activités et 2 approfondissements
 
-Le dossier `sandbox-react` contient tout le nécessaire pour travailler indépendamment du support de cours. Les exemples et les consignes sont en français. Le code utilise des noms de variables et de fonctions en anglais.
+Le dossier `sandbox-react` contient tout le nécessaire pour travailler indépendamment du support de cours. La sandbox est réservée aux exercices. Les consignes sont en français. Le code utilise des noms de variables et de fonctions en anglais.
 
 ## Démarrer avec Docker Compose
 
@@ -31,8 +31,9 @@ Vous pouvez ouvrir directement une fiche par numéro, par exemple [26 · Deux re
 
 - Commencez par le numéro de l’exercice ou recherchez un sujet sur les cinq jours. Chaque fiche indique le chemin à ouvrir dans VS Code. Le bouton de copie facilite la recherche du fichier avec Ctrl+P ou Cmd+P.
 - Pour le 01, ouvrez `exercices/01/index.html` et `exercices/01/main.js`. Essayez le bouton « +1 », ajoutez la remise à zéro demandée, enregistrez et vérifiez la séquence 5 → 0 → 1.
-- Les erreurs de comportement dans certains fichiers de départ font partie de la consigne. Consultez les indices après votre premier essai. Les activités en terminal affichent la commande à exécuter. « Ouvrir seul » permet d’observer le titre de la page, les routes et les requêtes réseau.
-- Les dossiers numérotés ont leur propre point de départ. Le [tableau de bord](http://localhost:5173/dashboard/) sert de projet commun aux ateliers 30 et 34. Les [ateliers](http://localhost:5173/ateliers/) proposent des exemples à manipuler.
+- Les erreurs de comportement dans certains fichiers de départ font partie de la consigne. Les activités en terminal affichent la commande à exécuter. « Ouvrir seul » permet d’observer le titre de la page, les routes et les requêtes réseau.
+- Chaque dossier numéroté fournit son propre point de départ. Pour les fiches 12, 22 et 34, complétez `reponses.md`. La fiche 30 fournit un composant à réorganiser et des tests.
+
 - « Marquer comme terminé » enregistre une progression manuelle dans ce navigateur pour cette adresse et ce port. Cliquez à nouveau pour l’annuler. Les tests vérifient le fonctionnement de départ et les cas déjà écrits. Ils ne corrigent pas automatiquement vos réponses.
 - Pour repartir d’un fichier initial, extrayez une seconde copie de l’archive et récupérez uniquement le fichier concerné. Redémarrer Docker conserve le code modifié.
 
@@ -40,18 +41,18 @@ Vous pouvez ouvrir directement une fiche par numéro, par exemple [26 · Deux re
 
 Après les cinq jours, les activités 35 et 36 se font dans l’ordre de votre choix. Leur progression est comptée séparément. L’activité 29 du jour 4 sert de découverte du cache. Vous pouvez la réserver pour cette séance.
 
-- [35 · Zustand](http://localhost:5173/#35) — Essayez la [sélection partagée](http://localhost:5173/ateliers/?demo=choice), puis modifiez `exercices/35/Favorites.jsx` pour synchroniser la classe, le compteur et la vue des favoris.
-- [36 · TanStack Query](http://localhost:5173/#36) — Essayez la [réservation](http://localhost:5173/ateliers/?demo=booking), puis corrigez `exercices/36/Groups.jsx` pour que chaque groupe conserve sa progression.
+- [35 · Zustand](http://localhost:5173/#35) — Modifiez `exercices/35/Favorites.jsx` pour synchroniser la classe, le compteur et la vue des favoris.
+- [36 · TanStack Query](http://localhost:5173/#36) — Modifiez `exercices/36/Groups.jsx` pour que chaque groupe conserve sa progression.
 
-Ces deux activités utilisent des données en mémoire. Le rechargement complet de leur aperçu réinitialise leurs valeurs sans toucher au tableau de bord.
+Ces deux activités utilisent des données en mémoire. Le rechargement complet de leur aperçu réinitialise leurs valeurs.
 
 ## API pédagogique
 
 Le service Vite héberge aussi `/api`. Les comptes fictifs `prof` et `visiteur` utilisent le code `atelier`. Seul `prof` peut consulter et modifier les progressions. Le jeton expire au bout de cinq minutes. Un rechargement complet de l’application demande de se reconnecter.
 
-Les exercices 23 et 24 et le tableau de bord utilisent la même API. Les validations de l’API restent en mémoire jusqu’au redémarrage du serveur. Pour retrouver Ada à 2 et Lin à 0, lancez `docker compose restart sandbox` et rechargez la page. Les coches de progression du parcours restent enregistrées.
+Les exercices 23 et 24 utilisent la même API. Les validations de l’API restent en mémoire jusqu’au redémarrage du serveur. Pour retrouver Ada à 2 et Lin à 0, lancez `docker compose restart sandbox` et rechargez la page. Les coches de progression du parcours restent enregistrées.
 
-Les exercices 19 et 20 lisent chacun leur fichier JSON dans `public/exercices/`. Restaurez le contenu initial après les essais de données invalides.
+Les exercices 19 et 30 lisent chacun leur fichier JSON dans `public/exercices/`. Restaurez le contenu initial après les essais de données invalides.
 
 La publication du port est limitée à la machine locale. Utilisez des données fictives. Le dossier de travail est monté en écriture dans le conteneur. Réservez cet environnement à du code de confiance et à la formation locale.
 
@@ -83,6 +84,6 @@ React 19, React DOM, Vite, React Router, Zod, React Hook Form et ses résolveurs
 
 ## Distribution
 
-Exécutez `docker compose exec sandbox npm run pack` depuis une copie de départ. La seule archive produite est `exports/sandbox-react-etudiant.zip`. Elle contient les énoncés, les indices, les exemples et les fichiers de travail. Conservez les solutions en dehors de ce dossier et du serveur qui héberge le cours.
+Exécutez `docker compose exec sandbox npm run pack` depuis une copie de départ. La seule archive produite est `exports/sandbox-react-etudiant.zip`. Elle contient les énoncés, les fichiers de départ, les tests et les outils de travail. Conservez les solutions en dehors de ce dossier et du serveur qui héberge le cours.
 
 Les archives reprennent les fichiers de travail au moment de la commande. Vérifiez vos modifications avant de les distribuer. Les dépendances installées, les fichiers de compilation, les précédentes archives et le fichier local `.env` sont exclus.

@@ -17,11 +17,6 @@ async function http(path, { token, signal, method = 'GET', body } = {}) {
   return response.json()
 }
 
-function filterStudents(students, query) {
-  const searchTerm = query.trim().toLowerCase()
-  return students.filter(student => student.name.toLowerCase().includes(searchTerm))
-}
-
 function LoginForm({ onLogin }) {
   const [username, setUsername] = useState('')
   const [code, setCode] = useState('')
@@ -45,7 +40,7 @@ function LoginForm({ onLogin }) {
   }
   return <main>
     <h1>Suivi des exercices</h1>
-    <p>Démo locale · Utilisez prof ou visiteur avec le code atelier.</p>
+    <p>Comptes de travail · Utilisez prof ou visiteur avec le code atelier.</p>
     <form onSubmit={handleSubmit}>
       <label>Identifiant<input autoComplete="username" value={username}
         onChange={event => setUsername(event.target.value)} /></label>
@@ -87,24 +82,11 @@ function StudentProfile({ students }) {
   </>
 }
 
-function StudentList({ students, query, setQuery, validateExercise, pending }) {
-  const inputRef = useRef(null)
-  const visibleStudents = filterStudents(students, query)
-  const resultCount = visibleStudents.length
+function StudentList({ students, validateExercise, pending }) {
   const total = students.reduce((sum, student) => sum + student.completed, 0)
-  useEffect(() => {
-    const previousTitle = document.title
-    document.title = resultCount + ' résultat(s)'
-    return () => { document.title = previousTitle }
-  }, [resultCount])
   return <>
     <h1>Total de la classe · {total}</h1>
-    <label>Chercher un étudiant
-      <input ref={inputRef} value={query} onChange={event => setQuery(event.target.value)} />
-    </label>
-    <button onClick={() => { setQuery(''); inputRef.current?.focus() }}>Effacer</button>
-    <p role="status">{resultCount ? resultCount + ' résultat(s)' : 'Aucun résultat. Effacez le filtre.'}</p>
-    {visibleStudents.map(student => <section key={student.id}>
+    {students.map(student => <section key={student.id}>
       <Counter name={student.name} value={student.completed} increment={() => validateExercise(student.id)} pending={pending} />
       <Link to={'/eleves/' + student.id}>Voir {student.name}</Link>
     </section>)}
@@ -112,7 +94,6 @@ function StudentList({ students, query, setQuery, validateExercise, pending }) {
 }
 
 function Dashboard({ token, setToken, setExpired }) {
-  const [query, setQuery] = useState('')
   const [state, setState] = useState({ status: 'loading' })
   const [retryCount, setRetryCount] = useState(0)
   const controller = useRef(null)
@@ -125,12 +106,8 @@ function Dashboard({ token, setToken, setExpired }) {
     http('/eleves', { token, signal }).then(students => {
       if (!Array.isArray(students)) throw new Error('Liste attendue')
       if (!signal.aborted) setState({ status: 'success', students })
-    }).catch(error => {
-      if (signal.aborted) return
-      if (error.status === 401) {
-        setExpired(true)
-        setToken(null)
-      } else setState({ status: error.status === 403 ? 'forbidden' : 'error' })
+    }).catch(() => {
+      if (!signal.aborted) setState({ status: 'error' })
     })
     return () => request.abort()
   }, [token, retryCount, setToken, setExpired])
@@ -150,15 +127,15 @@ function Dashboard({ token, setToken, setExpired }) {
 
   if (state.status === 'loading') return <p role="status">Chargement…</p>
   if (state.status === 'forbidden') return <p role="alert">Accès refusé.</p>
-  if (state.status === 'error') return <p role="alert">Données indisponibles.
+  if (state.status === 'error') return <p role="alert">Accès refusé ou données indisponibles.
     <button onClick={reloadStudents}>Réessayer</button></p>
   if (!state.students.length) return <p>Aucune inscription.</p>
   return <main>
     {state.error && <p role="alert">Enregistrement incertain.
       <button onClick={reloadStudents}>Recharger la liste</button></p>}
     <Routes>
-      <Route path="/" element={<StudentList students={state.students} query={query}
-        setQuery={setQuery} validateExercise={validateExercise} pending={state.pending || state.error} />} />
+      <Route path="/" element={<StudentList students={state.students}
+        validateExercise={validateExercise} pending={state.pending || state.error} />} />
       <Route path="/eleves/:id" element={<StudentProfile students={state.students} />} />
       <Route path="*" element={<p>Page introuvable. <Link to="/">Retour</Link></p>} />
     </Routes>

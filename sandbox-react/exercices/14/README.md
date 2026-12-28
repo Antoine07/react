@@ -15,8 +15,3 @@ Ada a validé deux exercices et Lin aucun. Quand le formateur cherche Lin, le bi
 **Vérification** — Sans ajouter de validation, cherchez « Lin », puis « xyz », puis effacez. Vous devez voir une personne, aucune, puis deux. Le bilan reste à 2. Tapez « Ada » immédiatement après avoir effacé.
 
 **À rendre** — Le composant modifié et une phrase expliquant comment retrouver les deux nombres à chaque rendu.
-
-## Indices
-
-1. Quel tableau contient encore Ada quand vous cherchez Lin ?
-2. À quel moment faut-il replacer le curseur dans le champ ?

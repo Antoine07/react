@@ -21,8 +21,3 @@ Le formateur veut voir à la fois les validations de chaque étudiant et le tota
 | Un clic pour Lin | 5 / 5 | 1 / 5 | 6 |
 
 **À rendre** — Les trois fichiers et le schéma. Pourquoi le total peut-il dépasser cinq ?
-
-## Indices
-
-1. Quel composant a besoin des deux progressions ?
-2. Le total peut-il changer indépendamment des deux cartes ?

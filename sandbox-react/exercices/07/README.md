@@ -19,8 +19,3 @@ Une équipe déplace un compteur dans un fichier séparé. Vous devez diagnostiq
 ```bash
 docker compose exec sandbox npm run build
 ```
-
-## Indices
-
-1. Que signifie `default` dans la déclaration du composant ?
-2. Dans quel cas doit-on utiliser des accolades pour importer une valeur ?

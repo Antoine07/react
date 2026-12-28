@@ -14,9 +14,9 @@ export function readBrief(activity, source) {
   if (!paths) fail('Fichiers manquants')
   const files = [...paths.matchAll(/`([^`]+)`/g)].map((entry) => entry[1])
   if (!files.length) fail('Chemin manquant')
-  const [brief, hints, ...extra] = body.join('\n\n').split(/^## Indices\s*$/m)
-  if (!brief.trim() || !hints?.trim() || extra.length || /^## /m.test(hints))
-    fail('Sections incorrectes')
+  const brief = body.join('\n\n')
+  if (!brief.trim() || /^## /m.test(brief)) fail('Seule la consigne est attendue')
+
   const commandBlock = /\n```bash\n([^\n]+)\n```\s*$/
   const command = brief.match(commandBlock)?.[1] ?? null
   return {
@@ -27,6 +27,5 @@ export function readBrief(activity, source) {
     files,
     command,
     task: brief.replace(commandBlock, '').trim(),
-    hints: hints.trim(),
   }
 }

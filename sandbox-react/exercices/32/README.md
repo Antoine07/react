@@ -19,8 +19,3 @@ Un étudiant qui a déjà cinq validations ne doit pas pouvoir en demander une s
 ```bash
 docker compose exec sandbox npm test -- exercices/32
 ```
-
-## Indices
-
-1. Quelle fonction de test permet de compter les appels ?
-2. Comment retrouver le bouton à partir du texte accessible à l’utilisateur ?

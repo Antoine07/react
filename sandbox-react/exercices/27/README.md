@@ -19,8 +19,3 @@ Une papeterie vend des carnets et des stylos. Le serveur confirme une nouvelle q
 ```bash
 docker compose exec sandbox node exercices/27/cycle.js
 ```
-
-## Indices
-
-1. Le retour d’un reducer remplace-t-il tout l’état ou seulement les propriétés mentionnées ?
-2. Quelle donnée permet d’identifier la ligne à remplacer sans se fier à sa position ?

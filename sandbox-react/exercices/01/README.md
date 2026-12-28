@@ -15,8 +15,3 @@ Une borne compte les cinq participants d’une manche. Une fois la manche compl�
 **Vérification** — Atteignez 5, cliquez sur « Reprendre », puis sur « +1 ». Vous devez lire 5 → 0 → 1.
 
 **À rendre** — Les deux fichiers modifiés. Pourquoi changer uniquement le texte affiché laisserait-il la borne bloquée ?
-
-## Indices
-
-1. Donnez un identifiant distinct au nouveau bouton.
-2. Après avoir changé la valeur en mémoire, quelle fonction sait aussi réactiver « +1 » ?

@@ -15,8 +15,3 @@ Le formateur filtre la classe, ouvre une fiche puis revient à la liste. Il doit
 **Vérification** — La fiche de Lin indique 1 / 5. Au retour, le champ contient toujours « LIN », seule la carte de Lin apparaît et le bilan vaut 3. Effacer réaffiche les deux cartes. Une actualisation complète rétablit les données initiales.
 
 **À rendre** — Le fichier modifié. Expliquez ce qui doit rester en mémoire pendant la consultation d’une fiche.
-
-## Indices
-
-1. Quel composant disparaît à l’ouverture d’une fiche ? Lequel reste présent ?
-2. La fiche et le bilan ont-ils besoin des seuls résultats de la recherche ?

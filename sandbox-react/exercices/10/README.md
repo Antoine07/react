@@ -15,8 +15,3 @@ Un jeu laisse trente secondes pour répondre à une question. L’animateur peut
 **Vérification** — Réglez provisoirement la durée à 3. Faites deux pauses et reprises. Le décompte doit rester fixe en pause, reprendre sans accélérer et s’arrêter à zéro. Essayez « Recommencer » en cours de jeu, puis rétablissez 30.
 
 **À rendre** — Le composant et une explication du rôle du nettoyage lors d’une pause.
-
-## Indices
-
-1. À quels moments faut-il qu’un intervalle existe ?
-2. Que doit devenir l’ancien intervalle lorsque le décompte atteint zéro ?

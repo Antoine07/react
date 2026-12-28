@@ -15,8 +15,3 @@ Un jury saisit des observations sur deux candidatures. Après un changement d’
 **Vérification** — Ada conserve « À revoir » en première comme en deuxième position. La note de Lin reste vide et le total vaut toujours 2.
 
 **À rendre** — Le code et un tableau avant/après indiquant la personne associée à la note et le total. Justifiez les deux changements.
-
-## Indices
-
-1. Lors d’un tri, qu’est-ce qui reste stable pour chaque candidat ?
-2. Avec les scores disponibles, quelle information faut-il encore mémoriser pour obtenir le total ?

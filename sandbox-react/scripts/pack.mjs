@@ -16,8 +16,6 @@ const files = [
   'vite.config.js',
   'index.html',
   'api',
-  'ateliers',
-  'dashboard',
   'exercices',
   'public',
   'scripts',
@@ -31,7 +29,7 @@ function collect(path) {
   if (stat.isDirectory()) {
     for (const name of readdirSync(path).sort()) {
       if (name.startsWith('.') || ignored.has(name)) continue
-      if (/^(corrections?|solutions?)(\.|$)/i.test(name)) continue
+      if (/^(correc|corrig|solution|ateliers$|dashboard$)/i.test(name)) continue
       if (name.includes('.') && !/\.(js|jsx|mjs|css|html|json|md|sh|svg|png)$/i.test(name)) continue
       collect(path + '/' + name)
     }

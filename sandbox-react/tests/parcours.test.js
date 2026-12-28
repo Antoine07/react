@@ -19,29 +19,27 @@ test('les 34 activités des cinq jours précèdent les deux approfondissements',
   )
 })
 
-test.each(activities)(
-  'la fiche $id se suffit à elle-même',
-  ({ id, task, hints, files, url, command }) => {
-    for (const section of ['Objectif', 'Départ', 'Vérification']) {
-      expect(task).toContain('**' + section + '**')
-    }
-    expect(task).toMatch(/\*\*À (rendre|préparer)\*\*/)
-    expect(task).toMatch(/^1\. /m)
-    expect(hints).toMatch(/^2\. /m)
-    expect(task + hints).not.toMatch(
-      /\b(?:exercice|jalon|fiche|jour) \d+|fiche précédente|chapitre précédent|\.html#|\]\(#\d+/i,
-    )
-    for (const file of files) {
-      expect(existsSync(file), file).toBe(true)
-      expect(file).toMatch(new RegExp('^((public/)?exercices/' + id + '/|dashboard/)'))
-    }
-    expect(Boolean(url || command)).toBe(true)
-    if (url) expect(existsSync('.' + url.split('/eleves/')[0] + '/index.html'), url).toBe(true)
-    if (command) expect(command).toMatch(/^docker compose exec sandbox (npm|node) /)
-  },
-)
+test.each(activities)('la fiche $id se suffit à elle-même', ({ id, task, files, url, command }) => {
+  for (const section of ['Objectif', 'Départ', 'Vérification']) {
+    expect(task).toContain('**' + section + '**')
+  }
+  expect(task).toMatch(/\*\*À (rendre|préparer)\*\*/)
+  expect(task).toMatch(/^1\. /m)
+  expect(task).not.toMatch(/^## /m)
+  expect(task).not.toMatch(
+    /\b(?:exercice|jalon|fiche|jour) \d+|fiche précédente|chapitre précédent|\.html#|\]\(#\d+/i,
+  )
+  for (const file of files) {
+    expect(existsSync(file), file).toBe(true)
+    expect(file).toMatch(new RegExp('^(public/)?exercices/' + id + '/'))
+  }
+  expect(Boolean(url || command || files.some((file) => file.endsWith('/reponses.md')))).toBe(true)
+  if (url) expect(url.startsWith('/exercices/' + id + '/')).toBe(true)
+  if (url) expect(existsSync('.' + url.split('/eleves/')[0] + '/index.html'), url).toBe(true)
+  if (command) expect(command).toMatch(/^docker compose exec sandbox (npm|node) /)
+})
 
-test('la séparation des consignes et indices résiste aux fins de ligne Windows', () => {
+test('la fiche accepte les fins de ligne Windows et refuse les indices', () => {
   const item = catalog.find((activity) => activity.id === '17')
   const source = readFileSync('exercices/17/README.md', 'utf8').replace(/\r?\n/g, '\r\n')
   const brief = readBrief(item, source)
@@ -52,15 +50,18 @@ test('la séparation des consignes et indices résiste aux fins de ligne Windows
 })
 
 test('la sandbox ne contient que les supports de travail', () => {
+  for (const item of catalog) expect(item).not.toHaveProperty('demo')
   for (const name of [
     'correction',
     'corrections',
-    'ateliers/Solution.jsx',
+    'ateliers',
+    'dashboard',
+    'exercices/12/main.jsx',
     'exports/sandbox-react-formateur.zip',
   ]) {
     expect(existsSync(name), name).toBe(false)
   }
   expect(readFileSync('src/main.jsx', 'utf8')).not.toMatch(
-    /corrections?\/|Ouvrir le corrigé|Afficher la solution/i,
+    /corrections?\/|Ouvrir le corrigé|Afficher la solution|item\.demo|item\.hints|\/ateliers\/|\/dashboard\//i,
   )
 })

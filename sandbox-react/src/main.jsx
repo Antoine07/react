@@ -102,13 +102,9 @@ function Content({ text }) {
 }
 
 function Activity({ item, done, onToggle, next }) {
-  const [tab, setTab] = useState('Consigne')
   const [revision, setRevision] = useState(0)
-  const content = { Consigne: item.task, Indices: item.hints }
 
-  const tall = ['13', '14', '18', '19', '20', '22', '23', '24', '30', '34', '35', '36'].includes(
-    item.id,
-  )
+  const tall = ['13', '14', '18', '19', '20', '23', '24', '30', '35', '36'].includes(item.id)
   return (
     <article className="workspace" id="activity">
       <div className="heading">
@@ -128,14 +124,7 @@ function Activity({ item, done, onToggle, next }) {
           </div>
         ))}
       </div>
-      {item.demo && (
-        <p className="demo-link">
-          <a href={item.demo} target="_blank" rel="noopener">
-            Essayer l’exemple guidé <Icon name="open" />
-          </a>
-          <span> L’aperçu ci-dessous est à corriger.</span>
-        </p>
-      )}
+
       {item.url && (
         <section className="preview">
           <div className="tools">
@@ -167,14 +156,11 @@ function Activity({ item, done, onToggle, next }) {
           <Copy value={item.command} label="Copier la commande" />
         </div>
       )}
-      <div className="tabs" role="group" aria-label="Contenu de l’exercice">
-        {Object.keys(content).map((name) => (
-          <button key={name} onClick={() => setTab(name)} aria-pressed={tab === name}>
-            {name}
-          </button>
-        ))}
-      </div>
-      <Content text={content[tab]} />
+      <section className="assignment" aria-label="Consigne">
+        <h2>Consigne</h2>
+        <Content text={item.task} />
+      </section>
+
       <footer>
         <button className="finish" aria-pressed={done} onClick={onToggle}>
           <Icon name="tick" />
@@ -256,14 +242,7 @@ function App() {
             <Logo />
             Sandbox React
           </a>
-          <nav className="extras" aria-label="Projets">
-            <a target="_blank" rel="noopener" href="/ateliers/">
-              Ateliers <Icon name="open" />
-            </a>
-            <a target="_blank" rel="noopener" href="/dashboard/">
-              Dashboard <Icon name="open" />
-            </a>
-          </nav>
+
           <div className="progress">
             <span>
               {day === null ? 'Facultatif' : 'Parcours'}{' '}
@@ -355,7 +334,7 @@ function App() {
               <p>
                 Ouvrez le dossier <code>sandbox-react</code> dans VS Code. Modifiez le fichier
                 indiqué et enregistrez. Vite actualise l’aperçu. Pour lire le titre ou la console,
-                ouvrez la démo seule.
+                ouvrez l’exercice seul.
               </p>
               <p>
                 Les commandes se lancent dans un deuxième terminal à la racine du dossier. Les

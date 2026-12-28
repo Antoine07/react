@@ -19,8 +19,3 @@ Dans un annuaire d’inscriptions, chercher « LIN » ne retrouve pas « Lin ».
 ```bash
 docker compose exec sandbox node exercices/25/check.js
 ```
-
-## Indices
-
-1. Que faut-il comparer pour que « L » et « l » soient équivalents ?
-2. Quelle méthode de tableau conserve les éléments qui répondent à une condition ?

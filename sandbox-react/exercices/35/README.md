@@ -15,8 +15,3 @@ Un formateur veut retrouver rapidement les personnes qu’il suit. Il clique sur
 **Vérification** — Ajoutez Lin, puis Ada. Ouvrez les favoris, retirez Lin, puis Ada. Le compteur suit 0 → 1 → 2 → 1 → 0. Après le premier retrait, seule Ada reste visible. Après le second, lisez « Aucun favori ». Revenez à « Classe » pour retrouver les deux personnes.
 
 **À rendre** — Le fichier modifié. Quelle information doit être partagée ? Pourquoi le choix de la vue peut-il rester local ?
-
-## Indices
-
-1. Quelles vues lisent la même sélection ?
-2. Une carte a besoin d’un booléen et la navigation d’un nombre. Peut-on déduire les deux d’une seule liste ?

@@ -15,8 +15,3 @@ Une imprimante de badges accepte entre 2 et 20 caractères pour le prénom. Un n
 **Vérification** — Les 20 lettres sont acceptées. À 21, l’erreur apparaît et les 20 lettres restent confirmées. Après une saisie valide, le message disparaît. Essayez aussi une seule lettre.
 
 **À rendre** — La condition ajoutée et les résultats pour 1, 20 et 21 caractères.
-
-## Indices
-
-1. Quelle variable contient le prénom sans les espaces extérieurs ?
-2. Quelle partie du gestionnaire doit rester inaccessible quand le prénom est trop long ?

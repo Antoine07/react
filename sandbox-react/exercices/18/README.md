@@ -15,8 +15,3 @@ Lors d’une inscription à un atelier, une erreur de frappe dans le mot de pass
 **Vérification** — Utilisez Ada, Lovelace, ada@example.org et 18. Essayez `exemple1` et `exemple2`. La confirmation est refusée et la saisie reste disponible. Corrigez la seconde valeur en `exemple1`. Le formulaire se vide et la confirmation indique « Ada Lovelace ».
 
 **À rendre** — Le composant, son schéma et le résultat des deux essais. Où placer la règle qui dépend des deux champs ?
-
-## Indices
-
-1. À quel moment les deux valeurs sont-elles disponibles ensemble ?
-2. Comment associer une erreur de l’objet à un champ précis ? Quelle opération du formulaire le remet dans son état initial ?

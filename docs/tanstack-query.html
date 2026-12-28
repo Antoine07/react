@@ -58,7 +58,7 @@
 <article id="slide-2" class="slide-card" aria-labelledby="titre-1" hidden>
 <p class="question-kicker">TanStack Query · Actualiser les données<span class="pill">02 / 06</span></p>
 <div class="prose"><h2 id="titre-1">Lire une donnée avec useQuery</h2><p>Le <strong>cache</strong> est une copie locale du dernier résultat obtenu. Pour retrouver cette copie, TanStack Query a besoin d’une clé, <code>queryKey</code>. Pour obtenir une nouvelle réponse, il a besoin d’une fonction, <code>queryFn</code>. Repérez ces deux éléments avant d’étudier les messages de chargement.</p>
-<p>Ouvrez <code>ateliers/Bookings.jsx</code> dans la sandbox ou <code>src/Bookings.jsx</code> dans <a href="exemples/ateliers.zip">l’archive des ateliers</a>. TanStack Query 5 est déjà installé.</p>
+<p>Ouvrez <code>src/Bookings.jsx</code> dans <a href="exemples/ateliers.zip">l’archive des ateliers</a>. TanStack Query 5 est déjà installé.</p>
 <pre><code class="language-jsx"><span class="hljs-keyword">import</span> { <span class="hljs-title class_">QueryClient</span>, <span class="hljs-title class_">QueryClientProvider</span>, useQuery } <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;@tanstack/react-query&#x27;</span>
 
 <span class="hljs-keyword">const</span> client = <span class="hljs-keyword">new</span> <span class="hljs-title class_">QueryClient</span>()

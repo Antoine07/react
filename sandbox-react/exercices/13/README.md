@@ -15,8 +15,3 @@ Un formateur surveille une recherche pendant qu’il travaille dans un autre ong
 **Vérification** — Les trois actions donnent « 1 résultat(s) », « 0 résultat(s) » et « 2 résultat(s) ». Cliquez sur « Masquer la liste ». Le titre initial doit revenir. Réaffichez la liste pour vérifier que la synchronisation reprend.
 
 **À rendre** — L’effet, les trois titres et une explication du résultat avec `[]`.
-
-## Indices
-
-1. Quelle valeur doit provoquer une nouvelle synchronisation ?
-2. Quand et où récupérer le titre à restaurer ?

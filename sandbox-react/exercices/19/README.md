@@ -22,8 +22,3 @@ Pendant le chargement de la fiche d’Ada, le site annonce brièvement « Étudi
 | `/ada` | Un seul caractère `[` | Données indisponibles |
 
 **À rendre** — Le composant et un tableau des quatre essais avec le premier message et le résultat final.
-
-## Indices
-
-1. Une liste vide provisoire prouve-t-elle que le fichier est vide ?
-2. À quel moment `StudentProfile` peut-il vraiment conclure que l’identifiant est absent ?

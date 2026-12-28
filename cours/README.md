@@ -6,7 +6,7 @@ Les exemples 18 à 22 couvrent le code masqué (`visibility.jsx`), les deux éta
 
 ## Modifier un énoncé
 
-Modifiez uniquement `../sandbox-react/exercices/NN/README.md`. Le cours et Vite lisent cette même source avec `sandbox-react/src/briefs.js`. La première ligne contient le type, le numéro et le titre. Le paragraphe suivant contient les chemins entre accents graves. La consigne présente le besoin, l’objectif, le départ, les étapes, la vérification et le livrable. Une commande éventuelle se place dans un bloc `bash` avant le titre `## Indices`. Les réponses restent dans le dossier privé.
+Modifiez uniquement `../sandbox-react/exercices/NN/README.md`. Le cours et Vite lisent cette même source avec `sandbox-react/src/briefs.js`. La première ligne contient le type, le numéro et le titre. Le paragraphe suivant contient les chemins entre accents graves. La consigne présente le besoin, l’objectif, le départ, les étapes, la vérification et le livrable. Une commande éventuelle se place dans un bloc `bash` en fin de fiche. Les indices du cours se modifient dans `indices.md` sous le numéro de chaque exercice. Les réponses restent dans le dossier privé.
 
 Le fichier `../sandbox-react/src/activities.json` décrit le parcours, le degré d’aide, le caractère facultatif et les aperçus. Pour régénérer les pages après une modification de texte, lancez `node build.cjs` puis `npm test` depuis `cours` avec Node 24. La génération nécessite le dossier voisin `sandbox-react`. Le HTML généré dans `docs` reste autonome. Régénérez aussi l’archive étudiante avec `npm run pack` depuis `sandbox-react`.
 

@@ -1,4 +1,4 @@
-import { useState, useRef, useEffect } from 'react'
+import { useState, useRef } from 'react'
 import Counter from './Counter.jsx'
 
 const initialStudents = [
@@ -16,12 +16,6 @@ export default function App() {
   )
   const resultCount = visibleStudents.length
   const total = visibleStudents.reduce((sum, student) => sum + student.completed, 0)
-  useEffect(() => {
-    const previousTitle = document.title
-    document.title = resultCount + ' résultat(s)'
-    return () => { document.title = previousTitle }
-  }, [resultCount])
-
   function clearSearch() {
     setQuery('')
     // TODO Replacer le curseur.

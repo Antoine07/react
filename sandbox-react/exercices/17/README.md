@@ -19,8 +19,3 @@ Un organisateur importe des inscriptions depuis un fichier. Certaines lignes con
 ```bash
 docker compose exec sandbox node exercices/17/check.js
 ```
-
-## Indices
-
-1. Quelle méthode de Zod permet de fixer une longueur maximale ?
-2. Que trouve-t-on dans `error.issues` quand `safeParse` échoue ?

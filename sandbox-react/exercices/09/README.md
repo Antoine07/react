@@ -15,8 +15,3 @@ Fichier de travail · `exercices/09/main.jsx`
 **Vérification** — Après le premier scénario, A contient « Ada » et B « Léa ». Effacer A laisse B intact.
 
 **À rendre** — Le gestionnaire modifié. Comment retrouvez-vous le bon champ alors que les deux boutons ont le même texte ?
-
-## Indices
-
-1. Suivez la prop `ref` du champ jusqu’à l’objet créé dans le composant.
-2. Quelle méthode du navigateur donne le focus à un champ ?

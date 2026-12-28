@@ -13,11 +13,6 @@ Le support reçoit deux signalements. Une personne ne peut pas se connecter, une
 3. Ce visiteur demande aussitôt la liste. Prévoyez la réponse à cette autre requête.
 4. Un professeur s’est connecté correctement. Il demande la liste six minutes plus tard avec le jeton reçu à la connexion.
 
-**Vérification** — Utilisez le tableau de bord fourni et l’onglet Réseau du navigateur pour contrôler les trois premières opérations. Pour la quatrième, comparez la durée de validité et le temps écoulé. Ne recopiez aucun jeton.
+**Vérification** — Relisez chaque ligne du tableau. Pour une connexion, vérifiez l’identité. Pour une lecture, vérifiez la durée de validité du jeton et le droit d’accès. Comparez vos prévisions en binôme sans utiliser de jeton réel.
 
 **À rendre** — Quatre lignes dans `reponses.md`. Indiquez l’opération, le code attendu et l’action à proposer. Expliquez les deux réponses du visiteur.
-
-## Indices
-
-1. Repérez séparément la connexion et la lecture de la liste.
-2. Une nouvelle connexion résout-elle un manque de droits ?

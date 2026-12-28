@@ -29,7 +29,7 @@ Le périmètre est une promotion et un atelier uniques. Chaque clic correspond �
 
 Les [formulaires](formulaires.html) et [essais de performance](optimisation.html) se font dans un projet séparé. Ils n’ajoutent aucun écran obligatoire au tableau de bord.
 
-Les ateliers [08](dashboard.html#4), [14](hooks.html#8), [20](recherche.html#2), [24](acces.html#2), [30](refactorisation.html#2) et [34](soutenance.html#2) composent le projet fil rouge. Pour suivre l’ensemble du parcours, conservez une copie de votre tableau de bord après chaque étape. Pour travailler sur une seule notion, partez directement des fichiers fournis dans la sandbox. Les ateliers 30 et 34 utilisent le tableau de bord déjà fonctionnel du dossier `dashboard`.
+Les ateliers [08](dashboard.html#4), [14](hooks.html#8), [20](recherche.html#2), [24](acces.html#2), [30](refactorisation.html#2) et [34](soutenance.html#2) composent le projet fil rouge. Pour suivre l’ensemble du parcours, conservez une copie de votre tableau de bord après chaque étape. Pour travailler sur une seule notion, partez directement des fichiers fournis dans la sandbox. L’atelier 30 fournit une liste à réorganiser. Pour l’atelier 34, présentez votre projet ou préparez le scénario dans `reponses.md`.
 
 ## Architecture et validation
 Le projet final sépare les routes et la session dans `app`, les composants et les règles du groupe dans `features/students` et le transport dans `services`. L’API locale conserve les données pendant la durée du serveur.

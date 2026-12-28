@@ -15,8 +15,3 @@ Dans un carnet d’adresses, ouvrir l’aide déclenche un nouveau rendu de chaq
 **Vérification** — Les deux clics sur l’aide ne doivent plus provoquer de rendu des cartes. Les boutons de sélection fonctionnent toujours et la dernière sélection est Ada.
 
 **À rendre** — La déclaration modifiée et un relevé avant/après pour chaque carte. Quelle prop changeait lorsque l’aide apparaissait ?
-
-## Indices
-
-1. À chaque exécution du parent, quels objets ou fonctions sont recréés ?
-2. Quelles valeurs le gestionnaire lit-il en dehors de ses paramètres ?

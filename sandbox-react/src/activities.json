@@ -92,7 +92,7 @@
     "chapter": "guide-hooks.html#10",
     "id": "12",
     "topic": "Choix du Hook",
-    "url": "/exercices/12/",
+    "url": null,
     "level": "Exercice autonome"
   },
   {
@@ -173,7 +173,7 @@
     "chapter": "jwt.html#6",
     "id": "22",
     "topic": "HTTP",
-    "url": "/dashboard/",
+    "url": null,
     "level": "Application"
   },
   {
@@ -238,7 +238,7 @@
     "chapter": "refactorisation.html#2",
     "id": "30",
     "topic": "Architecture",
-    "url": "/dashboard/",
+    "url": "/exercices/30/",
     "level": "Projet fil rouge"
   },
   {
@@ -270,7 +270,7 @@
     "chapter": "soutenance.html#2",
     "id": "34",
     "topic": "Soutenance",
-    "url": "/dashboard/",
+    "url": null,
     "level": "Projet fil rouge"
   },
   {
@@ -279,7 +279,6 @@
     "id": "35",
     "topic": "Zustand",
     "url": "/exercices/35/",
-    "demo": "/ateliers/?demo=choice",
     "level": "Exercice autonome",
     "optional": true
   },
@@ -289,7 +288,6 @@
     "id": "36",
     "topic": "TanStack Query",
     "url": "/exercices/36/",
-    "demo": "/ateliers/?demo=booking",
     "level": "Application",
     "optional": true
   }

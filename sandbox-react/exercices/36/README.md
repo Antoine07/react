@@ -15,8 +15,3 @@ Un atelier comporte deux groupes. Quand le formateur passe du groupe A au groupe
 **Vérification** — Ada reste à 2 / 5 avec la lecture n° 1. Lin passe à 1 / 5 avec la lecture n° 2. Le dernier aller-retour ne déclenche aucune lecture supplémentaire.
 
 **À rendre** — Le composant et un tableau indiquant le nom, le score et le numéro de lecture à chaque étape. Pourquoi éviter de relire toute la classe ?
-
-## Indices
-
-1. Comment le cache distingue-t-il les résultats de deux appels ayant des paramètres différents ?
-2. À la fin d’une écriture, comment retrouver le groupe concerné même si la sélection a changé ?

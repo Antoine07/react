@@ -15,8 +15,3 @@ Une borne de dépôt accepte cinq colis. L’utilisateur veut savoir si le dép�
 **Vérification** — Au départ et après quatre clics, le message indique « En cours ». Au cinquième clic, le message devient « Terminé » et le bouton se désactive.
 
 **À rendre** — La fonction modifiée. Expliquez comment le message et le bouton restent cohérents.
-
-## Indices
-
-1. Quels arguments de `h` représentent les enfants de la section ?
-2. Quelle condition du bouton indique que la borne est pleine ?

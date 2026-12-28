@@ -15,8 +15,3 @@ Ada doit réaliser trois exercices et Lin cinq. Les deux cartes affichent aujour
 **Vérification** — Au départ, vérifiez 0 / 3 et 0 / 5. Cliquez trois fois pour Ada. Seul le bouton de Lin doit rester actif. Cliquez une fois pour Lin et notez les deux fractions, même si l’une dépasse l’objectif.
 
 **À rendre** — Le composant et ses deux appels. Pourquoi un clic pour Lin peut-il encore modifier le nombre affiché pour Ada ?
-
-## Indices
-
-1. Repérez la limite fixe utilisée par le bouton.
-2. Comparez les valeurs de `value` et de `max` reçues par les deux cartes.

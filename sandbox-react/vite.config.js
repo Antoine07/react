@@ -4,12 +4,11 @@ import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import { api } from './api/api.js'
 
-const routes = ['dashboard', 'exercices/19', 'exercices/20', 'exercices/23', 'exercices/24']
-const folders = [
-  'ateliers',
-  'dashboard',
-  ...readdirSync('exercices').map((name) => 'exercices/' + name),
-]
+const routes = ['exercices/19', 'exercices/20', 'exercices/23', 'exercices/24']
+const folders = readdirSync('exercices')
+  .filter((name) => /^\d{2}$/.test(name))
+  .map((name) => 'exercices/' + name)
+
 const input = ['index.html', ...folders.map((name) => name + '/index.html')]
   .filter((name) => existsSync(name))
   .map((name) => resolve(name))
@@ -17,7 +16,12 @@ const input = ['index.html', ...folders.map((name) => name + '/index.html')]
 function setup(server) {
   server.middlewares.use((request, response, next) => {
     const path = request.url.split('?')[0]
-    if (/(?:^|\/)(?:corrections?|solutions?|exports)(?:\/|\.|$)/i.test(path)) {
+    if (
+      path.startsWith('/dist/') ||
+      /(?:^|\/)(?:ateliers|dashboard|corrections?|corrigés?|solutions?|exports)(?:\/|\.|$)/i.test(
+        path,
+      )
+    ) {
       response.writeHead(404).end()
       return
     }
@@ -61,6 +65,9 @@ export default defineConfig({
         '*.{crt,pem}',
         '**/.git/**',
         '**/exports/**',
+        '**/ateliers/**',
+        '**/dashboard/**',
+        resolve('dist') + '/**',
         '**/correction/**',
         '**/corrections/**',
         '**/Solution.jsx',

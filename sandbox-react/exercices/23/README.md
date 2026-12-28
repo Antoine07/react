@@ -15,8 +15,3 @@ Une coupure réseau renvoie le professeur au formulaire de connexion. Il devrait
 **Vérification** — Le visiteur doit voir « Accès refusé » et pouvoir se déconnecter. Le professeur doit voir « Réessayer ». Débloquez la requête et cliquez sur ce bouton. La liste réapparaît sans nouvelle connexion.
 
 **À rendre** — Le traitement des erreurs et le résultat des deux parcours. Dans quel cas faut-il vraiment effacer le jeton ?
-
-## Indices
-
-1. Une requête annulée doit-elle déclencher une nouvelle vue ?
-2. Quelle différence y a-t-il entre un statut HTTP de refus et une absence de réponse ?

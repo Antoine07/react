@@ -28,8 +28,3 @@ Un organisateur consulte deux groupes de participants. Chaque groupe doit avoir 
 | Vider A | Ada, Lin | Lin |
 
 **À rendre** — Le composant et ses deux appels. Pourquoi les deux groupes peuvent-ils utiliser la même fonction `useSearch` sans partager le texte saisi ?
-
-## Indices
-
-1. Quelle partie de l’interface se répète ? Quelle information distingue les deux groupes ?
-2. Combien de valeurs de recherche faut-il pouvoir conserver en même temps ?

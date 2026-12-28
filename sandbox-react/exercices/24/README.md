@@ -15,8 +15,3 @@ Le formateur valide un exercice, se déconnecte et découvre que le point a disp
 **Vérification** — Connectez-vous comme `prof`. Notez la progression de Lin et le total. Si Lin est déjà à 5, choisissez une fiche sous le plafond. Si les deux scores sont à 5, la commande `docker compose restart sandbox` réinitialise les données fictives de toute la sandbox et ferme les sessions. Validez une fois, déconnectez-vous puis reconnectez-vous sans redémarrer le serveur. Les deux valeurs doivent avoir augmenté d’un point. Avec les données initiales, Lin passe de 0 à 1 et le total de 2 à 3.
 
 **À rendre** — Le gestionnaire et un relevé des méthodes, chemins et statuts HTTP, sans jeton. Pourquoi relire après une réponse perdue ?
-
-## Indices
-
-1. Quel préfixe la fonction `http` ajoute-t-elle déjà au chemin ?
-2. Quelle réponse permet de connaître la progression effectivement enregistrée ?

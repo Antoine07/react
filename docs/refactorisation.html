@@ -19,62 +19,64 @@
 <div class="content-column"><div id="slides">
 <article id="slide-1" class="slide-card" aria-labelledby="titre-0" >
 <p class="question-kicker">Refactoriser sans régression<span class="pill">01 / 03</span></p>
-<div class="prose"><h2 id="titre-0">Décrire les comportements à conserver avant de réorganiser le code</h2><p>Rédigez une fiche de non-régression. Utilisez un jeu fictif connu et notez le total initial.</p>
+<div class="prose"><h2 id="titre-0">Décrire les comportements à conserver avant de réorganiser le code</h2><p>Dans la sandbox, relevez le comportement de la liste avant de déplacer le code. Remplissez la dernière colonne après chaque modification.</p>
 <div class="table-wrap"><table>
 <thead>
 <tr>
 <th>Étape</th>
-<th>Observation attendue</th>
+<th>Avant</th>
+<th>Après</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>Rechercher « lin »</td>
-<td>Une ligne, total inchangé</td>
+<td>Seule Lin apparaît</td>
+<td>À vérifier</td>
 </tr>
 <tr>
-<td>Valider Lin une fois</td>
-<td>Une écriture et un point de plus si Lin est sous le plafond</td>
+<td>Valider une fois</td>
+<td>Lin passe à 1 et le champ contient toujours « lin »</td>
+<td>À vérifier</td>
 </tr>
 <tr>
-<td>Ouvrir puis quitter la fiche</td>
-<td>Saisie conservée</td>
+<td>Vider le champ</td>
+<td>Ada est à 2 et Lin à 1</td>
+<td>À vérifier</td>
 </tr>
 <tr>
-<td>Essayer avec visiteur</td>
-<td>Refus sans données</td>
-</tr>
-<tr>
-<td>Sortir puis revenir en arrière</td>
-<td>Formulaire de connexion</td>
+<td>Recharger la page</td>
+<td>Lin revient à 0</td>
+<td>À vérifier</td>
 </tr>
 </tbody>
 </table></div>
+<p>Si vous travaillez sur votre tableau de bord complet, vérifiez aussi le retour depuis une fiche, la persistance des validations côté serveur et le refus d’accès du visiteur.</p>
 <p>La refactorisation conserve ces comportements. Ajouter une fonctionnalité au même moment rendrait l’origine d’une régression plus difficile à isoler.</p>
 </div>
 </article>
 <article id="slide-2" class="slide-card exercise" aria-labelledby="titre-1" hidden>
 <p class="question-kicker">Projet fil rouge<span class="pill">Diapo 02 / 03</span></p>
-<div class="prose"><h2 id="titre-1">Atelier 30 · Réorganiser le code sans perdre la recherche</h2><p class="work-files"><a target="_blank" rel="noopener" href="http://localhost:5173/#30">Ouvrir la fiche 30 dans la sandbox ↗</a> · <a href="ressources.html#2">Démarrer la sandbox</a><br>Dans <code>sandbox-react</code> · <code>dashboard/src/App.jsx</code></p><p>Dans le tableau de bord, les requêtes, la recherche et l’affichage sont réunis dans un même fichier. L’équipe veut pouvoir changer l’adresse de l’API sans modifier les cartes.</p>
+<div class="prose"><h2 id="titre-1">Atelier 30 · Réorganiser le code sans perdre la recherche</h2><p class="work-files"><a target="_blank" rel="noopener" href="http://localhost:5173/#30">Ouvrir la fiche 30 dans la sandbox ↗</a> · <a href="ressources.html#2">Démarrer la sandbox</a><br>Dans <code>sandbox-react</code> · <code>exercices/30/App.jsx</code></p><p>Dans le tableau de bord, les requêtes, la recherche et l’affichage sont réunis dans un même fichier. L’équipe veut pouvoir changer l’adresse de l’API sans modifier les cartes.</p>
 <p><strong>Objectif</strong> — Réorganiser une application existante en préservant ses comportements.</p>
-<p><strong>Départ</strong> — Le dossier <code>dashboard</code> contient un tableau de bord fonctionnel et <code>tests/dashboard.test.jsx</code> vérifie ses principaux parcours. Utilisez <code>prof</code> ou <code>visiteur</code> avec le code <code>atelier</code>. Les validations persistent tant que le serveur fonctionne.</p>
+<p><strong>Départ</strong> — La fiche fournit une liste réduite à la recherche et aux validations locales. Dans <code>App.jsx</code>, tout le code est mélangé. La liste est chargée depuis un fichier JSON. Les tests de <code>App.test.jsx</code> servent à repérer les régressions pendant le découpage.</p>
 <ol>
-<li>Avant de modifier le code, lancez les tests et réalisez le parcours ci-dessous. Notez le résultat initial.</li>
-<li>Isolez le filtre et les échanges HTTP dans des modules distincts. Regroupez lecture, validation et nouvelle tentative dans un Hook <code>useStudents</code>. Créez un reducer pour décrire les changements d’état.</li>
-<li>Vérifiez les tests après chaque déplacement. Conservez la recherche pendant la navigation et la possibilité de se déconnecter.</li>
+<li>Lancez les tests avec la commande fournie. Essayez le parcours ci-dessous et relevez les résultats.</li>
+<li>Séparez la lecture du fichier, la recherche et la présentation. Regroupez la lecture, la nouvelle tentative et la validation locale dans un Hook <code>useStudents</code>. Créez un reducer pour organiser les changements d’état.</li>
+<li>Relancez les tests après chaque extraction. Gardez le filtre actif pendant une validation.</li>
 </ol>
-<p><strong>Vérification</strong> — Comme professeur, cherchez « lin », validez une fois sous le plafond de cinq, ouvrez la fiche et revenez. La saisie persiste et le total augmente d’un seul point. Comme visiteur, vérifiez le refus de lecture. Si les scores sont déjà au plafond, rejouez le parcours avec les données simulées des tests.</p>
+<p><strong>Vérification</strong> — Tapez « lin ». Seule Lin doit rester visible. Validez une fois. Le score de Lin passe de 0 à 1 et la saisie reste « lin ». Videz le champ et vérifiez qu’Ada reste à 2. Un rechargement complet rétablit les valeurs du fichier.</p>
 <p><strong>À rendre</strong> — Les modules et un tableau des comportements avant et après. Dans quel fichier changeriez-vous l’adresse de l’API ? Et le libellé du bouton ?</p>
-<p>Dans un terminal ouvert dans <code>sandbox-react</code></p><pre><code>docker compose exec sandbox npm test -- tests/dashboard.test.jsx</code></pre><details><summary>Indices progressifs</summary><ol>
+<p>Dans un terminal ouvert dans <code>sandbox-react</code></p><pre><code>docker compose exec sandbox npm test -- exercices/30</code></pre><details><summary>Indices progressifs</summary><ol>
 <li>Quelles fonctions pourraient être testées sans navigateur ?</li>
-<li>Quelle partie de l’application reste présente quand on passe de la liste à la fiche ?</li>
+<li>Quelle information doit rester inchangée quand le score de Lin augmente ?</li>
 </ol>
 </details></div>
 </article>
 <article id="slide-3" class="slide-card" aria-labelledby="titre-2" hidden>
 <p class="question-kicker">Refactoriser sans régression<span class="pill">03 / 03</span></p>
-<div class="prose"><h2 id="titre-2">Relecture croisée</h2><p>Échangez le code avec un binôme. Retrouvez où le serveur impose le plafond, où l’affichage bloque le bouton et où une réponse met à jour la liste.</p>
-<p><strong>À discuter</strong> — Un contexte global serait-il utile ? Ici, la session traverse peu de niveaux. Les props suffisent. Un contexte devient intéressant si des branches éloignées ont besoin des mêmes informations. Exposez alors le strict nécessaire.</p>
+<div class="prose"><h2 id="titre-2">Relecture croisée</h2><p>Échangez le code avec un binôme. Retrouvez où changer l’adresse de lecture, où le bouton est désactivé et où la validation met à jour le score.</p>
+<p><strong>À discuter</strong> — Un contexte global serait-il utile ? Ici, la liste et les actions traversent peu de niveaux. Les props suffisent. Un contexte devient intéressant si des branches éloignées ont besoin des mêmes informations. Exposez alors le strict nécessaire.</p>
 <p><strong>Bilan</strong> — Le Hook organise les interactions avec l’extérieur, le reducer décrit les transitions, la vue affiche le résultat.</p>
 </div>
 <div class="chapter-end"><a class="button primary" href="qcm-4.html">Bilan du jour 4 →</a></div></article>

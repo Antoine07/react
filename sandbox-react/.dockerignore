@@ -9,6 +9,8 @@ coverage
 .vscode
 *.log
 .git
+ateliers/
+dashboard/
 correction/
 corrections/
 **/correction/

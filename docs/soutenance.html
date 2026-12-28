@@ -34,17 +34,17 @@
 <p class="question-kicker">Projet fil rouge<span class="pill">Diapo 02 / 04</span></p>
 <div class="prose"><h2 id="titre-1">Atelier 34 · Présenter et justifier le fonctionnement du tableau de bord</h2><p class="work-files"><a target="_blank" rel="noopener" href="http://localhost:5173/#34">Ouvrir la fiche 34 dans la sandbox ↗</a> · <a href="ressources.html#2">Démarrer la sandbox</a><br>Dans <code>sandbox-react</code> · <code>exercices/34/reponses.md</code></p><p>Vous présentez à un formateur un tableau de bord qui suit les validations de sa classe. Il veut vérifier la fiabilité des scores et les droits des utilisateurs.</p>
 <p><strong>Objectif</strong> — Défendre des choix de conception à partir d’une démonstration reproductible.</p>
-<p><strong>Départ</strong> — La sandbox contient un tableau de bord utilisable dans <code>dashboard</code>, les tests de parcours et une trame de présentation dans <code>reponses.md</code>. Les comptes <code>prof</code> et <code>visiteur</code> utilisent le code <code>atelier</code>. Vous pouvez également présenter votre propre version du projet.</p>
+<p><strong>Départ</strong> — Utilisez votre propre projet et la trame <code>reponses.md</code>. Si vous travaillez sur la présentation seule, préparez un scénario sur papier avec Ada à 2 / 5 et Lin à 0 / 5. Dans ce cas, distinguez les résultats attendus de ceux que vous avez réellement observés.</p>
 <ol>
-<li>Connectez-vous comme professeur. Présentez le besoin, relevez le total actuel et choisissez une personne sous le plafond de cinq.</li>
-<li>Filtrez son nom, annoncez le prochain total, validez, ouvrez sa fiche et revenez à la liste. Comparez le résultat à votre prévision.</li>
-<li>Montrez le refus de lecture du visiteur. Présentez un test de parcours fourni, puis justifiez un choix technique et une limite du prototype.</li>
+<li>Présentez le besoin du formateur et le total initial de la classe.</li>
+<li>Décrivez ou montrez la recherche de Lin, la validation d’un exercice, l’ouverture de sa fiche et le retour à la liste.</li>
+<li>Expliquez comment contrôler l’accès d’un visiteur. Choisissez un test à présenter et justifiez une décision technique.</li>
 </ol>
-<p><strong>Vérification</strong> — Le filtre persiste, la validation ajoute exactement un point au total et le visiteur ne voit aucun score. Si les deux personnes sont au plafond, utilisez le scénario de validation simulé par les tests.</p>
-<p><strong>À préparer</strong> — Une démonstration, le tableau des résultats observés et une trace de test de secours. Expliquez comment le serveur contrôle les accès.</p>
-<p>Dans un terminal ouvert dans <code>sandbox-react</code></p><pre><code>docker compose exec sandbox npm test -- tests/dashboard.test.jsx</code></pre><details><summary>Indices progressifs</summary><ol>
+<p><strong>Vérification</strong> — Pour chaque étape, votre binôme doit pouvoir identifier l’action à réaliser, le résultat attendu et un défaut que cette action permet de détecter.</p>
+<p><strong>À préparer</strong> — Votre scénario, une trace de test si vous disposez d’un projet, une explication du contrôle des droits et une limite de votre application.</p>
+<details><summary>Indices progressifs</summary><ol>
 <li>Quel total la classe devrait-elle conserver quand une carte est masquée ?</li>
-<li>Quel test permet de montrer le parcours même si les données de démonstration ont changé ?</li>
+<li>Comment un test utilisant des données fixes peut-il rendre votre démonstration reproductible ?</li>
 </ol>
 </details></div>
 </article>

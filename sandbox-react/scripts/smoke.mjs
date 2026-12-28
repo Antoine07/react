@@ -5,14 +5,20 @@ const root = new URL(process.env.SANDBOX_URL || 'http://127.0.0.1:5173/')
 const activities = JSON.parse(readFileSync('src/activities.json', 'utf8'))
 const urls = new Set([
   '/',
-  '/ateliers/',
-  '/dashboard/',
-  '/dashboard/connexion',
   '/exercices/19/eleves/inconnu',
   '/exercices/20/eleves/lin',
   ...activities.map((item) => item.url).filter(Boolean),
 ])
 for (const path of [
+  '/ateliers/',
+  '/ateliers/?demo=choice',
+  '/ateliers/?demo=booking',
+  '/ateliers/StudentChoice.jsx?raw',
+  '/dashboard/',
+  '/dashboard/connexion',
+  '/dashboard/src/App.jsx?raw',
+  '/exercices/12/main.jsx',
+  '/dist/dashboard/',
   '/corrections/01.md?raw',
   '/correction/04.md',
   '/corrections/Solution.jsx',

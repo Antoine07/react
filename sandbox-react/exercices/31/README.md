@@ -19,8 +19,3 @@ Une plateforme reçoit des inscriptions avec « ada » à la place d’une adres
 ```bash
 docker compose exec sandbox npm test -- exercices/31
 ```
-
-## Indices
-
-1. Une erreur sur l’âge suffirait-elle à faire passer un test trop général ?
-2. Où Zod indique-t-il le chemin du champ refusé ?

@@ -43,9 +43,15 @@ function render(src) {
 }
 const { readBrief } = require('../sandbox-react/src/briefs.js')
 const catalog = require('../sandbox-react/src/activities.json')
+
+const hints = new Map(fs.readFileSync('indices.md','utf8').trim().split(/^## /m).slice(1).map(block => {
+  const [id,...lines] = block.split('\n')
+  return [id,lines.join('\n').trim()]
+}))
 const activities = new Map(catalog.map(row => {
   const source = fs.readFileSync('../sandbox-react/exercices/' + row.id + '/README.md', 'utf8')
-  return [row.id, readBrief(row, source)]
+  if (!hints.get(row.id)) throw new Error('Indices absents · ' + row.id)
+  return [row.id, { ...readBrief(row, source), hints: hints.get(row.id) }]
 }))
 
 function exerciseSlide(id) {

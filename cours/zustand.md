@@ -20,7 +20,7 @@ Cliquez sur **Ada**, puis sur **Lin**. Observez la coche sur la carte et le text
 
 @atelier choice 255 Sélection partagée entre deux cartes et un bandeau
 
-Ouvrez `StudentChoice.jsx` dans le dossier `ateliers` de la sandbox ou dans `src` de [l’archive des ateliers](exemples/ateliers.zip). Zustand 5 y est déjà installé.
+Ouvrez `src/StudentChoice.jsx` dans [l’archive des ateliers](exemples/ateliers.zip). Zustand 5 y est déjà installé.
 
 ```jsx
 import { create } from 'zustand'

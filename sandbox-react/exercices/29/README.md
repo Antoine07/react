@@ -15,8 +15,3 @@ Une billetterie permet de masquer la liste des inscrits. Quand l’agent la rouv
 **Vérification** — Relevez le numéro à l’ouverture, après chaque retour, après l’attente sans clic et après l’actualisation. Le retour immédiat doit conserver le premier numéro. Le bouton doit provoquer une lecture supplémentaire.
 
 **À rendre** — Un tableau des cinq observations. Le seul écoulement du délai provoque-t-il une requête ?
-
-## Indices
-
-1. À quel moment la liste réapparaît-elle dans la page ?
-2. Un ancien résultat peut rester visible pendant une nouvelle lecture.

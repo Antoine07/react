@@ -1,4 +1,4 @@
-import { useState, useRef, useEffect } from 'react'
+import { useState, useEffect } from 'react'
 import Counter from './Counter.jsx'
 
 const initialStudents = [
@@ -9,7 +9,6 @@ const initialStudents = [
 export default function App() {
   const [students, setStudents] = useState(initialStudents)
   const [query, setQuery] = useState('')
-  const inputRef = useRef(null)
   const searchTerm = query.trim().toLowerCase()
   const visibleStudents = students.filter(student =>
     student.name.toLowerCase().includes(searchTerm)
@@ -20,7 +19,6 @@ export default function App() {
 
   function clearSearch() {
     setQuery('')
-    inputRef.current?.focus()
   }
 
   function validateExercise(id) {
@@ -31,7 +29,7 @@ export default function App() {
   return <main>
     <h1>Total de la classe · {total}</h1>
     <label htmlFor="search">Chercher un étudiant</label>
-    <input id="search" ref={inputRef} value={query}
+    <input id="search" value={query}
       onChange={event => setQuery(event.target.value)} />
     <button type="button" onClick={clearSearch}>Effacer</button>
     <p role="status">{resultCount ? resultCount + ' résultat(s)' : 'Aucun résultat. Effacez le filtre.'}</p>

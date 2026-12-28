@@ -18,7 +18,7 @@ Dans cette démo, les fonctions asynchrones jouent le rôle d’un serveur en m�
 ## Lire une donnée avec useQuery
 Le **cache** est une copie locale du dernier résultat obtenu. Pour retrouver cette copie, TanStack Query a besoin d’une clé, `queryKey`. Pour obtenir une nouvelle réponse, il a besoin d’une fonction, `queryFn`. Repérez ces deux éléments avant d’étudier les messages de chargement.
 
-Ouvrez `ateliers/Bookings.jsx` dans la sandbox ou `src/Bookings.jsx` dans [l’archive des ateliers](exemples/ateliers.zip). TanStack Query 5 est déjà installé.
+Ouvrez `src/Bookings.jsx` dans [l’archive des ateliers](exemples/ateliers.zip). TanStack Query 5 est déjà installé.
 
 ```jsx
 import { QueryClient, QueryClientProvider, useQuery } from '@tanstack/react-query'

@@ -35,7 +35,7 @@
 <div class="prose"><h2 id="titre-1">Une sélection, trois composants</h2><p>Un <strong>store</strong> rassemble les données partagées et les actions qui les modifient. Un <strong>sélecteur</strong> indique quelle partie du store un composant veut lire. Avant de cliquer, repérez les deux endroits qui doivent réagir à une sélection.</p>
 <p>Cliquez sur <strong>Ada</strong>, puis sur <strong>Lin</strong>. Observez la coche sur la carte et le texte du bandeau. Cliquez sur <strong>Effacer la sélection</strong>. La coche disparaît et le bandeau indique « aucune ».</p>
 <iframe title="Sélection partagée entre deux cartes et un bandeau" src="exemples/ateliers/index.html?demo=choice" style="height:255px"></iframe><a class="source" href="exemples/ateliers/index.html?demo=choice" target="_blank" rel="noopener">Ouvrir l’atelier seul ↗</a>
-<p>Ouvrez <code>StudentChoice.jsx</code> dans le dossier <code>ateliers</code> de la sandbox ou dans <code>src</code> de <a href="exemples/ateliers.zip">l’archive des ateliers</a>. Zustand 5 y est déjà installé.</p>
+<p>Ouvrez <code>src/StudentChoice.jsx</code> dans <a href="exemples/ateliers.zip">l’archive des ateliers</a>. Zustand 5 y est déjà installé.</p>
 <pre><code class="language-jsx"><span class="hljs-keyword">import</span> { create } <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;zustand&#x27;</span>
 
 <span class="hljs-keyword">const</span> useSelection = <span class="hljs-title function_">create</span>(<span class="hljs-function"><span class="hljs-params">set</span> =&gt;</span> ({
