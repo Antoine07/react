@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f7f8f2"><title>Découper par responsabilité · Le labo React</title>
+<link rel="stylesheet" href="assets/site.css"><link rel="stylesheet" href="assets/slides.css"><link rel="stylesheet" href="assets/labo.css">
+<noscript><style>.slide-card[hidden]{display:block!important}.slide-card{margin-bottom:24px}.card-controls,.deck-toolbar,.edit-actions,.editor,.qcm-submit{display:none!important}.print-answer{display:block!important}</style></noscript></head>
+<body class="deck-page"><a class="skip-link" href="#contenu">Aller au contenu</a>
+<header class="site-header"><a class="brand" href="index.html"><span class="brand-icon" aria-hidden="true">r.</span> Le labo React <span class="brand-course">/ CODA</span></a>
+<nav class="header-actions" aria-label="Navigation principale"><a class="back-link" href="index.html#j4">← Le parcours</a><button class="icon-button" id="fullscreen" title="Plein écran (F)" aria-label="Passer en plein écran">⤢</button></nav></header>
+<main class="learning-main" id="contenu">
+<div class="page-heading"><div><p class="eyebrow">Jour 4 / Architecture · Architecture</p><h1>Découper par responsabilité</h1><p>Localiser les changements et choisir où conserver chaque donnée.</p></div><span class="chapter-count">5 slides</span></div>
+<div class="deck-toolbar"><div class="mode-switch" role="group" aria-label="Mode d’affichage"><button id="mode-slides" aria-pressed="true">Slides</button><button id="mode-reading" aria-pressed="false">Lecture continue</button></div>
+<div class="toolbar-actions"><button class="text-button" id="print">Imprimer / PDF ↗</button><button class="text-button mobile-only" id="toggle-outline" aria-expanded="false" aria-controls="outline">Sommaire ☰</button></div></div>
+<div class="progress-line"><span id="position" role="status" aria-live="polite">Slide 1 sur 5</span><span id="progress-label"></span></div><progress id="progress" max="5" value="1" aria-label="Progression du chapitre"></progress>
+<div class="learning-layout"><aside class="sidebar" id="outline"><p class="sidebar-title">DANS CE CHAPITRE</p><nav class="slide-list" aria-label="Sommaire des slides">
+<a class="slide-link" href="#1" data-slide-link="1"><small>01</small><span>Séparer les règles métier, les requêtes et l’affichage</span></a>
+<a class="slide-link" href="#2" data-slide-link="2"><small>02</small><span>Ranger les fichiers par fonctionnalité</span></a>
+<a class="slide-link" href="#3" data-slide-link="3"><small>03</small><span>Décider où conserver chaque donnée</span></a>
+<a class="slide-link" href="#4" data-slide-link="4"><small>04</small><span>Regrouper les appels au serveur dans une fonction</span></a>
+<a class="slide-link" href="#5" data-slide-link="5"><span>Exercice 25 · Tester la recherche sans afficher de composant</span></a></nav>
+<p class="keyboard-note"><kbd>←</kbd> <kbd>→</kbd> Naviguer · <kbd>F</kbd> Plein écran</p><a class="source-link" href="projet.html">Projet fil rouge ↗</a><a class="source-link" href="ressources.html">Exemples et ressources ↗</a></aside>
+<div class="content-column"><div id="slides">
+<article id="slide-1" class="slide-card" aria-labelledby="titre-0" >
+<p class="question-kicker">Découper par responsabilité<span class="pill">01 / 05</span></p>
+<div class="prose"><h2 id="titre-0">Séparer les règles métier, les requêtes et l’affichage</h2><p>Le service réseau modifie le préfixe de ses routes. Si chaque bouton construit son URL, ajoute les en-têtes et traduit les codes HTTP, la même correction se répète. Si tout se trouve dans <code>App.jsx</code>, une modification du formulaire risque de toucher la liste.</p>
+<p><strong>Objectif</strong> — Déplacer le code sans modifier son comportement observable. Avant chaque extraction, rejouez le scénario « prof, recherche Lin, validation, retour ».</p>
+<p>Notez au départ les endroits qui lisent le jeton et ceux qui décident comment afficher un refus. Ces responsabilités vont être séparées.</p>
+</div>
+</article>
+<article id="slide-2" class="slide-card" aria-labelledby="titre-1" hidden>
+<p class="question-kicker">Découper par responsabilité<span class="pill">02 / 05</span></p>
+<div class="prose"><h2 id="titre-1">Ranger les fichiers par fonctionnalité</h2><pre><code class="language-text">src/
+  main.jsx
+  app/App.jsx
+  services/http.js
+  features/students/
+    Dashboard.jsx
+    Counter.jsx
+    model.js
+    useStudents.js
+</code></pre>
+<ul>
+<li><code>app</code> relie la session et les routes.</li>
+<li><code>services</code> connaît HTTP et le format des erreurs.</li>
+<li><code>model.js</code> contient les règles sans dépendance au navigateur.</li>
+<li><code>Dashboard</code> et <code>Counter</code> affichent les données. <code>useStudents</code> gère leur chargement et leurs changements.</li>
+</ul>
+<p>Commencez par un simple déplacement et corrigez les imports. Regroupez deux fonctionnalités seulement si elles partagent réellement une règle.</p>
+</div>
+</article>
+<article id="slide-3" class="slide-card" aria-labelledby="titre-2" hidden>
+<p class="question-kicker">Découper par responsabilité<span class="pill">03 / 05</span></p>
+<div class="prose"><h2 id="titre-2">Décider où conserver chaque donnée</h2><div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Symptôme</th>
+<th>Cause probable</th>
+<th>Correction à vérifier</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Le filtre disparaît au retour.</td>
+<td>La liste démontée possédait <code>query</code>.</td>
+<td>Placez <code>query</code> dans <code>Dashboard</code>. Ouvrez Lin et revenez.</td>
+</tr>
+<tr>
+<td>L’adresse indique Ada et la fiche montre Lin.</td>
+<td>Un second identifiant est resté en mémoire.</td>
+<td>Lisez <code>useParams()</code>. Rechargez <code>/eleves/ada</code> dans le <a href="recherche.html#2">projet des routes</a>.</td>
+</tr>
+<tr>
+<td>Le bouton doit connaître le jeton pour fonctionner.</td>
+<td>La carte construit la requête.</td>
+<td>Donnez-lui <code>increment</code>. Testez le clic avec une fonction espionne.</td>
+</tr>
+<tr>
+<td>Le compteur avance deux fois.</td>
+<td>La carte incrémente aussi la valeur reçue du serveur.</td>
+<td>Affichez <code>student.completed</code>. Une réponse à 3 doit afficher 3.</td>
+</tr>
+<tr>
+<td>Le total change quand on filtre.</td>
+<td>La somme utilise la sélection.</td>
+<td>Additionnez <code>students</code>. Cherchez Lin et vérifiez que les points d’Ada comptent.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Test mental</strong> — Si je perds cette valeur, puis-je la retrouver avec les autres données du rendu ? Si oui, commencez par la calculer. La mémorisation d’un calcul coûteux se décide après mesure.</p>
+</div>
+</article>
+<article id="slide-4" class="slide-card" aria-labelledby="titre-3" hidden>
+<p class="question-kicker">Découper par responsabilité<span class="pill">04 / 05</span></p>
+<div class="prose"><h2 id="titre-3">Regrouper les appels au serveur dans une fonction</h2><p>Placez le code commun dans <code>services/http.js</code>. Le paramètre nommé <code>path</code> est un chemin relatif à l’API du projet.</p>
+<pre><code class="language-js"><span class="hljs-keyword">export</span> <span class="hljs-keyword">async</span> <span class="hljs-keyword">function</span> <span class="hljs-title function_">http</span>(<span class="hljs-params">path, { token, signal, method = <span class="hljs-string">&#x27;GET&#x27;</span> }</span>) {
+  <span class="hljs-keyword">const</span> response = <span class="hljs-keyword">await</span> <span class="hljs-title function_">fetch</span>(<span class="hljs-string">&#x27;/api&#x27;</span> + path, {
+    method, signal, <span class="hljs-attr">headers</span>: { <span class="hljs-title class_">Authorization</span>: <span class="hljs-string">&#x27;Bearer &#x27;</span> + token }
+  })
+  <span class="hljs-keyword">if</span> (!response.<span class="hljs-property">ok</span>) {
+    <span class="hljs-keyword">const</span> error = <span class="hljs-keyword">new</span> <span class="hljs-title class_">Error</span>(<span class="hljs-string">&#x27;HTTP &#x27;</span> + response.<span class="hljs-property">status</span>)
+    error.<span class="hljs-property">status</span> = response.<span class="hljs-property">status</span>
+    <span class="hljs-keyword">throw</span> error
+  }
+  <span class="hljs-keyword">return</span> response.<span class="hljs-title function_">json</span>()
+}
+</code></pre>
+<p><code>http('/eleves', { token, signal })</code> renvoie les données ou une erreur structurée. L’adaptateur ne choisit aucun écran. Cet extrait concerne les routes privées avec réponse JSON. La connexion exige un corps JSON et aucun jeton.</p>
+</div>
+</article>
+<article id="slide-5" class="slide-card exercise" aria-labelledby="titre-4" hidden>
+<p class="question-kicker">Manipulation guidée<span class="pill">Diapo 05 / 05</span></p>
+<div class="prose"><h2 id="titre-4">Exercice 25 · Tester la recherche sans afficher de composant</h2><p class="work-files"><a target="_blank" rel="noopener" href="http://localhost:5173/#25">Ouvrir la fiche 25 dans la sandbox ↗</a> · <a href="ressources.html#2">Démarrer la sandbox</a><br>Dans <code>sandbox-react</code> · <code>exercices/25/model.js</code> · <code>exercices/25/check.js</code></p><p>Dans un annuaire d’inscriptions, chercher « LIN » ne retrouve pas « Lin ». Le même filtre doit aussi servir à préparer un export sans ouvrir le site.</p>
+<p><strong>Objectif</strong> — Tester une fonction JavaScript indépendamment de React et préserver ses données d’entrée.</p>
+<p><strong>Départ</strong> — <code>model.js</code> exporte déjà <code>filterStudents</code>. La fonction exige une égalité exacte. Le script <code>check.js</code> contient deux fiches, Ada puis Lin, et affiche plusieurs résultats dans le terminal.</p>
+<ol>
+<li>Lancez le script fourni et relevez le résultat de chaque appel.</li>
+<li>Modifiez le filtre pour reconnaître une partie du prénom, sans tenir compte de la casse ni des espaces extérieurs de la saisie.</li>
+<li>Ajoutez un essai avec <code>'in'</code>. Comparez le tableau d’origine avant et après les recherches.</li>
+</ol>
+<p><strong>Vérification</strong> — <code>' LIN '</code> et <code>'in'</code> retrouvent seulement Lin. La chaîne vide retrouve Ada et Lin. Le tableau d’origine garde les deux mêmes fiches dans le même ordre.</p>
+<p><strong>À rendre</strong> — La fonction et le relevé des trois essais. Pourquoi vérifier aussi le tableau d’origine ?</p>
+<p>Dans un terminal ouvert dans <code>sandbox-react</code></p><pre><code>docker compose exec sandbox node exercices/25/check.js</code></pre><details><summary>Indices progressifs</summary><ol>
+<li>Que faut-il comparer pour que « L » et « l » soient équivalents ?</li>
+<li>Quelle méthode de tableau conserve les éléments qui répondent à une condition ?</li>
+</ol>
+</details></div>
+<div class="chapter-end"><a class="button primary" href="patterns.html">Hooks et reducer →</a></div></article>
+</div><nav class="card-controls" aria-label="Navigation des slides"><button class="button" id="previous" disabled>← Précédente</button><span class="page-number" id="page-number"></span><button class="button primary" id="next">Suivante →</button></nav>
+</div></div></main>
+<footer class="site-footer"><span>Le labo React / CODA</span><a href="index.html#j4">Retour au parcours ↑</a></footer>
+
+<script defer src="assets/slides.js"></script></body></html>

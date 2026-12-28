@@ -1,0 +1,13 @@
+body { margin: 6vh auto; width: min(940px,90%); font: 1rem/1.6 system-ui; color: #203b36; background: #f7f8f2 }
+h1,h2 { letter-spacing: -.035em; line-height: 1.15 }
+article,form { background: white; padding: 1.4rem; border: 1px solid #dce2d9; border-radius: 20px; margin: 1rem 0 }
+form { max-width: 26rem }
+label { display: block; margin-bottom: .8rem }
+input,button { padding: .65rem 1rem; border: 1px solid #ccd7ca; border-radius: 10px; font: inherit; max-width: 100%; box-sizing: border-box }
+input { display: block; width: 100%; max-width: 24rem }
+button { color: white; background: #275c47; cursor: pointer; margin-right: .5rem }
+button:hover { background: #203b36 }
+button:disabled { opacity: .5; cursor: default }
+a { color: #275c47 }
+output { background: #ddf18a; border-radius: 10px; padding: .5rem; display: inline-block; margin: .4rem .8rem .4rem 0 }
+[role=alert] { color: #92311e }

@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f7f8f2"><title>React dans index.html · Le labo React</title>
+<link rel="stylesheet" href="assets/site.css"><link rel="stylesheet" href="assets/slides.css"><link rel="stylesheet" href="assets/labo.css">
+<noscript><style>.slide-card[hidden]{display:block!important}.slide-card{margin-bottom:24px}.card-controls,.deck-toolbar,.edit-actions,.editor,.qcm-submit{display:none!important}.print-answer{display:block!important}</style></noscript></head>
+<body class="deck-page"><a class="skip-link" href="#contenu">Aller au contenu</a>
+<header class="site-header"><a class="brand" href="index.html"><span class="brand-icon" aria-hidden="true">r.</span> Le labo React <span class="brand-course">/ CODA</span></a>
+<nav class="header-actions" aria-label="Navigation principale"><a class="back-link" href="index.html#j1">← Le parcours</a><button class="icon-button" id="fullscreen" title="Plein écran (F)" aria-label="Passer en plein écran">⤢</button></nav></header>
+<main class="learning-main" id="contenu">
+<div class="page-heading"><div><p class="eyebrow">Jour 1 / Fondamentaux · Premier rendu</p><h1>React dans index.html</h1><p>Créer une racine et décrire la même interface avec createElement.</p></div><span class="chapter-count">5 slides</span></div>
+<div class="deck-toolbar"><div class="mode-switch" role="group" aria-label="Mode d’affichage"><button id="mode-slides" aria-pressed="true">Slides</button><button id="mode-reading" aria-pressed="false">Lecture continue</button></div>
+<div class="toolbar-actions"><button class="text-button" id="print">Imprimer / PDF ↗</button><button class="text-button mobile-only" id="toggle-outline" aria-expanded="false" aria-controls="outline">Sommaire ☰</button></div></div>
+<div class="progress-line"><span id="position" role="status" aria-live="polite">Slide 1 sur 5</span><span id="progress-label"></span></div><progress id="progress" max="5" value="1" aria-label="Progression du chapitre"></progress>
+<div class="learning-layout"><aside class="sidebar" id="outline"><p class="sidebar-title">DANS CE CHAPITRE</p><nav class="slide-list" aria-label="Sommaire des slides">
+<a class="slide-link" href="#1" data-slide-link="1"><small>01</small><span>React · Décrire ce que la page doit afficher</span></a>
+<a class="slide-link" href="#2" data-slide-link="2"><small>02</small><span>Créer un élément avec createElement et l’afficher avec render</span></a>
+<a class="slide-link" href="#3" data-slide-link="3"><small>03</small><span>Recalculer l’interface après un clic</span></a>
+<a class="slide-link" href="#4" data-slide-link="4"><small>04</small><span>Expérience · Observer le nœud conservé</span></a>
+<a class="slide-link" href="#5" data-slide-link="5"><span>Exercice 02 · Afficher un message de fin</span></a></nav>
+<p class="keyboard-note"><kbd>←</kbd> <kbd>→</kbd> Naviguer · <kbd>F</kbd> Plein écran</p><a class="source-link" href="projet.html">Projet fil rouge ↗</a><a class="source-link" href="ressources.html">Exemples et ressources ↗</a></aside>
+<div class="content-column"><div id="slides">
+<article id="slide-1" class="slide-card" aria-labelledby="titre-0" >
+<p class="question-kicker">React dans index.html<span class="pill">01 / 05</span></p>
+<div class="prose"><h2 id="titre-0">React · Décrire ce que la page doit afficher</h2><p><strong>React est une bibliothèque JavaScript qui aide à construire des interfaces.</strong> Pour une valeur donnée, vous décrivez les éléments à afficher et leurs propriétés. React DOM applique les modifications nécessaires dans la page.</p>
+<p>Reprenons le cinquième clic. Jusqu’ici, votre fonction écrivait directement dans <code>output.textContent</code> et <code>button.disabled</code>. Avec React, la description contient le nombre <code>5</code> et la propriété <code>disabled</code> à <code>true</code>. React DOM retrouve le texte et le bouton à mettre à jour.</p>
+<p>Dans cette première version, vous demanderez encore à React de recalculer la vue après le clic. <a href="etat.html">L’état du composant</a> permettra ensuite de déclencher ce calcul automatiquement.</p>
+<p>Téléchargez les <a href="exemples/compteurs.zip">cinq exemples</a>, décompressez l’archive et ouvrez <code>02.html</code> dans un éditeur. Les deux bibliothèques locales fournissent <code>React</code> et <code>ReactDOM</code>. Aucun outil de compilation n’est nécessaire.</p>
+<pre><code class="language-html"><span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;root&quot;</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">script</span> <span class="hljs-attr">src</span>=<span class="hljs-string">&quot;lib/react.js&quot;</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">script</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">script</span> <span class="hljs-attr">src</span>=<span class="hljs-string">&quot;lib/react-dom.js&quot;</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">script</span>&gt;</span>
+</code></pre>
+<p>Travaillez dans un script placé après ces lignes. Pour cette introduction, les fichiers de React 18.3.1 exposent des variables globales. Avec Vite, on utilisera des imports.</p>
+</div>
+</article>
+<article id="slide-2" class="slide-card" aria-labelledby="titre-1" hidden>
+<p class="question-kicker">React dans index.html<span class="pill">02 / 05</span></p>
+<div class="prose"><h2 id="titre-1">Créer un élément avec createElement et l’afficher avec render</h2><pre><code class="language-js"><span class="hljs-keyword">const</span> container = <span class="hljs-variable language_">document</span>.<span class="hljs-title function_">getElementById</span>(<span class="hljs-string">&#x27;root&#x27;</span>)
+<span class="hljs-keyword">const</span> root = <span class="hljs-title class_">ReactDOM</span>.<span class="hljs-title function_">createRoot</span>(container)
+<span class="hljs-keyword">const</span> h = <span class="hljs-title class_">React</span>.<span class="hljs-property">createElement</span>
+
+<span class="hljs-keyword">const</span> button = <span class="hljs-title function_">h</span>(<span class="hljs-string">&#x27;button&#x27;</span>, { <span class="hljs-attr">disabled</span>: <span class="hljs-literal">true</span> }, <span class="hljs-string">&#x27;+1&#x27;</span>)
+root.<span class="hljs-title function_">render</span>(button)
+</code></pre>
+<ol>
+<li><code>container</code> est un vrai nœud du DOM. <code>createRoot</code> confie son contenu à React.</li>
+<li><code>h</code> est un raccourci pour <code>createElement</code>. Il reçoit un type, des propriétés puis des enfants. Il renvoie une <strong>description</strong> de bouton.</li>
+<li><code>render</code> demande son affichage. Vous obtenez un bouton désactivé.</li>
+</ol>
+<p>Créez la racine une fois. La recréer à chaque clic ferait perdre le lien avec l’arbre précédent.</p>
+</div>
+</article>
+<article id="slide-3" class="slide-card" aria-labelledby="titre-2" hidden>
+<p class="question-kicker">React dans index.html<span class="pill">03 / 05</span></p>
+<div class="prose"><h2 id="titre-2">Recalculer l’interface après un clic</h2><p>Conservez <code>root</code> et <code>h</code>. Remplacez les deux dernières lignes.</p>
+<pre><code class="language-js"><span class="hljs-keyword">let</span> count = <span class="hljs-number">0</span>
+<span class="hljs-keyword">function</span> <span class="hljs-title function_">increment</span>(<span class="hljs-params"></span>) {
+  count += <span class="hljs-number">1</span>
+  <span class="hljs-title function_">renderCounter</span>()
+}
+<span class="hljs-keyword">function</span> <span class="hljs-title function_">renderCounter</span>(<span class="hljs-params"></span>) {
+  root.<span class="hljs-title function_">render</span>(<span class="hljs-title function_">h</span>(<span class="hljs-string">&#x27;section&#x27;</span>, <span class="hljs-literal">null</span>,
+    <span class="hljs-title function_">h</span>(<span class="hljs-string">&#x27;output&#x27;</span>, <span class="hljs-literal">null</span>, count),
+    <span class="hljs-title function_">h</span>(<span class="hljs-string">&#x27;button&#x27;</span>, { <span class="hljs-attr">onClick</span>: increment, <span class="hljs-attr">disabled</span>: count &gt;= <span class="hljs-number">5</span> }, <span class="hljs-string">&#x27;+1&#x27;</span>)
+  ))
+}
+<span class="hljs-title function_">renderCounter</span>()
+</code></pre>
+<p><code>null</code> indique l’absence de propriétés. Le bouton reçoit la <strong>fonction</strong> <code>increment</code>. Au clic, elle change <code>count</code> et demande une nouvelle description. React applique les changements nécessaires au DOM.</p>
+<blockquote>
+<p>La variable reste externe à React. Oublier <code>renderCounter()</code> après l’incrément laisse encore l’écran obsolète.</p>
+</blockquote>
+</div>
+</article>
+<article id="slide-4" class="slide-card" aria-labelledby="titre-3" hidden>
+<p class="question-kicker">React dans index.html<span class="pill">04 / 05</span></p>
+<div class="prose"><h2 id="titre-3">Expérience · Observer le nœud conservé</h2><p>Dans l’<a href="exemples/02.html">exemple seul</a>, inspectez le bouton, puis cliquez dessus. Le texte du compteur change et le bouton reste au même endroit dans l’arbre. Observez l’attribut <code>disabled</code> au cinquième clic.</p>
+<div data-lab><iframe title="Compteur · Étape 2" src="exemples/02.html" class=""></iframe>
+<details><summary>Modifier le code et tester</summary>
+<textarea class="editor" aria-label="Code de la démonstration" rows="14" spellcheck="false">const root = ReactDOM.createRoot(document.getElementById('root'))
+const h = React.createElement
+let count = 0
+function increment() {
+  count += 1
+  renderCounter()
+}
+function renderCounter() {
+  root.render(h('section', null,
+    h('output', null, count),
+    h('button', { onClick: increment, disabled: count &gt;= 5 }, '+1')
+  ))
+}
+renderCounter()</textarea>
+<div class="edit-actions"><button class="button primary" data-run>Exécuter →</button><button class="button" data-reset>Réinitialiser</button></div>
+</details><template>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Compteur · Étape 2</title><style>body{font:1rem system-ui;color:#203b36;background:#f7f8f2;display:grid;place-content:center;min-height:94vh;margin:0}section{display:flex;align-items:center;justify-content:center;gap:clamp(8px,4vw,25px);padding:10px}output{font-size:2rem;font-weight:650;min-width:1ch}button{background:#275c47;color:white;border:0;border-radius:12px;padding:12px 20px;font:inherit;cursor:pointer}button:disabled{opacity:.45}#erreur{color:#943623;max-width:80vw;overflow-wrap:anywhere}</style>
+
+<div id="root"></div>
+<p id="erreur" role="alert"></p>
+<script>window.addEventListener("error",event=>document.getElementById("erreur").textContent=event.message)</script>
+<script src="exemples/lib/react.js"></script><script src="exemples/lib/react-dom.js"></script>
+<script>
+/* SOURCE */
+</script>
+
+</template>
+<a class="source" href="exemples/02.html" target="_blank" rel="noopener">Ouvrir l’exemple seul ↗</a></div>
+<p><strong>À comparer</strong> — Dans la version native, le code écrit dans <code>textContent</code>. Ici, il donne la valeur attendue à <code>output</code>.</p>
+</div>
+</article>
+<article id="slide-5" class="slide-card exercise" aria-labelledby="titre-4" hidden>
+<p class="question-kicker">Manipulation guidée<span class="pill">Diapo 05 / 05</span></p>
+<div class="prose"><h2 id="titre-4">Exercice 02 · Afficher un message de fin</h2><p class="work-files"><a target="_blank" rel="noopener" href="http://localhost:5173/#02">Ouvrir la fiche 02 dans la sandbox ↗</a> · <a href="ressources.html#2">Démarrer la sandbox</a><br>Dans <code>sandbox-react</code> · <code>exercices/02/main.jsx</code></p><p>Une borne de dépôt accepte cinq colis. L’utilisateur veut savoir si le dépôt est encore en cours ou terminé.</p>
+<p><strong>Objectif</strong> — Afficher deux états de l’interface à partir d’un seul nombre avec <code>createElement</code>.</p>
+<p><strong>Départ</strong> — <code>renderCounter</code> affiche un nombre et un bouton « +1 ». La fonction <code>h</code> est un raccourci pour <code>React.createElement</code>.</p>
+<ol>
+<li>Repérez les deux éléments créés à l’intérieur de <code>section</code>.</li>
+<li>Ajoutez un paragraphe après le bouton avec <code>h</code>.</li>
+<li>Affichez « En cours » ou « Terminé » selon la valeur de <code>count</code>. Laissez React mettre la page à jour.</li>
+</ol>
+<p><strong>Vérification</strong> — Au départ et après quatre clics, le message indique « En cours ». Au cinquième clic, le message devient « Terminé » et le bouton se désactive.</p>
+<p><strong>À rendre</strong> — La fonction modifiée. Expliquez comment le message et le bouton restent cohérents.</p>
+<details><summary>Indices progressifs</summary><ol>
+<li>Quels arguments de <code>h</code> représentent les enfants de la section ?</li>
+<li>Quelle condition du bouton indique que la borne est pleine ?</li>
+</ol>
+</details></div>
+<div class="chapter-end"><a class="button primary" href="jsx.html">Introduction au JSX →</a></div></article>
+</div><nav class="card-controls" aria-label="Navigation des slides"><button class="button" id="previous" disabled>← Précédente</button><span class="page-number" id="page-number"></span><button class="button primary" id="next">Suivante →</button></nav>
+</div></div></main>
+<footer class="site-footer"><span>Le labo React / CODA</span><a href="index.html#j1">Retour au parcours ↑</a></footer>
+<script defer src="assets/runtime-local.js"></script>
+<script defer src="assets/slides.js"></script></body></html>

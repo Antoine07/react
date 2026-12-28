@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f7f8f2"><title>Retrouver un étudiant · Le labo React</title>
+<link rel="stylesheet" href="assets/site.css"><link rel="stylesheet" href="assets/slides.css"><link rel="stylesheet" href="assets/labo.css">
+<noscript><style>.slide-card[hidden]{display:block!important}.slide-card{margin-bottom:24px}.card-controls,.deck-toolbar,.edit-actions,.editor,.qcm-submit{display:none!important}.print-answer{display:block!important}</style></noscript></head>
+<body class="deck-page"><a class="skip-link" href="#contenu">Aller au contenu</a>
+<header class="site-header"><a class="brand" href="index.html"><span class="brand-icon" aria-hidden="true">r.</span> Le labo React <span class="brand-course">/ CODA</span></a>
+<nav class="header-actions" aria-label="Navigation principale"><a class="back-link" href="index.html#j3">← Le parcours</a><button class="icon-button" id="fullscreen" title="Plein écran (F)" aria-label="Passer en plein écran">⤢</button></nav></header>
+<main class="learning-main" id="contenu">
+<div class="page-heading"><div><p class="eyebrow">Jour 3 / Routes et accès · Mise en pratique</p><h1>Retrouver un étudiant</h1><p>Relier la recherche à la fiche et vérifier le retour à la liste.</p></div><span class="chapter-count">3 slides</span></div>
+<div class="deck-toolbar"><div class="mode-switch" role="group" aria-label="Mode d’affichage"><button id="mode-slides" aria-pressed="true">Slides</button><button id="mode-reading" aria-pressed="false">Lecture continue</button></div>
+<div class="toolbar-actions"><button class="text-button" id="print">Imprimer / PDF ↗</button><button class="text-button mobile-only" id="toggle-outline" aria-expanded="false" aria-controls="outline">Sommaire ☰</button></div></div>
+<div class="progress-line"><span id="position" role="status" aria-live="polite">Slide 1 sur 3</span><span id="progress-label"></span></div><progress id="progress" max="3" value="1" aria-label="Progression du chapitre"></progress>
+<div class="learning-layout"><aside class="sidebar" id="outline"><p class="sidebar-title">DANS CE CHAPITRE</p><nav class="slide-list" aria-label="Sommaire des slides">
+<a class="slide-link" href="#1" data-slide-link="1"><small>01</small><span>Conserver la recherche en revenant à la liste</span></a>
+<a class="slide-link" href="#2" data-slide-link="2"><span>Atelier 20 · Retrouver la recherche en revenant d’une fiche</span></a>
+<a class="slide-link" href="#3" data-slide-link="3"><small>03</small><span>Vérifier la navigation en binôme</span></a></nav>
+<p class="keyboard-note"><kbd>←</kbd> <kbd>→</kbd> Naviguer · <kbd>F</kbd> Plein écran</p><a class="source-link" href="projet.html">Projet fil rouge ↗</a><a class="source-link" href="ressources.html">Exemples et ressources ↗</a></aside>
+<div class="content-column"><div id="slides">
+<article id="slide-1" class="slide-card" aria-labelledby="titre-0" >
+<p class="question-kicker">Retrouver un étudiant<span class="pill">01 / 03</span></p>
+<div class="prose"><h2 id="titre-0">Conserver la recherche en revenant à la liste</h2><p>Reprenez les cartes de J1. Le champ filtre la liste, la fiche affiche la même progression et les boutons de validation continuent de fonctionner.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Donnée</th>
+<th>Propriétaire</th>
+<th>Durée de vie</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Saisie</td>
+<td>Parent des routes</td>
+<td>Navigation dans l’application</td>
+</tr>
+<tr>
+<td>Identifiant</td>
+<td>URL</td>
+<td>Recharge et lien partagé</td>
+</tr>
+<tr>
+<td>Liste initiale</td>
+<td>Réponse JSON</td>
+<td>Chargement</td>
+</tr>
+<tr>
+<td>Validations locales</td>
+<td>Liste chargée dans le parent</td>
+<td>Jusqu’au rechargement</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Contrainte</strong> — Évitez une seconde copie de <code>students</code>. Il faut remplacer la liste du jalon 1 par celle qui est contenue dans <code>state</code>.</p>
+</div>
+</article>
+<article id="slide-2" class="slide-card exercise" aria-labelledby="titre-1" hidden>
+<p class="question-kicker">Projet fil rouge<span class="pill">Diapo 02 / 03</span></p>
+<div class="prose"><h2 id="titre-1">Atelier 20 · Retrouver la recherche en revenant d’une fiche</h2><p class="work-files"><a target="_blank" rel="noopener" href="http://localhost:5173/#20">Ouvrir la fiche 20 dans la sandbox ↗</a> · <a href="ressources.html#2">Démarrer la sandbox</a><br>Dans <code>sandbox-react</code> · <code>exercices/20/App.jsx</code></p><p>Le formateur filtre la classe, ouvre une fiche puis revient à la liste. Il doit actuellement retaper sa recherche à chaque retour.</p>
+<p><strong>Objectif</strong> — Conserver une saisie pendant la navigation entre deux vues.</p>
+<p><strong>Départ</strong> — <code>App.jsx</code> contient les deux routes, la lecture locale, la liste et les fiches. Ada commence à 2 / 5 et Lin à 0 / 5. Les validations de cet exercice restent locales au navigateur.</p>
+<ol>
+<li>Rechargez l’aperçu pour repartir des données initiales. Tapez « LIN », validez une fois pour Lin et ouvrez sa fiche.</li>
+<li>Revenez avec « Retour à la liste ». Faites en sorte que la recherche et la progression survivent à cet aller-retour.</li>
+<li>Contrôlez aussi le total de la classe et l’affichage après avoir effacé la recherche.</li>
+</ol>
+<p><strong>Vérification</strong> — La fiche de Lin indique 1 / 5. Au retour, le champ contient toujours « LIN », seule la carte de Lin apparaît et le bilan vaut 3. Effacer réaffiche les deux cartes. Une actualisation complète rétablit les données initiales.</p>
+<p><strong>À rendre</strong> — Le fichier modifié. Expliquez ce qui doit rester en mémoire pendant la consultation d’une fiche.</p>
+<details><summary>Indices progressifs</summary><ol>
+<li>Quel composant disparaît à l’ouverture d’une fiche ? Lequel reste présent ?</li>
+<li>La fiche et le bilan ont-ils besoin des seuls résultats de la recherche ?</li>
+</ol>
+</details></div>
+</article>
+<article id="slide-3" class="slide-card" aria-labelledby="titre-2" hidden>
+<p class="question-kicker">Retrouver un étudiant<span class="pill">03 / 03</span></p>
+<div class="prose"><h2 id="titre-2">Vérifier la navigation en binôme</h2><p>Un étudiant manipule, l’autre note le résultat attendu et le résultat observé. Commencez avec les deux fiches du fichier initial.</p>
+<ol>
+<li>Naviguez avec Tab et Entrée jusqu’à la fiche. Revenez en utilisant le bouton précédent du navigateur.</li>
+<li>Cherchez un nom inexistant. Vérifiez que le message suggère d’effacer le filtre.</li>
+<li>Remplacez temporairement le contenu de <code>public/eleves.json</code> par <code>[]</code>, puis par du JSON invalide. Rechargez à chaque essai et restaurez le fichier.</li>
+<li>Expliquez pourquoi un fichier sous <code>public/</code> doit rester réservé aux données publiques. Au chapitre sur la session, la liste sera servie par une API qui contrôle les droits.</li>
+</ol>
+</div>
+<div class="chapter-end"><a class="button primary" href="contexte.html">Partager une préférence avec useContext →</a></div></article>
+</div><nav class="card-controls" aria-label="Navigation des slides"><button class="button" id="previous" disabled>← Précédente</button><span class="page-number" id="page-number"></span><button class="button primary" id="next">Suivante →</button></nav>
+</div></div></main>
+<footer class="site-footer"><span>Le labo React / CODA</span><a href="index.html#j3">Retour au parcours ↑</a></footer>
+
+<script defer src="assets/slides.js"></script></body></html>

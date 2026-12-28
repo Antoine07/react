@@ -1,0 +1,15 @@
+body { margin: 0; background: #f7f8f2; color: #203b36; font: 1rem/1.45 system-ui }
+main { width: min(91%, 30rem); margin: 1rem auto }
+nav { display: flex; flex-wrap: wrap; gap: .55rem; margin-bottom: 1.3rem }
+a { color: #275c47; padding: .3rem .6rem; border-radius: .55rem }
+a[aria-current] { background: #e2f299; text-decoration: none }
+h1 { margin: 0 0 .75rem; font-size: 1.2rem }
+p { margin: .55rem 0 }
+label { display: block; font-weight: 600; margin-top: .5rem }
+input,button { padding: .45rem .7rem; font: inherit; border-radius: .6rem; border: 1px solid #718478 }
+input { font-weight: 400; display: block; width: 100%; box-sizing: border-box }
+button { margin: .6rem .5rem 0 0; background: #275c47; color: white; cursor: pointer }
+button:disabled { opacity: .7 }
+[role=alert] { color: #942a18; font-size: .92rem; margin: .2rem 0 }
+[role=status] { font-weight: 600 }
+:focus-visible { outline: 3px solid #2e676b; outline-offset: 2px }

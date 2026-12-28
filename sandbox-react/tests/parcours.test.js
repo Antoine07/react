@@ -1,0 +1,66 @@
+// @vitest-environment node
+import { existsSync, readFileSync } from 'node:fs'
+import { expect, test } from 'vitest'
+import catalog from '../src/activities.json'
+import { readBrief } from '../src/briefs.js'
+
+const activities = catalog.map((item) =>
+  readBrief(item, readFileSync('exercices/' + item.id + '/README.md', 'utf8')),
+)
+
+test('les 34 activités des cinq jours précèdent les deux approfondissements', () => {
+  expect([...new Set(activities.map((item) => item.day))]).toEqual([1, 2, 3, 4, 5, null])
+  expect(activities.filter((item) => item.day === null).map((item) => item.id)).toEqual([
+    '35',
+    '36',
+  ])
+  expect(activities.map((item) => item.id)).toEqual(
+    Array.from({ length: 36 }, (_, index) => String(index + 1).padStart(2, '0')),
+  )
+})
+
+test.each(activities)(
+  'la fiche $id se suffit à elle-même',
+  ({ id, task, hints, files, url, command }) => {
+    for (const section of ['Objectif', 'Départ', 'Vérification']) {
+      expect(task).toContain('**' + section + '**')
+    }
+    expect(task).toMatch(/\*\*À (rendre|préparer)\*\*/)
+    expect(task).toMatch(/^1\. /m)
+    expect(hints).toMatch(/^2\. /m)
+    expect(task + hints).not.toMatch(
+      /\b(?:exercice|jalon|fiche|jour) \d+|fiche précédente|chapitre précédent|\.html#|\]\(#\d+/i,
+    )
+    for (const file of files) {
+      expect(existsSync(file), file).toBe(true)
+      expect(file).toMatch(new RegExp('^((public/)?exercices/' + id + '/|dashboard/)'))
+    }
+    expect(Boolean(url || command)).toBe(true)
+    if (url) expect(existsSync('.' + url.split('/eleves/')[0] + '/index.html'), url).toBe(true)
+    if (command) expect(command).toMatch(/^docker compose exec sandbox (npm|node) /)
+  },
+)
+
+test('la séparation des consignes et indices résiste aux fins de ligne Windows', () => {
+  const item = catalog.find((activity) => activity.id === '17')
+  const source = readFileSync('exercices/17/README.md', 'utf8').replace(/\r?\n/g, '\r\n')
+  const brief = readBrief(item, source)
+  expect(brief.files).toHaveLength(2)
+  expect(brief.command).toContain('node exercices/17/check.js')
+  expect(brief.task).not.toContain('```bash')
+  expect(() => readBrief(item, source + '\n## Indices\nRéponse')).toThrow()
+})
+
+test('la sandbox ne contient que les supports de travail', () => {
+  for (const name of [
+    'correction',
+    'corrections',
+    'ateliers/Solution.jsx',
+    'exports/sandbox-react-formateur.zip',
+  ]) {
+    expect(existsSync(name), name).toBe(false)
+  }
+  expect(readFileSync('src/main.jsx', 'utf8')).not.toMatch(
+    /corrections?\/|Ouvrir le corrigé|Afficher la solution/i,
+  )
+})

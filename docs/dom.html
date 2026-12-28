@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f7f8f2"><title>JavaScript et le DOM · Le labo React</title>
+<link rel="stylesheet" href="assets/site.css"><link rel="stylesheet" href="assets/slides.css"><link rel="stylesheet" href="assets/labo.css">
+<noscript><style>.slide-card[hidden]{display:block!important}.slide-card{margin-bottom:24px}.card-controls,.deck-toolbar,.edit-actions,.editor,.qcm-submit{display:none!important}.print-answer{display:block!important}</style></noscript></head>
+<body class="deck-page"><a class="skip-link" href="#contenu">Aller au contenu</a>
+<header class="site-header"><a class="brand" href="index.html"><span class="brand-icon" aria-hidden="true">r.</span> Le labo React <span class="brand-course">/ CODA</span></a>
+<nav class="header-actions" aria-label="Navigation principale"><a class="back-link" href="index.html#j1">← Le parcours</a><button class="icon-button" id="fullscreen" title="Plein écran (F)" aria-label="Passer en plein écran">⤢</button></nav></header>
+<main class="learning-main" id="contenu">
+<div class="page-heading"><div><p class="eyebrow">Jour 1 / Fondamentaux · Événements</p><h1>JavaScript et le DOM</h1><p>Relier un clic au nombre affiché et repérer ce qui peut se désynchroniser.</p></div><span class="chapter-count">5 slides</span></div>
+<div class="deck-toolbar"><div class="mode-switch" role="group" aria-label="Mode d’affichage"><button id="mode-slides" aria-pressed="true">Slides</button><button id="mode-reading" aria-pressed="false">Lecture continue</button></div>
+<div class="toolbar-actions"><button class="text-button" id="print">Imprimer / PDF ↗</button><button class="text-button mobile-only" id="toggle-outline" aria-expanded="false" aria-controls="outline">Sommaire ☰</button></div></div>
+<div class="progress-line"><span id="position" role="status" aria-live="polite">Slide 1 sur 5</span><span id="progress-label"></span></div><progress id="progress" max="5" value="1" aria-label="Progression du chapitre"></progress>
+<div class="learning-layout"><aside class="sidebar" id="outline"><p class="sidebar-title">DANS CE CHAPITRE</p><nav class="slide-list" aria-label="Sommaire des slides">
+<a class="slide-link" href="#1" data-slide-link="1"><small>01</small><span>Pourquoi modifier une variable ne change-t-il pas la page ?</span></a>
+<a class="slide-link" href="#2" data-slide-link="2"><small>02</small><span>Le DOM · Accéder aux éléments de la page</span></a>
+<a class="slide-link" href="#3" data-slide-link="3"><small>03</small><span>Mettre à jour le nombre et le bouton ensemble</span></a>
+<a class="slide-link" href="#4" data-slide-link="4"><small>04</small><span>Expérience · Oublier une mise à jour</span></a>
+<a class="slide-link" href="#5" data-slide-link="5"><span>Exercice 01 · Remettre le compteur à zéro</span></a></nav>
+<p class="keyboard-note"><kbd>←</kbd> <kbd>→</kbd> Naviguer · <kbd>F</kbd> Plein écran</p><a class="source-link" href="projet.html">Projet fil rouge ↗</a><a class="source-link" href="ressources.html">Exemples et ressources ↗</a></aside>
+<div class="content-column"><div id="slides">
+<article id="slide-1" class="slide-card" aria-labelledby="titre-0" >
+<p class="question-kicker">JavaScript et le DOM<span class="pill">01 / 05</span></p>
+<div class="prose"><h2 id="titre-0">Pourquoi modifier une variable ne change-t-il pas la page ?</h2><p>Ada vient de terminer deux exercices. Vous cliquez deux fois sur « +1 ». La console affiche 1 puis 2, mais la page indique toujours 0. Quelle instruction manque-t-il pour que le nombre visible change ?</p>
+<p>Au fil de la journée, vous ferez évoluer ce même compteur. Vous commencerez par mettre à jour le texte vous-même. Puis vous décrirez l’affichage avec React, réutiliserez le compteur pour Lin et calculerez le total de la classe.</p>
+<p><strong>Objectif</strong> — Distinguer une valeur en mémoire du texte affiché à l’écran. Vous aurez besoin d’un navigateur et des bases de JavaScript (variables, fonctions, conditions).</p>
+<pre><code class="language-html"><span class="hljs-tag">&lt;<span class="hljs-name">output</span>&gt;</span>0<span class="hljs-tag">&lt;/<span class="hljs-name">output</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">button</span>&gt;</span>+1<span class="hljs-tag">&lt;/<span class="hljs-name">button</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">script</span>&gt;</span><span class="language-javascript">
+  <span class="hljs-keyword">let</span> count = <span class="hljs-number">0</span>
+  <span class="hljs-variable language_">document</span>.<span class="hljs-title function_">querySelector</span>(<span class="hljs-string">&#x27;button&#x27;</span>).<span class="hljs-property">onclick</span> = <span class="hljs-function">() =&gt;</span> {
+    count += <span class="hljs-number">1</span>
+    <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(count)
+  }
+</span><span class="hljs-tag">&lt;/<span class="hljs-name">script</span>&gt;</span>
+</code></pre>
+<p>Créez un fichier <code>index.html</code> avec ce contenu. Cliquez deux fois et comparez la console au texte de la page. Pourquoi voyez-vous deux valeurs différentes ?</p>
+</div>
+</article>
+<article id="slide-2" class="slide-card" aria-labelledby="titre-1" hidden>
+<p class="question-kicker">JavaScript et le DOM<span class="pill">02 / 05</span></p>
+<div class="prose"><h2 id="titre-1">Le DOM · Accéder aux éléments de la page</h2><p>Le navigateur transforme les balises en un arbre d’objets manipulables en JavaScript. Cet arbre s’appelle le <strong>DOM</strong>.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Élément</th>
+<th>Son rôle</th>
+<th>Après deux clics</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>count</code></td>
+<td>Mémoriser le nombre</td>
+<td>2</td>
+</tr>
+<tr>
+<td><code>output</code></td>
+<td>Montrer un texte</td>
+<td>Toujours « 0 »</td>
+</tr>
+<tr>
+<td><code>button</code></td>
+<td>Émettre un événement</td>
+<td>Encore actif</td>
+</tr>
+</tbody>
+</table></div>
+<p>La fonction fléchée est appelée <strong>lors du clic</strong>. Elle écrit dans la console. Aucune instruction ne lui demande de modifier le nœud <code>output</code>.</p>
+<blockquote>
+<p>Pour un bouton isolé, quelques lignes de JavaScript suffisent. Le coût augmente quand plusieurs éléments doivent refléter la même valeur.</p>
+</blockquote>
+</div>
+</article>
+<article id="slide-3" class="slide-card" aria-labelledby="titre-2" hidden>
+<p class="question-kicker">JavaScript et le DOM<span class="pill">03 / 05</span></p>
+<div class="prose"><h2 id="titre-2">Mettre à jour le nombre et le bouton ensemble</h2><p>Le même nombre commande deux éléments. À 4, la page doit indiquer 4 et autoriser un clic. À 5, elle doit indiquer 5 et bloquer le bouton. Que risque-t-on d’oublier si chaque bouton modifie lui-même ces deux éléments ?</p>
+<p>Regroupez les deux écritures dans une fonction <code>renderCounter</code>. Gardez les balises précédentes et remplacez seulement le contenu de <code>&lt;script&gt;</code>.</p>
+<pre><code class="language-js"><span class="hljs-keyword">let</span> count = <span class="hljs-number">0</span>
+<span class="hljs-keyword">const</span> button = <span class="hljs-variable language_">document</span>.<span class="hljs-title function_">querySelector</span>(<span class="hljs-string">&#x27;button&#x27;</span>)
+<span class="hljs-keyword">const</span> output = <span class="hljs-variable language_">document</span>.<span class="hljs-title function_">querySelector</span>(<span class="hljs-string">&#x27;output&#x27;</span>)
+<span class="hljs-keyword">function</span> <span class="hljs-title function_">renderCounter</span>(<span class="hljs-params"></span>) {
+  output.<span class="hljs-property">textContent</span> = count
+  button.<span class="hljs-property">disabled</span> = count &gt;= <span class="hljs-number">5</span>
+}
+button.<span class="hljs-title function_">addEventListener</span>(<span class="hljs-string">&#x27;click&#x27;</span>, <span class="hljs-function">() =&gt;</span> {
+  count += <span class="hljs-number">1</span>
+  <span class="hljs-title function_">renderCounter</span>()
+})
+<span class="hljs-title function_">renderCounter</span>()
+</code></pre>
+<p>Au démarrage, <code>renderCounter()</code> initialise le texte et le bouton. Au clic, on modifie d’abord la donnée, puis les deux propriétés du DOM. Inverser les deux lignes du gestionnaire crée un retard d’un clic.</p>
+</div>
+</article>
+<article id="slide-4" class="slide-card" aria-labelledby="titre-3" hidden>
+<p class="question-kicker">JavaScript et le DOM<span class="pill">04 / 05</span></p>
+<div class="prose"><h2 id="titre-3">Expérience · Oublier une mise à jour</h2><p>Cliquez cinq fois sur « +1 ». Ouvrez « Modifier le code et tester », retirez la ligne <code>button.disabled = count &gt;= 5</code> et cliquez sur « Exécuter ». Le compteur repart de zéro. Essayez six clics. Quelle instruction empêchait de dépasser 5 ?</p>
+<div data-lab><iframe title="Compteur · Étape 1" src="exemples/01.html" class=""></iframe>
+<details><summary>Modifier le code et tester</summary>
+<textarea class="editor" aria-label="Code de la démonstration" rows="12" spellcheck="false">let count = 0
+const button = document.querySelector('button')
+const output = document.querySelector('output')
+function renderCounter() {
+  output.textContent = count
+  button.disabled = count &gt;= 5
+}
+button.addEventListener('click', () =&gt; {
+  count += 1
+  renderCounter()
+})
+renderCounter()</textarea>
+<div class="edit-actions"><button class="button primary" data-run>Exécuter →</button><button class="button" data-reset>Réinitialiser</button></div>
+</details><template>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Compteur · Étape 1</title><style>body{font:1rem system-ui;color:#203b36;background:#f7f8f2;display:grid;place-content:center;min-height:94vh;margin:0}section{display:flex;align-items:center;justify-content:center;gap:clamp(8px,4vw,25px);padding:10px}output{font-size:2rem;font-weight:650;min-width:1ch}button{background:#275c47;color:white;border:0;border-radius:12px;padding:12px 20px;font:inherit;cursor:pointer}button:disabled{opacity:.45}#erreur{color:#943623;max-width:80vw;overflow-wrap:anywhere}</style>
+
+<section><output>0</output><button>+1</button></section>
+<p id="erreur" role="alert"></p>
+<script>window.addEventListener("error",event=>document.getElementById("erreur").textContent=event.message)</script>
+
+<script>
+/* SOURCE */
+</script>
+
+</template>
+<a class="source" href="exemples/01.html" target="_blank" rel="noopener">Ouvrir l’exemple seul ↗</a></div>
+<p>Le script de l’éditeur agit sur les deux balises du début. « Réinitialiser » restaure le code de départ et recharge l’exemple.</p>
+</div>
+</article>
+<article id="slide-5" class="slide-card exercise" aria-labelledby="titre-4" hidden>
+<p class="question-kicker">Manipulation guidée<span class="pill">Diapo 05 / 05</span></p>
+<div class="prose"><h2 id="titre-4">Exercice 01 · Remettre le compteur à zéro</h2><p class="work-files"><a target="_blank" rel="noopener" href="http://localhost:5173/#01">Ouvrir la fiche 01 dans la sandbox ↗</a> · <a href="ressources.html#2">Démarrer la sandbox</a><br>Dans <code>sandbox-react</code> · <code>exercices/01/index.html</code> · <code>exercices/01/main.js</code></p><p>Une borne compte les cinq participants d’une manche. Une fois la manche complète, l’animateur veut en démarrer une autre sans recharger la page.</p>
+<p><strong>Objectif</strong> — Synchroniser une variable JavaScript et les éléments visibles de la page.</p>
+<p><strong>Départ</strong> — <code>index.html</code> contient le nombre et le bouton « +1 ». Dans <code>main.js</code>, <code>count</code> mémorise le nombre et <code>renderCounter</code> actualise la page.</p>
+<ol>
+<li>Cliquez cinq fois sur « +1 ». Repérez la ligne qui désactive le bouton.</li>
+<li>Ajoutez un bouton « Reprendre » à côté de « +1 ».</li>
+<li>Dans <code>main.js</code>, faites repartir le compteur de zéro au clic sur ce nouveau bouton. Gardez <code>renderCounter</code> comme seul endroit qui actualise le nombre et le bouton « +1 ».</li>
+</ol>
+<p><strong>Vérification</strong> — Atteignez 5, cliquez sur « Reprendre », puis sur « +1 ». Vous devez lire 5 → 0 → 1.</p>
+<p><strong>À rendre</strong> — Les deux fichiers modifiés. Pourquoi changer uniquement le texte affiché laisserait-il la borne bloquée ?</p>
+<details><summary>Indices progressifs</summary><ol>
+<li>Donnez un identifiant distinct au nouveau bouton.</li>
+<li>Après avoir changé la valeur en mémoire, quelle fonction sait aussi réactiver « +1 » ?</li>
+</ol>
+</details></div>
+<div class="chapter-end"><a class="button primary" href="react-html.html">React dans index.html →</a></div></article>
+</div><nav class="card-controls" aria-label="Navigation des slides"><button class="button" id="previous" disabled>← Précédente</button><span class="page-number" id="page-number"></span><button class="button primary" id="next">Suivante →</button></nav>
+</div></div></main>
+<footer class="site-footer"><span>Le labo React / CODA</span><a href="index.html#j1">Retour au parcours ↑</a></footer>
+
+<script defer src="assets/slides.js"></script></body></html>

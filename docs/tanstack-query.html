@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f7f8f2"><title>TanStack Query · Actualiser les données · Le labo React</title>
+<link rel="stylesheet" href="assets/site.css"><link rel="stylesheet" href="assets/slides.css"><link rel="stylesheet" href="assets/labo.css">
+<noscript><style>.slide-card[hidden]{display:block!important}.slide-card{margin-bottom:24px}.card-controls,.deck-toolbar,.edit-actions,.editor,.qcm-submit{display:none!important}.print-answer{display:block!important}</style></noscript></head>
+<body class="deck-page"><a class="skip-link" href="#contenu">Aller au contenu</a>
+<header class="site-header"><a class="brand" href="index.html"><span class="brand-icon" aria-hidden="true">r.</span> Le labo React <span class="brand-course">/ CODA</span></a>
+<nav class="header-actions" aria-label="Navigation principale"><a class="back-link" href="index.html#suite">← Le parcours</a><button class="icon-button" id="fullscreen" title="Plein écran (F)" aria-label="Passer en plein écran">⤢</button></nav></header>
+<main class="learning-main" id="contenu">
+<div class="page-heading"><div><p class="eyebrow">Approfondissement facultatif · Données distantes</p><h1>TanStack Query · Actualiser les données</h1><p>Réservez une place, observez les lectures puis actualisez la progression du bon groupe après une validation.</p></div><span class="chapter-count">6 slides</span></div>
+<div class="deck-toolbar"><div class="mode-switch" role="group" aria-label="Mode d’affichage"><button id="mode-slides" aria-pressed="true">Slides</button><button id="mode-reading" aria-pressed="false">Lecture continue</button></div>
+<div class="toolbar-actions"><button class="text-button" id="print">Imprimer / PDF ↗</button><button class="text-button mobile-only" id="toggle-outline" aria-expanded="false" aria-controls="outline">Sommaire ☰</button></div></div>
+<div class="progress-line"><span id="position" role="status" aria-live="polite">Slide 1 sur 6</span><span id="progress-label"></span></div><progress id="progress" max="6" value="1" aria-label="Progression du chapitre"></progress>
+<div class="learning-layout"><aside class="sidebar" id="outline"><p class="sidebar-title">DANS CE CHAPITRE</p><nav class="slide-list" aria-label="Sommaire des slides">
+<a class="slide-link" href="#1" data-slide-link="1"><small>01</small><span>Quand faut-il redemander les données ?</span></a>
+<a class="slide-link" href="#2" data-slide-link="2"><small>02</small><span>Lire une donnée avec useQuery</span></a>
+<a class="slide-link" href="#3" data-slide-link="3"><small>03</small><span>Écrire avec useMutation puis vérifier la réponse</span></a>
+<a class="slide-link" href="#4" data-slide-link="4"><span>Exercice 36 · Actualiser la progression avec TanStack Query</span></a>
+<a class="slide-link" href="#5" data-slide-link="5"><small>05</small><span>Deux erreurs que le numéro de lecture révèle</span></a>
+<a class="slide-link" href="#6" data-slide-link="6"><small>06</small><span>Quel outil choisir pour le tableau de bord ?</span></a></nav>
+<p class="keyboard-note"><kbd>←</kbd> <kbd>→</kbd> Naviguer · <kbd>F</kbd> Plein écran</p><a class="source-link" href="projet.html">Projet fil rouge ↗</a><a class="source-link" href="ressources.html">Exemples et ressources ↗</a></aside>
+<div class="content-column"><div id="slides">
+<article id="slide-1" class="slide-card" aria-labelledby="titre-0" >
+<p class="question-kicker">TanStack Query · Actualiser les données<span class="pill">01 / 06</span></p>
+<div class="prose"><h2 id="titre-0">Quand faut-il redemander les données ?</h2><p>Un atelier dispose de trois places. Le navigateur lit la disponibilité. Puis une personne réserve une place. Comment retrouver le nombre confirmé par le serveur ?</p>
+<p>Ce chapitre peut se faire indépendamment de Zustand. Il suffit de savoir lire une fonction <code>async</code> et distinguer une lecture d’une écriture. Si besoin, reprenez <a href="api.html">le chargement d’une fiche</a> et <a href="optimisation.html#4">l’exercice 29 sur le cache</a>.</p>
+<p><strong>Faites une prédiction.</strong> Après une réservation acceptée, combien reste-t-il de places ? Et si la demande est refusée ? Essayez les deux cas dans cet ordre. Attendez la fin de chaque opération.</p>
+<iframe title="Réserver une place et observer les lectures" src="exemples/ateliers/index.html?demo=booking" style="height:315px"></iframe><a class="source" href="exemples/ateliers/index.html?demo=booking" target="_blank" rel="noopener">Ouvrir l’atelier seul ↗</a>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Action</th>
+<th style="text-align:right">Places</th>
+<th style="text-align:right">Lecture</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ouvrir la démo</td>
+<td style="text-align:right">3</td>
+<td style="text-align:right">1</td>
+</tr>
+<tr>
+<td>Réserver</td>
+<td style="text-align:right">2</td>
+<td style="text-align:right">2</td>
+</tr>
+<tr>
+<td>Simuler un refus</td>
+<td style="text-align:right">2</td>
+<td style="text-align:right">2</td>
+</tr>
+</tbody>
+</table></div>
+<p>Dans cette démo, les fonctions asynchrones jouent le rôle d’un serveur en mémoire. Un refus intervient avant l’écriture. Rechargez la page pour repartir de trois places.</p>
+</div>
+</article>
+<article id="slide-2" class="slide-card" aria-labelledby="titre-1" hidden>
+<p class="question-kicker">TanStack Query · Actualiser les données<span class="pill">02 / 06</span></p>
+<div class="prose"><h2 id="titre-1">Lire une donnée avec useQuery</h2><p>Le <strong>cache</strong> est une copie locale du dernier résultat obtenu. Pour retrouver cette copie, TanStack Query a besoin d’une clé, <code>queryKey</code>. Pour obtenir une nouvelle réponse, il a besoin d’une fonction, <code>queryFn</code>. Repérez ces deux éléments avant d’étudier les messages de chargement.</p>
+<p>Ouvrez <code>ateliers/Bookings.jsx</code> dans la sandbox ou <code>src/Bookings.jsx</code> dans <a href="exemples/ateliers.zip">l’archive des ateliers</a>. TanStack Query 5 est déjà installé.</p>
+<pre><code class="language-jsx"><span class="hljs-keyword">import</span> { <span class="hljs-title class_">QueryClient</span>, <span class="hljs-title class_">QueryClientProvider</span>, useQuery } <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;@tanstack/react-query&#x27;</span>
+
+<span class="hljs-keyword">const</span> client = <span class="hljs-keyword">new</span> <span class="hljs-title class_">QueryClient</span>()
+
+<span class="hljs-keyword">function</span> <span class="hljs-title function_">Bookings</span>(<span class="hljs-params"></span>) {
+  <span class="hljs-keyword">return</span> <span class="language-xml"><span class="hljs-tag">&lt;<span class="hljs-name">QueryClientProvider</span> <span class="hljs-attr">client</span>=<span class="hljs-string">{client}</span>&gt;</span><span class="hljs-tag">&lt;<span class="hljs-name">Workshop</span> /&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">QueryClientProvider</span>&gt;</span></span>
+}
+</code></pre>
+<p>Le client garde les réponses en mémoire dans un <strong>cache</strong>. Le fournisseur le rend accessible à <code>Workshop</code>. Créer le client à chaque rendu ferait perdre le bénéfice de ce cache.</p>
+<pre><code class="language-jsx"><span class="hljs-keyword">const</span> list = <span class="hljs-title function_">useQuery</span>({
+  <span class="hljs-attr">queryKey</span>: [<span class="hljs-string">&#x27;places&#x27;</span>],
+  <span class="hljs-attr">queryFn</span>: readPlaces,
+  <span class="hljs-attr">staleTime</span>: <span class="hljs-number">60000</span>,
+  <span class="hljs-attr">refetchOnWindowFocus</span>: <span class="hljs-literal">false</span>
+})
+</code></pre>
+<ul>
+<li><code>queryKey</code> identifie la donnée. Deux composants qui lisent les places du même atelier peuvent utiliser la même clé.</li>
+<li><code>queryFn</code> est la fonction à appeler pour obtenir la réponse. On passe <code>readPlaces</code> sans parenthèses. Le résultat arrive dans <code>list.data</code>.</li>
+<li><code>staleTime</code> vaut ici 60 000 ms. Pendant une minute, une nouvelle vue peut réutiliser cette réponse fraîche. Le délai écoulé ne lance pas à lui seul une lecture.</li>
+</ul>
+<p>Au premier chargement, <code>list.isPending</code> permet d’attendre avant de lire <code>list.data.places</code>. Pendant une relecture, <code>list.isFetching</code> peut être vrai avec l’ancien nombre encore visible. Si la lecture échoue, <code>list.isError</code> permet de proposer <code>list.refetch()</code>.</p>
+</div>
+</article>
+<article id="slide-3" class="slide-card" aria-labelledby="titre-2" hidden>
+<p class="question-kicker">TanStack Query · Actualiser les données<span class="pill">03 / 06</span></p>
+<div class="prose"><h2 id="titre-2">Écrire avec useMutation puis vérifier la réponse</h2><p>Repérez ces lignes dans <code>Workshop</code>. La fonction <code>bookPlace</code> simule une réservation et modifie uniquement le nombre de places côté serveur.</p>
+<pre><code class="language-jsx"><span class="hljs-keyword">const</span> cache = <span class="hljs-title function_">useQueryClient</span>()
+<span class="hljs-keyword">const</span> booking = <span class="hljs-title function_">useMutation</span>({
+  <span class="hljs-attr">mutationFn</span>: bookPlace,
+  <span class="hljs-attr">onSuccess</span>: <span class="hljs-function">() =&gt;</span> cache.<span class="hljs-title function_">invalidateQueries</span>({ <span class="hljs-attr">queryKey</span>: [<span class="hljs-string">&#x27;places&#x27;</span>] })
+})
+</code></pre>
+<ol>
+<li>Un clic sur « Réserver » appelle <code>booking.mutate(false)</code>. La valeur <code>false</code> signifie que nous ne simulons pas de refus. Le bouton est désactivé pendant l’opération.</li>
+<li>Après l’écriture, la réponse gardée en mémoire indique toujours trois places. <code>invalidateQueries</code> signale que cette réponse doit être actualisée, même pendant la minute de fraîcheur.</li>
+<li>La vue est ouverte. Sa requête active relit la disponibilité et affiche deux places. <code>onSuccess</code> renvoie la promesse de cette actualisation, ce qui prolonge <code>booking.isPending</code> jusqu’à sa fin.</li>
+<li>Si <code>bookPlace</code> rejette la demande, <code>booking.isError</code> permet de signaler le refus. <code>onSuccess</code> ne se lance pas.</li>
+</ol>
+<p><strong>Avant l’exercice</strong>, imaginez maintenant deux groupes qui ont chacun leur progression. Si les deux lectures utilisent la clé <code>['progress']</code>, comment le cache peut-il savoir quelle réponse appartient à quel groupe ?</p>
+</div>
+</article>
+<article id="slide-4" class="slide-card exercise" aria-labelledby="titre-3" hidden>
+<p class="question-kicker">Application · Facultatif<span class="pill">Diapo 04 / 06</span></p>
+<div class="prose"><h2 id="titre-3">Exercice 36 · Actualiser la progression avec TanStack Query</h2><p class="work-files"><a target="_blank" rel="noopener" href="http://localhost:5173/#36">Ouvrir la fiche 36 dans la sandbox ↗</a> · <a href="ressources.html#2">Démarrer la sandbox</a><br>Dans <code>sandbox-react</code> · <code>exercices/36/Groups.jsx</code></p><p>Un atelier comporte deux groupes. Quand le formateur passe du groupe A au groupe B, il voit encore Ada. Après une validation, le score de Lin reste parfois inchangé.</p>
+<p><strong>Objectif</strong> — Identifier les données dans le cache de TanStack Query et actualiser uniquement le groupe modifié.</p>
+<p><strong>Départ</strong> — <code>Groups.jsx</code> contient l’écran et les appels à TanStack Query. <code>groupApi.js</code> simule le serveur et numérote les lectures de chaque groupe. Laissez ce fichier intact. Le rechargement complet réinitialise la simulation.</p>
+<ol>
+<li>Attendez la première lecture de A puis ouvrez B. Faites en sorte que chacun affiche sa propre fiche et retrouve ses données lors d’un retour rapide.</li>
+<li>Sur B, validez une seule fois. Faites apparaître la progression confirmée par le serveur sans recharger A. Attendez la fin de l’actualisation avant de permettre une autre validation.</li>
+<li>Rechargez pour réinitialiser la simulation. Pendant les 60 secondes de fraîcheur des données, ouvrez A puis B, validez pour Lin, attendez le résultat, revenez sur A puis sur B.</li>
+</ol>
+<p><strong>Vérification</strong> — Ada reste à 2 / 5 avec la lecture n° 1. Lin passe à 1 / 5 avec la lecture n° 2. Le dernier aller-retour ne déclenche aucune lecture supplémentaire.</p>
+<p><strong>À rendre</strong> — Le composant et un tableau indiquant le nom, le score et le numéro de lecture à chaque étape. Pourquoi éviter de relire toute la classe ?</p>
+<details><summary>Indices progressifs</summary><ol>
+<li>Comment le cache distingue-t-il les résultats de deux appels ayant des paramètres différents ?</li>
+<li>À la fin d’une écriture, comment retrouver le groupe concerné même si la sélection a changé ?</li>
+</ol>
+</details></div>
+</article>
+<article id="slide-5" class="slide-card" aria-labelledby="titre-4" hidden>
+<p class="question-kicker">TanStack Query · Actualiser les données<span class="pill">05 / 06</span></p>
+<div class="prose"><h2 id="titre-4">Deux erreurs que le numéro de lecture révèle</h2><p><strong>Le groupe B affiche Ada.</strong> La fonction lit le bon groupe, mais les deux groupes partagent une clé. Ajoutez le groupe dans la clé. Avec l’exemple corrigé, B ouvre sa propre lecture n° 1 et affiche Lin.</p>
+<p><strong>Lin reste à zéro après la validation.</strong> L’écriture a réussi, mais la clé invalidée concerne un autre résultat. Vérifiez la clé de <code>onSuccess</code>. Un seul clic doit faire passer la lecture de Lin de 1 à 2. Évitez un second clic pour « voir si ça marche », car il pourrait enregistrer un point supplémentaire.</p>
+<p><strong>Dans le projet avec connexion</strong>, une panne peut survenir après une écriture réussie. Relisez la progression avant de retenter une validation incertaine. Ne partagez pas le cache privé entre deux sessions. Le projet évalué conserve son propre système de requêtes et de gestion des accès.</p>
+<p><a href="https://tanstack.com/query/v5/docs/framework/react/guides/query-keys">Clés de requête</a> · <a href="https://tanstack.com/query/v5/docs/framework/react/guides/important-defaults">Fraîcheur et relecture</a> · <a href="https://tanstack.com/query/v5/docs/framework/react/guides/invalidations-from-mutations">Invalidation après écriture</a></p>
+</div>
+</article>
+<article id="slide-6" class="slide-card" aria-labelledby="titre-5" hidden>
+<p class="question-kicker">TanStack Query · Actualiser les données<span class="pill">06 / 06</span></p>
+<div class="prose"><h2 id="titre-5">Quel outil choisir pour le tableau de bord ?</h2><p><strong>Testez-vous.</strong> Placez le filtre de recherche, les favoris et la progression confirmée par le serveur. Quelle donnée doit encore être exacte si une seconde personne modifie une fiche ?</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Besoin</th>
+<th>Premier outil à envisager</th>
+<th>Exemple</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Une valeur utile à une vue</td>
+<td><code>useState</code></td>
+<td>Saisie du filtre</td>
+</tr>
+<tr>
+<td>Plusieurs actions changent un même état selon des règles</td>
+<td><code>useReducer</code></td>
+<td>Étapes et erreurs d’un formulaire</td>
+</tr>
+<tr>
+<td>Une valeur fournie par un parent à ses descendants</td>
+<td><code>useContext</code></td>
+<td>Thème de la classe</td>
+</tr>
+<tr>
+<td>Plusieurs vues lisent et modifient un état d’interface partagé</td>
+<td>Zustand</td>
+<td>Identifiants des favoris</td>
+</tr>
+<tr>
+<td>Une donnée distante qui peut évoluer</td>
+<td>TanStack Query</td>
+<td>Progressions confirmées par le serveur</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Défi facultatif.</strong> Dessinez une vue « Mes favoris » dans laquelle la progression de Lin change après une validation. Indiquez où lire les identifiants, où lire les scores et quand recalculer la liste visible.</p>
+</div>
+<div class="chapter-end"><a class="button primary" href="index.html">Le parcours →</a></div></article>
+</div><nav class="card-controls" aria-label="Navigation des slides"><button class="button" id="previous" disabled>← Précédente</button><span class="page-number" id="page-number"></span><button class="button primary" id="next">Suivante →</button></nav>
+</div></div></main>
+<footer class="site-footer"><span>Le labo React / CODA</span><a href="index.html#suite">Retour au parcours ↑</a></footer>
+
+<script defer src="assets/slides.js"></script></body></html>

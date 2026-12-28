@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f7f8f2"><title>Routes et données distantes · Le labo React</title>
+<link rel="stylesheet" href="assets/site.css"><link rel="stylesheet" href="assets/slides.css"><link rel="stylesheet" href="assets/labo.css">
+<noscript><style>.slide-card[hidden]{display:block!important}.slide-card{margin-bottom:24px}.card-controls,.deck-toolbar,.edit-actions,.editor,.qcm-submit{display:none!important}.print-answer{display:block!important}</style></noscript></head>
+<body class="deck-page"><a class="skip-link" href="#contenu">Aller au contenu</a>
+<header class="site-header"><a class="brand" href="index.html"><span class="brand-icon" aria-hidden="true">r.</span> Le labo React <span class="brand-course">/ CODA</span></a>
+<nav class="header-actions" aria-label="Navigation principale"><a class="back-link" href="index.html#j3">← Le parcours</a><button class="icon-button" id="fullscreen" title="Plein écran (F)" aria-label="Passer en plein écran">⤢</button></nav></header>
+<main class="learning-main" id="contenu">
+<div class="page-heading"><div><p class="eyebrow">Jour 3 / Routes et accès · Navigation et API</p><h1>Routes et données distantes</h1><p>Faire correspondre une URL à une fiche et traiter les quatre états du réseau.</p></div><span class="chapter-count">6 slides</span></div>
+<div class="deck-toolbar"><div class="mode-switch" role="group" aria-label="Mode d’affichage"><button id="mode-slides" aria-pressed="true">Slides</button><button id="mode-reading" aria-pressed="false">Lecture continue</button></div>
+<div class="toolbar-actions"><button class="text-button" id="print">Imprimer / PDF ↗</button><button class="text-button mobile-only" id="toggle-outline" aria-expanded="false" aria-controls="outline">Sommaire ☰</button></div></div>
+<div class="progress-line"><span id="position" role="status" aria-live="polite">Slide 1 sur 6</span><span id="progress-label"></span></div><progress id="progress" max="6" value="1" aria-label="Progression du chapitre"></progress>
+<div class="learning-layout"><aside class="sidebar" id="outline"><p class="sidebar-title">DANS CE CHAPITRE</p><nav class="slide-list" aria-label="Sommaire des slides">
+<a class="slide-link" href="#1" data-slide-link="1"><small>01</small><span>Associer une adresse à une page avec React Router</span></a>
+<a class="slide-link" href="#2" data-slide-link="2"><small>02</small><span>useParams · Retrouver la fiche demandée dans l’URL</span></a>
+<a class="slide-link" href="#3" data-slide-link="3"><small>03</small><span>fetch · Demander les données et afficher les noms</span></a>
+<a class="slide-link" href="#4" data-slide-link="4"><small>04</small><span>useEffect · Charger la liste et écarter les réponses dépassées</span></a>
+<a class="slide-link" href="#5" data-slide-link="5"><small>05</small><span>Afficher l’attente, l’erreur, la liste vide ou les fiches</span></a>
+<a class="slide-link" href="#6" data-slide-link="6"><span>Exercice 19 · Attendre les données avant d’annoncer une fiche absente</span></a></nav>
+<p class="keyboard-note"><kbd>←</kbd> <kbd>→</kbd> Naviguer · <kbd>F</kbd> Plein écran</p><a class="source-link" href="projet.html">Projet fil rouge ↗</a><a class="source-link" href="ressources.html">Exemples et ressources ↗</a></aside>
+<div class="content-column"><div id="slides">
+<article id="slide-1" class="slide-card" aria-labelledby="titre-0" >
+<p class="question-kicker">Routes et données distantes<span class="pill">01 / 06</span></p>
+<div class="prose"><h2 id="titre-0">Associer une adresse à une page avec React Router</h2><p>Une <strong>route</strong> associe un modèle d’adresse à un composant. Si vous copiez l’adresse d’une fiche dans un nouvel onglet, l’application doit savoir quelle fiche montrer, même si vous n’avez cliqué sur aucune carte.</p>
+<p>Essayez de lire <code>/eleves/ada</code> en deux parties. <code>/eleves/</code> indique la collection et <code>ada</code> désigne un étudiant. Pour afficher Lin, quelle partie faut-il changer ?</p>
+<p>Revenez dans le dossier du tableau de bord après les ateliers de formulaires. Le formateur veut ouvrir directement <code>/eleves/ada</code>. Reprenez la liste du <a href="hooks.html#8">jalon 2</a> et regroupez son affichage dans <code>StudentList</code>. Le composant <code>StudentProfile</code> de la diapositive suivante affichera une seule fiche. L’URL détermine laquelle.</p>
+<p>À la racine du projet, exécutez <code>npm install react-router@7</code>. Dans <code>main.jsx</code>, importez <code>BrowserRouter</code> depuis <code>react-router</code> et entourez <code>&lt;App /&gt;</code> de <code>&lt;BrowserRouter&gt;…&lt;/BrowserRouter&gt;</code>.</p>
+<pre><code class="language-jsx"><span class="hljs-keyword">import</span> { <span class="hljs-title class_">Routes</span>, <span class="hljs-title class_">Route</span>, <span class="hljs-title class_">Link</span>, useParams } <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;react-router&#x27;</span>
+
+<span class="hljs-keyword">function</span> <span class="hljs-title function_">Pages</span>(<span class="hljs-params">{ students, query, setQuery, validateExercise }</span>) {
+  <span class="hljs-keyword">return</span> <span class="language-xml"><span class="hljs-tag">&lt;<span class="hljs-name">Routes</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">Route</span> <span class="hljs-attr">path</span>=<span class="hljs-string">&quot;/&quot;</span> <span class="hljs-attr">element</span>=<span class="hljs-string">{</span>&lt;<span class="hljs-attr">StudentList</span> <span class="hljs-attr">students</span>=<span class="hljs-string">{students}</span>
+      <span class="hljs-attr">query</span>=<span class="hljs-string">{query}</span> <span class="hljs-attr">setQuery</span>=<span class="hljs-string">{setQuery}</span> <span class="hljs-attr">validateExercise</span>=<span class="hljs-string">{validateExercise}</span> /&gt;</span>} /&gt;
+    <span class="hljs-tag">&lt;<span class="hljs-name">Route</span> <span class="hljs-attr">path</span>=<span class="hljs-string">&quot;/eleves/:id&quot;</span> <span class="hljs-attr">element</span>=<span class="hljs-string">{</span>&lt;<span class="hljs-attr">StudentProfile</span> <span class="hljs-attr">students</span>=<span class="hljs-string">{students}</span> /&gt;</span>} /&gt;
+    <span class="hljs-tag">&lt;<span class="hljs-name">Route</span> <span class="hljs-attr">path</span>=<span class="hljs-string">&quot;*&quot;</span> <span class="hljs-attr">element</span>=<span class="hljs-string">{</span>&lt;<span class="hljs-attr">p</span>&gt;</span>Page introuvable<span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span>} /&gt;
+  <span class="hljs-tag">&lt;/<span class="hljs-name">Routes</span>&gt;</span></span>
+}
+</code></pre>
+<p>Dans <code>App</code>, gardez <code>query</code>, <code>setQuery</code> et <code>validateExercise</code>. Passez-les à <code>Pages</code> avec <code>students</code>. Dans <code>StudentList({ students, query, setQuery, validateExercise })</code>, gardez le filtre, le calcul du total, la référence au champ et l’effet qui modifie le titre.</p>
+<p><code>Routes</code> choisit une branche. <code>:id</code> capture un segment. <code>*</code> couvre les adresses inconnues. Gardez l’état dans le parent qui survit à la navigation.</p>
+</div>
+</article>
+<article id="slide-2" class="slide-card" aria-labelledby="titre-1" hidden>
+<p class="question-kicker">Routes et données distantes<span class="pill">02 / 06</span></p>
+<div class="prose"><h2 id="titre-1">useParams · Retrouver la fiche demandée dans l’URL</h2><p>Pour <code>/eleves/lin</code>, React Router reconnaît <code>/eleves/:id</code>. Le Hook <code>useParams()</code> renvoie alors un objet qui contient <code>{ id: 'lin' }</code>. Il reste à chercher la personne qui porte cet identifiant dans le tableau.</p>
+<pre><code class="language-jsx"><span class="hljs-keyword">function</span> <span class="hljs-title function_">StudentProfile</span>(<span class="hljs-params">{ students }</span>) {
+  <span class="hljs-keyword">const</span> { id } = <span class="hljs-title function_">useParams</span>()
+  <span class="hljs-keyword">const</span> student = students.<span class="hljs-title function_">find</span>(<span class="hljs-function"><span class="hljs-params">student</span> =&gt;</span> student.<span class="hljs-property">id</span> === id)
+  <span class="hljs-keyword">return</span> <span class="language-xml"><span class="hljs-tag">&lt;&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">Link</span> <span class="hljs-attr">to</span>=<span class="hljs-string">&quot;/&quot;</span>&gt;</span>Retour à la liste<span class="hljs-tag">&lt;/<span class="hljs-name">Link</span>&gt;</span>
+    {student
+      ? <span class="hljs-tag">&lt;<span class="hljs-name">h1</span>&gt;</span>{student.name} · {student.completed} / 5<span class="hljs-tag">&lt;/<span class="hljs-name">h1</span>&gt;</span>
+      : <span class="hljs-tag">&lt;<span class="hljs-name">p</span>&gt;</span>Étudiant introuvable<span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span>}
+  <span class="hljs-tag">&lt;/&gt;</span></span>
+}
+</code></pre>
+<p>Dans chaque ligne de <code>StudentList</code>, ajoutez <code>&lt;Link to={'/eleves/' + student.id}&gt;Voir {student.name}&lt;/Link&gt;</code>. Un lien conserve le comportement de navigation au clavier. <code>useParams</code> fournit une chaîne. Comparez des identifiants du même type.</p>
+<p>Une page inconnue et une fiche absente sont deux cas distincts. Pour les accès directs en production, configurez le serveur pour servir <code>index.html</code> sur les routes de l’application. <a href="https://reactrouter.com/start/declarative/routing">Routage déclaratif</a></p>
+</div>
+</article>
+<article id="slide-3" class="slide-card" aria-labelledby="titre-2" hidden>
+<p class="question-kicker">Routes et données distantes<span class="pill">03 / 06</span></p>
+<div class="prose"><h2 id="titre-2">fetch · Demander les données et afficher les noms</h2><p>Jusqu’ici, les données étaient déjà disponibles au moment d’afficher les cartes. Quand elles viennent d’un fichier, la page s’affiche avant leur arrivée. Suivez le trajet d’une réponse, du réseau à l’écran.</p>
+<p>Placez <a href="exemples/eleves.json">eleves.json</a> dans <code>public/</code> du projet Vite. Dans la sandbox, le fichier de l’exercice 19 existe déjà. Utilisez <code>/exercices/19/eleves.json</code> à la place de <code>/eleves.json</code> dans les essais.</p>
+<h3>1 · Demander le fichier</h3>
+<p>Ouvrez la console du navigateur sur la page du projet. Exécutez ces lignes une fois.</p>
+<pre><code class="language-js"><span class="hljs-keyword">const</span> response = <span class="hljs-keyword">await</span> <span class="hljs-title function_">fetch</span>(<span class="hljs-string">&#x27;/eleves.json&#x27;</span>)
+<span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(response.<span class="hljs-property">status</span>, response.<span class="hljs-property">ok</span>)
+</code></pre>
+<p><code>await</code> suspend la suite de ce code le temps de recevoir la réponse. Si vous lisez <code>200 true</code>, le serveur a bien répondu. Où sont les noms ?</p>
+<h3>2 · Lire le contenu</h3>
+<p>Dans la même console, utilisez la réponse précédente.</p>
+<pre><code class="language-js"><span class="hljs-keyword">const</span> students = <span class="hljs-keyword">await</span> response.<span class="hljs-title function_">json</span>()
+<span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(students.<span class="hljs-title function_">map</span>(<span class="hljs-function"><span class="hljs-params">student</span> =&gt;</span> student.<span class="hljs-property">name</span>))
+</code></pre>
+<p><code>response.json()</code> lit le corps de la réponse et convertit le texte JSON en valeurs JavaScript. Le tableau permet maintenant d’obtenir les prénoms. On ne peut lire ce corps qu’une fois. Pour recommencer, rechargez la page et reprenez à l’étape 1.</p>
+<h3>3 · Afficher une liste déjà disponible</h3>
+<p>Dans une copie de <code>App.jsx</code>, créez ce composant en dehors de <code>App</code>. Pour l’essayer, remplacez temporairement le contenu de la fonction <code>App</code> par <code>return &lt;Names students={[{ id: 'lin', name: 'Lin' }]} /&gt;</code>.</p>
+<pre><code class="language-jsx"><span class="hljs-keyword">function</span> <span class="hljs-title function_">Names</span>(<span class="hljs-params">{ students }</span>) {
+  <span class="hljs-keyword">return</span> <span class="language-xml"><span class="hljs-tag">&lt;<span class="hljs-name">ul</span>&gt;</span>{students.map(student =&gt;
+    <span class="hljs-tag">&lt;<span class="hljs-name">li</span> <span class="hljs-attr">key</span>=<span class="hljs-string">{student.id}</span>&gt;</span>{student.name}<span class="hljs-tag">&lt;/<span class="hljs-name">li</span>&gt;</span>
+  )}<span class="hljs-tag">&lt;/<span class="hljs-name">ul</span>&gt;</span></span>
+}
+</code></pre>
+<p><strong>À vérifier.</strong> Passez un tableau vide à <code>Names</code>. Vous obtenez une liste vide. Comment savoir si le fichier est vide ou si la requête est encore en cours ? <a href="https://developer.mozilla.org/fr/docs/Web/API/Fetch_API/Using_Fetch">Utiliser fetch sur MDN</a></p>
+</div>
+</article>
+<article id="slide-4" class="slide-card" aria-labelledby="titre-3" hidden>
+<p class="question-kicker">Routes et données distantes<span class="pill">04 / 06</span></p>
+<div class="prose"><h2 id="titre-3">useEffect · Charger la liste et écarter les réponses dépassées</h2><h3>4 · Lancer la lecture à l’apparition du composant</h3>
+<p>Dans la même copie de <code>App.jsx</code>, conservez <code>Names</code> et importez <code>useState</code> et <code>useEffect</code> depuis <code>react</code>. Remplacez la fonction <code>App</code> par celle-ci et essayez avec le fichier valide.</p>
+<pre><code class="language-jsx"><span class="hljs-keyword">export</span> <span class="hljs-keyword">default</span> <span class="hljs-keyword">function</span> <span class="hljs-title function_">App</span>(<span class="hljs-params"></span>) {
+  <span class="hljs-keyword">const</span> [students, setStudents] = <span class="hljs-title function_">useState</span>(<span class="hljs-literal">null</span>)
+  <span class="hljs-title function_">useEffect</span>(<span class="hljs-function">() =&gt;</span> {
+    <span class="hljs-title function_">fetch</span>(<span class="hljs-string">&#x27;/eleves.json&#x27;</span>)
+      .<span class="hljs-title function_">then</span>(<span class="hljs-function"><span class="hljs-params">response</span> =&gt;</span> response.<span class="hljs-title function_">json</span>())
+      .<span class="hljs-title function_">then</span>(<span class="hljs-function"><span class="hljs-params">list</span> =&gt;</span> <span class="hljs-title function_">setStudents</span>(list))
+  }, [])
+  <span class="hljs-keyword">if</span> (students === <span class="hljs-literal">null</span>) <span class="hljs-keyword">return</span> <span class="language-xml"><span class="hljs-tag">&lt;<span class="hljs-name">p</span>&gt;</span>Chargement…<span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span></span>
+  <span class="hljs-keyword">return</span> <span class="language-xml"><span class="hljs-tag">&lt;<span class="hljs-name">Names</span> <span class="hljs-attr">students</span>=<span class="hljs-string">{students}</span> /&gt;</span></span>
+}
+</code></pre>
+<p><code>null</code> signifie « pas encore de réponse ». Après le premier affichage, l’effet lance la lecture. Chaque <code>.then</code> reçoit le résultat de l’étape précédente. Quand <code>setStudents</code> reçoit le tableau, React relance <code>App</code> et affiche les noms. Que verrait-on si la lecture échouait ? Dans cette version, le message d’attente resterait affiché.</p>
+<h3>5 · Distinguer l’attente, le succès et l’erreur</h3>
+<p>Revenez au fichier <code>App.jsx</code> d’origine du tableau de bord. Définissez cette fonction hors de <code>App</code>. Elle vérifie d’abord le statut HTTP, puis la forme des données. Une réponse 404 peut arriver normalement à <code>fetch</code>. C’est le test de <code>response.ok</code> qui permet ici de signaler l’échec. Le paramètre <code>signal</code> servira à interrompre la lecture.</p>
+<pre><code class="language-js"><span class="hljs-keyword">async</span> <span class="hljs-keyword">function</span> <span class="hljs-title function_">fetchStudents</span>(<span class="hljs-params">signal</span>) {
+  <span class="hljs-keyword">const</span> response = <span class="hljs-keyword">await</span> <span class="hljs-title function_">fetch</span>(<span class="hljs-string">&#x27;/eleves.json&#x27;</span>, { signal })
+  <span class="hljs-keyword">if</span> (!response.<span class="hljs-property">ok</span>) <span class="hljs-keyword">throw</span> <span class="hljs-keyword">new</span> <span class="hljs-title class_">Error</span>(<span class="hljs-string">&#x27;HTTP &#x27;</span> + response.<span class="hljs-property">status</span>)
+  <span class="hljs-keyword">const</span> list = <span class="hljs-keyword">await</span> response.<span class="hljs-title function_">json</span>()
+  <span class="hljs-keyword">if</span> (!<span class="hljs-title class_">Array</span>.<span class="hljs-title function_">isArray</span>(list)) <span class="hljs-keyword">throw</span> <span class="hljs-keyword">new</span> <span class="hljs-title class_">Error</span>(<span class="hljs-string">&#x27;Liste attendue&#x27;</span>)
+  <span class="hljs-keyword">return</span> list
+}
+</code></pre>
+<p>Une liste vide <code>[]</code> est un succès. Si le serveur renvoie du texte illisible ou autre chose qu’un tableau, la fonction échoue. On affichera alors un message d’erreur.</p>
+<h3>6 · Ignorer une réponse devenue inutile</h3>
+<p>Imaginez que vous consultiez le groupe A, puis le groupe B. Le serveur finit de préparer B en premier. Quelle fiche doit rester à l’écran quand la réponse de A arrive ?</p>
+<p><strong>Essayez.</strong> Cliquez sur <strong>Groupe A</strong> puis immédiatement sur <strong>Groupe B</strong>. Attendez la fin des deux délais. Lin doit rester à l’écran.</p>
+<div data-lab><iframe title="Ignorer la réponse du groupe précédent" src="exemples/groups.html" class="double"></iframe>
+<details><summary>Modifier le code et tester</summary>
+<textarea class="editor" aria-label="Code de la démonstration" rows="17" spellcheck="false">// Le délai simule la réponse du serveur.
+const groups = {
+  A: { delay: 2200, name: 'Ada' },
+  B: { delay: 350, name: 'Lin' }
+}
+
+function Group() {
+  const [group, setGroup] = React.useState(null)
+  const [student, setStudent] = React.useState('')
+
+  React.useEffect(() =&gt; {
+    if (!group) return
+    const { delay, name } = groups[group]
+    const timerId = setTimeout(() =&gt; setStudent(name), delay)
+    return () =&gt; clearTimeout(timerId)
+  }, [group])
+
+  function selectGroup(id) {
+    setStudent('')
+    setGroup(id)
+  }
+
+  return (
+    &lt;main&gt;
+      &lt;div&gt;
+        &lt;button disabled={group === 'A'} onClick={() =&gt; selectGroup('A')}&gt;Groupe A · lent&lt;/button&gt;
+        &lt;button disabled={group === 'B'} onClick={() =&gt; selectGroup('B')}&gt;Groupe B · rapide&lt;/button&gt;
+      &lt;/div&gt;
+      &lt;p&gt;Groupe demandé · &lt;output&gt;{group || 'aucun'}&lt;/output&gt;&lt;/p&gt;
+      &lt;p role=&quot;status&quot;&gt;{!group ? 'Choisissez un groupe' : student || 'Chargement…'}&lt;/p&gt;
+    &lt;/main&gt;
+  )
+}
+
+ReactDOM.createRoot(document.getElementById('root')).render(&lt;Group /&gt;)</textarea>
+<div class="edit-actions"><button class="button primary" data-run>Exécuter →</button><button class="button" data-reset>Réinitialiser</button></div>
+</details><template>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ignorer la réponse du groupe précédent</title><style>body{font:1rem system-ui;color:#203b36;background:#f7f8f2;display:grid;place-content:center;min-height:94vh;margin:0}section{display:flex;align-items:center;justify-content:center;gap:clamp(8px,4vw,25px);padding:10px}output{font-size:2rem;font-weight:650;min-width:1ch}button{background:#275c47;color:white;border:0;border-radius:12px;padding:12px 20px;font:inherit;cursor:pointer}button:disabled{opacity:.45}#erreur{color:#943623;max-width:80vw;overflow-wrap:anywhere}main{width:min(92vw,26rem);padding:10px 0}main div{display:flex;gap:.5rem;margin-top:8px}input{min-width:0;flex:1;font:inherit;border:1px solid #718478;border-radius:10px;padding:8px}main button{padding:10px}ul{padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin:6px 0;min-height:32px}li{padding:6px 10px;background:#e2f299;border-radius:10px}main p{margin:10px 0 0}main output{font-size:1.15rem}main{display:grid;gap:12px;width:min(90vw,24rem)}main p,main ul{margin:0}main section{justify-content:space-between;padding:0;gap:6px}main section button{min-width:9rem}main label{cursor:pointer;align-self:center}main output{background:#e2f299;padding:3px 8px;border-radius:8px}main input:focus{outline:3px solid #275c47;outline-offset:1px}#erreur:empty{display:none}</style>
+
+<div id="root"></div>
+<p id="erreur" role="alert"></p>
+<script>window.addEventListener("error",event=>document.getElementById("erreur").textContent=event.message)</script>
+<script src="exemples/lib/react.js"></script><script src="exemples/lib/react-dom.js"></script>
+<script type="text/jsx">
+/* SOURCE */
+</script>
+<script src="exemples/lib/jsx.js"></script>
+</template>
+<a class="source" href="exemples/groups.html" target="_blank" rel="noopener">Ouvrir l’exemple seul ↗</a></div>
+<p><strong>Provoquez l’erreur.</strong> Dans l’éditeur, retirez <code>return () =&gt; clearTimeout(timerId)</code>. Exécutez et refaites les deux clics. Ada finit par apparaître sous « Groupe demandé · B ». Rétablissez le code initial. Ici un minuteur simule le serveur. Quand le groupe change, le nettoyage annule le minuteur précédent.</p>
+<p><strong>Dans le tableau de bord</strong>, la liste est fixe. Quitter la vue peut néanmoins rendre la requête inutile. Dans <code>App</code>, remplacez la déclaration de l’état qui contenait la liste locale par le bloc suivant. <code>request.signal</code> relie la lecture à son contrôleur. Le nettoyage appelle <code>abort()</code>. Les retours de JSX sont sur la fiche suivante.</p>
+<pre><code class="language-jsx"><span class="hljs-keyword">const</span> [state, setState] = <span class="hljs-title function_">useState</span>({ <span class="hljs-attr">status</span>: <span class="hljs-string">&#x27;loading&#x27;</span> })
+<span class="hljs-title function_">useEffect</span>(<span class="hljs-function">() =&gt;</span> {
+  <span class="hljs-keyword">const</span> request = <span class="hljs-keyword">new</span> <span class="hljs-title class_">AbortController</span>()
+  <span class="hljs-title function_">fetchStudents</span>(request.<span class="hljs-property">signal</span>)
+    .<span class="hljs-title function_">then</span>(<span class="hljs-function"><span class="hljs-params">students</span> =&gt;</span> {
+      <span class="hljs-keyword">if</span> (!request.<span class="hljs-property">signal</span>.<span class="hljs-property">aborted</span>)
+        <span class="hljs-title function_">setState</span>({ <span class="hljs-attr">status</span>: <span class="hljs-string">&#x27;success&#x27;</span>, students })
+    })
+    .<span class="hljs-title function_">catch</span>(<span class="hljs-function">() =&gt;</span> {
+      <span class="hljs-keyword">if</span> (!request.<span class="hljs-property">signal</span>.<span class="hljs-property">aborted</span>) <span class="hljs-title function_">setState</span>({ <span class="hljs-attr">status</span>: <span class="hljs-string">&#x27;error&#x27;</span> })
+    })
+  <span class="hljs-keyword">return</span> <span class="hljs-function">() =&gt;</span> request.<span class="hljs-title function_">abort</span>()
+}, [])
+</code></pre>
+<p>Le nettoyage interrompt le travail devenu inutile. Les gardes empêchent une ancienne réponse d’écraser la suivante. L’effet lui-même doit pouvoir renvoyer le nettoyage immédiatement. Évitez <code>useEffect(async () =&gt; …)</code>.</p>
+</div>
+</article>
+<article id="slide-5" class="slide-card" aria-labelledby="titre-4" hidden>
+<p class="question-kicker">Routes et données distantes<span class="pill">05 / 06</span></p>
+<div class="prose"><h2 id="titre-4">Afficher l’attente, l’erreur, la liste vide ou les fiches</h2><p>Dans <code>App</code>, placez ces retours après tous les Hooks. La liste chargée se trouve maintenant dans <code>state.students</code>. Adaptez aussi <a href="recherche.html#2">la validation locale</a> pour modifier ce tableau.</p>
+<pre><code class="language-jsx"><span class="hljs-keyword">if</span> (state.<span class="hljs-property">status</span> === <span class="hljs-string">&#x27;loading&#x27;</span>)
+  <span class="hljs-keyword">return</span> <span class="language-xml"><span class="hljs-tag">&lt;<span class="hljs-name">p</span> <span class="hljs-attr">role</span>=<span class="hljs-string">&quot;status&quot;</span>&gt;</span>Chargement…<span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span></span>
+<span class="hljs-keyword">if</span> (state.<span class="hljs-property">status</span> === <span class="hljs-string">&#x27;error&#x27;</span>)
+  <span class="hljs-keyword">return</span> <span class="language-xml"><span class="hljs-tag">&lt;<span class="hljs-name">p</span> <span class="hljs-attr">role</span>=<span class="hljs-string">&quot;alert&quot;</span>&gt;</span>Données indisponibles.<span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span></span>
+<span class="hljs-keyword">if</span> (!state.<span class="hljs-property">students</span>.<span class="hljs-property">length</span>)
+  <span class="hljs-keyword">return</span> <span class="language-xml"><span class="hljs-tag">&lt;<span class="hljs-name">p</span>&gt;</span>Aucune inscription.<span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span></span>
+<span class="hljs-keyword">return</span> <span class="language-xml"><span class="hljs-tag">&lt;<span class="hljs-name">Pages</span> <span class="hljs-attr">students</span>=<span class="hljs-string">{state.students}</span> <span class="hljs-attr">query</span>=<span class="hljs-string">{query}</span>
+  <span class="hljs-attr">setQuery</span>=<span class="hljs-string">{setQuery}</span> <span class="hljs-attr">validateExercise</span>=<span class="hljs-string">{validateExercise}</span> /&gt;</span></span>
+</code></pre>
+<p>Attendez le succès avant d’appeler <code>find</code> ou <code>map</code>. Une liste vide signifie que personne n’est inscrit. Une liste filtrée vide invite plutôt à modifier la recherche.</p>
+<p>Pour rendre l’attente visible, ralentissez le réseau dans les outils du navigateur. Pour tester l’erreur, renommez temporairement <code>public/eleves.json</code> en <code>eleves-test.json</code> puis rechargez la page. Rétablissez le nom initial et rechargez.</p>
+</div>
+</article>
+<article id="slide-6" class="slide-card exercise" aria-labelledby="titre-5" hidden>
+<p class="question-kicker">Manipulation guidée<span class="pill">Diapo 06 / 06</span></p>
+<div class="prose"><h2 id="titre-5">Exercice 19 · Attendre les données avant d’annoncer une fiche absente</h2><p class="work-files"><a target="_blank" rel="noopener" href="http://localhost:5173/#19">Ouvrir la fiche 19 dans la sandbox ↗</a> · <a href="ressources.html#2">Démarrer la sandbox</a><br>Dans <code>sandbox-react</code> · <code>exercices/19/App.jsx</code> · <code>public/exercices/19/eleves.json</code></p><p>Pendant le chargement de la fiche d’Ada, le site annonce brièvement « Étudiant introuvable ». Ada est pourtant inscrite.</p>
+<p><strong>Objectif</strong> — Différencier une attente, une erreur de lecture, une classe vide et une fiche absente.</p>
+<p><strong>Départ</strong> — Les routes et la lecture du fichier JSON fonctionnent. Dans <code>App</code>, <code>state.status</code> indique l’état de la requête. Utilisez « Ouvrir seul ». Le fichier de données indiqué sert uniquement aux essais. Conservez son contenu original.</p>
+<ol>
+<li>Ralentissez le réseau dans les outils du navigateur et rechargez <code>/exercices/19/eleves/ada</code>. Notez le premier message.</li>
+<li>Dans <code>App</code>, décidez quand les routes disposent de suffisamment d’informations pour afficher une fiche. Prévoyez un message distinct pour chaque situation.</li>
+<li>Rejouez les quatre cas ci-dessous. Rechargez à chaque essai. Restaurez ensuite le fichier initial et la vitesse normale.</li>
+</ol>
+<p><strong>Vérification</strong> — Chaque essai commence par un message d’attente.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Fin de l’adresse</th>
+<th>Contenu du fichier</th>
+<th>Résultat final</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/ada</code></td>
+<td>Initial</td>
+<td>Fiche d’Ada</td>
+</tr>
+<tr>
+<td><code>/inconnu</code></td>
+<td>Initial</td>
+<td>Étudiant introuvable</td>
+</tr>
+<tr>
+<td><code>/ada</code></td>
+<td><code>[]</code></td>
+<td>Aucune inscription</td>
+</tr>
+<tr>
+<td><code>/ada</code></td>
+<td>Un seul caractère <code>[</code></td>
+<td>Données indisponibles</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>À rendre</strong> — Le composant et un tableau des quatre essais avec le premier message et le résultat final.</p>
+<details><summary>Indices progressifs</summary><ol>
+<li>Une liste vide provisoire prouve-t-elle que le fichier est vide ?</li>
+<li>À quel moment <code>StudentProfile</code> peut-il vraiment conclure que l’identifiant est absent ?</li>
+</ol>
+</details></div>
+<div class="chapter-end"><a class="button primary" href="recherche.html">Retrouver un étudiant →</a></div></article>
+</div><nav class="card-controls" aria-label="Navigation des slides"><button class="button" id="previous" disabled>← Précédente</button><span class="page-number" id="page-number"></span><button class="button primary" id="next">Suivante →</button></nav>
+</div></div></main>
+<footer class="site-footer"><span>Le labo React / CODA</span><a href="index.html#j3">Retour au parcours ↑</a></footer>
+<script defer src="assets/runtime-local.js"></script>
+<script defer src="assets/slides.js"></script></body></html>

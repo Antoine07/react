@@ -1,0 +1,34 @@
+# Sources du cours
+
+Les fichiers j1.md à j5.md décrivent les cartes et leurs diapositives. Un titre de niveau 1 contient le nom de fichier, le titre, la pastille et le résumé, séparés par des barres verticales. Chaque titre de niveau 2 ouvre une diapositive. Pour insérer une activité, utilisez uniquement un titre tel que `## @exercice 26`. Les marqueurs `@demo 1` à `@demo 5` insèrent les compteurs définis dans exemples.cjs. Le marqueur `@demo 6` insère la recherche interactive de `search.jsx`. Le marqueur `@demo 7` compare la conservation et la perte d’une saisie dans `student-panel.jsx` (compléments, fiche 6). Le marqueur `@demo 17` du guide utilise `hook-order.jsx` pour déclencher volontairement une erreur d’ordre des Hooks. Le générateur prépare la correction en déplaçant le second appel. `hook-preview.jsx` intercepte l’erreur React dans l’aperçu pour afficher l’explication en français. Le marqueur `@demo 8` insère le compteur de reconnexions de `connection.jsx`. Les démonstrations 9 à 13 utilisent respectivement `progress.jsx`, `fields.jsx`, `filter.jsx`, `registration.jsx` et `seats.jsx`. La démonstration 14 (`notes.jsx`) reproduit volontairement une erreur de clé lors du tri des cartes au jour 5. Les identifiants du code sont en anglais et les textes affichés en français.
+
+Les exemples 18 à 22 couvrent le code masqué (`visibility.jsx`), les deux états d’un profil (`profile.jsx`), le nettoyage d’une requête simulée (`groups.jsx`), le panier (`cart.jsx`) et la recherche avec un seul Hook (`basic-search.jsx`). L’exercice 12 retrouve la recherche complète de `search.jsx`.
+
+## Modifier un énoncé
+
+Modifiez uniquement `../sandbox-react/exercices/NN/README.md`. Le cours et Vite lisent cette même source avec `sandbox-react/src/briefs.js`. La première ligne contient le type, le numéro et le titre. Le paragraphe suivant contient les chemins entre accents graves. La consigne présente le besoin, l’objectif, le départ, les étapes, la vérification et le livrable. Une commande éventuelle se place dans un bloc `bash` avant le titre `## Indices`. Les réponses restent dans le dossier privé.
+
+Le fichier `../sandbox-react/src/activities.json` décrit le parcours, le degré d’aide, le caractère facultatif et les aperçus. Pour régénérer les pages après une modification de texte, lancez `node build.cjs` puis `npm test` depuis `cours` avec Node 24. La génération nécessite le dossier voisin `sandbox-react`. Le HTML généré dans `docs` reste autonome. Régénérez aussi l’archive étudiante avec `npm run pack` depuis `sandbox-react`.
+
+Dans les fichiers qcm, `? ` ouvre une question. Les quatre choix sont séparés par des barres verticales et une étoile marque la bonne réponse. La ligne suivante donne l’explication.
+
+Depuis ce dossier, utiliser Node.js 24, npm et Python 3.
+
+```sh
+npm ci
+npm --prefix ateliers ci
+npm run build
+npm test
+```
+
+La génération réécrit les pages HTML et les archives dans ../docs. Les styles et le lecteur dans ../docs/assets sont des fichiers maintenus directement. Les versions locales de React 18.3.1, React DOM 18.3.1 et Sucrase 3.35.0 sont conservées dans ../docs/exemples/lib avec leurs licences. Le fichier transformer.js est la source du transformateur JSX assemblé avec esbuild. Le générateur produit aussi runtime-local.js pour les aperçus isolés.
+
+Les démonstrations 15 et 16 sont le chronomètre et le catalogue. Le marqueur `@atelier` indique la vue du projet ateliers, sa hauteur et son titre. Le projet est compilé et copié dans `docs/exemples/ateliers` avec ses licences. Il se teste avec `npm --prefix ateliers test`. Le chapitre facultatif `approfondir.md` complète le récapitulatif des 19 Hooks. Le répertoire `departs` contient les fichiers de départ de Vite et de l’API.
+
+Le formulaire de la fiche 3 des compléments utilise une copie locale de React 19 et de React DOM avec leurs licences dans `docs/exemples/lib/react19.js`. Pour la mettre à jour, lancez `npm ci` dans `ateliers` puis `node react19.cjs` dans `cours` avant la génération du site.
+
+Les tests du site utilisent jsdom. Les tests publics fonctionnent sans le matériel du formateur. Pour vérifier aussi les réponses aux exercices 04 et 10, indiquez le dossier privé des réponses Markdown dans la variable d’environnement `REACT_ANSWERS_DIR` lors de `npm test`.
+
+Les titres des exercices et ateliers suivent une numérotation commune sur les cinq jours, par exemple `Exercice 04 · Personnaliser un composant avec les props`. Le générateur utilise ces titres pour les cartes et le [sommaire des exercices](../docs/ressources.html#exercices). Le numéro de diapositive reste propre à chaque chapitre.
+
+Les sources `zustand.md` et `tanstack-query.md` alimentent la section facultative après J5. Leurs exercices 35 et 36 suivent le parcours sans changer les numéros existants. Les démonstrations `choice` et `booking` et les points de départ `favorites` et `groups` se trouvent dans `ateliers/src`. Pour vérifier leur comportement, lancez également `npm --prefix ateliers test`.

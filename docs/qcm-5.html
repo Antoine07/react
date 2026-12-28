@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f7f8f2"><title>Bilan du jour 5 · Le labo React</title>
+<link rel="stylesheet" href="assets/site.css"><link rel="stylesheet" href="assets/slides.css"><link rel="stylesheet" href="assets/labo.css">
+<noscript><style>.slide-card[hidden]{display:block!important}.slide-card{margin-bottom:24px}.card-controls,.deck-toolbar,.edit-actions,.editor,.qcm-submit{display:none!important}.print-answer{display:block!important}</style></noscript></head>
+<body class="deck-page"><a class="skip-link" href="#contenu">Aller au contenu</a>
+<header class="site-header"><a class="brand" href="index.html"><span class="brand-icon" aria-hidden="true">r.</span> Le labo React <span class="brand-course">/ CODA</span></a>
+<nav class="header-actions" aria-label="Navigation principale"><a class="back-link" href="index.html#j5">← Le parcours</a><button class="icon-button" id="fullscreen" title="Plein écran (F)" aria-label="Passer en plein écran">⤢</button></nav></header>
+<main class="learning-main" id="contenu">
+<div class="page-heading"><div><p class="eyebrow">Jour 5 / Qualité · QCM</p><h1>Bilan du jour 5</h1><p>Fiche de révision et 5 questions corrigées sur les tests et la qualité.</p></div><span class="chapter-count">6 slides</span></div>
+<div class="deck-toolbar"><div class="mode-switch" role="group" aria-label="Mode d’affichage"><button id="mode-slides" aria-pressed="true">Slides</button><button id="mode-reading" aria-pressed="false">Lecture continue</button></div>
+<div class="toolbar-actions"><button class="text-button" id="print">Imprimer / PDF ↗</button><button class="text-button mobile-only" id="toggle-outline" aria-expanded="false" aria-controls="outline">Sommaire ☰</button></div></div>
+<div class="progress-line"><span id="position" role="status" aria-live="polite">Slide 1 sur 6</span><span id="progress-label"></span></div><progress id="progress" max="6" value="1" aria-label="Progression du chapitre"></progress>
+<div class="learning-layout"><aside class="sidebar" id="outline"><p class="sidebar-title">DANS CE CHAPITRE</p><nav class="slide-list" aria-label="Sommaire des slides">
+<a class="slide-link" href="#1" data-slide-link="1"><small>01</small><span>Fiche de révision · La qualité</span></a>
+<a class="slide-link" href="#2" data-slide-link="2"><small>02</small><span>Comment cibler le bouton de Lin dans un test ?</span></a>
+<a class="slide-link" href="#3" data-slide-link="3"><small>03</small><span>Quelle méthode attend l’apparition d’un texte ?</span></a>
+<a class="slide-link" href="#4" data-slide-link="4"><small>04</small><span>À quoi sert vi.fn() dans le test de la carte ?</span></a>
+<a class="slide-link" href="#5" data-slide-link="5"><small>05</small><span>Quel point faut-il vérifier dans un vrai navigateur, même si les tests jsdom passent ?</span></a>
+<a class="slide-link" href="#6" data-slide-link="6"><small>06</small><span>Que produit npm run build dans le projet ?</span></a></nav>
+<p class="keyboard-note"><kbd>←</kbd> <kbd>→</kbd> Naviguer · <kbd>F</kbd> Plein écran</p><a class="source-link" href="projet.html">Projet fil rouge ↗</a><a class="source-link" href="ressources.html">Exemples et ressources ↗</a></aside>
+<div class="content-column"><div id="slides">
+<article id="slide-1" class="slide-card" aria-labelledby="titre-0" >
+<p class="question-kicker">Bilan du jour 5<span class="pill">01 / 06</span></p>
+<div class="prose"><h2 id="titre-0">Fiche de révision · La qualité</h2><ul>
+<li>Vérifiez les règles pures et les actions accessibles de l’interface.</li>
+<li>Attendez les résultats asynchrones observables.</li>
+<li>Complétez les simulations par une recette réelle au clavier.</li>
+<li>Reproduisez le projet avec son fichier de verrouillage et son README.</li>
+</ul>
+<p><strong>À l’oral</strong> — Quelle régression détecte votre test préféré ? Que faudrait-il encore vérifier avant un usage réel ?</p>
+</div>
+</article>
+<article id="slide-2" class="slide-card" aria-labelledby="titre-1" hidden>
+<p class="question-kicker">Bilan du jour 5<span class="pill">02 / 06</span></p>
+<div class="prose"><h2 id="titre-1">Comment cibler le bouton de Lin dans un test ?</h2><div class="qcm-review"><p class="qcm-intro">Question 1 sur 5 · Seul le premier essai compte.</p>
+<div class="qcm-question" data-qcm-question><div class="qcm-options" role="radiogroup" aria-label="Comment cibler le bouton de Lin dans un test ?">
+<label class="qcm-choice"><input type="radio" name="q0" data-qcm-answer data-qcm-correct="false" data-qcm-feedback="Le rôle et le nom correspondent à la manière dont le bouton est présenté à l’utilisateur."><span>A. Par son ordre dans la liste</span></label><label class="qcm-choice"><input type="radio" name="q0" data-qcm-answer data-qcm-correct="false" data-qcm-feedback="Le rôle et le nom correspondent à la manière dont le bouton est présenté à l’utilisateur."><span>B. Par sa couleur</span></label><label class="qcm-choice"><input type="radio" name="q0" data-qcm-answer data-qcm-correct="true" data-qcm-feedback="Le rôle et le nom correspondent à la manière dont le bouton est présenté à l’utilisateur."><span>C. Par son rôle et son nom accessible</span></label><label class="qcm-choice"><input type="radio" name="q0" data-qcm-answer data-qcm-correct="false" data-qcm-feedback="Le rôle et le nom correspondent à la manière dont le bouton est présenté à l’utilisateur."><span>D. Par une classe générée</span></label>
+</div><button class="qcm-submit" data-qcm-submit>Valider ma réponse</button><p class="qcm-feedback" role="status" hidden></p>
+<p hidden class="print-answer">Réponse C. Le rôle et le nom correspondent à la manière dont le bouton est présenté à l’utilisateur.</p></div></div></div>
+</article>
+<article id="slide-3" class="slide-card" aria-labelledby="titre-2" hidden>
+<p class="question-kicker">Bilan du jour 5<span class="pill">03 / 06</span></p>
+<div class="prose"><h2 id="titre-2">Quelle méthode attend l’apparition d’un texte ?</h2><div class="qcm-review"><p class="qcm-intro">Question 2 sur 5 · Seul le premier essai compte.</p>
+<div class="qcm-question" data-qcm-question><div class="qcm-options" role="radiogroup" aria-label="Quelle méthode attend l’apparition d’un texte ?">
+<label class="qcm-choice"><input type="radio" name="q1" data-qcm-answer data-qcm-correct="true" data-qcm-feedback="findByText fournit une promesse à attendre. Les deux autres requêtes sont synchrones."><span>A. findByText</span></label><label class="qcm-choice"><input type="radio" name="q1" data-qcm-answer data-qcm-correct="false" data-qcm-feedback="findByText fournit une promesse à attendre. Les deux autres requêtes sont synchrones."><span>B. getByText</span></label><label class="qcm-choice"><input type="radio" name="q1" data-qcm-answer data-qcm-correct="false" data-qcm-feedback="findByText fournit une promesse à attendre. Les deux autres requêtes sont synchrones."><span>C. queryByText</span></label><label class="qcm-choice"><input type="radio" name="q1" data-qcm-answer data-qcm-correct="false" data-qcm-feedback="findByText fournit une promesse à attendre. Les deux autres requêtes sont synchrones."><span>D. JSON.stringify</span></label>
+</div><button class="qcm-submit" data-qcm-submit>Valider ma réponse</button><p class="qcm-feedback" role="status" hidden></p>
+<p hidden class="print-answer">Réponse A. findByText fournit une promesse à attendre. Les deux autres requêtes sont synchrones.</p></div></div></div>
+</article>
+<article id="slide-4" class="slide-card" aria-labelledby="titre-3" hidden>
+<p class="question-kicker">Bilan du jour 5<span class="pill">04 / 06</span></p>
+<div class="prose"><h2 id="titre-3">À quoi sert vi.fn() dans le test de la carte ?</h2><div class="qcm-review"><p class="qcm-intro">Question 3 sur 5 · Seul le premier essai compte.</p>
+<div class="qcm-question" data-qcm-question><div class="qcm-options" role="radiogroup" aria-label="À quoi sert vi.fn() dans le test de la carte ?">
+<label class="qcm-choice"><input type="radio" name="q2" data-qcm-answer data-qcm-correct="false" data-qcm-feedback="La fonction espionne permet de compter les appels et de contrôler les arguments."><span>A. Compiler le JSX</span></label><label class="qcm-choice"><input type="radio" name="q2" data-qcm-answer data-qcm-correct="true" data-qcm-feedback="La fonction espionne permet de compter les appels et de contrôler les arguments."><span>B. Observer les appels à une fonction</span></label><label class="qcm-choice"><input type="radio" name="q2" data-qcm-answer data-qcm-correct="false" data-qcm-feedback="La fonction espionne permet de compter les appels et de contrôler les arguments."><span>C. Lancer le serveur</span></label><label class="qcm-choice"><input type="radio" name="q2" data-qcm-answer data-qcm-correct="false" data-qcm-feedback="La fonction espionne permet de compter les appels et de contrôler les arguments."><span>D. Créer une route</span></label>
+</div><button class="qcm-submit" data-qcm-submit>Valider ma réponse</button><p class="qcm-feedback" role="status" hidden></p>
+<p hidden class="print-answer">Réponse B. La fonction espionne permet de compter les appels et de contrôler les arguments.</p></div></div></div>
+</article>
+<article id="slide-5" class="slide-card" aria-labelledby="titre-4" hidden>
+<p class="question-kicker">Bilan du jour 5<span class="pill">05 / 06</span></p>
+<div class="prose"><h2 id="titre-4">Quel point faut-il vérifier dans un vrai navigateur, même si les tests jsdom passent ?</h2><div class="qcm-review"><p class="qcm-intro">Question 4 sur 5 · Seul le premier essai compte.</p>
+<div class="qcm-question" data-qcm-question><div class="qcm-options" role="radiogroup" aria-label="Quel point faut-il vérifier dans un vrai navigateur, même si les tests jsdom passent ?">
+<label class="qcm-choice"><input type="radio" name="q3" data-qcm-answer data-qcm-correct="false" data-qcm-feedback="Un DOM simulé ne garantit pas la mise en page effective. Faites aussi une recette visuelle."><span>A. La présence du bouton dans le DOM</span></label><label class="qcm-choice"><input type="radio" name="q3" data-qcm-answer data-qcm-correct="false" data-qcm-feedback="Un DOM simulé ne garantit pas la mise en page effective. Faites aussi une recette visuelle."><span>B. La réponse du reducer</span></label><label class="qcm-choice"><input type="radio" name="q3" data-qcm-answer data-qcm-correct="false" data-qcm-feedback="Un DOM simulé ne garantit pas la mise en page effective. Faites aussi une recette visuelle."><span>C. Le nombre d’appels simulés</span></label><label class="qcm-choice"><input type="radio" name="q3" data-qcm-answer data-qcm-correct="true" data-qcm-feedback="Un DOM simulé ne garantit pas la mise en page effective. Faites aussi une recette visuelle."><span>D. La lisibilité à un zoom de 200 % dans le navigateur</span></label>
+</div><button class="qcm-submit" data-qcm-submit>Valider ma réponse</button><p class="qcm-feedback" role="status" hidden></p>
+<p hidden class="print-answer">Réponse D. Un DOM simulé ne garantit pas la mise en page effective. Faites aussi une recette visuelle.</p></div></div></div>
+</article>
+<article id="slide-6" class="slide-card" aria-labelledby="titre-5" hidden>
+<p class="question-kicker">Bilan du jour 5<span class="pill">06 / 06</span></p>
+<div class="prose"><h2 id="titre-5">Que produit npm run build dans le projet ?</h2><div class="qcm-review"><p class="qcm-intro">Question 5 sur 5 · Seul le premier essai compte.</p>
+<div class="qcm-question" data-qcm-question><div class="qcm-options" role="radiogroup" aria-label="Que produit npm run build dans le projet ?">
+<label class="qcm-choice"><input type="radio" name="q4" data-qcm-answer data-qcm-correct="false" data-qcm-feedback="La construction prépare le client. Le serveur du TP est fourni séparément par la configuration Vite."><span>A. Un serveur de comptes permanent</span></label><label class="qcm-choice"><input type="radio" name="q4" data-qcm-answer data-qcm-correct="false" data-qcm-feedback="La construction prépare le client. Le serveur du TP est fourni séparément par la configuration Vite."><span>B. Un résultat de soutenance</span></label><label class="qcm-choice"><input type="radio" name="q4" data-qcm-answer data-qcm-correct="true" data-qcm-feedback="La construction prépare le client. Le serveur du TP est fourni séparément par la configuration Vite."><span>C. Les fichiers client compilés dans dist</span></label><label class="qcm-choice"><input type="radio" name="q4" data-qcm-answer data-qcm-correct="false" data-qcm-feedback="La construction prépare le client. Le serveur du TP est fourni séparément par la configuration Vite."><span>D. Un jeu de données réel</span></label>
+</div><button class="qcm-submit" data-qcm-submit>Valider ma réponse</button><p class="qcm-feedback" role="status" hidden></p>
+<p hidden class="print-answer">Réponse C. La construction prépare le client. Le serveur du TP est fourni séparément par la configuration Vite.</p></div></div></div>
+<div class="chapter-end"><a class="button primary" href="projet.html">Projet fil rouge →</a></div></article>
+</div><nav class="card-controls" aria-label="Navigation des slides"><button class="button" id="previous" disabled>← Précédente</button><span class="page-number" id="page-number"></span><button class="button primary" id="next">Suivante →</button></nav>
+</div></div></main>
+<footer class="site-footer"><span>Le labo React / CODA</span><a href="index.html#j5">Retour au parcours ↑</a></footer>
+
+<script defer src="assets/slides.js"></script></body></html>

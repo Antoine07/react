@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f7f8f2"><title>Partager une préférence avec useContext · Le labo React</title>
+<link rel="stylesheet" href="assets/site.css"><link rel="stylesheet" href="assets/slides.css"><link rel="stylesheet" href="assets/labo.css">
+<noscript><style>.slide-card[hidden]{display:block!important}.slide-card{margin-bottom:24px}.card-controls,.deck-toolbar,.edit-actions,.editor,.qcm-submit{display:none!important}.print-answer{display:block!important}</style></noscript></head>
+<body class="deck-page"><a class="skip-link" href="#contenu">Aller au contenu</a>
+<header class="site-header"><a class="brand" href="index.html"><span class="brand-icon" aria-hidden="true">r.</span> Le labo React <span class="brand-course">/ CODA</span></a>
+<nav class="header-actions" aria-label="Navigation principale"><a class="back-link" href="index.html#j3">← Le parcours</a><button class="icon-button" id="fullscreen" title="Plein écran (F)" aria-label="Passer en plein écran">⤢</button></nav></header>
+<main class="learning-main" id="contenu">
+<div class="page-heading"><div><p class="eyebrow">Jour 3 / Routes et accès · Affichage</p><h1>Partager une préférence avec useContext</h1><p>Choisir le mode de lecture des cartes et appliquer un thème commun, sans mélanger les scores.</p></div><span class="chapter-count">2 slides</span></div>
+<div class="deck-toolbar"><div class="mode-switch" role="group" aria-label="Mode d’affichage"><button id="mode-slides" aria-pressed="true">Slides</button><button id="mode-reading" aria-pressed="false">Lecture continue</button></div>
+<div class="toolbar-actions"><button class="text-button" id="print">Imprimer / PDF ↗</button><button class="text-button mobile-only" id="toggle-outline" aria-expanded="false" aria-controls="outline">Sommaire ☰</button></div></div>
+<div class="progress-line"><span id="position" role="status" aria-live="polite">Slide 1 sur 2</span><span id="progress-label"></span></div><progress id="progress" max="2" value="1" aria-label="Progression du chapitre"></progress>
+<div class="learning-layout"><aside class="sidebar" id="outline"><p class="sidebar-title">DANS CE CHAPITRE</p><nav class="slide-list" aria-label="Sommaire des slides">
+<a class="slide-link" href="#1" data-slide-link="1"><small>01</small><span>useState et useContext · Qu’est-ce qui change pour toute la classe ?</span></a>
+<a class="slide-link" href="#2" data-slide-link="2"><span>Exercice 21 · Partager un thème entre les cartes</span></a></nav>
+<p class="keyboard-note"><kbd>←</kbd> <kbd>→</kbd> Naviguer · <kbd>F</kbd> Plein écran</p><a class="source-link" href="projet.html">Projet fil rouge ↗</a><a class="source-link" href="ressources.html">Exemples et ressources ↗</a></aside>
+<div class="content-column"><div id="slides">
+<article id="slide-1" class="slide-card" aria-labelledby="titre-0" >
+<p class="question-kicker">Partager une préférence avec useContext<span class="pill">01 / 02</span></p>
+<div class="prose"><h2 id="titre-0">useState et useContext · Qu’est-ce qui change pour toute la classe ?</h2><p>Un <strong>contexte</strong> permet à un composant de rendre une valeur accessible aux composants situés en dessous de lui. <code>useContext</code> lit la valeur fournie par le fournisseur le plus proche. Encore faut-il décider quelle information partager.</p>
+<p>Ada et Lin ont chacun cinq exercices à faire. Quand Ada valide un exercice, seul son compteur doit changer. Quand le formateur demande à voir le travail restant, les deux cartes doivent changer d’affichage.</p>
+<ol>
+<li>Cliquez une fois sur <strong>Valider pour Ada</strong>. Vous voyez <strong>1</strong> pour Ada et <strong>0</strong> pour Lin.</li>
+<li>Cliquez sur <strong>Voir le reste</strong>. Ada a encore <strong>4</strong> exercices à faire et Lin <strong>5</strong>.</li>
+<li>Cliquez sur <strong>Voir les validations</strong>. Vous retrouvez <strong>1</strong> et <strong>0</strong>. Changer de vue n’a validé aucun exercice.</li>
+</ol>
+<div data-lab><iframe title="Validations et exercices restants" src="exemples/progress.html" class="double"></iframe>
+<details><summary>Modifier le code et tester</summary>
+<textarea class="editor" aria-label="Code de la démonstration" rows="17" spellcheck="false">const DisplayContext = React.createContext('completed')
+
+function StudentCard({ name }) {
+  const [count, setCount] = React.useState(0)
+  const mode = React.useContext(DisplayContext)
+  const score = mode === 'completed' ? count : 5 - count
+  return &lt;section&gt;
+    &lt;strong&gt;{name}&lt;/strong&gt;
+    &lt;output&gt;{score}&lt;/output&gt;
+    &lt;button disabled={count &gt;= 5} onClick={() =&gt; setCount(count + 1)}&gt;
+      Valider pour {name}
+    &lt;/button&gt;
+  &lt;/section&gt;
+}
+
+function App() {
+  const [mode, setMode] = React.useState('completed')
+  const completed = mode === 'completed'
+  return &lt;main&gt;
+    &lt;p&gt;Exercices {completed ? 'validés' : 'restants'} sur 5&lt;/p&gt;
+    &lt;DisplayContext.Provider value={mode}&gt;
+      &lt;StudentCard name=&quot;Ada&quot; /&gt;
+      &lt;StudentCard name=&quot;Lin&quot; /&gt;
+    &lt;/DisplayContext.Provider&gt;
+    &lt;button onClick={() =&gt; setMode(completed ? 'remaining' : 'completed')}&gt;
+      {completed ? 'Voir le reste' : 'Voir les validations'}
+    &lt;/button&gt;
+  &lt;/main&gt;
+}
+
+ReactDOM.createRoot(document.getElementById('root')).render(&lt;App /&gt;)</textarea>
+<div class="edit-actions"><button class="button primary" data-run>Exécuter →</button><button class="button" data-reset>Réinitialiser</button></div>
+</details><template>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Validations et exercices restants</title><style>body{font:1rem system-ui;color:#203b36;background:#f7f8f2;display:grid;place-content:center;min-height:94vh;margin:0}section{display:flex;align-items:center;justify-content:center;gap:clamp(8px,4vw,25px);padding:10px}output{font-size:2rem;font-weight:650;min-width:1ch}button{background:#275c47;color:white;border:0;border-radius:12px;padding:12px 20px;font:inherit;cursor:pointer}button:disabled{opacity:.45}#erreur{color:#943623;max-width:80vw;overflow-wrap:anywhere}main{width:min(92vw,26rem);padding:10px 0}main div{display:flex;gap:.5rem;margin-top:8px}input{min-width:0;flex:1;font:inherit;border:1px solid #718478;border-radius:10px;padding:8px}main button{padding:10px}ul{padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin:6px 0;min-height:32px}li{padding:6px 10px;background:#e2f299;border-radius:10px}main p{margin:10px 0 0}main output{font-size:1.15rem}main{display:grid;gap:12px;width:min(90vw,24rem)}main p,main ul{margin:0}main section{justify-content:space-between;padding:0;gap:6px}main section button{min-width:9rem}main label{cursor:pointer;align-self:center}main output{background:#e2f299;padding:3px 8px;border-radius:8px}main input:focus{outline:3px solid #275c47;outline-offset:1px}#erreur:empty{display:none}</style>
+
+<div id="root"></div>
+<p id="erreur" role="alert"></p>
+<script>window.addEventListener("error",event=>document.getElementById("erreur").textContent=event.message)</script>
+<script src="exemples/lib/react.js"></script><script src="exemples/lib/react-dom.js"></script>
+<script type="text/jsx">
+/* SOURCE */
+</script>
+<script src="exemples/lib/jsx.js"></script>
+</template>
+<a class="source" href="exemples/progress.html" target="_blank" rel="noopener">Ouvrir l’exemple seul ↗</a></div>
+<h3>Où sont conservées les valeurs ?</h3>
+<p>Chaque carte appelle <code>useState(0)</code>. Ada et Lin ont donc chacun leur propre <code>count</code>. Dans <code>App</code>, un autre état conserve le choix d’affichage <code>mode</code>. Le composant <code>DisplayContext.Provider</code> transmet ce choix aux deux cartes qui se trouvent à l’intérieur.</p>
+<p>Voici les trois lignes à lire dans <code>StudentCard</code>.</p>
+<pre><code class="language-jsx"><span class="hljs-keyword">const</span> [count, setCount] = <span class="hljs-title class_">React</span>.<span class="hljs-title function_">useState</span>(<span class="hljs-number">0</span>)
+<span class="hljs-keyword">const</span> mode = <span class="hljs-title class_">React</span>.<span class="hljs-title function_">useContext</span>(<span class="hljs-title class_">DisplayContext</span>)
+<span class="hljs-keyword">const</span> score = mode === <span class="hljs-string">&#x27;completed&#x27;</span> ? count : <span class="hljs-number">5</span> - count
+</code></pre>
+<p><code>useContext</code> lit le mode choisi dans <code>App</code>. La dernière ligne affiche le nombre validé si le mode vaut <code>'completed'</code>. Sinon, elle calcule le reste. Pour Ada, cela donne <code>5 - 1 = 4</code>.</p>
+<p><strong>Erreur à essayer</strong> — Remplacez <code>5 - count</code> par <code>5</code> dans l’éditeur et cliquez sur <strong>Exécuter</strong>. Validez un exercice pour Ada puis affichez le reste. Pourquoi lit-on encore 5 ? La formule ne tient plus compte de sa progression. Cliquez sur <strong>Réinitialiser</strong> pour retrouver le calcul correct.</p>
+<details><summary>Quand choisir une prop, un contexte ou un reducer ?</summary>
+<p>Ici, <code>App</code> pourrait aussi transmettre <code>mode</code> directement aux deux cartes avec une prop. Le contexte devient utile quand plusieurs composants intermédiaires devraient transmettre cette prop sans s’en servir.</p>
+<div class="table-wrap"><table class="hook-guide"><thead><tr><th>Hook</th>
+<th>Cas d’usage</th>
+<th>Erreur à éviter</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>useState</code></td>
+<td>Retenir les validations de chaque étudiant.</td>
+<td>Stocker aussi le reste oblige à mettre à jour deux nombres à chaque clic. Calculez-le avec <code>5 - count</code>.</td>
+</tr>
+<tr>
+<td><code>useContext</code></td>
+<td>Lire le même mode dans toutes les cartes.</td>
+<td>Une carte placée en dehors du fournisseur lit ici la valeur par défaut <code>'completed'</code>, même quand les autres affichent le reste.</td>
+</tr>
+<tr>
+<td><code>useReducer</code></td>
+<td>Définir comment une liste passe du chargement au succès ou à l’erreur selon l’action reçue.</td>
+<td>Renvoyer seulement le statut de succès fait perdre la liste. <a href="patterns.html#4">Suivre un exemple pas à pas</a>.</td>
+</tr>
+</tbody>
+</table></div>
+</details></div>
+</article>
+<article id="slide-2" class="slide-card exercise" aria-labelledby="titre-1" hidden>
+<p class="question-kicker">Manipulation guidée<span class="pill">Diapo 02 / 02</span></p>
+<div class="prose"><h2 id="titre-1">Exercice 21 · Partager un thème entre les cartes</h2><p class="work-files"><a target="_blank" rel="noopener" href="http://localhost:5173/#21">Ouvrir la fiche 21 dans la sandbox ↗</a> · <a href="ressources.html#2">Démarrer la sandbox</a><br>Dans <code>sandbox-react</code> · <code>exercices/21/main.jsx</code></p><p>En projection, le formateur veut passer toutes les cartes en mode sombre sans perdre les scores ni changer ce qu’ils représentent.</p>
+<p><strong>Objectif</strong> — Distribuer une préférence avec <code>useContext</code> sans mélanger deux réglages indépendants.</p>
+<p><strong>Départ</strong> — Les cartes d’Ada et de Lin ont chacune leur score. Le contexte <code>DisplayContext</code> permet déjà d’alterner entre les validations et le travail restant.</p>
+<ol>
+<li>Déclarez un second contexte <code>ThemeContext</code> pour le thème. Dans <code>App</code>, ajoutez un bouton « Changer le thème » et un état pour retenir le choix.</li>
+<li>Rendez ce thème accessible aux deux cartes en conservant le réglage de l’affichage.</li>
+<li>Dans <code>StudentCard</code>, lisez le thème. Rendez le nom et le score lisibles en blanc sur fond vert foncé en mode sombre.</li>
+</ol>
+<p><strong>Vérification</strong> — Validez une fois pour Ada. Changez de thème puis cliquez sur « Voir le reste ». Les deux cartes affichent respectivement 4 et 5. Revenez au thème clair. Les nombres restent inchangés.</p>
+<p><strong>À rendre</strong> — Le code et une phrase distinguant le rôle de <code>useState</code> et celui de <code>useContext</code>.</p>
+<details><summary>Indices progressifs</summary><ol>
+<li>Où se trouve le parent commun des cartes ?</li>
+<li>Comment fournir deux valeurs différentes au même ensemble de composants ?</li>
+</ol>
+</details></div>
+<div class="chapter-end"><a class="button primary" href="jwt.html">Comprendre une session JWT →</a></div></article>
+</div><nav class="card-controls" aria-label="Navigation des slides"><button class="button" id="previous" disabled>← Précédente</button><span class="page-number" id="page-number"></span><button class="button primary" id="next">Suivante →</button></nav>
+</div></div></main>
+<footer class="site-footer"><span>Le labo React / CODA</span><a href="index.html#j3">Retour au parcours ↑</a></footer>
+<script defer src="assets/runtime-local.js"></script>
+<script defer src="assets/slides.js"></script></body></html>

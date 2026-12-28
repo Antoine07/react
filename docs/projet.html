@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f7f8f2"><title>Projet fil rouge · Le labo React</title>
+<link rel="stylesheet" href="assets/site.css"><link rel="stylesheet" href="assets/slides.css"><link rel="stylesheet" href="assets/labo.css">
+<noscript><style>.slide-card[hidden]{display:block!important}.slide-card{margin-bottom:24px}.card-controls,.deck-toolbar,.edit-actions,.editor,.qcm-submit{display:none!important}.print-answer{display:block!important}</style></noscript></head>
+<body class="deck-page"><a class="skip-link" href="#contenu">Aller au contenu</a>
+<header class="site-header"><a class="brand" href="index.html"><span class="brand-icon" aria-hidden="true">r.</span> Le labo React <span class="brand-course">/ CODA</span></a>
+<nav class="header-actions" aria-label="Navigation principale"><a class="back-link" href="index.html">← Le parcours</a><button class="icon-button" id="fullscreen" title="Plein écran (F)" aria-label="Passer en plein écran">⤢</button></nav></header>
+<main class="learning-main" id="contenu">
+<div class="page-heading"><div><p class="eyebrow">React / 3ᵉ année</p><h1>Projet fil rouge</h1><p>Un tableau de bord pour suivre les exercices de la promotion.</p></div><span class="chapter-count">5 slides</span></div>
+<div class="deck-toolbar"><div class="mode-switch" role="group" aria-label="Mode d’affichage"><button id="mode-slides" aria-pressed="true">Slides</button><button id="mode-reading" aria-pressed="false">Lecture continue</button></div>
+<div class="toolbar-actions"><button class="text-button" id="print">Imprimer / PDF ↗</button><button class="text-button mobile-only" id="toggle-outline" aria-expanded="false" aria-controls="outline">Sommaire ☰</button></div></div>
+<div class="progress-line"><span id="position" role="status" aria-live="polite">Slide 1 sur 5</span><span id="progress-label"></span></div><progress id="progress" max="5" value="1" aria-label="Progression du chapitre"></progress>
+<div class="learning-layout"><aside class="sidebar" id="outline"><p class="sidebar-title">DANS CE CHAPITRE</p><nav class="slide-list" aria-label="Sommaire des slides">
+<a class="slide-link" href="#1" data-slide-link="1"><small>01</small><span>Suivre les exercices d’une promotion</span></a>
+<a class="slide-link" href="#2" data-slide-link="2"><small>02</small><span>Modèle de données</span></a>
+<a class="slide-link" href="#3" data-slide-link="3"><small>03</small><span>Cinq jalons dans le même dépôt</span></a>
+<a class="slide-link" href="#4" data-slide-link="4"><small>04</small><span>Architecture et validation</span></a>
+<a class="slide-link" href="#5" data-slide-link="5"><small>05</small><span>Livraison et prolongements</span></a></nav>
+<p class="keyboard-note"><kbd>←</kbd> <kbd>→</kbd> Naviguer · <kbd>F</kbd> Plein écran</p><a class="source-link" href="projet.html">Projet fil rouge ↗</a><a class="source-link" href="ressources.html">Exemples et ressources ↗</a></aside>
+<div class="content-column"><div id="slides">
+<article id="slide-1" class="slide-card" aria-labelledby="titre-0" >
+<p class="question-kicker">Projet fil rouge<span class="pill">01 / 05</span></p>
+<div class="prose"><h2 id="titre-0">Suivre les exercices d’une promotion</h2><p><strong>Utilisateur</strong> — Un formateur accompagne Ada et Lin dans un atelier de cinq exercices. Il doit pouvoir retrouver un étudiant, valider son travail et lire le total de la classe sans recompter chaque fiche.</p>
+<p><strong>Problème</strong> — Plusieurs vues représentent les mêmes données. Si Lin passe de zéro à une validation, sa carte, sa fiche et le total doivent tous refléter ce changement. Le filtre ne doit jamais changer le bilan.</p>
+<p><strong>Objectif de la semaine</strong> — Construire et défendre ce flux complet dans un seul projet JavaScript. Le premier jour commence dans un fichier HTML. Après les compteurs, <a href="vite.html">passez à Vite</a>. Le <a href="guide-hooks.html">guide des Hooks</a> ouvre le jour 2.</p>
+<p><a href="dom.html">Commencer par le compteur natif</a> · <a href="ressources.html">Retrouver les fichiers de travail</a></p>
+</div>
+</article>
+<article id="slide-2" class="slide-card" aria-labelledby="titre-1" hidden>
+<p class="question-kicker">Projet fil rouge<span class="pill">02 / 05</span></p>
+<div class="prose"><h2 id="titre-1">Modèle de données</h2><div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Champ</th>
+<th>Exemple</th>
+<th>Règle</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td><code>'ada'</code></td>
+<td>Chaîne unique et stable</td>
+</tr>
+<tr>
+<td><code>name</code></td>
+<td><code>'Ada'</code></td>
+<td>Texte visible dans la carte</td>
+</tr>
+<tr>
+<td><code>completed</code></td>
+<td><code>2</code></td>
+<td>Entier de 0 à 5 inclus</td>
+</tr>
+</tbody>
+</table></div>
+<p>Au démarrage, Ada a validé deux exercices et Lin aucun. Le total initial vaut 2. Après une validation de Lin, sa fiche affiche 1 / 5 et le total vaut 3.</p>
+<p>Le périmètre est une promotion et un atelier uniques. Chaque clic correspond à une nouvelle validation. On ne distingue pas encore les exercices par leur identifiant. Le compte visiteur sert à vérifier le refus de lecture.</p>
+</div>
+</article>
+<article id="slide-3" class="slide-card" aria-labelledby="titre-2" hidden>
+<p class="question-kicker">Projet fil rouge<span class="pill">03 / 05</span></p>
+<div class="prose"><h2 id="titre-2">Cinq jalons dans le même dépôt</h2><div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Jour</th>
+<th>Travail à réaliser</th>
+<th>Comment vérifier le résultat</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="dashboard.html">J1</a></td>
+<td>Cartes React, props et état commun</td>
+<td>Validez une fois pour Lin. Lin passe à 1, Ada reste à 2 et le total passe à 3.</td>
+</tr>
+<tr>
+<td><a href="hooks.html">J2</a></td>
+<td>Recherche, focus et titre</td>
+<td>Tapez « LIN » puis « xyz ». Le total reste à 2. Effacez et tapez de nouveau sans cliquer.</td>
+</tr>
+<tr>
+<td><a href="acces.html">J3</a></td>
+<td>Routes, lecture, connexion et écriture</td>
+<td><a href="recherche.html#2">Vérifiez le retour de fiche</a> et les quatre vues réseau. Le professeur peut valider. Le visiteur voit un refus. Vérifiez que le fichier public ne fournit plus la liste.</td>
+</tr>
+<tr>
+<td><a href="refactorisation.html">J4</a></td>
+<td>Service HTTP, Hook et reducer</td>
+<td>Rejouez le scénario du jour 3. Un clic sur « Valider » doit produire une seule requête de validation.</td>
+</tr>
+<tr>
+<td><a href="soutenance.html">J5</a></td>
+<td>Tests et soutenance</td>
+<td>Montrez le test du sixième clic, puis vérifiez dans le navigateur le total après filtrage et le refus du visiteur.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Les <a href="formulaires.html">formulaires</a> et <a href="optimisation.html">essais de performance</a> se font dans un projet séparé. Ils n’ajoutent aucun écran obligatoire au tableau de bord.</p>
+<p>Les ateliers <a href="dashboard.html#4">08</a>, <a href="hooks.html#8">14</a>, <a href="recherche.html#2">20</a>, <a href="acces.html#2">24</a>, <a href="refactorisation.html#2">30</a> et <a href="soutenance.html#2">34</a> composent le projet fil rouge. Pour suivre l’ensemble du parcours, conservez une copie de votre tableau de bord après chaque étape. Pour travailler sur une seule notion, partez directement des fichiers fournis dans la sandbox. Les ateliers 30 et 34 utilisent le tableau de bord déjà fonctionnel du dossier <code>dashboard</code>.</p>
+</div>
+</article>
+<article id="slide-4" class="slide-card" aria-labelledby="titre-3" hidden>
+<p class="question-kicker">Projet fil rouge<span class="pill">04 / 05</span></p>
+<div class="prose"><h2 id="titre-3">Architecture et validation</h2><p>Le projet final sépare les routes et la session dans <code>app</code>, les composants et les règles du groupe dans <code>features/students</code> et le transport dans <code>services</code>. L’API locale conserve les données pendant la durée du serveur.</p>
+<p><strong>Scénario de réception</strong> — Connectez le professeur, recherchez « LIN », validez un exercice et ouvrez la fiche. Revenez, effacez le filtre et contrôlez le bilan. Déconnectez-vous et connectez le visiteur. Il doit voir un refus.</p>
+<p><strong>À expliquer</strong> — Où vit la saisie ? Pourquoi la clé reste-t-elle stable ? Quelle opération du serveur décide de la nouvelle valeur ? Que se passe-t-il si la réponse se perd ?</p>
+</div>
+</article>
+<article id="slide-5" class="slide-card" aria-labelledby="titre-4" hidden>
+<p class="question-kicker">Projet fil rouge<span class="pill">05 / 05</span></p>
+<div class="prose"><h2 id="titre-4">Livraison et prolongements</h2><p>Remettez l’application, les tests, les consignes de lancement, une note sur les décisions d’état et d’architecture et un court bilan individuel. Montrez au moins une erreur que vous avez su reproduire et corriger.</p>
+<p><a href="soutenance.html#3">Consulter la grille de soutenance</a></p>
+<p><strong>Après la soutenance</strong> — Pour étendre le modèle, distinguez les exercices par identifiant, empêchez la double validation d’un même exercice ou ajoutez plusieurs groupes avec un contrôle d’appartenance côté serveur. Ces extensions ne sont pas nécessaires pour valider la semaine.</p>
+</div>
+<div class="chapter-end"><a class="button primary" href="ressources.html">Exemples et ressources →</a></div></article>
+</div><nav class="card-controls" aria-label="Navigation des slides"><button class="button" id="previous" disabled>← Précédente</button><span class="page-number" id="page-number"></span><button class="button primary" id="next">Suivante →</button></nav>
+</div></div></main>
+<footer class="site-footer"><span>Le labo React / CODA</span><a href="index.html">Retour au parcours ↑</a></footer>
+
+<script defer src="assets/slides.js"></script></body></html>

@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Compteur · Étape 1</title><style>body{font:1rem system-ui;color:#203b36;background:#f7f8f2;display:grid;place-content:center;min-height:94vh;margin:0}section{display:flex;align-items:center;justify-content:center;gap:clamp(8px,4vw,25px);padding:10px}output{font-size:2rem;font-weight:650;min-width:1ch}button{background:#275c47;color:white;border:0;border-radius:12px;padding:12px 20px;font:inherit;cursor:pointer}button:disabled{opacity:.45}#erreur{color:#943623;max-width:80vw;overflow-wrap:anywhere}</style></head>
+<body>
+<section><output>0</output><button>+1</button></section>
+<p id="erreur" role="alert"></p>
+<script>window.addEventListener("error",event=>document.getElementById("erreur").textContent=event.message)</script>
+
+<script>
+let count = 0
+const button = document.querySelector('button')
+const output = document.querySelector('output')
+function renderCounter() {
+  output.textContent = count
+  button.disabled = count >= 5
+}
+button.addEventListener('click', () => {
+  count += 1
+  renderCounter()
+})
+renderCounter()
+</script>
+
+</body></html>

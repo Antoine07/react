@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f7f8f2"><title>Préparer la livraison · Le labo React</title>
+<link rel="stylesheet" href="assets/site.css"><link rel="stylesheet" href="assets/slides.css"><link rel="stylesheet" href="assets/labo.css">
+<noscript><style>.slide-card[hidden]{display:block!important}.slide-card{margin-bottom:24px}.card-controls,.deck-toolbar,.edit-actions,.editor,.qcm-submit{display:none!important}.print-answer{display:block!important}</style></noscript></head>
+<body class="deck-page"><a class="skip-link" href="#contenu">Aller au contenu</a>
+<header class="site-header"><a class="brand" href="index.html"><span class="brand-icon" aria-hidden="true">r.</span> Le labo React <span class="brand-course">/ CODA</span></a>
+<nav class="header-actions" aria-label="Navigation principale"><a class="back-link" href="index.html#j5">← Le parcours</a><button class="icon-button" id="fullscreen" title="Plein écran (F)" aria-label="Passer en plein écran">⤢</button></nav></header>
+<main class="learning-main" id="contenu">
+<div class="page-heading"><div><p class="eyebrow">Jour 5 / Qualité · Qualité du code</p><h1>Préparer la livraison</h1><p>Contrôler l’accessibilité, les erreurs, la compilation et la reproductibilité.</p></div><span class="chapter-count">4 slides</span></div>
+<div class="deck-toolbar"><div class="mode-switch" role="group" aria-label="Mode d’affichage"><button id="mode-slides" aria-pressed="true">Slides</button><button id="mode-reading" aria-pressed="false">Lecture continue</button></div>
+<div class="toolbar-actions"><button class="text-button" id="print">Imprimer / PDF ↗</button><button class="text-button mobile-only" id="toggle-outline" aria-expanded="false" aria-controls="outline">Sommaire ☰</button></div></div>
+<div class="progress-line"><span id="position" role="status" aria-live="polite">Slide 1 sur 4</span><span id="progress-label"></span></div><progress id="progress" max="4" value="1" aria-label="Progression du chapitre"></progress>
+<div class="learning-layout"><aside class="sidebar" id="outline"><p class="sidebar-title">DANS CE CHAPITRE</p><nav class="slide-list" aria-label="Sommaire des slides">
+<a class="slide-link" href="#1" data-slide-link="1"><small>01</small><span>Vérifier que chaque note reste associée à la bonne carte</span></a>
+<a class="slide-link" href="#2" data-slide-link="2"><small>02</small><span>Vérifier le parcours complet au clavier</span></a>
+<a class="slide-link" href="#3" data-slide-link="3"><small>03</small><span>Vérifier que le projet fonctionne après une nouvelle installation</span></a>
+<a class="slide-link" href="#4" data-slide-link="4"><span>Exercice 33 · Retrouver la note d’Ada après un tri</span></a></nav>
+<p class="keyboard-note"><kbd>←</kbd> <kbd>→</kbd> Naviguer · <kbd>F</kbd> Plein écran</p><a class="source-link" href="projet.html">Projet fil rouge ↗</a><a class="source-link" href="ressources.html">Exemples et ressources ↗</a></aside>
+<div class="content-column"><div id="slides">
+<article id="slide-1" class="slide-card" aria-labelledby="titre-0" >
+<p class="question-kicker">Préparer la livraison<span class="pill">01 / 04</span></p>
+<div class="prose"><h2 id="titre-0">Vérifier que chaque note reste associée à la bonne carte</h2><p>Ada a validé deux exercices, Lin aucun. Chaque carte conserve aussi une note saisie par le formateur. Vérifiez ce qui arrive à cette note quand les deux cartes changent de place.</p>
+<ol>
+<li>Écrivez « À revoir » dans le champ <strong>Ada</strong>. Laissez vide le champ de Lin.</li>
+<li>Cliquez sur <strong>Inverser les cartes</strong>. Lin passe en premier et hérite de la note d’Ada. Le total reste à 2.</li>
+<li>Dans l’éditeur, remplacez <code>key={index}</code> par <code>key={student.id}</code> puis cliquez sur <strong>Exécuter</strong>. Les deux champs sont à nouveau vides. Retapez la note pour Ada et inversez les cartes. La note accompagne maintenant Ada en deuxième position.</li>
+</ol>
+<div data-lab><iframe title="À qui appartient la note après le tri ?" src="exemples/notes.html" class="double"></iframe>
+<details><summary>Modifier le code et tester</summary>
+<textarea class="editor" aria-label="Code de la démonstration" rows="17" spellcheck="false">function Card({ student }) {
+  const [note, setNote] = React.useState('')
+  return &lt;div&gt;
+    &lt;label htmlFor={student.id}&gt;{student.name} · note&lt;/label&gt;
+    &lt;input id={student.id} value={note}
+      onChange={event =&gt; setNote(event.target.value)} /&gt;
+  &lt;/div&gt;
+}
+
+function App() {
+  const [students, setStudents] = React.useState([
+    { id: 'ada', name: 'Ada', completed: 2 },
+    { id: 'lin', name: 'Lin', completed: 0 }
+  ])
+  const total = students.reduce((sum, student) =&gt; sum + student.completed, 0)
+  return &lt;main&gt;
+    &lt;strong&gt;Total de la classe · {total}&lt;/strong&gt;
+    {students.map((student, index) =&gt;
+      &lt;Card key={index} student={student} /&gt;
+    )}
+    &lt;button onClick={() =&gt; setStudents([...students].reverse())}&gt;Inverser les cartes&lt;/button&gt;
+  &lt;/main&gt;
+}
+
+ReactDOM.createRoot(document.getElementById('root')).render(&lt;App /&gt;)</textarea>
+<div class="edit-actions"><button class="button primary" data-run>Exécuter →</button><button class="button" data-reset>Réinitialiser</button></div>
+</details><template>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>À qui appartient la note après le tri ?</title><style>body{font:1rem system-ui;color:#203b36;background:#f7f8f2;display:grid;place-content:center;min-height:94vh;margin:0}section{display:flex;align-items:center;justify-content:center;gap:clamp(8px,4vw,25px);padding:10px}output{font-size:2rem;font-weight:650;min-width:1ch}button{background:#275c47;color:white;border:0;border-radius:12px;padding:12px 20px;font:inherit;cursor:pointer}button:disabled{opacity:.45}#erreur{color:#943623;max-width:80vw;overflow-wrap:anywhere}main{width:min(92vw,26rem);padding:10px 0}main div{display:flex;gap:.5rem;margin-top:8px}input{min-width:0;flex:1;font:inherit;border:1px solid #718478;border-radius:10px;padding:8px}main button{padding:10px}ul{padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin:6px 0;min-height:32px}li{padding:6px 10px;background:#e2f299;border-radius:10px}main p{margin:10px 0 0}main output{font-size:1.15rem}main{display:grid;gap:12px;width:min(90vw,24rem)}main p,main ul{margin:0}main section{justify-content:space-between;padding:0;gap:6px}main section button{min-width:9rem}main label{cursor:pointer;align-self:center}main output{background:#e2f299;padding:3px 8px;border-radius:8px}main input:focus{outline:3px solid #275c47;outline-offset:1px}#erreur:empty{display:none}</style>
+
+<div id="root"></div>
+<p id="erreur" role="alert"></p>
+<script>window.addEventListener("error",event=>document.getElementById("erreur").textContent=event.message)</script>
+<script src="exemples/lib/react.js"></script><script src="exemples/lib/react-dom.js"></script>
+<script type="text/jsx">
+/* SOURCE */
+</script>
+<script src="exemples/lib/jsx.js"></script>
+</template>
+<a class="source" href="exemples/notes.html" target="_blank" rel="noopener">Ouvrir l’exemple seul ↗</a></div>
+<p><strong>Pourquoi ?</strong> Chaque <code>Card</code> mémorise sa note dans <code>useState</code>. Avec l’indice, la première carte garde toujours la clé <code>0</code>. Après le tri, React réutilise donc sa note pour le nouveau premier étudiant. Avec <code>student.id</code>, la carte d’Ada garde la clé <code>'ada'</code>, quelle que soit sa place.</p>
+<h3>Deux points à repérer dans le code d’un collègue</h3>
+<p>Dans cet extrait, la clé suit aussi la position. Le collègue a en plus mis le total dans un état.</p>
+<pre><code class="language-jsx"><span class="hljs-keyword">const</span> [total, setTotal] = <span class="hljs-title function_">useState</span>(<span class="hljs-number">0</span>)
+<span class="hljs-title function_">useEffect</span>(<span class="hljs-function">() =&gt;</span> {
+  <span class="hljs-title function_">setTotal</span>(students.<span class="hljs-title function_">reduce</span>(<span class="hljs-function">(<span class="hljs-params">sum, student</span>) =&gt;</span> sum + student.<span class="hljs-property">completed</span>, <span class="hljs-number">0</span>))
+}, [students])
+<span class="hljs-keyword">return</span> <span class="language-xml"><span class="hljs-tag">&lt;&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">h1</span>&gt;</span>Total de la classe · {total}<span class="hljs-tag">&lt;/<span class="hljs-name">h1</span>&gt;</span>
+  {students.map((student, index) =&gt; <span class="hljs-tag">&lt;<span class="hljs-name">Card</span> <span class="hljs-attr">key</span>=<span class="hljs-string">{index}</span> <span class="hljs-attr">student</span>=<span class="hljs-string">{student}</span> /&gt;</span>)}
+<span class="hljs-tag">&lt;/&gt;</span></span>
+</code></pre>
+<p>Avec ces données, le premier rendu affiche 0. L’effet demande ensuite un deuxième rendu pour afficher 2. Comparez avec la démo, où <code>reduce</code> calcule directement le bon total dès le premier rendu.</p>
+</div>
+</article>
+<article id="slide-2" class="slide-card" aria-labelledby="titre-1" hidden>
+<p class="question-kicker">Préparer la livraison<span class="pill">02 / 04</span></p>
+<div class="prose"><h2 id="titre-1">Vérifier le parcours complet au clavier</h2><p>Débranchez la souris. Parcourez le formulaire avec Tab et Shift + Tab, validez avec Entrée et ouvrez une fiche. Vérifiez le focus visible et le retour à la liste.</p>
+<ul>
+<li>Un champ porte un label explicite et un message d’erreur lisible.</li>
+<li>Un lien change de page. Un bouton déclenche une action.</li>
+<li>Chaque validation porte un nom distinct et le plafond est expliqué par le texte.</li>
+<li>Les états chargement, erreur, vide, succès et refus restent compréhensibles sans la couleur.</li>
+</ul>
+<p>Testez aussi une fenêtre étroite et un zoom de 200 %. Un test jsdom ne garantit pas que le texte reste visible.</p>
+</div>
+</article>
+<article id="slide-3" class="slide-card" aria-labelledby="titre-2" hidden>
+<p class="question-kicker">Préparer la livraison<span class="pill">03 / 04</span></p>
+<div class="prose"><h2 id="titre-2">Vérifier que le projet fonctionne après une nouvelle installation</h2><p>Conservez <code>package.json</code>, <code>package-lock.json</code>, les sources et les consignes. Vérifiez sur une copie de travail propre avec la version de Node indiquée dans votre README.</p>
+<pre><code class="language-bash">npm ci
+npm <span class="hljs-built_in">test</span>
+npm run build
+npm run preview
+</code></pre>
+<p><code>npm ci</code> réinstalle les versions du verrouillage et remplace les dépendances existantes. La compilation détecte par exemple un import introuvable. La prévisualisation sert les fichiers construits. Vérifiez les scripts existants avant d’ajouter des commandes comme <code>npm run lint</code>.</p>
+<p>Le plugin Vite du cours sert l’API pendant la prévisualisation locale. Une publication de <code>dist</code> seul ne fournira pas les routes du serveur.</p>
+</div>
+</article>
+<article id="slide-4" class="slide-card exercise" aria-labelledby="titre-3" hidden>
+<p class="question-kicker">Exercice autonome<span class="pill">Diapo 04 / 04</span></p>
+<div class="prose"><h2 id="titre-3">Exercice 33 · Retrouver la note d’Ada après un tri</h2><p class="work-files"><a target="_blank" rel="noopener" href="http://localhost:5173/#33">Ouvrir la fiche 33 dans la sandbox ↗</a> · <a href="ressources.html#2">Démarrer la sandbox</a><br>Dans <code>sandbox-react</code> · <code>exercices/33/main.jsx</code></p><p>Un jury saisit des observations sur deux candidatures. Après un changement d’ordre, le commentaire d’Ada apparaît sur la fiche de Lin.</p>
+<p><strong>Objectif</strong> — Préserver l’identité d’un composant lors d’un tri et afficher un total cohérent dès le premier rendu.</p>
+<p><strong>Départ</strong> — Deux cartes affichent Ada puis Lin. Les scores valent 2 et 0. Chaque carte contient une note modifiable. Le bouton « Inverser les cartes » est déjà disponible.</p>
+<ol>
+<li>Saisissez « À revoir » pour Ada et laissez la note de Lin vide. Inversez les cartes. Comparez le résultat avec votre prédiction.</li>
+<li>Faites en sorte que chaque note accompagne sa personne. Le total doit également être juste dès le premier rendu sans mise à jour supplémentaire.</li>
+<li>Relancez la page, saisissez la note à nouveau et inversez deux fois les cartes.</li>
+</ol>
+<p><strong>Vérification</strong> — Ada conserve « À revoir » en première comme en deuxième position. La note de Lin reste vide et le total vaut toujours 2.</p>
+<p><strong>À rendre</strong> — Le code et un tableau avant/après indiquant la personne associée à la note et le total. Justifiez les deux changements.</p>
+<details><summary>Indices progressifs</summary><ol>
+<li>Lors d’un tri, qu’est-ce qui reste stable pour chaque candidat ?</li>
+<li>Avec les scores disponibles, quelle information faut-il encore mémoriser pour obtenir le total ?</li>
+</ol>
+</details></div>
+<div class="chapter-end"><a class="button primary" href="soutenance.html">Démonstration et soutenance →</a></div></article>
+</div><nav class="card-controls" aria-label="Navigation des slides"><button class="button" id="previous" disabled>← Précédente</button><span class="page-number" id="page-number"></span><button class="button primary" id="next">Suivante →</button></nav>
+</div></div></main>
+<footer class="site-footer"><span>Le labo React / CODA</span><a href="index.html#j5">Retour au parcours ↑</a></footer>
+<script defer src="assets/runtime-local.js"></script>
+<script defer src="assets/slides.js"></script></body></html>

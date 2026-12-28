@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f7f8f2"><title>Bilan du jour 2 · Le labo React</title>
+<link rel="stylesheet" href="assets/site.css"><link rel="stylesheet" href="assets/slides.css"><link rel="stylesheet" href="assets/labo.css">
+<noscript><style>.slide-card[hidden]{display:block!important}.slide-card{margin-bottom:24px}.card-controls,.deck-toolbar,.edit-actions,.editor,.qcm-submit{display:none!important}.print-answer{display:block!important}</style></noscript></head>
+<body class="deck-page"><a class="skip-link" href="#contenu">Aller au contenu</a>
+<header class="site-header"><a class="brand" href="index.html"><span class="brand-icon" aria-hidden="true">r.</span> Le labo React <span class="brand-course">/ CODA</span></a>
+<nav class="header-actions" aria-label="Navigation principale"><a class="back-link" href="index.html#j2">← Le parcours</a><button class="icon-button" id="fullscreen" title="Plein écran (F)" aria-label="Passer en plein écran">⤢</button></nav></header>
+<main class="learning-main" id="contenu">
+<div class="page-heading"><div><p class="eyebrow">Jour 2 / Interactions · QCM</p><h1>Bilan du jour 2</h1><p>Fiche de révision et 7 questions corrigées sur les Hooks et la validation.</p></div><span class="chapter-count">8 slides</span></div>
+<div class="deck-toolbar"><div class="mode-switch" role="group" aria-label="Mode d’affichage"><button id="mode-slides" aria-pressed="true">Slides</button><button id="mode-reading" aria-pressed="false">Lecture continue</button></div>
+<div class="toolbar-actions"><button class="text-button" id="print">Imprimer / PDF ↗</button><button class="text-button mobile-only" id="toggle-outline" aria-expanded="false" aria-controls="outline">Sommaire ☰</button></div></div>
+<div class="progress-line"><span id="position" role="status" aria-live="polite">Slide 1 sur 8</span><span id="progress-label"></span></div><progress id="progress" max="8" value="1" aria-label="Progression du chapitre"></progress>
+<div class="learning-layout"><aside class="sidebar" id="outline"><p class="sidebar-title">DANS CE CHAPITRE</p><nav class="slide-list" aria-label="Sommaire des slides">
+<a class="slide-link" href="#1" data-slide-link="1"><small>01</small><span>Fiche de révision · Les interactions</span></a>
+<a class="slide-link" href="#2" data-slide-link="2"><small>02</small><span>Quelle paire rend une saisie contrôlée et modifiable ?</span></a>
+<a class="slide-link" href="#3" data-slide-link="3"><small>03</small><span>Quel outil convient pour rendre le focus à un champ ?</span></a>
+<a class="slide-link" href="#4" data-slide-link="4"><small>04</small><span>Un compteur appelle useState une fois quand il est fermé et deux fois quand il est ouvert. Que faut-il changer ?</span></a>
+<a class="slide-link" href="#5" data-slide-link="5"><small>05</small><span>Deux champs de recherche identiques sont montés. Comment relier chacun à son étiquette ?</span></a>
+<a class="slide-link" href="#6" data-slide-link="6"><small>06</small><span>Quand un compteur passe en pause, que doit faire le nettoyage ?</span></a>
+<a class="slide-link" href="#7" data-slide-link="7"><small>07</small><span>Une liste fixe est filtrée par query. Quel tableau suffit pour mémoriser ce calcul ?</span></a>
+<a class="slide-link" href="#8" data-slide-link="8"><small>08</small><span>Le schéma attend un nombre mais le champ fournit la chaîne « 18 ». Quelle option de register utiliser ?</span></a></nav>
+<p class="keyboard-note"><kbd>←</kbd> <kbd>→</kbd> Naviguer · <kbd>F</kbd> Plein écran</p><a class="source-link" href="projet.html">Projet fil rouge ↗</a><a class="source-link" href="ressources.html">Exemples et ressources ↗</a></aside>
+<div class="content-column"><div id="slides">
+<article id="slide-1" class="slide-card" aria-labelledby="titre-0" >
+<p class="question-kicker">Bilan du jour 2<span class="pill">01 / 08</span></p>
+<div class="prose"><h2 id="titre-0">Fiche de révision · Les interactions</h2><ul>
+<li>À chaque rendu du même composant, les appels à <code>useState</code> doivent se suivre dans le même ordre.</li>
+<li>Un champ contrôlé lit <code>value</code> et remonte les changements.</li>
+<li>Une référence donne accès au DOM après le commit.</li>
+<li>Un effet synchronise une ressource externe et peut renvoyer un nettoyage.</li>
+<li>Un schéma Zod décrit les valeurs admises. React Hook Form relie les champs au schéma.</li>
+</ul>
+<p><strong>À l’oral</strong> — Pourquoi changer le thème ne devrait-il pas relancer un tri ? À quel moment valider une inscription ?</p>
+</div>
+</article>
+<article id="slide-2" class="slide-card" aria-labelledby="titre-1" hidden>
+<p class="question-kicker">Bilan du jour 2<span class="pill">02 / 08</span></p>
+<div class="prose"><h2 id="titre-1">Quelle paire rend une saisie contrôlée et modifiable ?</h2><div class="qcm-review"><p class="qcm-intro">Question 1 sur 7 · Seul le premier essai compte.</p>
+<div class="qcm-question" data-qcm-question><div class="qcm-options" role="radiogroup" aria-label="Quelle paire rend une saisie contrôlée et modifiable ?">
+<label class="qcm-choice"><input type="radio" name="q0" data-qcm-answer data-qcm-correct="false" data-qcm-feedback="Le gestionnaire doit répercuter la valeur du champ dans l’état utilisé au rendu."><span>A. defaultValue et key</span></label><label class="qcm-choice"><input type="radio" name="q0" data-qcm-answer data-qcm-correct="false" data-qcm-feedback="Le gestionnaire doit répercuter la valeur du champ dans l’état utilisé au rendu."><span>B. ref et id</span></label><label class="qcm-choice"><input type="radio" name="q0" data-qcm-answer data-qcm-correct="true" data-qcm-feedback="Le gestionnaire doit répercuter la valeur du champ dans l’état utilisé au rendu."><span>C. value et onChange qui met à jour l’état</span></label><label class="qcm-choice"><input type="radio" name="q0" data-qcm-answer data-qcm-correct="false" data-qcm-feedback="Le gestionnaire doit répercuter la valeur du champ dans l’état utilisé au rendu."><span>D. value et readOnly</span></label>
+</div><button class="qcm-submit" data-qcm-submit>Valider ma réponse</button><p class="qcm-feedback" role="status" hidden></p>
+<p hidden class="print-answer">Réponse C. Le gestionnaire doit répercuter la valeur du champ dans l’état utilisé au rendu.</p></div></div></div>
+</article>
+<article id="slide-3" class="slide-card" aria-labelledby="titre-2" hidden>
+<p class="question-kicker">Bilan du jour 2<span class="pill">03 / 08</span></p>
+<div class="prose"><h2 id="titre-2">Quel outil convient pour rendre le focus à un champ ?</h2><div class="qcm-review"><p class="qcm-intro">Question 2 sur 7 · Seul le premier essai compte.</p>
+<div class="qcm-question" data-qcm-question><div class="qcm-options" role="radiogroup" aria-label="Quel outil convient pour rendre le focus à un champ ?">
+<label class="qcm-choice"><input type="radio" name="q1" data-qcm-answer data-qcm-correct="true" data-qcm-feedback="Une référence permet de retrouver le nœud après le commit et de le cibler dans le gestionnaire."><span>A. Une référence et focus()</span></label><label class="qcm-choice"><input type="radio" name="q1" data-qcm-answer data-qcm-correct="false" data-qcm-feedback="Une référence permet de retrouver le nœud après le commit et de le cibler dans le gestionnaire."><span>B. Une seconde liste</span></label><label class="qcm-choice"><input type="radio" name="q1" data-qcm-answer data-qcm-correct="false" data-qcm-feedback="Une référence permet de retrouver le nœud après le commit et de le cibler dans le gestionnaire."><span>C. Un changement de clé</span></label><label class="qcm-choice"><input type="radio" name="q1" data-qcm-answer data-qcm-correct="false" data-qcm-feedback="Une référence permet de retrouver le nœud après le commit et de le cibler dans le gestionnaire."><span>D. Un délai arbitraire</span></label>
+</div><button class="qcm-submit" data-qcm-submit>Valider ma réponse</button><p class="qcm-feedback" role="status" hidden></p>
+<p hidden class="print-answer">Réponse A. Une référence permet de retrouver le nœud après le commit et de le cibler dans le gestionnaire.</p></div></div></div>
+</article>
+<article id="slide-4" class="slide-card" aria-labelledby="titre-3" hidden>
+<p class="question-kicker">Bilan du jour 2<span class="pill">04 / 08</span></p>
+<div class="prose"><h2 id="titre-3">Un compteur appelle useState une fois quand il est fermé et deux fois quand il est ouvert. Que faut-il changer ?</h2><div class="qcm-review"><p class="qcm-intro">Question 3 sur 7 · Seul le premier essai compte.</p>
+<div class="qcm-question" data-qcm-question><div class="qcm-options" role="radiogroup" aria-label="Un compteur appelle useState une fois quand il est fermé et deux fois quand il est ouvert. Que faut-il changer ?">
+<label class="qcm-choice"><input type="radio" name="q2" data-qcm-answer data-qcm-correct="false" data-qcm-feedback="React retrouve chaque état grâce à la position de son appel. Le composant doit appeler les deux Hooks dans le même ordre à chaque rendu."><span>A. Déplacer le second appel dans le clic</span></label><label class="qcm-choice"><input type="radio" name="q2" data-qcm-answer data-qcm-correct="true" data-qcm-feedback="React retrouve chaque état grâce à la position de son appel. Le composant doit appeler les deux Hooks dans le même ordre à chaque rendu."><span>B. Placer les deux appels avant le retour conditionnel</span></label><label class="qcm-choice"><input type="radio" name="q2" data-qcm-answer data-qcm-correct="false" data-qcm-feedback="React retrouve chaque état grâce à la position de son appel. Le composant doit appeler les deux Hooks dans le même ordre à chaque rendu."><span>C. Utiliser deux boutons</span></label><label class="qcm-choice"><input type="radio" name="q2" data-qcm-answer data-qcm-correct="false" data-qcm-feedback="React retrouve chaque état grâce à la position de son appel. Le composant doit appeler les deux Hooks dans le même ordre à chaque rendu."><span>D. Ignorer le premier rendu</span></label>
+</div><button class="qcm-submit" data-qcm-submit>Valider ma réponse</button><p class="qcm-feedback" role="status" hidden></p>
+<p hidden class="print-answer">Réponse B. React retrouve chaque état grâce à la position de son appel. Le composant doit appeler les deux Hooks dans le même ordre à chaque rendu.</p></div></div></div>
+</article>
+<article id="slide-5" class="slide-card" aria-labelledby="titre-4" hidden>
+<p class="question-kicker">Bilan du jour 2<span class="pill">05 / 08</span></p>
+<div class="prose"><h2 id="titre-4">Deux champs de recherche identiques sont montés. Comment relier chacun à son étiquette ?</h2><div class="qcm-review"><p class="qcm-intro">Question 4 sur 7 · Seul le premier essai compte.</p>
+<div class="qcm-question" data-qcm-question><div class="qcm-options" role="radiogroup" aria-label="Deux champs de recherche identiques sont montés. Comment relier chacun à son étiquette ?">
+<label class="qcm-choice"><input type="radio" name="q3" data-qcm-answer data-qcm-correct="true" data-qcm-feedback="Chaque étiquette cible son propre champ. Vérifiez le focus en cliquant successivement sur les deux libellés."><span>A. Un useId par instance et la même valeur dans htmlFor et id</span></label><label class="qcm-choice"><input type="radio" name="q3" data-qcm-answer data-qcm-correct="false" data-qcm-feedback="Chaque étiquette cible son propre champ. Vérifiez le focus en cliquant successivement sur les deux libellés."><span>B. Une clé de liste</span></label><label class="qcm-choice"><input type="radio" name="q3" data-qcm-answer data-qcm-correct="false" data-qcm-feedback="Chaque étiquette cible son propre champ. Vérifiez le focus en cliquant successivement sur les deux libellés."><span>C. Le même id fixe partout</span></label><label class="qcm-choice"><input type="radio" name="q3" data-qcm-answer data-qcm-correct="false" data-qcm-feedback="Chaque étiquette cible son propre champ. Vérifiez le focus en cliquant successivement sur les deux libellés."><span>D. Un useEffect par frappe</span></label>
+</div><button class="qcm-submit" data-qcm-submit>Valider ma réponse</button><p class="qcm-feedback" role="status" hidden></p>
+<p hidden class="print-answer">Réponse A. Chaque étiquette cible son propre champ. Vérifiez le focus en cliquant successivement sur les deux libellés.</p></div></div></div>
+</article>
+<article id="slide-6" class="slide-card" aria-labelledby="titre-5" hidden>
+<p class="question-kicker">Bilan du jour 2<span class="pill">06 / 08</span></p>
+<div class="prose"><h2 id="titre-5">Quand un compteur passe en pause, que doit faire le nettoyage ?</h2><div class="qcm-review"><p class="qcm-intro">Question 5 sur 7 · Seul le premier essai compte.</p>
+<div class="qcm-question" data-qcm-question><div class="qcm-options" role="radiogroup" aria-label="Quand un compteur passe en pause, que doit faire le nettoyage ?">
+<label class="qcm-choice"><input type="radio" name="q4" data-qcm-answer data-qcm-correct="false" data-qcm-feedback="clearInterval empêche le navigateur de continuer à compter pendant la pause."><span>A. Mettre le compteur à zéro</span></label><label class="qcm-choice"><input type="radio" name="q4" data-qcm-answer data-qcm-correct="true" data-qcm-feedback="clearInterval empêche le navigateur de continuer à compter pendant la pause."><span>B. Arrêter l’intervalle précédent</span></label><label class="qcm-choice"><input type="radio" name="q4" data-qcm-answer data-qcm-correct="false" data-qcm-feedback="clearInterval empêche le navigateur de continuer à compter pendant la pause."><span>C. Créer un intervalle plus lent</span></label><label class="qcm-choice"><input type="radio" name="q4" data-qcm-answer data-qcm-correct="false" data-qcm-feedback="clearInterval empêche le navigateur de continuer à compter pendant la pause."><span>D. Modifier le DOM</span></label>
+</div><button class="qcm-submit" data-qcm-submit>Valider ma réponse</button><p class="qcm-feedback" role="status" hidden></p>
+<p hidden class="print-answer">Réponse B. clearInterval empêche le navigateur de continuer à compter pendant la pause.</p></div></div></div>
+</article>
+<article id="slide-7" class="slide-card" aria-labelledby="titre-6" hidden>
+<p class="question-kicker">Bilan du jour 2<span class="pill">07 / 08</span></p>
+<div class="prose"><h2 id="titre-6">Une liste fixe est filtrée par query. Quel tableau suffit pour mémoriser ce calcul ?</h2><div class="qcm-review"><p class="qcm-intro">Question 6 sur 7 · Seul le premier essai compte.</p>
+<div class="qcm-question" data-qcm-question><div class="qcm-options" role="radiogroup" aria-label="Une liste fixe est filtrée par query. Quel tableau suffit pour mémoriser ce calcul ?">
+<label class="qcm-choice"><input type="radio" name="q5" data-qcm-answer data-qcm-correct="false" data-qcm-feedback="La saisie est la seule donnée variable utilisée dans le calcul."><span>A. []</span></label><label class="qcm-choice"><input type="radio" name="q5" data-qcm-answer data-qcm-correct="false" data-qcm-feedback="La saisie est la seule donnée variable utilisée dans le calcul."><span>B. [dark]</span></label><label class="qcm-choice"><input type="radio" name="q5" data-qcm-answer data-qcm-correct="true" data-qcm-feedback="La saisie est la seule donnée variable utilisée dans le calcul."><span>C. [query]</span></label><label class="qcm-choice"><input type="radio" name="q5" data-qcm-answer data-qcm-correct="false" data-qcm-feedback="La saisie est la seule donnée variable utilisée dans le calcul."><span>D. [setQuery]</span></label>
+</div><button class="qcm-submit" data-qcm-submit>Valider ma réponse</button><p class="qcm-feedback" role="status" hidden></p>
+<p hidden class="print-answer">Réponse C. La saisie est la seule donnée variable utilisée dans le calcul.</p></div></div></div>
+</article>
+<article id="slide-8" class="slide-card" aria-labelledby="titre-7" hidden>
+<p class="question-kicker">Bilan du jour 2<span class="pill">08 / 08</span></p>
+<div class="prose"><h2 id="titre-7">Le schéma attend un nombre mais le champ fournit la chaîne « 18 ». Quelle option de register utiliser ?</h2><div class="qcm-review"><p class="qcm-intro">Question 7 sur 7 · Seul le premier essai compte.</p>
+<div class="qcm-question" data-qcm-question><div class="qcm-options" role="radiogroup" aria-label="Le schéma attend un nombre mais le champ fournit la chaîne « 18 ». Quelle option de register utiliser ?">
+<label class="qcm-choice"><input type="radio" name="q6" data-qcm-answer data-qcm-correct="false" data-qcm-feedback="valueAsNumber permet de lire la valeur numérique du champ avant validation."><span>A. disabled</span></label><label class="qcm-choice"><input type="radio" name="q6" data-qcm-answer data-qcm-correct="true" data-qcm-feedback="valueAsNumber permet de lire la valeur numérique du champ avant validation."><span>B. valueAsNumber</span></label><label class="qcm-choice"><input type="radio" name="q6" data-qcm-answer data-qcm-correct="false" data-qcm-feedback="valueAsNumber permet de lire la valeur numérique du champ avant validation."><span>C. readOnly</span></label><label class="qcm-choice"><input type="radio" name="q6" data-qcm-answer data-qcm-correct="false" data-qcm-feedback="valueAsNumber permet de lire la valeur numérique du champ avant validation."><span>D. placeholder</span></label>
+</div><button class="qcm-submit" data-qcm-submit>Valider ma réponse</button><p class="qcm-feedback" role="status" hidden></p>
+<p hidden class="print-answer">Réponse B. valueAsNumber permet de lire la valeur numérique du champ avant validation.</p></div></div></div>
+<div class="chapter-end"><a class="button primary" href="api.html">Routes et données distantes →</a></div></article>
+</div><nav class="card-controls" aria-label="Navigation des slides"><button class="button" id="previous" disabled>← Précédente</button><span class="page-number" id="page-number"></span><button class="button primary" id="next">Suivante →</button></nav>
+</div></div></main>
+<footer class="site-footer"><span>Le labo React / CODA</span><a href="index.html#j2">Retour au parcours ↑</a></footer>
+
+<script defer src="assets/slides.js"></script></body></html>

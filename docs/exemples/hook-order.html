@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ordre des appels à useState dans Counter</title><style>body{font:1rem system-ui;color:#203b36;background:#f7f8f2;display:grid;place-content:center;min-height:94vh;margin:0}section{display:flex;align-items:center;justify-content:center;gap:clamp(8px,4vw,25px);padding:10px}output{font-size:2rem;font-weight:650;min-width:1ch}button{background:#275c47;color:white;border:0;border-radius:12px;padding:12px 20px;font:inherit;cursor:pointer}button:disabled{opacity:.45}#erreur{color:#943623;max-width:80vw;overflow-wrap:anywhere}main{width:min(92vw,26rem);padding:10px 0}main div{display:flex;gap:.5rem;margin-top:8px}input{min-width:0;flex:1;font:inherit;border:1px solid #718478;border-radius:10px;padding:8px}main button{padding:10px}ul{padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin:6px 0;min-height:32px}li{padding:6px 10px;background:#e2f299;border-radius:10px}main p{margin:10px 0 0}main output{font-size:1.15rem}main{display:grid;gap:12px;width:min(90vw,24rem)}main p,main ul{margin:0}main section{justify-content:space-between;padding:0;gap:6px}main section button{min-width:9rem}main label{cursor:pointer;align-self:center}main output{background:#e2f299;padding:3px 8px;border-radius:8px}main input:focus{outline:3px solid #275c47;outline-offset:1px}#erreur:empty{display:none}main[role=alert]{color:#8c311c;line-height:1.35;gap:8px}main button{justify-self:start}</style></head>
+<body>
+<div id="root"></div>
+<p id="erreur" role="alert"></p>
+<script>window.addEventListener("error",event=>document.getElementById("erreur").textContent=event.message)</script>
+<script src="lib/react.js"></script>
+<script src="lib/react-dom.js"></script>
+<script type="text/jsx">
+function Counter() {
+  const [visible, setVisible] = React.useState(false)
+
+  if (!visible) {
+    return <button onClick={() => setVisible(true)}>
+      Afficher le compteur
+    </button>
+  }
+
+  const [count, setCount] = React.useState(0)
+
+  return (
+    <section>
+      <output>{count}</output>
+      <button onClick={() => setCount(count + 1)}>+1</button>
+    </section>
+  )
+}
+// L’éditeur ne montre que Counter. Cette limite d’erreur reste dans l’aperçu.
+class CounterPreview extends React.Component {
+  state = { error: null }
+
+  static getDerivedStateFromError(error) {
+    return { error }
+  }
+
+  render() {
+    const { error } = this.state
+    if (!error) return <Counter />
+    const extraHook = /#310\b|Rendered more hooks/.test(error.message)
+    return (
+      <main role="alert">
+        <strong>{extraHook ? 'Le nombre de Hooks a changé' : 'Erreur dans le compteur'}</strong>
+        <p>{extraHook
+          ? 'Avant le clic, Counter appelle useState une fois. Après le clic, il l’appelle deux fois. Quelle ligne a été sautée au premier rendu ?'
+          : error.message}</p>
+        <button onClick={() => this.setState({ error: null })}>Rejouer</button>
+      </main>
+    )
+  }
+}
+
+ReactDOM.createRoot(document.getElementById('root')).render(<CounterPreview />)
+
+</script>
+<script src="lib/jsx.js"></script>
+</body></html>

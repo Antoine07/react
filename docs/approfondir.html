@@ -1,0 +1,570 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f7f8f2"><title>Hooks · Pour aller plus loin · Le labo React</title>
+<link rel="stylesheet" href="assets/site.css"><link rel="stylesheet" href="assets/slides.css"><link rel="stylesheet" href="assets/labo.css">
+<noscript><style>.slide-card[hidden]{display:block!important}.slide-card{margin-bottom:24px}.card-controls,.deck-toolbar,.edit-actions,.editor,.qcm-submit{display:none!important}.print-answer{display:block!important}</style></noscript></head>
+<body class="deck-page"><a class="skip-link" href="#contenu">Aller au contenu</a>
+<header class="site-header"><a class="brand" href="index.html"><span class="brand-icon" aria-hidden="true">r.</span> Le labo React <span class="brand-course">/ CODA</span></a>
+<nav class="header-actions" aria-label="Navigation principale"><a class="back-link" href="index.html">← Le parcours</a><button class="icon-button" id="fullscreen" title="Plein écran (F)" aria-label="Passer en plein écran">⤢</button></nav></header>
+<main class="learning-main" id="contenu">
+<div class="page-heading"><div><p class="eyebrow">React / 3ᵉ année</p><h1>Hooks · Pour aller plus loin</h1><p>Démonstrations facultatives et repères de version. Retournez au guide pour les exercices essentiels.</p></div><span class="chapter-count">6 slides</span></div>
+<div class="deck-toolbar"><div class="mode-switch" role="group" aria-label="Mode d’affichage"><button id="mode-slides" aria-pressed="true">Slides</button><button id="mode-reading" aria-pressed="false">Lecture continue</button></div>
+<div class="toolbar-actions"><button class="text-button" id="print">Imprimer / PDF ↗</button><button class="text-button mobile-only" id="toggle-outline" aria-expanded="false" aria-controls="outline">Sommaire ☰</button></div></div>
+<div class="progress-line"><span id="position" role="status" aria-live="polite">Slide 1 sur 6</span><span id="progress-label"></span></div><progress id="progress" max="6" value="1" aria-label="Progression du chapitre"></progress>
+<div class="learning-layout"><aside class="sidebar" id="outline"><p class="sidebar-title">DANS CE CHAPITRE</p><nav class="slide-list" aria-label="Sommaire des slides">
+<a class="slide-link" href="#1" data-slide-link="1"><small>01</small><span>useEffect · Quand faut-il arrêter d’écouter ?</span></a>
+<a class="slide-link" href="#2" data-slide-link="2"><small>02</small><span>useMemo · Quand faut-il refaire le filtre ?</span></a>
+<a class="slide-link" href="#3" data-slide-link="3"><small>03</small><span>useFormStatus · Pourquoi le bouton affiche-t-il « Envoi… » ?</span></a>
+<a class="slide-link" href="#4" data-slide-link="4"><small>04</small><span>useSyncExternalStore · Comment React apprend-il qu’une place a été prise ?</span></a>
+<a class="slide-link" href="#5" data-slide-link="5"><small>05</small><span>Versions et imports</span></a>
+<a class="slide-link" href="#6" data-slide-link="6"><small>06</small><span>Masquer un champ ou retirer son composant ?</span></a></nav>
+<p class="keyboard-note"><kbd>←</kbd> <kbd>→</kbd> Naviguer · <kbd>F</kbd> Plein écran</p><a class="source-link" href="projet.html">Projet fil rouge ↗</a><a class="source-link" href="ressources.html">Exemples et ressources ↗</a></aside>
+<div class="content-column"><div id="slides">
+<article id="slide-1" class="slide-card" aria-labelledby="titre-0" >
+<p class="question-kicker">Hooks · Pour aller plus loin<span class="pill">01 / 06</span></p>
+<div class="prose"><h2 id="titre-0">useEffect · Quand faut-il arrêter d’écouter ?</h2><p>Le formateur veut compter les reconnexions pendant un cours en ligne et ignorer celles qui surviennent pendant la pause. <strong>Comment dire au navigateur quand commencer et quand arrêter de les compter ?</strong></p>
+<h3>1. Essayez avant de lire le code</h3>
+<p>Quand le navigateur détecte un retour en ligne, il envoie un signal appelé <code>online</code>. Le bouton « Simuler une reconnexion » envoie ce même signal dans la démo. Vous pouvez garder votre connexion Internet.</p>
+<div data-lab><iframe title="Compteur de reconnexions" src="exemples/reconnexions.html" class="double"></iframe>
+<details><summary>Modifier le code et tester</summary>
+<textarea class="editor" aria-label="Code de la démonstration" rows="17" spellcheck="false">function ConnectionCounter() {
+  const [listening, setListening] = React.useState(true)
+  const [count, setCount] = React.useState(0)
+
+  React.useEffect(() =&gt; {
+    if (!listening) return
+
+    function handleOnline() {
+      setCount(previous =&gt; previous + 1)
+    }
+
+    window.addEventListener('online', handleOnline)
+    return () =&gt; window.removeEventListener('online', handleOnline)
+  }, [listening])
+
+  function simulateConnection() {
+    window.dispatchEvent(new Event('online'))
+  }
+
+  return (
+    &lt;main&gt;
+      &lt;p&gt;Reconnexions comptées · &lt;output&gt;{count}&lt;/output&gt;&lt;/p&gt;
+      &lt;button onClick={simulateConnection}&gt;Simuler une reconnexion&lt;/button&gt;
+      &lt;button onClick={() =&gt; setListening(!listening)}&gt;
+        {listening ? 'Arrêter l’écoute' : 'Reprendre l’écoute'}
+      &lt;/button&gt;
+    &lt;/main&gt;
+  )
+}
+
+ReactDOM.createRoot(document.getElementById('root')).render(&lt;ConnectionCounter /&gt;)</textarea>
+<div class="edit-actions"><button class="button primary" data-run>Exécuter →</button><button class="button" data-reset>Réinitialiser</button></div>
+</details><template>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Compteur de reconnexions</title><style>body{font:1rem system-ui;color:#203b36;background:#f7f8f2;display:grid;place-content:center;min-height:94vh;margin:0}section{display:flex;align-items:center;justify-content:center;gap:clamp(8px,4vw,25px);padding:10px}output{font-size:2rem;font-weight:650;min-width:1ch}button{background:#275c47;color:white;border:0;border-radius:12px;padding:12px 20px;font:inherit;cursor:pointer}button:disabled{opacity:.45}#erreur{color:#943623;max-width:80vw;overflow-wrap:anywhere}main{display:grid;gap:12px;width:min(90vw,22rem)}main p{margin:0;text-align:center}main output{display:inline-block;font-size:1.35rem;font-weight:700;min-width:2ch;padding:4px 8px;border-radius:10px;background:#e2f299}main button+button{background:white;color:#275c47;border:1px solid #718478}#erreur:empty{display:none}</style>
+
+<div id="root"></div>
+<p id="erreur" role="alert"></p>
+<script>window.addEventListener("error",event=>document.getElementById("erreur").textContent=event.message)</script>
+<script src="exemples/lib/react.js"></script><script src="exemples/lib/react-dom.js"></script>
+<script type="text/jsx">
+/* SOURCE */
+</script>
+<script src="exemples/lib/jsx.js"></script>
+</template>
+<a class="source" href="exemples/reconnexions.html" target="_blank" rel="noopener">Ouvrir l’exemple seul ↗</a></div>
+<ol>
+<li>Cliquez sur <strong>Simuler une reconnexion</strong>. Le compteur passe de 0 à <strong>1</strong>.</li>
+<li>Cliquez sur <strong>Arrêter l’écoute</strong>, puis simulez une reconnexion. Le compteur reste à <strong>1</strong>.</li>
+<li>Cliquez sur <strong>Reprendre l’écoute</strong>, puis simulez une dernière reconnexion. Le compteur passe à <strong>2</strong>.</li>
+</ol>
+<p>Le bouton de simulation envoie toujours le même signal. Le navigateur le transmet aux fonctions qui se sont inscrites pour le recevoir. <strong>Ici, le rôle de <code>useEffect</code> est d’inscrire et de retirer la fonction qui compte les reconnexions.</strong></p>
+<h3>2. Qui fait quoi ?</h3>
+<p><code>count</code> mémorise le nombre affiché. <code>listening</code> vaut <code>true</code> quand le formateur veut compter les reconnexions et <code>false</code> pendant la pause. Le bouton « Arrêter l’écoute » inverse cette valeur avec <code>setListening(!listening)</code>. Voici la partie du composant qui réagit à ce changement.</p>
+<pre><code class="language-jsx"><span class="hljs-keyword">const</span> [listening, setListening] = <span class="hljs-title class_">React</span>.<span class="hljs-title function_">useState</span>(<span class="hljs-literal">true</span>)
+<span class="hljs-keyword">const</span> [count, setCount] = <span class="hljs-title class_">React</span>.<span class="hljs-title function_">useState</span>(<span class="hljs-number">0</span>)
+
+<span class="hljs-title class_">React</span>.<span class="hljs-title function_">useEffect</span>(<span class="hljs-function">() =&gt;</span> {
+  <span class="hljs-keyword">if</span> (!listening) <span class="hljs-keyword">return</span>
+
+  <span class="hljs-keyword">function</span> <span class="hljs-title function_">handleOnline</span>(<span class="hljs-params"></span>) {
+    <span class="hljs-title function_">setCount</span>(<span class="hljs-function"><span class="hljs-params">previous</span> =&gt;</span> previous + <span class="hljs-number">1</span>)
+  }
+
+  <span class="hljs-variable language_">window</span>.<span class="hljs-title function_">addEventListener</span>(<span class="hljs-string">&#x27;online&#x27;</span>, handleOnline)
+  <span class="hljs-keyword">return</span> <span class="hljs-function">() =&gt;</span> <span class="hljs-variable language_">window</span>.<span class="hljs-title function_">removeEventListener</span>(<span class="hljs-string">&#x27;online&#x27;</span>, handleOnline)
+}, [listening])
+</code></pre>
+<ul>
+<li><strong>Au démarrage</strong>, <code>listening</code> vaut <code>true</code>. Après le premier affichage, <code>useEffect</code> exécute son code. <code>addEventListener</code> demande au navigateur d’appeler <code>handleOnline</code> chaque fois qu’il reçoit le signal <code>online</code>.</li>
+<li><strong>À chaque reconnexion</strong>, le navigateur appelle <code>handleOnline</code>. Cette fonction ajoute 1 au compteur. React affiche le nouveau nombre. Comme <code>listening</code> n’a pas changé, l’effet ne réinstalle rien.</li>
+<li><strong>À la pause</strong>, <code>listening</code> passe à <code>false</code>. React exécute d’abord le nettoyage de l’effet précédent. <code>removeEventListener</code> retire la fonction enregistrée. Ensuite, le nouvel effet s’arrête à la ligne <code>if (!listening) return</code>.</li>
+<li><strong>À la reprise</strong>, <code>listening</code> repasse à <code>true</code>. React relance l’effet et la fonction est à nouveau enregistrée.</li>
+</ul>
+<h3>3. Pourquoi y a-t-il deux <code>return</code> ?</h3>
+<p><code>if (!listening) return</code> signifie « on est en pause, je m’arrête ici ».</p>
+<p><code>return () =&gt; window.removeEventListener(...)</code> donne à React <strong>une fonction à appeler plus tard</strong>. Cette fonction retire l’écoute. C’est ce qu’on appelle le <strong>nettoyage</strong> de l’effet. React appelle aussi cette fonction si le composant disparaît de la page.</p>
+<p><strong>Pourquoi ne pas appeler <code>addEventListener</code> directement dans le composant ?</strong> Chaque mise à jour du compteur relancerait la fonction du composant et ajouterait une nouvelle écoute. Une seule reconnexion finirait par compter plusieurs fois.</p>
+<p><strong>Et les crochets ?</strong> <code>[listening]</code> indique à React quelle valeur surveiller pour relancer l’effet. Avec <code>[]</code>, changer <code>listening</code> ne relancerait pas l’effet. Le bouton de pause changerait de texte et le compteur continuerait à avancer.</p>
+<h3>4. Provoquez l’erreur</h3>
+<p>Dans « Modifier le code et tester », supprimez uniquement la ligne contenant <code>removeEventListener</code>. Cliquez sur « Exécuter » et refaites les trois étapes.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Une simulation à chaque étape</th>
+<th>Avec nettoyage</th>
+<th>Sans nettoyage</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Au démarrage</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr>
+<td>Pendant la pause</td>
+<td>1</td>
+<td>2</td>
+</tr>
+<tr>
+<td>Après la reprise</td>
+<td>2</td>
+<td>4</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Pourquoi passer de 2 à 4 en un clic ?</strong> La première fonction est restée enregistrée pendant la pause. À la reprise, une deuxième fonction s’ajoute. Le navigateur appelle les deux pour le même signal. Chacune ajoute 1.</p>
+<p>Cliquez sur <strong>Réinitialiser</strong> pour retrouver la version corrigée et repartir de zéro.</p>
+<details><summary>Pour aller plus loin · useLayoutEffect et useEffectEvent</summary>
+<div class="table-wrap"><table class="hook-guide"><thead><tr><th>Hook</th>
+<th>Quand le choisir ?</th>
+<th>Exemple</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>useEffect</code></td>
+<td>Le composant doit suivre un événement du navigateur.</td>
+<td>Compter les retours en ligne et arrêter l’écoute pendant la pause.</td>
+</tr>
+<tr>
+<td><code>useLayoutEffect</code></td>
+<td>Il faut mesurer un élément et corriger sa position avant que le navigateur l’affiche.</td>
+<td>Une bulle « Connexion rétablie » dépasserait du haut de l’écran. Mesurez-la et placez-la sous le bouton avant qu’elle apparaisse.</td>
+</tr>
+<tr>
+<td><code>useEffectEvent</code></td>
+<td>Une fonction appelée depuis un effet doit lire une valeur récente sans relancer l’effet quand cette valeur change.</td>
+<td>Le formateur change de langue. La prochaine alerte doit utiliser la nouvelle langue sans interrompre l’écoute. Ce Hook est disponible à partir de React 19.2 dans le projet Vite.</td>
+</tr>
+</tbody>
+</table></div>
+</details></div>
+</article>
+<article id="slide-2" class="slide-card" aria-labelledby="titre-1" hidden>
+<p class="question-kicker">Hooks · Pour aller plus loin<span class="pill">02 / 06</span></p>
+<div class="prose"><h2 id="titre-1">useMemo · Quand faut-il refaire le filtre ?</h2><p>Le formateur cherche Lin puis veut voir son score. La saisie détermine <strong>qui apparaît</strong>. Le bouton détermine <strong>ce qu’on affiche à côté du nom</strong>.</p>
+<ol>
+<li>Tapez « Lin ». Seul son nom reste visible.</li>
+<li>Cliquez sur <strong>Voir les scores</strong>. Vous lisez « Lin · 0 / 5 ».</li>
+<li>Remplacez « Lin » par « Ada ». Vous lisez « Ada · 2 / 5 ».</li>
+</ol>
+<div data-lab><iframe title="Filtrer les étudiants et afficher les scores" src="exemples/filter.html" class="double"></iframe>
+<details><summary>Modifier le code et tester</summary>
+<textarea class="editor" aria-label="Code de la démonstration" rows="17" spellcheck="false">const students = [
+  { id: 'ada', name: 'Ada', completed: 2 },
+  { id: 'lin', name: 'Lin', completed: 0 }
+]
+
+function StudentList() {
+  const [query, setQuery] = React.useState('')
+  const [showScores, setShowScores] = React.useState(false)
+  const visibleStudents = React.useMemo(() =&gt; {
+    const term = query.trim().toLowerCase()
+    return students.filter(student =&gt; student.name.toLowerCase().includes(term))
+  }, [query])
+
+  return &lt;main&gt;
+    &lt;label htmlFor=&quot;search&quot;&gt;Chercher un étudiant&lt;/label&gt;
+    &lt;div&gt;
+      &lt;input id=&quot;search&quot; value={query}
+        onChange={event =&gt; setQuery(event.target.value)} /&gt;
+      &lt;button onClick={() =&gt; setShowScores(!showScores)}&gt;
+        {showScores ? 'Masquer les scores' : 'Voir les scores'}
+      &lt;/button&gt;
+    &lt;/div&gt;
+    &lt;ul&gt;{visibleStudents.map(student =&gt;
+      &lt;li key={student.id}&gt;
+        {student.name}{showScores &amp;&amp; ' · ' + student.completed + ' / 5'}
+      &lt;/li&gt;
+    )}&lt;/ul&gt;
+    {!visibleStudents.length &amp;&amp; &lt;p&gt;Aucun résultat&lt;/p&gt;}
+  &lt;/main&gt;
+}
+
+ReactDOM.createRoot(document.getElementById('root')).render(&lt;StudentList /&gt;)</textarea>
+<div class="edit-actions"><button class="button primary" data-run>Exécuter →</button><button class="button" data-reset>Réinitialiser</button></div>
+</details><template>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Filtrer les étudiants et afficher les scores</title><style>body{font:1rem system-ui;color:#203b36;background:#f7f8f2;display:grid;place-content:center;min-height:94vh;margin:0}section{display:flex;align-items:center;justify-content:center;gap:clamp(8px,4vw,25px);padding:10px}output{font-size:2rem;font-weight:650;min-width:1ch}button{background:#275c47;color:white;border:0;border-radius:12px;padding:12px 20px;font:inherit;cursor:pointer}button:disabled{opacity:.45}#erreur{color:#943623;max-width:80vw;overflow-wrap:anywhere}main{width:min(92vw,26rem);padding:10px 0}main div{display:flex;gap:.5rem;margin-top:8px}input{min-width:0;flex:1;font:inherit;border:1px solid #718478;border-radius:10px;padding:8px}main button{padding:10px}ul{padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin:6px 0;min-height:32px}li{padding:6px 10px;background:#e2f299;border-radius:10px}main p{margin:10px 0 0}main output{font-size:1.15rem}main{display:grid;gap:12px;width:min(90vw,24rem)}main p,main ul{margin:0}main section{justify-content:space-between;padding:0;gap:6px}main section button{min-width:9rem}main label{cursor:pointer;align-self:center}main output{background:#e2f299;padding:3px 8px;border-radius:8px}main input:focus{outline:3px solid #275c47;outline-offset:1px}#erreur:empty{display:none}</style>
+
+<div id="root"></div>
+<p id="erreur" role="alert"></p>
+<script>window.addEventListener("error",event=>document.getElementById("erreur").textContent=event.message)</script>
+<script src="exemples/lib/react.js"></script><script src="exemples/lib/react-dom.js"></script>
+<script type="text/jsx">
+/* SOURCE */
+</script>
+<script src="exemples/lib/jsx.js"></script>
+</template>
+<a class="source" href="exemples/filter.html" target="_blank" rel="noopener">Ouvrir l’exemple seul ↗</a></div>
+<h3>Que garde React en mémoire ?</h3>
+<p><code>filter</code> renvoie les étudiants dont le nom contient le texte saisi. <code>useMemo</code> peut réutiliser cette liste au rendu suivant si la recherche est identique.</p>
+<pre><code class="language-jsx"><span class="hljs-keyword">const</span> visibleStudents = <span class="hljs-title class_">React</span>.<span class="hljs-title function_">useMemo</span>(<span class="hljs-function">() =&gt;</span> {
+  <span class="hljs-keyword">const</span> term = query.<span class="hljs-title function_">trim</span>().<span class="hljs-title function_">toLowerCase</span>()
+  <span class="hljs-keyword">return</span> students.<span class="hljs-title function_">filter</span>(<span class="hljs-function"><span class="hljs-params">student</span> =&gt;</span> student.<span class="hljs-property">name</span>.<span class="hljs-title function_">toLowerCase</span>().<span class="hljs-title function_">includes</span>(term))
+}, [query])
+</code></pre>
+<ul>
+<li><strong>Une frappe</strong> change <code>query</code>. React refait le filtre.</li>
+<li><strong>Un clic sur le bouton</strong> change <code>showScores</code>. Le filtre ne lit jamais cette valeur. React peut donc réutiliser la liste et simplement afficher les scores.</li>
+<li><strong>Pourquoi seulement <code>[query]</code> ?</strong> Ici, <code>students</code> est une constante définie hors du composant. Si la liste venait d’une prop, il faudrait écrire <code>[students, query]</code> pour tenir compte des nouvelles données.</li>
+</ul>
+<p><strong>Erreur à essayer</strong> — Remplacez <code>[query]</code> par <code>[]</code> puis cliquez sur <strong>Exécuter</strong>. Tapez « Lin ». Le champ change, mais Ada reste visible. React réutilise le résultat du premier calcul, effectué avec un champ vide. <strong>Réinitialisez</strong> pour retrouver le filtre.</p>
+<p><strong>Dans le projet</strong> — Pour deux étudiants, gardez le <a href="guide-hooks.html#2">filtre simple</a>. Cet exemple permet de comprendre les dépendances. Avant d’ajouter <code>useMemo</code> pour accélérer une page, mesurez le temps du calcul.</p>
+<details><summary>Et si l’application ralentit pendant la saisie ?</summary>
+<div class="table-wrap"><table class="hook-guide"><thead><tr><th>Hook</th>
+<th>Cas d’usage</th>
+<th>Point à vérifier</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>useMemo</code></td>
+<td>Réutiliser un tri coûteux quand seul l’affichage change.</td>
+<td>Le calcul doit rester correct même si React le refait.</td>
+</tr>
+<tr>
+<td><code>useCallback</code></td>
+<td>Fournir la même fonction de sélection à une carte optimisée avec <code>memo</code>.</td>
+<td>Si les autres props changent aussi, la carte peut quand même être rendue à nouveau.</td>
+</tr>
+<tr>
+<td><code>useTransition</code></td>
+<td>Donner la priorité à la saisie pendant le changement d’un onglet lourd.</td>
+<td>Gardez la mise à jour du texte saisi en dehors de la transition.</td>
+</tr>
+<tr>
+<td><code>useDeferredValue</code></td>
+<td>Laisser un graphique afficher brièvement les anciens résultats pendant que le champ affiche déjà la nouvelle saisie.</td>
+<td>Liez le champ à <code>query</code> et le graphique à la valeur différée. Les requêtes réseau peuvent toujours partir à chaque frappe.</td>
+</tr>
+</tbody>
+</table></div>
+</details></div>
+</article>
+<article id="slide-3" class="slide-card" aria-labelledby="titre-2" hidden>
+<p class="question-kicker">Hooks · Pour aller plus loin<span class="pill">03 / 06</span></p>
+<div class="prose"><h2 id="titre-2">useFormStatus · Pourquoi le bouton affiche-t-il « Envoi… » ?</h2><p>Le formateur inscrit Ada à un atelier. Pendant l’attente, il doit voir que la demande est en cours et ne pas pouvoir cliquer deux fois.</p>
+<ol>
+<li>Tapez « Ada » puis cliquez sur <strong>Inscrire</strong>.</li>
+<li>Le bouton affiche <strong>Envoi…</strong> et devient inactif pendant un peu plus d’une seconde.</li>
+<li>Quand « Inscription confirmée pour Ada. » apparaît, le bouton redevient disponible. Envoyez ensuite le champ vide pour obtenir « Saisissez un nom. ».</li>
+</ol>
+<div data-lab><iframe title="Inscription simulée avec React 19" src="exemples/registration.html" class="double"></iframe>
+<details><summary>Modifier le code et tester</summary>
+<textarea class="editor" aria-label="Code de la démonstration" rows="17" spellcheck="false">async function registerStudent(previousMessage, formData) {
+  const name = formData.get('name').trim()
+  await new Promise(resolve =&gt; setTimeout(resolve, 1200))
+  return name ? 'Inscription confirmée pour ' + name + '.' : 'Saisissez un nom.'
+}
+
+function SubmitButton() {
+  const { pending } = ReactDOM.useFormStatus()
+  return &lt;button type=&quot;submit&quot; disabled={pending}&gt;
+    {pending ? 'Envoi…' : 'Inscrire'}
+  &lt;/button&gt;
+}
+
+function Registration() {
+  const [message, submit, pending] = React.useActionState(registerStudent, '')
+  return &lt;main&gt;
+    &lt;form action={submit}&gt;
+      &lt;label htmlFor=&quot;name&quot;&gt;Nom de l’étudiant&lt;/label&gt;
+      &lt;div&gt;
+        &lt;input id=&quot;name&quot; name=&quot;name&quot; readOnly={pending} /&gt;
+        &lt;SubmitButton /&gt;
+      &lt;/div&gt;
+    &lt;/form&gt;
+    &lt;p role=&quot;status&quot;&gt;{pending ? 'Veuillez patienter…' : message}&lt;/p&gt;
+  &lt;/main&gt;
+}
+
+ReactDOM.createRoot(document.getElementById('root')).render(&lt;Registration /&gt;)</textarea>
+<div class="edit-actions"><button class="button primary" data-run>Exécuter →</button><button class="button" data-reset>Réinitialiser</button></div>
+</details><template>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inscription simulée avec React 19</title><style>body{font:1rem system-ui;color:#203b36;background:#f7f8f2;display:grid;place-content:center;min-height:94vh;margin:0}section{display:flex;align-items:center;justify-content:center;gap:clamp(8px,4vw,25px);padding:10px}output{font-size:2rem;font-weight:650;min-width:1ch}button{background:#275c47;color:white;border:0;border-radius:12px;padding:12px 20px;font:inherit;cursor:pointer}button:disabled{opacity:.45}#erreur{color:#943623;max-width:80vw;overflow-wrap:anywhere}main{width:min(92vw,26rem);padding:10px 0}main div{display:flex;gap:.5rem;margin-top:8px}input{min-width:0;flex:1;font:inherit;border:1px solid #718478;border-radius:10px;padding:8px}main button{padding:10px}ul{padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin:6px 0;min-height:32px}li{padding:6px 10px;background:#e2f299;border-radius:10px}main p{margin:10px 0 0}main output{font-size:1.15rem}main{display:grid;gap:12px;width:min(90vw,24rem)}main p,main ul{margin:0}main section{justify-content:space-between;padding:0;gap:6px}main section button{min-width:9rem}main label{cursor:pointer;align-self:center}main output{background:#e2f299;padding:3px 8px;border-radius:8px}main input:focus{outline:3px solid #275c47;outline-offset:1px}#erreur:empty{display:none}</style>
+
+<div id="root"></div>
+<p id="erreur" role="alert"></p>
+<script>window.addEventListener("error",event=>document.getElementById("erreur").textContent=event.message)</script>
+<script src="exemples/lib/react19.js"></script>
+<script>
+document.addEventListener('click', event => {
+  const button = event.target.closest('button[type="submit"]')
+  if (!button?.form || button.disabled || event.defaultPrevented) return
+  event.preventDefault()
+  if (button.form.reportValidity()) {
+    button.form.dispatchEvent(new SubmitEvent('submit', {
+      bubbles: true, cancelable: true, submitter: button
+    }))
+  }
+})
+</script><script type="text/jsx">
+/* SOURCE */
+</script>
+<script src="exemples/lib/jsx.js"></script>
+</template>
+<a class="source" href="exemples/registration.html" target="_blank" rel="noopener">Ouvrir l’exemple seul ↗</a></div>
+<p>Cette démonstration utilise <strong>React 19</strong>. Une minuterie simule la réponse du serveur. Aucune inscription n’est enregistrée.</p>
+<h3>Comment le bouton sait-il que le formulaire travaille ?</h3>
+<p>Dans <code>Registration</code>, <code>useActionState</code> fournit le dernier message, la fonction <code>submit</code> à passer au formulaire et un indicateur d’attente.</p>
+<pre><code class="language-jsx"><span class="hljs-keyword">const</span> [message, submit, pending] = <span class="hljs-title class_">React</span>.<span class="hljs-title function_">useActionState</span>(registerStudent, <span class="hljs-string">&#x27;&#x27;</span>)
+</code></pre>
+<p>Quand on valide <code>&lt;form action={submit}&gt;</code>, React appelle <code>registerStudent</code> avec le message précédent puis les données du formulaire. <code>formData.get('name')</code> lit le champ qui porte <code>name=&quot;name&quot;</code>. Le texte renvoyé par la fonction devient le nouveau <code>message</code>.</p>
+<p>Le bouton se trouve <strong>dans</strong> le formulaire. <code>useFormStatus</code> lui permet de lire directement l’état de l’envoi.</p>
+<pre><code class="language-jsx"><span class="hljs-keyword">function</span> <span class="hljs-title function_">SubmitButton</span>(<span class="hljs-params"></span>) {
+  <span class="hljs-keyword">const</span> { pending } = <span class="hljs-title class_">ReactDOM</span>.<span class="hljs-title function_">useFormStatus</span>()
+  <span class="hljs-keyword">return</span> <span class="language-xml"><span class="hljs-tag">&lt;<span class="hljs-name">button</span> <span class="hljs-attr">type</span>=<span class="hljs-string">&quot;submit&quot;</span> <span class="hljs-attr">disabled</span>=<span class="hljs-string">{pending}</span>&gt;</span>
+    {pending ? &#x27;Envoi…&#x27; : &#x27;Inscrire&#x27;}
+  <span class="hljs-tag">&lt;/<span class="hljs-name">button</span>&gt;</span></span>
+}
+</code></pre>
+<p>Ici, <code>pending</code> vaut <code>true</code> pendant l’attente et <code>false</code> après la réponse. Le formulaire s’en sert pour protéger la saisie, le bouton pour bloquer un deuxième clic.</p>
+<p><strong>Erreur à éviter</strong> — Si vous appelez <code>useFormStatus</code> dans <code>Registration</code>, il ne voit pas le formulaire que ce composant crée. Il cherche un formulaire <strong>au-dessus</strong> de lui. Gardez l’appel dans <code>SubmitButton</code> ou transmettez au bouton le <code>pending</code> fourni par <code>useActionState</code>.</p>
+<details><summary>Comment transposer cet exemple au projet Vite ?</summary>
+<p>Dans Vite, importez <code>useActionState</code> depuis <code>react</code> et <code>useFormStatus</code> depuis <code>react-dom</code>. Le <a href="session.html#2">formulaire de connexion du jour 3</a> utilise <code>onSubmit</code>. Il gère lui-même l’attente avec <code>useState</code>.</p>
+<div class="table-wrap"><table class="hook-guide"><thead><tr><th>Hook</th>
+<th>Cas d’usage</th>
+<th>Erreur à éviter</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>useActionState</code></td>
+<td>Conserver le message renvoyé par l’inscription.</td>
+<td>Le premier paramètre de l’action est l’état précédent. Les données du formulaire arrivent en deuxième.</td>
+</tr>
+<tr>
+<td><code>useFormStatus</code></td>
+<td>Désactiver un bouton enfant pendant l’envoi.</td>
+<td>Un bouton placé hors du formulaire ne peut pas lire son état avec ce Hook.</td>
+</tr>
+<tr>
+<td><code>useOptimistic</code></td>
+<td>Afficher immédiatement « Ada · en attente » pendant l’enregistrement.</td>
+<td>En cas de refus, revenez à la liste confirmée et montrez le message d’erreur.</td>
+</tr>
+</tbody>
+</table></div>
+</details></div>
+</article>
+<article id="slide-4" class="slide-card" aria-labelledby="titre-3" hidden>
+<p class="question-kicker">Hooks · Pour aller plus loin<span class="pill">04 / 06</span></p>
+<div class="prose"><h2 id="titre-3">useSyncExternalStore · Comment React apprend-il qu’une place a été prise ?</h2><p>Un atelier dispose de deux places. Un système de réservation écrit en JavaScript tient le compte. React doit afficher le nombre de places qu’il reste dans ce système.</p>
+<ol>
+<li>Cliquez sur <strong>Réserver une place</strong>. Le nombre passe de <strong>2</strong> à <strong>1</strong>.</li>
+<li>Cliquez à nouveau. Il reste <strong>0</strong> place et le bouton affiche <strong>Complet</strong>.</li>
+<li>Ouvrez l’éditeur pour repérer les deux lignes de <code>reserveSeat</code> qui modifient le nombre puis annoncent le changement.</li>
+</ol>
+<div data-lab><iframe title="Places disponibles dans un atelier" src="exemples/seats.html" class="double"></iframe>
+<details><summary>Modifier le code et tester</summary>
+<textarea class="editor" aria-label="Code de la démonstration" rows="17" spellcheck="false">// Le système de réservation fonctionne en dehors de React.
+let seats = 2
+const events = new EventTarget()
+
+function reserveSeat() {
+  if (seats === 0) return
+  seats -= 1
+  events.dispatchEvent(new Event('change'))
+}
+
+function getSnapshot() {
+  return seats
+}
+
+function subscribe(notify) {
+  events.addEventListener('change', notify)
+  return () =&gt; events.removeEventListener('change', notify)
+}
+
+// React lit la valeur et s’abonne aux changements.
+function useSeats() {
+  const available = React.useSyncExternalStore(subscribe, getSnapshot)
+  React.useDebugValue(available)
+  return available
+}
+
+function Workshop() {
+  const available = useSeats()
+  return &lt;main&gt;
+    &lt;p&gt;Places disponibles &lt;output&gt;{available}&lt;/output&gt;&lt;/p&gt;
+    &lt;button disabled={available === 0} onClick={reserveSeat}&gt;
+      {available === 0 ? 'Complet' : 'Réserver une place'}
+    &lt;/button&gt;
+  &lt;/main&gt;
+}
+
+ReactDOM.createRoot(document.getElementById('root')).render(&lt;Workshop /&gt;)</textarea>
+<div class="edit-actions"><button class="button primary" data-run>Exécuter →</button><button class="button" data-reset>Réinitialiser</button></div>
+</details><template>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Places disponibles dans un atelier</title><style>body{font:1rem system-ui;color:#203b36;background:#f7f8f2;display:grid;place-content:center;min-height:94vh;margin:0}section{display:flex;align-items:center;justify-content:center;gap:clamp(8px,4vw,25px);padding:10px}output{font-size:2rem;font-weight:650;min-width:1ch}button{background:#275c47;color:white;border:0;border-radius:12px;padding:12px 20px;font:inherit;cursor:pointer}button:disabled{opacity:.45}#erreur{color:#943623;max-width:80vw;overflow-wrap:anywhere}main{width:min(92vw,26rem);padding:10px 0}main div{display:flex;gap:.5rem;margin-top:8px}input{min-width:0;flex:1;font:inherit;border:1px solid #718478;border-radius:10px;padding:8px}main button{padding:10px}ul{padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin:6px 0;min-height:32px}li{padding:6px 10px;background:#e2f299;border-radius:10px}main p{margin:10px 0 0}main output{font-size:1.15rem}main{display:grid;gap:12px;width:min(90vw,24rem)}main p,main ul{margin:0}main section{justify-content:space-between;padding:0;gap:6px}main section button{min-width:9rem}main label{cursor:pointer;align-self:center}main output{background:#e2f299;padding:3px 8px;border-radius:8px}main input:focus{outline:3px solid #275c47;outline-offset:1px}#erreur:empty{display:none}</style>
+
+<div id="root"></div>
+<p id="erreur" role="alert"></p>
+<script>window.addEventListener("error",event=>document.getElementById("erreur").textContent=event.message)</script>
+<script src="exemples/lib/react.js"></script><script src="exemples/lib/react-dom.js"></script>
+<script type="text/jsx">
+/* SOURCE */
+</script>
+<script src="exemples/lib/jsx.js"></script>
+</template>
+<a class="source" href="exemples/seats.html" target="_blank" rel="noopener">Ouvrir l’exemple seul ↗</a></div>
+<h3>Pourquoi faut-il annoncer le changement ?</h3>
+<p><code>seats</code> est une variable définie en dehors de React. La ligne <code>seats -= 1</code> modifie sa valeur. À elle seule, cette affectation ne demande aucun nouvel affichage à React.</p>
+<pre><code class="language-js"><span class="hljs-keyword">function</span> <span class="hljs-title function_">reserveSeat</span>(<span class="hljs-params"></span>) {
+  <span class="hljs-keyword">if</span> (seats === <span class="hljs-number">0</span>) <span class="hljs-keyword">return</span>
+  seats -= <span class="hljs-number">1</span>
+  events.<span class="hljs-title function_">dispatchEvent</span>(<span class="hljs-keyword">new</span> <span class="hljs-title class_">Event</span>(<span class="hljs-string">&#x27;change&#x27;</span>))
+}
+</code></pre>
+<p>Le signal <code>change</code> prévient les fonctions qui se sont inscrites pour le recevoir. Le Hook relie ce signal à la lecture du nombre de places.</p>
+<pre><code class="language-jsx"><span class="hljs-keyword">const</span> available = <span class="hljs-title class_">React</span>.<span class="hljs-title function_">useSyncExternalStore</span>(subscribe, getSnapshot)
+</code></pre>
+<ul>
+<li><code>getSnapshot()</code> répond à la question « Combien reste-t-il de places maintenant ? ». Au départ, il renvoie <code>2</code>.</li>
+<li><code>subscribe(notify)</code> inscrit la fonction <code>notify</code> fournie par React. Elle sera appelée à chaque signal <code>change</code>. La fonction renvoyée par <code>subscribe</code> retire cette écoute quand elle devient inutile.</li>
+<li>Au premier clic, React reçoit le signal, relit la valeur et affiche <strong>1</strong>.</li>
+</ul>
+<p><strong>Erreur à essayer</strong> — Supprimez la ligne <code>events.dispatchEvent(new Event('change'))</code>, cliquez sur <strong>Exécuter</strong> puis réservez une place. La variable passe à 1, mais l’écran affiche toujours 2. Cliquez sur <strong>Réinitialiser</strong> pour rétablir le signal.</p>
+<p><strong>Quand l’utiliser ?</strong> Ici, le système est simulé dans la page. En pratique, ce Hook sert quand une autre bibliothèque détient déjà la donnée et peut signaler ses changements. Si votre composant gère seul les places, <code>useState</code> suffit.</p>
+<details><summary>Deux autres Hooks utiles aux auteurs de bibliothèques</summary>
+<div class="table-wrap"><table class="hook-guide"><thead><tr><th>Hook</th>
+<th>Cas d’usage</th>
+<th>Erreur à éviter</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>useSyncExternalStore</code></td>
+<td>Lire le nombre de places géré en dehors de React.</td>
+<td>Si la lecture renvoie un objet, conservez la même référence tant que les données ne changent pas.</td>
+</tr>
+<tr>
+<td><code>useDebugValue</code></td>
+<td>Afficher la valeur de <code>useSeats</code> dans React DevTools pendant le développement.</td>
+<td>Ce Hook n’ajoute aucun texte à la page. Ici, <code>&lt;output&gt;</code> affiche le nombre pour le formateur.</td>
+</tr>
+<tr>
+<td><code>useInsertionEffect</code></td>
+<td>Permettre à une bibliothèque de styles d’insérer ses règles avant les mesures de mise en page.</td>
+<td>Pour mesurer un élément, utilisez <code>useLayoutEffect</code>. Pour appliquer le style du cours, importez simplement le fichier CSS.</td>
+</tr>
+</tbody>
+</table></div>
+</details></div>
+</article>
+<article id="slide-5" class="slide-card" aria-labelledby="titre-4" hidden>
+<p class="question-kicker">Hooks · Pour aller plus loin<span class="pill">05 / 06</span></p>
+<div class="prose"><h2 id="titre-4">Versions et imports</h2><p><strong>Dans les fichiers HTML</strong> — Les cinq compteurs et les démonstrations du guide et des compléments utilisent React 18.3.1, sauf le <a href="approfondir.html#3">formulaire de la fiche 3</a> qui embarque React 19.2.8. Dans les éditeurs, écrivez par exemple <code>React.useState</code>.</p>
+<p><strong>Dans Vite</strong> — Le corrigé utilise React 19.2.8. Importez les Hooks depuis <code>react</code>, sauf <code>useFormStatus</code> qui vient de <code>react-dom</code>. <code>useActionState</code> et <code>useOptimistic</code> sont disponibles en version stable depuis React 19, <code>useEffectEvent</code> depuis 19.2.</p>
+<ul>
+<li><a href="https://react.dev/blog/2024/12/05/react-19"><code>useFormState</code></a> est l’ancien nom déprécié de <code>useActionState</code>. Utilisez ce dernier dans les nouveaux exemples.</li>
+<li><code>use</code> lit une promesse ou un contexte. Cette API peut être appelée sous condition dans un composant ou un Hook. Les règles habituelles des Hooks restent valables pour <code>useState</code>, <code>useEffect</code> et les autres.</li>
+<li><code>useParams</code> vient de React Router. <a href="api.html#2">Lire une URL</a>.</li>
+<li><code>useStudents</code> appartient au projet. <a href="patterns.html#2">Créer ses propres Hooks</a>.</li>
+</ul>
+<p><a href="https://react.dev/reference/react/hooks">Hooks de React</a> · <a href="https://react.dev/reference/react-dom/hooks">Hooks de React DOM</a> · <a href="https://react.dev/reference/react/use">API use</a> · <a href="https://react.dev/blog/2025/10/01/react-19-2">React 19.2</a></p>
+</div>
+</article>
+<article id="slide-6" class="slide-card" aria-labelledby="titre-5" hidden>
+<p class="question-kicker">Hooks · Pour aller plus loin<span class="pill">06 / 06</span></p>
+<div class="prose"><h2 id="titre-5">Masquer un champ ou retirer son composant ?</h2><p>Un formateur saisit « Lin » dans deux champs, masque les champs puis les fait réapparaître. Dans lequel la recherche sera-t-elle conservée ?</p>
+<ol>
+<li>Tapez <strong>Lin</strong> dans A et dans B.</li>
+<li>Cliquez sur <strong>Masquer les champs</strong>, puis sur <strong>Réafficher les champs</strong>.</li>
+<li>Comparez les valeurs. Recommencez en remplaçant « Lin » par « Ada ».</li>
+</ol>
+<div data-lab><iframe title="Conserver ou perdre la saisie de deux champs" src="exemples/student-panel.html" class="double"></iframe>
+<details><summary>Modifier le code et tester</summary>
+<textarea class="editor" aria-label="Code de la démonstration" rows="17" spellcheck="false">function StudentPanel({ label, visible }) {
+  const [query, setQuery] = React.useState('')
+
+  if (!visible) return null
+
+  return (
+    &lt;label&gt;
+      {label}
+      &lt;input value={query} onChange={event =&gt; setQuery(event.target.value)} /&gt;
+    &lt;/label&gt;
+  )
+}
+
+function App() {
+  const [visible, setVisible] = React.useState(true)
+
+  return (
+    &lt;main&gt;
+      &lt;button onClick={() =&gt; setVisible(!visible)}&gt;
+        {visible ? 'Masquer les champs' : 'Réafficher les champs'}
+      &lt;/button&gt;
+      &lt;div&gt;
+        &lt;StudentPanel label=&quot;A · Reste monté&quot; visible={visible} /&gt;
+        {visible &amp;&amp; &lt;StudentPanel label=&quot;B · Est retiré&quot; visible={true} /&gt;}
+      &lt;/div&gt;
+    &lt;/main&gt;
+  )
+}
+
+ReactDOM.createRoot(document.getElementById('root')).render(&lt;App /&gt;)</textarea>
+<div class="edit-actions"><button class="button primary" data-run>Exécuter →</button><button class="button" data-reset>Réinitialiser</button></div>
+</details><template>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Conserver ou perdre la saisie de deux champs</title><style>body{font:1rem system-ui;color:#203b36;background:#f7f8f2;display:grid;place-content:center;min-height:94vh;margin:0}section{display:flex;align-items:center;justify-content:center;gap:clamp(8px,4vw,25px);padding:10px}output{font-size:2rem;font-weight:650;min-width:1ch}button{background:#275c47;color:white;border:0;border-radius:12px;padding:12px 20px;font:inherit;cursor:pointer}button:disabled{opacity:.45}#erreur{color:#943623;max-width:80vw;overflow-wrap:anywhere}main{width:min(92vw,26rem);padding:10px 0}main div{display:flex;gap:.5rem;margin-top:8px}input{min-width:0;flex:1;font:inherit;border:1px solid #718478;border-radius:10px;padding:8px}main button{padding:10px}ul{padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin:6px 0;min-height:32px}li{padding:6px 10px;background:#e2f299;border-radius:10px}main p{margin:10px 0 0}main output{font-size:1.15rem}main div{align-items:flex-start;gap:12px}main label{display:grid;gap:6px;flex:1;min-width:0;font-size:.92rem}main input{box-sizing:border-box;width:100%}main>button{width:100%}#erreur:empty{display:none}</style>
+
+<div id="root"></div>
+<p id="erreur" role="alert"></p>
+<script>window.addEventListener("error",event=>document.getElementById("erreur").textContent=event.message)</script>
+<script src="exemples/lib/react.js"></script><script src="exemples/lib/react-dom.js"></script>
+<script type="text/jsx">
+/* SOURCE */
+</script>
+<script src="exemples/lib/jsx.js"></script>
+</template>
+<a class="source" href="exemples/student-panel.html" target="_blank" rel="noopener">Ouvrir l’exemple seul ↗</a></div>
+<p><strong>Résultat.</strong> A retrouve la saisie. B revient à une chaîne vide. Chaque champ appartient à une instance de <code>StudentPanel</code> qui conserve sa propre valeur <code>query</code>.</p>
+<h3>A · Le composant reste à la même place</h3>
+<pre><code class="language-jsx">&lt;<span class="hljs-title class_">StudentPanel</span> label=<span class="hljs-string">&quot;A · Reste monté&quot;</span> visible={visible} /&gt;
+</code></pre>
+<p>Le parent garde <code>StudentPanel</code> dans le rendu. À chaque passage, le composant appelle son Hook puis décide s’il doit afficher le champ.</p>
+<pre><code class="language-jsx"><span class="hljs-keyword">const</span> [query, setQuery] = <span class="hljs-title class_">React</span>.<span class="hljs-title function_">useState</span>(<span class="hljs-string">&#x27;&#x27;</span>)
+<span class="hljs-keyword">if</span> (!visible) <span class="hljs-keyword">return</span> <span class="hljs-literal">null</span>
+</code></pre>
+<p><code>return null</code> signifie que ce composant n’affiche rien pour le moment. React conserve son état. Quand le champ revient, <code>value={query}</code> lui redonne « Lin ».</p>
+<h3>B · Le parent retire le composant</h3>
+<pre><code class="language-jsx">{visible &amp;&amp; <span class="language-xml"><span class="hljs-tag">&lt;<span class="hljs-name">StudentPanel</span> <span class="hljs-attr">label</span>=<span class="hljs-string">&quot;B · Est retiré&quot;</span> <span class="hljs-attr">visible</span>=<span class="hljs-string">{true}</span> /&gt;</span></span>}
+</code></pre>
+<p>Quand <code>visible</code> vaut <code>false</code>, le parent retire cette instance de <code>StudentPanel</code>. React la <strong>démonte</strong> et supprime son état local. À la réouverture, React crée une nouvelle instance. Son premier appel à <code>useState('')</code> lui donne une saisie vide.</p>
+<p><strong>À vous.</strong> Dans l’éditeur, remplacez la ligne du champ B par <code>&lt;StudentPanel label=&quot;B&quot; visible={visible} /&gt;</code>. Relancez la démo puis refaites l’essai. Les deux champs doivent conserver leur saisie.</p>
+<p><strong>Lien avec le projet.</strong> Pour retrouver un filtre quand on revient d’une fiche, placez sa valeur dans un parent qui reste monté pendant la navigation. Vous le ferez dans <a href="recherche.html#2">l’atelier 20</a>.</p>
+<p><a href="guide-hooks.html#3">Revoir l’ordre des appels</a> · <a href="https://fr.react.dev/learn/preserving-and-resetting-state">Préserver et réinitialiser l’état dans React</a></p>
+</div>
+<div class="chapter-end"><a class="button primary" href="guide-hooks.html">Retour aux quatre Hooks →</a></div></article>
+</div><nav class="card-controls" aria-label="Navigation des slides"><button class="button" id="previous" disabled>← Précédente</button><span class="page-number" id="page-number"></span><button class="button primary" id="next">Suivante →</button></nav>
+</div></div></main>
+<footer class="site-footer"><span>Le labo React / CODA</span><a href="index.html">Retour au parcours ↑</a></footer>
+<script defer src="assets/runtime-local.js"></script>
+<script defer src="assets/slides.js"></script></body></html>

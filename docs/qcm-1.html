@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f7f8f2"><title>Bilan du jour 1 · Le labo React</title>
+<link rel="stylesheet" href="assets/site.css"><link rel="stylesheet" href="assets/slides.css"><link rel="stylesheet" href="assets/labo.css">
+<noscript><style>.slide-card[hidden]{display:block!important}.slide-card{margin-bottom:24px}.card-controls,.deck-toolbar,.edit-actions,.editor,.qcm-submit{display:none!important}.print-answer{display:block!important}</style></noscript></head>
+<body class="deck-page"><a class="skip-link" href="#contenu">Aller au contenu</a>
+<header class="site-header"><a class="brand" href="index.html"><span class="brand-icon" aria-hidden="true">r.</span> Le labo React <span class="brand-course">/ CODA</span></a>
+<nav class="header-actions" aria-label="Navigation principale"><a class="back-link" href="index.html#j1">← Le parcours</a><button class="icon-button" id="fullscreen" title="Plein écran (F)" aria-label="Passer en plein écran">⤢</button></nav></header>
+<main class="learning-main" id="contenu">
+<div class="page-heading"><div><p class="eyebrow">Jour 1 / Fondamentaux · QCM</p><h1>Bilan du jour 1</h1><p>Fiche de révision et 7 questions corrigées sur le rendu et l’état.</p></div><span class="chapter-count">8 slides</span></div>
+<div class="deck-toolbar"><div class="mode-switch" role="group" aria-label="Mode d’affichage"><button id="mode-slides" aria-pressed="true">Slides</button><button id="mode-reading" aria-pressed="false">Lecture continue</button></div>
+<div class="toolbar-actions"><button class="text-button" id="print">Imprimer / PDF ↗</button><button class="text-button mobile-only" id="toggle-outline" aria-expanded="false" aria-controls="outline">Sommaire ☰</button></div></div>
+<div class="progress-line"><span id="position" role="status" aria-live="polite">Slide 1 sur 8</span><span id="progress-label"></span></div><progress id="progress" max="8" value="1" aria-label="Progression du chapitre"></progress>
+<div class="learning-layout"><aside class="sidebar" id="outline"><p class="sidebar-title">DANS CE CHAPITRE</p><nav class="slide-list" aria-label="Sommaire des slides">
+<a class="slide-link" href="#1" data-slide-link="1"><small>01</small><span>Fiche de révision · Le compteur</span></a>
+<a class="slide-link" href="#2" data-slide-link="2"><small>02</small><span>Qui modifie le DOM dans le premier compteur natif ?</span></a>
+<a class="slide-link" href="#3" data-slide-link="3"><small>03</small><span>Que renvoie React.createElement ?</span></a>
+<a class="slide-link" href="#4" data-slide-link="4"><small>04</small><span>Quelle écriture déclenche increment uniquement au clic sur le bouton ?</span></a>
+<a class="slide-link" href="#5" data-slide-link="5"><small>05</small><span>À partir de 0, deux appels à setCount(count + 1) dans le même gestionnaire donnent…</span></a>
+<a class="slide-link" href="#6" data-slide-link="6"><small>06</small><span>Où calculer les exercices restants ?</span></a>
+<a class="slide-link" href="#7" data-slide-link="7"><small>07</small><span>Que doit faire le parent pour mettre à jour un étudiant ?</span></a>
+<a class="slide-link" href="#8" data-slide-link="8"><small>08</small><span>Comment revenir à zéro après un clic sur « Recommencer » ?</span></a></nav>
+<p class="keyboard-note"><kbd>←</kbd> <kbd>→</kbd> Naviguer · <kbd>F</kbd> Plein écran</p><a class="source-link" href="projet.html">Projet fil rouge ↗</a><a class="source-link" href="ressources.html">Exemples et ressources ↗</a></aside>
+<div class="content-column"><div id="slides">
+<article id="slide-1" class="slide-card" aria-labelledby="titre-0" >
+<p class="question-kicker">Bilan du jour 1<span class="pill">01 / 08</span></p>
+<div class="prose"><h2 id="titre-0">Fiche de révision · Le compteur</h2><ul>
+<li>Le DOM représente la page. Un événement appelle un gestionnaire.</li>
+<li><code>createRoot</code> relie React à un conteneur. Le JSX décrit une vue.</li>
+<li>Les props entrent dans le composant. L’état survit aux rendus.</li>
+<li>Une mise à jour fonctionnelle part de la valeur en attente.</li>
+<li>Les effets de bord restent en dehors du calcul de la vue.</li>
+</ul>
+<p><strong>À l’oral</strong> — Pourquoi les deux compteurs de l’étape 4 avançaient-ils ensemble ? Quelle modification les a rendus indépendants ?</p>
+</div>
+</article>
+<article id="slide-2" class="slide-card" aria-labelledby="titre-1" hidden>
+<p class="question-kicker">Bilan du jour 1<span class="pill">02 / 08</span></p>
+<div class="prose"><h2 id="titre-1">Qui modifie le DOM dans le premier compteur natif ?</h2><div class="qcm-review"><p class="qcm-intro">Question 1 sur 7 · Seul le premier essai compte.</p>
+<div class="qcm-question" data-qcm-question><div class="qcm-options" role="radiogroup" aria-label="Qui modifie le DOM dans le premier compteur natif ?">
+<label class="qcm-choice"><input type="radio" name="q0" data-qcm-answer data-qcm-correct="false" data-qcm-feedback="L’affectation à textContent se trouve dans renderCounter. Une variable JavaScript seule ne met pas à jour la page."><span>A. Le moteur JSX</span></label><label class="qcm-choice"><input type="radio" name="q0" data-qcm-answer data-qcm-correct="true" data-qcm-feedback="L’affectation à textContent se trouve dans renderCounter. Une variable JavaScript seule ne met pas à jour la page."><span>B. La fonction renderCounter</span></label><label class="qcm-choice"><input type="radio" name="q0" data-qcm-answer data-qcm-correct="false" data-qcm-feedback="L’affectation à textContent se trouve dans renderCounter. Une variable JavaScript seule ne met pas à jour la page."><span>C. La modification de count seule</span></label><label class="qcm-choice"><input type="radio" name="q0" data-qcm-answer data-qcm-correct="false" data-qcm-feedback="L’affectation à textContent se trouve dans renderCounter. Une variable JavaScript seule ne met pas à jour la page."><span>D. Le fichier HTML à chaque clic</span></label>
+</div><button class="qcm-submit" data-qcm-submit>Valider ma réponse</button><p class="qcm-feedback" role="status" hidden></p>
+<p hidden class="print-answer">Réponse B. L’affectation à textContent se trouve dans renderCounter. Une variable JavaScript seule ne met pas à jour la page.</p></div></div></div>
+</article>
+<article id="slide-3" class="slide-card" aria-labelledby="titre-2" hidden>
+<p class="question-kicker">Bilan du jour 1<span class="pill">03 / 08</span></p>
+<div class="prose"><h2 id="titre-2">Que renvoie React.createElement ?</h2><div class="qcm-review"><p class="qcm-intro">Question 2 sur 7 · Seul le premier essai compte.</p>
+<div class="qcm-question" data-qcm-question><div class="qcm-options" role="radiogroup" aria-label="Que renvoie React.createElement ?">
+<label class="qcm-choice"><input type="radio" name="q1" data-qcm-answer data-qcm-correct="false" data-qcm-feedback="La description est utilisée par React pour déterminer le rendu à effectuer."><span>A. Un nœud DOM déjà inséré</span></label><label class="qcm-choice"><input type="radio" name="q1" data-qcm-answer data-qcm-correct="false" data-qcm-feedback="La description est utilisée par React pour déterminer le rendu à effectuer."><span>B. Une racine</span></label><label class="qcm-choice"><input type="radio" name="q1" data-qcm-answer data-qcm-correct="false" data-qcm-feedback="La description est utilisée par React pour déterminer le rendu à effectuer."><span>C. Un gestionnaire</span></label><label class="qcm-choice"><input type="radio" name="q1" data-qcm-answer data-qcm-correct="true" data-qcm-feedback="La description est utilisée par React pour déterminer le rendu à effectuer."><span>D. Une description d’élément</span></label>
+</div><button class="qcm-submit" data-qcm-submit>Valider ma réponse</button><p class="qcm-feedback" role="status" hidden></p>
+<p hidden class="print-answer">Réponse D. La description est utilisée par React pour déterminer le rendu à effectuer.</p></div></div></div>
+</article>
+<article id="slide-4" class="slide-card" aria-labelledby="titre-3" hidden>
+<p class="question-kicker">Bilan du jour 1<span class="pill">04 / 08</span></p>
+<div class="prose"><h2 id="titre-3">Quelle écriture déclenche increment uniquement au clic sur le bouton ?</h2><div class="qcm-review"><p class="qcm-intro">Question 3 sur 7 · Seul le premier essai compte.</p>
+<div class="qcm-question" data-qcm-question><div class="qcm-options" role="radiogroup" aria-label="Quelle écriture déclenche increment uniquement au clic sur le bouton ?">
+<label class="qcm-choice"><input type="radio" name="q2" data-qcm-answer data-qcm-correct="true" data-qcm-feedback="Il faut fournir une fonction. Les parenthèses l’appelleraient immédiatement pendant le calcul du JSX."><span>A. onClick={increment}</span></label><label class="qcm-choice"><input type="radio" name="q2" data-qcm-answer data-qcm-correct="false" data-qcm-feedback="Il faut fournir une fonction. Les parenthèses l’appelleraient immédiatement pendant le calcul du JSX."><span>B. onClick={increment()}</span></label><label class="qcm-choice"><input type="radio" name="q2" data-qcm-answer data-qcm-correct="false" data-qcm-feedback="Il faut fournir une fonction. Les parenthèses l’appelleraient immédiatement pendant le calcul du JSX."><span>C. onClick=&quot;increment()&quot;</span></label><label class="qcm-choice"><input type="radio" name="q2" data-qcm-answer data-qcm-correct="false" data-qcm-feedback="Il faut fournir une fonction. Les parenthèses l’appelleraient immédiatement pendant le calcul du JSX."><span>D. onClick={count + 1}</span></label>
+</div><button class="qcm-submit" data-qcm-submit>Valider ma réponse</button><p class="qcm-feedback" role="status" hidden></p>
+<p hidden class="print-answer">Réponse A. Il faut fournir une fonction. Les parenthèses l’appelleraient immédiatement pendant le calcul du JSX.</p></div></div></div>
+</article>
+<article id="slide-5" class="slide-card" aria-labelledby="titre-4" hidden>
+<p class="question-kicker">Bilan du jour 1<span class="pill">05 / 08</span></p>
+<div class="prose"><h2 id="titre-4">À partir de 0, deux appels à setCount(count + 1) dans le même gestionnaire donnent…</h2><div class="qcm-review"><p class="qcm-intro">Question 4 sur 7 · Seul le premier essai compte.</p>
+<div class="qcm-question" data-qcm-question><div class="qcm-options" role="radiogroup" aria-label="À partir de 0, deux appels à setCount(count + 1) dans le même gestionnaire donnent…">
+<label class="qcm-choice"><input type="radio" name="q3" data-qcm-answer data-qcm-correct="false" data-qcm-feedback="Chaque remplacement se fonde sur le même instantané de count. Les deux demandent la valeur 1."><span>A. 0</span></label><label class="qcm-choice"><input type="radio" name="q3" data-qcm-answer data-qcm-correct="false" data-qcm-feedback="Chaque remplacement se fonde sur le même instantané de count. Les deux demandent la valeur 1."><span>B. 2</span></label><label class="qcm-choice"><input type="radio" name="q3" data-qcm-answer data-qcm-correct="true" data-qcm-feedback="Chaque remplacement se fonde sur le même instantané de count. Les deux demandent la valeur 1."><span>C. 1</span></label><label class="qcm-choice"><input type="radio" name="q3" data-qcm-answer data-qcm-correct="false" data-qcm-feedback="Chaque remplacement se fonde sur le même instantané de count. Les deux demandent la valeur 1."><span>D. Une erreur</span></label>
+</div><button class="qcm-submit" data-qcm-submit>Valider ma réponse</button><p class="qcm-feedback" role="status" hidden></p>
+<p hidden class="print-answer">Réponse C. Chaque remplacement se fonde sur le même instantané de count. Les deux demandent la valeur 1.</p></div></div></div>
+</article>
+<article id="slide-6" class="slide-card" aria-labelledby="titre-5" hidden>
+<p class="question-kicker">Bilan du jour 1<span class="pill">06 / 08</span></p>
+<div class="prose"><h2 id="titre-5">Où calculer les exercices restants ?</h2><div class="qcm-review"><p class="qcm-intro">Question 5 sur 7 · Seul le premier essai compte.</p>
+<div class="qcm-question" data-qcm-question><div class="qcm-options" role="radiogroup" aria-label="Où calculer les exercices restants ?">
+<label class="qcm-choice"><input type="radio" name="q4" data-qcm-answer data-qcm-correct="false" data-qcm-feedback="Le reste se déduit de la limite et du nombre de validations."><span>A. Dans une requête</span></label><label class="qcm-choice"><input type="radio" name="q4" data-qcm-answer data-qcm-correct="true" data-qcm-feedback="Le reste se déduit de la limite et du nombre de validations."><span>B. Pendant le rendu</span></label><label class="qcm-choice"><input type="radio" name="q4" data-qcm-answer data-qcm-correct="false" data-qcm-feedback="Le reste se déduit de la limite et du nombre de validations."><span>C. Dans un second état synchronisé</span></label><label class="qcm-choice"><input type="radio" name="q4" data-qcm-answer data-qcm-correct="false" data-qcm-feedback="Le reste se déduit de la limite et du nombre de validations."><span>D. Dans le DOM après chaque clic</span></label>
+</div><button class="qcm-submit" data-qcm-submit>Valider ma réponse</button><p class="qcm-feedback" role="status" hidden></p>
+<p hidden class="print-answer">Réponse B. Le reste se déduit de la limite et du nombre de validations.</p></div></div></div>
+</article>
+<article id="slide-7" class="slide-card" aria-labelledby="titre-6" hidden>
+<p class="question-kicker">Bilan du jour 1<span class="pill">07 / 08</span></p>
+<div class="prose"><h2 id="titre-6">Que doit faire le parent pour mettre à jour un étudiant ?</h2><div class="qcm-review"><p class="qcm-intro">Question 6 sur 7 · Seul le premier essai compte.</p>
+<div class="qcm-question" data-qcm-question><div class="qcm-options" role="radiogroup" aria-label="Que doit faire le parent pour mettre à jour un étudiant ?">
+<label class="qcm-choice"><input type="radio" name="q5" data-qcm-answer data-qcm-correct="false" data-qcm-feedback="Une copie du tableau et de la ligne concernée préserve les valeurs du rendu précédent."><span>A. Changer ses props dans l’enfant</span></label><label class="qcm-choice"><input type="radio" name="q5" data-qcm-answer data-qcm-correct="false" data-qcm-feedback="Une copie du tableau et de la ligne concernée préserve les valeurs du rendu précédent."><span>B. Modifier le tableau en place</span></label><label class="qcm-choice"><input type="radio" name="q5" data-qcm-answer data-qcm-correct="false" data-qcm-feedback="Une copie du tableau et de la ligne concernée préserve les valeurs du rendu précédent."><span>C. Changer toutes les clés</span></label><label class="qcm-choice"><input type="radio" name="q5" data-qcm-answer data-qcm-correct="true" data-qcm-feedback="Une copie du tableau et de la ligne concernée préserve les valeurs du rendu précédent."><span>D. Produire un tableau avec la fiche mise à jour</span></label>
+</div><button class="qcm-submit" data-qcm-submit>Valider ma réponse</button><p class="qcm-feedback" role="status" hidden></p>
+<p hidden class="print-answer">Réponse D. Une copie du tableau et de la ligne concernée préserve les valeurs du rendu précédent.</p></div></div></div>
+</article>
+<article id="slide-8" class="slide-card" aria-labelledby="titre-7" hidden>
+<p class="question-kicker">Bilan du jour 1<span class="pill">08 / 08</span></p>
+<div class="prose"><h2 id="titre-7">Comment revenir à zéro après un clic sur « Recommencer » ?</h2><div class="qcm-review"><p class="qcm-intro">Question 7 sur 7 · Seul le premier essai compte.</p>
+<div class="qcm-question" data-qcm-question><div class="qcm-options" role="radiogroup" aria-label="Comment revenir à zéro après un clic sur « Recommencer » ?">
+<label class="qcm-choice"><input type="radio" name="q6" data-qcm-answer data-qcm-correct="false" data-qcm-feedback="La valeur cible est connue. Le setter de cette instance suffit."><span>A. Recharger le navigateur</span></label><label class="qcm-choice"><input type="radio" name="q6" data-qcm-answer data-qcm-correct="true" data-qcm-feedback="La valeur cible est connue. Le setter de cette instance suffit."><span>B. Appeler setCount(0) dans le gestionnaire</span></label><label class="qcm-choice"><input type="radio" name="q6" data-qcm-answer data-qcm-correct="false" data-qcm-feedback="La valeur cible est connue. Le setter de cette instance suffit."><span>C. Modifier la prop name</span></label><label class="qcm-choice"><input type="radio" name="q6" data-qcm-answer data-qcm-correct="false" data-qcm-feedback="La valeur cible est connue. Le setter de cette instance suffit."><span>D. Réécrire le DOM</span></label>
+</div><button class="qcm-submit" data-qcm-submit>Valider ma réponse</button><p class="qcm-feedback" role="status" hidden></p>
+<p hidden class="print-answer">Réponse B. La valeur cible est connue. Le setter de cette instance suffit.</p></div></div></div>
+<div class="chapter-end"><a class="button primary" href="guide-hooks.html">Quatre Hooks en pratique →</a></div></article>
+</div><nav class="card-controls" aria-label="Navigation des slides"><button class="button" id="previous" disabled>← Précédente</button><span class="page-number" id="page-number"></span><button class="button primary" id="next">Suivante →</button></nav>
+</div></div></main>
+<footer class="site-footer"><span>Le labo React / CODA</span><a href="index.html#j1">Retour au parcours ↑</a></footer>
+
+<script defer src="assets/slides.js"></script></body></html>

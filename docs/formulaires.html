@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f7f8f2"><title>De la saisie à Zod et React Hook Form · Le labo React</title>
+<link rel="stylesheet" href="assets/site.css"><link rel="stylesheet" href="assets/slides.css"><link rel="stylesheet" href="assets/labo.css">
+<noscript><style>.slide-card[hidden]{display:block!important}.slide-card{margin-bottom:24px}.card-controls,.deck-toolbar,.edit-actions,.editor,.qcm-submit{display:none!important}.print-answer{display:block!important}</style></noscript></head>
+<body class="deck-page"><a class="skip-link" href="#contenu">Aller au contenu</a>
+<header class="site-header"><a class="brand" href="index.html"><span class="brand-icon" aria-hidden="true">r.</span> Le labo React <span class="brand-course">/ CODA</span></a>
+<nav class="header-actions" aria-label="Navigation principale"><a class="back-link" href="index.html#j2">← Le parcours</a><button class="icon-button" id="fullscreen" title="Plein écran (F)" aria-label="Passer en plein écran">⤢</button></nav></header>
+<main class="learning-main" id="contenu">
+<div class="page-heading"><div><p class="eyebrow">Jour 2 / Interactions · Atelier guidé</p><h1>De la saisie à Zod et React Hook Form</h1><p>Inscrire une personne en quatre étapes. Tester chaque règle avec un exemple valide et un exemple refusé.</p></div><span class="chapter-count">8 slides</span></div>
+<div class="deck-toolbar"><div class="mode-switch" role="group" aria-label="Mode d’affichage"><button id="mode-slides" aria-pressed="true">Slides</button><button id="mode-reading" aria-pressed="false">Lecture continue</button></div>
+<div class="toolbar-actions"><button class="text-button" id="print">Imprimer / PDF ↗</button><button class="text-button mobile-only" id="toggle-outline" aria-expanded="false" aria-controls="outline">Sommaire ☰</button></div></div>
+<div class="progress-line"><span id="position" role="status" aria-live="polite">Slide 1 sur 8</span><span id="progress-label"></span></div><progress id="progress" max="8" value="1" aria-label="Progression du chapitre"></progress>
+<div class="learning-layout"><aside class="sidebar" id="outline"><p class="sidebar-title">DANS CE CHAPITRE</p><nav class="slide-list" aria-label="Sommaire des slides">
+<a class="slide-link" href="#1" data-slide-link="1"><small>01</small><span>Saisir un prénom et le confirmer</span></a>
+<a class="slide-link" href="#2" data-slide-link="2"><span>Exercice 15 · Annuler une modification</span></a>
+<a class="slide-link" href="#3" data-slide-link="3"><small>03</small><span>Vérifier le prénom avant de confirmer l’inscription</span></a>
+<a class="slide-link" href="#4" data-slide-link="4"><span>Exercice 16 · Empêcher un prénom trop long</span></a>
+<a class="slide-link" href="#5" data-slide-link="5"><small>05</small><span>Zod · Réunir les règles dans un schéma</span></a>
+<a class="slide-link" href="#6" data-slide-link="6"><span>Exercice 17 · Tester les limites sans ouvrir le formulaire</span></a>
+<a class="slide-link" href="#7" data-slide-link="7"><small>07</small><span>React Hook Form · Relier chaque champ à sa règle</span></a>
+<a class="slide-link" href="#8" data-slide-link="8"><span>Atelier 18 · Inscrire un étudiant et confirmer le mot de passe</span></a></nav>
+<p class="keyboard-note"><kbd>←</kbd> <kbd>→</kbd> Naviguer · <kbd>F</kbd> Plein écran</p><a class="source-link" href="projet.html">Projet fil rouge ↗</a><a class="source-link" href="ressources.html">Exemples et ressources ↗</a></aside>
+<div class="content-column"><div id="slides">
+<article id="slide-1" class="slide-card" aria-labelledby="titre-0" >
+<p class="question-kicker">De la saisie à Zod et React Hook Form<span class="pill">01 / 08</span></p>
+<div class="prose"><h2 id="titre-0">Saisir un prénom et le confirmer</h2><p>Dans une recherche, chaque frappe doit actualiser la liste. Dans une inscription, seule la confirmation valide les données. Pour décider du nombre d’états nécessaires, demandez-vous si le texte en cours et le dernier texte confirmé peuvent être différents.</p>
+<p>Le formateur veut pouvoir corriger une faute de frappe avant de confirmer l’inscription. Tapez « Ada », cliquez sur <strong>Confirmer</strong>, puis remplacez « Ada » par « Lin ». L’aperçu change à chaque frappe. La dernière confirmation reste « Ada » jusqu’au prochain envoi.</p>
+<iframe title="Saisie d’un prénom" src="exemples/ateliers/index.html?demo=controlled" style="height:300px"></iframe><a class="source" href="exemples/ateliers/index.html?demo=controlled" target="_blank" rel="noopener">Ouvrir l’atelier seul ↗</a>
+<p><strong>Parcours conseillé</strong> — Réalisez la saisie, la validation manuelle et le schéma Zod. Si le temps le permet, poursuivez avec React Hook Form.</p>
+<p><strong>Pour les exercices</strong> — Décompressez <a href="exemples/ateliers.zip">le projet des ateliers</a> dans un dossier séparé du tableau de bord. Dans le dossier qui contient <code>package.json</code>, avec Node 24, lancez ces commandes une seule fois.</p>
+<pre><code class="language-bash">npm ci
+npm run dev
+</code></pre>
+<p>Ouvrez l’adresse de Vite et choisissez <strong>Saisie</strong>. Le composant est dans <code>src/Controlled.jsx</code>. Les onglets suivants montrent les autres versions. Utilisez des données fictives. Les confirmations restent dans la page.</p>
+<pre><code class="language-jsx"><span class="hljs-keyword">const</span> [name, setName] = <span class="hljs-title function_">useState</span>(<span class="hljs-string">&#x27;&#x27;</span>)
+<span class="hljs-keyword">const</span> [confirmed, setConfirmed] = <span class="hljs-title function_">useState</span>(<span class="hljs-string">&#x27;&#x27;</span>)
+</code></pre>
+<p>Le champ est <strong>contrôlé</strong>. <code>value={name}</code> affiche la saisie et <code>onChange</code> met <code>name</code> à jour. Le formulaire appelle <code>handleSubmit</code> avec Entrée ou le bouton. <code>event.preventDefault()</code> évite de recharger la page. <code>setConfirmed(name.trim())</code> garde le prénom validé, sans espaces aux extrémités.</p>
+<p><strong>Erreur à éviter</strong> — Si vous affichez <code>name</code> aux deux endroits, la confirmation change avant le clic. Ici les deux valeurs peuvent réellement être différentes.</p>
+</div>
+</article>
+<article id="slide-2" class="slide-card exercise" aria-labelledby="titre-1" hidden>
+<p class="question-kicker">Manipulation guidée<span class="pill">Diapo 02 / 08</span></p>
+<div class="prose"><h2 id="titre-1">Exercice 15 · Annuler une modification</h2><p class="work-files"><a target="_blank" rel="noopener" href="http://localhost:5173/#15">Ouvrir la fiche 15 dans la sandbox ↗</a> · <a href="ressources.html#2">Démarrer la sandbox</a><br>Dans <code>sandbox-react</code> · <code>exercices/15/Controlled.jsx</code></p><p>Sur une borne d’impression de badges, une personne commence à corriger son prénom puis change d’avis. Elle veut retrouver le dernier prénom confirmé.</p>
+<p><strong>Objectif</strong> — Distinguer une saisie en cours de la valeur déjà enregistrée.</p>
+<p><strong>Départ</strong> — Le formulaire affiche un champ, un aperçu et la dernière confirmation. Les valeurs <code>name</code> et <code>confirmed</code> existent déjà.</p>
+<ol>
+<li>Confirmez « Ada », puis tapez « Lin » sans confirmer. Repérez la valeur affichée sur chaque ligne.</li>
+<li>Ajoutez un bouton « Annuler » à côté de « Confirmer ». Il doit restaurer la saisie sans soumettre le formulaire.</li>
+<li>Rechargez ensuite la page et essayez d’annuler avant toute confirmation.</li>
+</ol>
+<p><strong>Vérification</strong> — Dans le premier cas, le champ, l’aperçu et la confirmation indiquent « Ada » après annulation. Dans le second, tapez « Lin » et annulez. Le champ redevient vide et la confirmation reste « aucune ».</p>
+<p><strong>À rendre</strong> — Le bouton et les résultats des deux essais. Quelle valeur doit rester intacte lors de l’annulation ?</p>
+<details><summary>Indices progressifs</summary><ol>
+<li>Quel état alimente le champ contrôlé ?</li>
+<li>Quel est le comportement par défaut d’un bouton dans un formulaire ?</li>
+</ol>
+</details></div>
+</article>
+<article id="slide-3" class="slide-card" aria-labelledby="titre-2" hidden>
+<p class="question-kicker">De la saisie à Zod et React Hook Form<span class="pill">03 / 08</span></p>
+<div class="prose"><h2 id="titre-2">Vérifier le prénom avant de confirmer l’inscription</h2><p>Dans <strong>Validation manuelle</strong>, essayez trois espaces, puis « A », puis « Ada ». Un message doit vous expliquer comment corriger la saisie. Seule la dernière tentative doit être acceptée.</p>
+<iframe title="Contrôle manuel du prénom" src="exemples/ateliers/index.html?demo=manual" style="height:300px"></iframe><a class="source" href="exemples/ateliers/index.html?demo=manual" target="_blank" rel="noopener">Ouvrir l’atelier seul ↗</a>
+<p>Dans <code>src/Manual.jsx</code>, le gestionnaire s’arrête dès qu’une règle échoue.</p>
+<pre><code class="language-jsx"><span class="hljs-keyword">const</span> value = name.<span class="hljs-title function_">trim</span>()
+<span class="hljs-keyword">if</span> (value.<span class="hljs-property">length</span> &lt; <span class="hljs-number">2</span>) {
+  <span class="hljs-title function_">setError</span>(<span class="hljs-string">&#x27;Saisissez au moins deux caractères.&#x27;</span>)
+  <span class="hljs-keyword">return</span>
+}
+<span class="hljs-title function_">setError</span>(<span class="hljs-string">&#x27;&#x27;</span>)
+<span class="hljs-title function_">setConfirmed</span>(value)
+</code></pre>
+<p><strong>Pourquoi le <code>return</code> ?</strong> Sans lui, le code effacerait immédiatement l’erreur et confirmerait la saisie invalide. Le paragraphe relié au champ par <code>aria-describedby</code> affiche le message à l’endroit où l’on doit agir.</p>
+</div>
+</article>
+<article id="slide-4" class="slide-card exercise" aria-labelledby="titre-3" hidden>
+<p class="question-kicker">Application<span class="pill">Diapo 04 / 08</span></p>
+<div class="prose"><h2 id="titre-3">Exercice 16 · Empêcher un prénom trop long</h2><p class="work-files"><a target="_blank" rel="noopener" href="http://localhost:5173/#16">Ouvrir la fiche 16 dans la sandbox ↗</a> · <a href="ressources.html#2">Démarrer la sandbox</a><br>Dans <code>sandbox-react</code> · <code>exercices/16/Manual.jsx</code></p><p>Une imprimante de badges accepte entre 2 et 20 caractères pour le prénom. Un nom trop long risque d’être coupé à l’impression.</p>
+<p><strong>Objectif</strong> — Valider une valeur nettoyée avant de la confirmer.</p>
+<p><strong>Départ</strong> — <code>handleSubmit</code> retire déjà les espaces extérieurs et bloque les prénoms de moins de deux caractères. Le formulaire affiche une erreur et la dernière valeur confirmée.</p>
+<ol>
+<li>Ajoutez le contrôle de longueur maximale. En cas de dépassement, affichez « 20 caractères maximum. » et conservez la dernière confirmation.</li>
+<li>Confirmez « Ada », puis <code>abcdefghijklmnopqrst</code> entouré d’espaces. Ajoutez un <code>u</code> à la suite des lettres et soumettez.</li>
+<li>Corrigez la saisie et confirmez avec Entrée.</li>
+</ol>
+<p><strong>Vérification</strong> — Les 20 lettres sont acceptées. À 21, l’erreur apparaît et les 20 lettres restent confirmées. Après une saisie valide, le message disparaît. Essayez aussi une seule lettre.</p>
+<p><strong>À rendre</strong> — La condition ajoutée et les résultats pour 1, 20 et 21 caractères.</p>
+<details><summary>Indices progressifs</summary><ol>
+<li>Quelle variable contient le prénom sans les espaces extérieurs ?</li>
+<li>Quelle partie du gestionnaire doit rester inaccessible quand le prénom est trop long ?</li>
+</ol>
+</details></div>
+</article>
+<article id="slide-5" class="slide-card" aria-labelledby="titre-4" hidden>
+<p class="question-kicker">De la saisie à Zod et React Hook Form<span class="pill">05 / 08</span></p>
+<div class="prose"><h2 id="titre-4">Zod · Réunir les règles dans un schéma</h2><p>Dans l’exercice précédent, le gestionnaire nettoyait le prénom, vérifiait sa longueur et produisait le message. Si une seconde page propose la même inscription, comment garder les mêmes règles ?</p>
+<p><strong>Zod</strong> permet de regrouper les règles dans un <strong>schéma</strong>. Un schéma décrit les valeurs acceptées. Vous pouvez l’utiliser dans un formulaire et le tester à part dans un script JavaScript.</p>
+<p>La fiche demande maintenant un prénom, une adresse e-mail et un âge. L’atelier fictif est réservé aux adultes. Le formateur veut voir <strong>toutes les erreurs en un seul essai</strong>. Dans l’onglet <strong>Zod</strong>, testez « A », « ada » et 17. Corrigez ensuite avec « Ada », « ada@example.org » et 18.</p>
+<iframe title="Validation de trois champs avec Zod" src="exemples/ateliers/index.html?demo=schema" style="height:475px"></iframe><a class="source" href="exemples/ateliers/index.html?demo=schema" target="_blank" rel="noopener">Ouvrir l’atelier seul ↗</a>
+<p>Dans <code>src/schema.js</code>, le <strong>schéma</strong> décrit la forme d’une inscription valide. Ce fichier fonctionne aussi sans React.</p>
+<pre><code class="language-js"><span class="hljs-keyword">import</span> { z } <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;zod&#x27;</span>
+
+<span class="hljs-keyword">export</span> <span class="hljs-keyword">const</span> studentSchema = z.<span class="hljs-title function_">object</span>({
+  <span class="hljs-attr">firstName</span>: z.<span class="hljs-title function_">string</span>().<span class="hljs-title function_">trim</span>().<span class="hljs-title function_">min</span>(<span class="hljs-number">2</span>, <span class="hljs-string">&#x27;Deux caractères minimum.&#x27;</span>),
+  <span class="hljs-attr">email</span>: z.<span class="hljs-title function_">string</span>().<span class="hljs-title function_">trim</span>().<span class="hljs-title function_">pipe</span>(z.<span class="hljs-title function_">email</span>(<span class="hljs-string">&#x27;Adresse e-mail invalide.&#x27;</span>)),
+  <span class="hljs-attr">age</span>: z.<span class="hljs-title function_">number</span>({ <span class="hljs-attr">error</span>: <span class="hljs-string">&#x27;Saisissez un âge.&#x27;</span> })
+    .<span class="hljs-title function_">int</span>(<span class="hljs-string">&#x27;Utilisez un nombre entier.&#x27;</span>).<span class="hljs-title function_">min</span>(<span class="hljs-number">18</span>, <span class="hljs-string">&#x27;18 ans minimum pour cet atelier.&#x27;</span>)
+})
+</code></pre>
+<p><strong>Lire une règle.</strong> Pour le prénom, <code>string()</code> attend du texte, <code>trim()</code> retire les espaces aux extrémités, puis <code>min(2)</code> vérifie la longueur restante. Avec « A » entouré d’espaces, il reste une seule lettre. La règle échoue.</p>
+<p><code>safeParse</code> essaie d’appliquer le schéma et renvoie un résultat que vous pouvez examiner, y compris si plusieurs champs sont invalides.</p>
+<p>Dans <code>src/Validation.jsx</code>, <code>noValidate</code> laisse Zod produire les messages. <code>valueAsNumber</code> lit l’âge comme nombre. Avec <code>value</code> seul, le navigateur livrerait la chaîne <code>'18'</code>.</p>
+<pre><code class="language-js"><span class="hljs-keyword">const</span> result = studentSchema.<span class="hljs-title function_">safeParse</span>({
+  <span class="hljs-attr">firstName</span>: form.<span class="hljs-property">elements</span>.<span class="hljs-property">firstName</span>.<span class="hljs-property">value</span>,
+  <span class="hljs-attr">email</span>: form.<span class="hljs-property">elements</span>.<span class="hljs-property">email</span>.<span class="hljs-property">value</span>,
+  <span class="hljs-attr">age</span>: form.<span class="hljs-property">elements</span>.<span class="hljs-property">age</span>.<span class="hljs-property">valueAsNumber</span>
+})
+</code></pre>
+<ul>
+<li>Si <code>result.success</code> vaut <code>true</code>, <code>result.data</code> contient les valeurs validées et nettoyées.</li>
+<li>Sinon, <code>z.flattenError(result.error).fieldErrors</code> regroupe les messages par champ. <code>errors.age?.[0]</code> affiche le premier message lié à l’âge.</li>
+</ul>
+<p><strong>À retenir</strong> — Le schéma détermine quelles données sont acceptées. Le composant choisit où montrer les erreurs. Dans une application avec API, le serveur vérifie aussi les données reçues. <a href="https://zod.dev/basics">Lire la documentation de Zod</a>.</p>
+</div>
+</article>
+<article id="slide-6" class="slide-card exercise" aria-labelledby="titre-5" hidden>
+<p class="question-kicker">Manipulation guidée<span class="pill">Diapo 06 / 08</span></p>
+<div class="prose"><h2 id="titre-5">Exercice 17 · Tester les limites sans ouvrir le formulaire</h2><p class="work-files"><a target="_blank" rel="noopener" href="http://localhost:5173/#17">Ouvrir la fiche 17 dans la sandbox ↗</a> · <a href="ressources.html#2">Démarrer la sandbox</a><br>Dans <code>sandbox-react</code> · <code>exercices/17/badge.js</code> · <code>exercices/17/check.js</code></p><p>Un organisateur importe des inscriptions depuis un fichier. Certaines lignes contiennent un âge écrit en texte et certains prénoms dépassent la place disponible sur le badge.</p>
+<p><strong>Objectif</strong> — Tester un schéma Zod sans navigateur et identifier le champ qui provoque un refus.</p>
+<p><strong>Départ</strong> — <code>badge.js</code> définit <code>studentSchema</code>. Il vérifie le prénom, l’e-mail et un âge entier de 18 ans minimum. <code>check.js</code> exécute déjà un premier essai. Lancez la commande fournie.</p>
+<ol>
+<li>Dans <code>badge.js</code>, limitez le prénom à 20 caractères après nettoyage. Conservez les règles existantes.</li>
+<li>Dans <code>check.js</code>, testez « Ada » et « ada@example.org » avec les âges <code>17</code>, <code>18</code>, puis <code>'18'</code>.</li>
+<li>Testez enfin le prénom <code>abcdefghijklmnopqrstu</code> avec l’âge numérique 18. Pour chaque refus, relevez le champ concerné.</li>
+</ol>
+<p><strong>Vérification</strong> — Les quatre essais doivent produire respectivement un refus sur l’âge, une acceptation, un refus sur l’âge et un refus sur le prénom. Relancez le script après vos modifications.</p>
+<p><strong>À rendre</strong> — Les deux fichiers et les quatre résultats. Pourquoi les deux valeurs qui se lisent « 18 » sont-elles traitées différemment ?</p>
+<p>Dans un terminal ouvert dans <code>sandbox-react</code></p><pre><code>docker compose exec sandbox node exercices/17/check.js</code></pre><details><summary>Indices progressifs</summary><ol>
+<li>Quelle méthode de Zod permet de fixer une longueur maximale ?</li>
+<li>Que trouve-t-on dans <code>error.issues</code> quand <code>safeParse</code> échoue ?</li>
+</ol>
+</details></div>
+</article>
+<article id="slide-7" class="slide-card" aria-labelledby="titre-6" hidden>
+<p class="question-kicker">De la saisie à Zod et React Hook Form<span class="pill">07 / 08</span></p>
+<div class="prose"><h2 id="titre-6">React Hook Form · Relier chaque champ à sa règle</h2><p>Une fois les règles regroupées dans Zod, le composant doit encore lire chaque champ, déclencher la validation et distribuer les erreurs. <strong>React Hook Form</strong> coordonne ces opérations. Le schéma garde la responsabilité de décider si les valeurs conviennent.</p>
+<p>Rejouez le test « A », « ada », 17 dans <strong>React Hook Form</strong>. Comparez <code>src/Registration.jsx</code> avec <code>src/Validation.jsx</code>. Le schéma est inchangé. Regardez qui lit les champs, lance la validation et fournit les messages.</p>
+<iframe title="Inscription avec React Hook Form" src="exemples/ateliers/index.html?demo=registration" style="height:475px"></iframe><a class="source" href="exemples/ateliers/index.html?demo=registration" target="_blank" rel="noopener">Ouvrir l’atelier seul ↗</a>
+<p>Les dépendances sont déclarées dans l’archive et installées lors du <code>npm ci</code> initial. Pour reproduire cet atelier dans un autre projet Vite, utilisez <code>npm install react-hook-form@7 zod@4 @hookform/resolvers@5</code>.</p>
+<pre><code class="language-jsx"><span class="hljs-keyword">const</span> { register, handleSubmit, <span class="hljs-attr">formState</span>: { errors } } = <span class="hljs-title function_">useForm</span>({
+  <span class="hljs-attr">resolver</span>: <span class="hljs-title function_">zodResolver</span>(studentSchema)
+})
+</code></pre>
+<ol>
+<li><code>register('age', { valueAsNumber: true })</code> relie le champ à la propriété <code>age</code> et lit un nombre.</li>
+<li><code>handleSubmit(saveStudent)</code> lance la validation lors de l’envoi. <code>zodResolver</code> relie React Hook Form au schéma Zod.</li>
+<li>En cas d’erreur, <code>errors.age?.message</code> alimente le message du champ. En cas de succès, <code>saveStudent</code> reçoit les données validées.</li>
+</ol>
+<p>Voici comment les trois éléments se rejoignent dans le JSX de <code>Registration.jsx</code>.</p>
+<pre><code class="language-jsx">&lt;form noValidate onSubmit={<span class="hljs-title function_">handleSubmit</span>(saveStudent)}&gt;
+  <span class="language-xml"><span class="hljs-tag">&lt;<span class="hljs-name">label</span>&gt;</span>Âge<span class="hljs-tag">&lt;<span class="hljs-name">input</span> <span class="hljs-attr">type</span>=<span class="hljs-string">&quot;number&quot;</span> {<span class="hljs-attr">...register</span>(&#x27;<span class="hljs-attr">age</span>&#x27;, { <span class="hljs-attr">valueAsNumber:</span> <span class="hljs-attr">true</span> })} <span class="hljs-attr">aria-describedby</span>=<span class="hljs-string">&quot;ageError&quot;</span> /&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">label</span>&gt;</span></span>
+  <span class="language-xml"><span class="hljs-tag">&lt;<span class="hljs-name">p</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;ageError&quot;</span> <span class="hljs-attr">role</span>=<span class="hljs-string">&quot;alert&quot;</span>&gt;</span>{errors.age?.message}<span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span></span>
+  <span class="language-xml"><span class="hljs-tag">&lt;<span class="hljs-name">button</span>&gt;</span>Confirmer<span class="hljs-tag">&lt;/<span class="hljs-name">button</span>&gt;</span></span>
+&lt;/form&gt;
+</code></pre>
+<p>Cet extrait isole le champ de l’âge. Gardez aussi le prénom et l’e-mail du fichier pour que le schéma puisse valider les trois valeurs.</p>
+<p><strong>Erreur à essayer</strong> — Retirez <code>valueAsNumber: true</code> et envoyez une fiche correcte. Même 18 est refusé, comme dans le test précédent. Rétablissez l’option. <a href="https://github.com/react-hook-form/resolvers#zod">Exemple officiel d’intégration</a>.</p>
+</div>
+</article>
+<article id="slide-8" class="slide-card exercise" aria-labelledby="titre-7" hidden>
+<p class="question-kicker">Exercice autonome · Facultatif<span class="pill">Diapo 08 / 08</span></p>
+<div class="prose"><h2 id="titre-7">Atelier 18 · Inscrire un étudiant et confirmer le mot de passe</h2><p class="work-files"><a target="_blank" rel="noopener" href="http://localhost:5173/#18">Ouvrir la fiche 18 dans la sandbox ↗</a> · <a href="ressources.html#2">Démarrer la sandbox</a><br>Dans <code>sandbox-react</code> · <code>exercices/18/Registration.jsx</code></p><p>Lors d’une inscription à un atelier, une erreur de frappe dans le mot de passe peut bloquer le participant. Il faut détecter cette erreur avant confirmation.</p>
+<p><strong>Objectif</strong> — Valider plusieurs champs ensemble avec Zod et React Hook Form.</p>
+<p><strong>Départ</strong> — Le formulaire local sait déjà vérifier le prénom, l’adresse électronique et l’âge. <code>Registration.jsx</code> importe le schéma de <code>schema.js</code>. Aucun compte n’est créé. Utilisez uniquement des valeurs fictives.</p>
+<ol>
+<li>Ajoutez le nom de famille (deux caractères minimum après nettoyage), un mot de passe fictif (huit caractères minimum) et sa confirmation. Masquez les deux saisies de mot de passe.</li>
+<li>Affichez chaque erreur sous le champ concerné. Si les deux mots de passe diffèrent, signalez-le sous la confirmation. Aucune saisie invalide ne doit appeler <code>saveStudent</code>.</li>
+<li>Après succès, affichez uniquement le prénom et le nom, puis videz tous les champs. Ne journalisez aucun mot de passe.</li>
+</ol>
+<p><strong>Vérification</strong> — Utilisez Ada, Lovelace, ada@example.org et 18. Essayez <code>exemple1</code> et <code>exemple2</code>. La confirmation est refusée et la saisie reste disponible. Corrigez la seconde valeur en <code>exemple1</code>. Le formulaire se vide et la confirmation indique « Ada Lovelace ».</p>
+<p><strong>À rendre</strong> — Le composant, son schéma et le résultat des deux essais. Où placer la règle qui dépend des deux champs ?</p>
+<details><summary>Indices progressifs</summary><ol>
+<li>À quel moment les deux valeurs sont-elles disponibles ensemble ?</li>
+<li>Comment associer une erreur de l’objet à un champ précis ? Quelle opération du formulaire le remet dans son état initial ?</li>
+</ol>
+</details></div>
+<div class="chapter-end"><a class="button primary" href="qcm-2.html">Bilan du jour 2 →</a></div></article>
+</div><nav class="card-controls" aria-label="Navigation des slides"><button class="button" id="previous" disabled>← Précédente</button><span class="page-number" id="page-number"></span><button class="button primary" id="next">Suivante →</button></nav>
+</div></div></main>
+<footer class="site-footer"><span>Le labo React / CODA</span><a href="index.html#j2">Retour au parcours ↑</a></footer>
+
+<script defer src="assets/slides.js"></script></body></html>

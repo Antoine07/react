@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f7f8f2"><title>Protéger les routes · Le labo React</title>
+<link rel="stylesheet" href="assets/site.css"><link rel="stylesheet" href="assets/slides.css"><link rel="stylesheet" href="assets/labo.css">
+<noscript><style>.slide-card[hidden]{display:block!important}.slide-card{margin-bottom:24px}.card-controls,.deck-toolbar,.edit-actions,.editor,.qcm-submit{display:none!important}.print-answer{display:block!important}</style></noscript></head>
+<body class="deck-page"><a class="skip-link" href="#contenu">Aller au contenu</a>
+<header class="site-header"><a class="brand" href="index.html"><span class="brand-icon" aria-hidden="true">r.</span> Le labo React <span class="brand-course">/ CODA</span></a>
+<nav class="header-actions" aria-label="Navigation principale"><a class="back-link" href="index.html#j3">← Le parcours</a><button class="icon-button" id="fullscreen" title="Plein écran (F)" aria-label="Passer en plein écran">⤢</button></nav></header>
+<main class="learning-main" id="contenu">
+<div class="page-heading"><div><p class="eyebrow">Jour 3 / Routes et accès · React Router</p><h1>Protéger les routes</h1><p>Brancher le formulaire, transporter le jeton et réagir à une expiration.</p></div><span class="chapter-count">5 slides</span></div>
+<div class="deck-toolbar"><div class="mode-switch" role="group" aria-label="Mode d’affichage"><button id="mode-slides" aria-pressed="true">Slides</button><button id="mode-reading" aria-pressed="false">Lecture continue</button></div>
+<div class="toolbar-actions"><button class="text-button" id="print">Imprimer / PDF ↗</button><button class="text-button mobile-only" id="toggle-outline" aria-expanded="false" aria-controls="outline">Sommaire ☰</button></div></div>
+<div class="progress-line"><span id="position" role="status" aria-live="polite">Slide 1 sur 5</span><span id="progress-label"></span></div><progress id="progress" max="5" value="1" aria-label="Progression du chapitre"></progress>
+<div class="learning-layout"><aside class="sidebar" id="outline"><p class="sidebar-title">DANS CE CHAPITRE</p><nav class="slide-list" aria-label="Sommaire des slides">
+<a class="slide-link" href="#1" data-slide-link="1"><small>01</small><span>Conserver le jeton dans le composant App</span></a>
+<a class="slide-link" href="#2" data-slide-link="2"><small>02</small><span>Désactiver le formulaire pendant la connexion</span></a>
+<a class="slide-link" href="#3" data-slide-link="3"><small>03</small><span>Envoyer le jeton lors de la lecture des étudiants</span></a>
+<a class="slide-link" href="#4" data-slide-link="4"><small>04</small><span>Distinguer une session expirée d’une panne réseau</span></a>
+<a class="slide-link" href="#5" data-slide-link="5"><span>Exercice 23 · Garder la session pendant une panne réseau</span></a></nav>
+<p class="keyboard-note"><kbd>←</kbd> <kbd>→</kbd> Naviguer · <kbd>F</kbd> Plein écran</p><a class="source-link" href="projet.html">Projet fil rouge ↗</a><a class="source-link" href="ressources.html">Exemples et ressources ↗</a></aside>
+<div class="content-column"><div id="slides">
+<article id="slide-1" class="slide-card" aria-labelledby="titre-0" >
+<p class="question-kicker">Protéger les routes<span class="pill">01 / 05</span></p>
+<div class="prose"><h2 id="titre-0">Conserver le jeton dans le composant App</h2><p>Dans <code>main.jsx</code>, conservez <code>BrowserRouter</code>. Renommez l’ancien <code>App</code> en <code>Dashboard</code>. Le nouveau composant <code>App</code> possède le jeton et choisit les pages à rendre.</p>
+<pre><code class="language-jsx"><span class="hljs-keyword">function</span> <span class="hljs-title function_">App</span>(<span class="hljs-params"></span>) {
+  <span class="hljs-keyword">const</span> [token, setToken] = <span class="hljs-title function_">useState</span>(<span class="hljs-literal">null</span>)
+  <span class="hljs-keyword">const</span> [expired, setExpired] = <span class="hljs-title function_">useState</span>(<span class="hljs-literal">false</span>)
+  <span class="hljs-keyword">function</span> <span class="hljs-title function_">onLogin</span>(<span class="hljs-params">value</span>) {
+    <span class="hljs-title function_">setExpired</span>(<span class="hljs-literal">false</span>)
+    <span class="hljs-title function_">setToken</span>(value)
+  }
+  <span class="hljs-keyword">return</span> <span class="language-xml"><span class="hljs-tag">&lt;&gt;</span>
+    {expired &amp;&amp; <span class="hljs-tag">&lt;<span class="hljs-name">p</span> <span class="hljs-attr">role</span>=<span class="hljs-string">&quot;alert&quot;</span>&gt;</span>Session expirée. Reconnectez-vous.<span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span>}
+    {token &amp;&amp; <span class="hljs-tag">&lt;<span class="hljs-name">button</span> <span class="hljs-attr">onClick</span>=<span class="hljs-string">{()</span> =&gt;</span> setToken(null)}&gt;
+      Se déconnecter
+    <span class="hljs-tag">&lt;/<span class="hljs-name">button</span>&gt;</span>}
+    <span class="hljs-tag">&lt;<span class="hljs-name">Routes</span>&gt;</span>
+      <span class="hljs-tag">&lt;<span class="hljs-name">Route</span> <span class="hljs-attr">path</span>=<span class="hljs-string">&quot;/connexion&quot;</span> <span class="hljs-attr">element</span>=<span class="hljs-string">{token</span>
+        ? &lt;<span class="hljs-attr">Navigate</span> <span class="hljs-attr">to</span>=<span class="hljs-string">&quot;/&quot;</span> <span class="hljs-attr">replace</span> /&gt;</span> : <span class="hljs-tag">&lt;<span class="hljs-name">LoginForm</span> <span class="hljs-attr">onLogin</span>=<span class="hljs-string">{onLogin}</span> /&gt;</span>} /&gt;
+      <span class="hljs-tag">&lt;<span class="hljs-name">Route</span> <span class="hljs-attr">path</span>=<span class="hljs-string">&quot;*&quot;</span> <span class="hljs-attr">element</span>=<span class="hljs-string">{token</span>
+        ? &lt;<span class="hljs-attr">Dashboard</span> <span class="hljs-attr">token</span>=<span class="hljs-string">{token}</span> <span class="hljs-attr">setToken</span>=<span class="hljs-string">{setToken}</span> <span class="hljs-attr">setExpired</span>=<span class="hljs-string">{setExpired}</span> /&gt;</span>
+        : <span class="hljs-tag">&lt;<span class="hljs-name">Navigate</span> <span class="hljs-attr">to</span>=<span class="hljs-string">&quot;/connexion&quot;</span> <span class="hljs-attr">replace</span> /&gt;</span>} /&gt;
+    <span class="hljs-tag">&lt;/<span class="hljs-name">Routes</span>&gt;</span>
+  <span class="hljs-tag">&lt;/&gt;</span></span>
+}
+</code></pre>
+<p>Importez <code>useState</code> depuis <code>react</code>. La fonction <code>Dashboard({ token, setToken, setExpired })</code> reçoit les trois props. Une connexion réussie efface le message d’expiration. Une déconnexion volontaire efface seulement le jeton.</p>
+<p>Importez <code>Navigate</code>, <code>Routes</code> et <code>Route</code> depuis <code>react-router</code>. <code>replace</code> remplace l’adresse courante dans l’historique. La redirection après connexion mène ici à la liste. Le démontage du tableau retire ses données de l’écran.</p>
+</div>
+</article>
+<article id="slide-2" class="slide-card" aria-labelledby="titre-1" hidden>
+<p class="question-kicker">Protéger les routes<span class="pill">02 / 05</span></p>
+<div class="prose"><h2 id="titre-1">Désactiver le formulaire pendant la connexion</h2><p>Reprenez le formulaire contrôlé de J2 avec deux chaînes <code>username</code> et <code>code</code>, un état <code>pending</code> initialisé à <code>false</code> et un message <code>error</code> initialement vide. Dans <code>LoginForm({ onLogin })</code>, le gestionnaire déclenche la requête.</p>
+<pre><code class="language-js"><span class="hljs-keyword">async</span> <span class="hljs-keyword">function</span> <span class="hljs-title function_">handleSubmit</span>(<span class="hljs-params">event</span>) {
+  event.<span class="hljs-title function_">preventDefault</span>()
+  <span class="hljs-keyword">if</span> (!username.<span class="hljs-title function_">trim</span>() || !code) <span class="hljs-keyword">return</span> <span class="hljs-title function_">setError</span>(<span class="hljs-string">&#x27;Complétez les deux champs.&#x27;</span>)
+  <span class="hljs-title function_">setError</span>(<span class="hljs-string">&#x27;&#x27;</span>)
+  <span class="hljs-title function_">setPending</span>(<span class="hljs-literal">true</span>)
+  <span class="hljs-keyword">try</span> {
+    <span class="hljs-keyword">const</span> response = <span class="hljs-keyword">await</span> <span class="hljs-title function_">fetch</span>(<span class="hljs-string">&#x27;/api/login&#x27;</span>, {
+      <span class="hljs-attr">method</span>: <span class="hljs-string">&#x27;POST&#x27;</span>,
+      <span class="hljs-attr">headers</span>: { <span class="hljs-string">&#x27;Content-Type&#x27;</span>: <span class="hljs-string">&#x27;application/json&#x27;</span> },
+      <span class="hljs-attr">body</span>: <span class="hljs-title class_">JSON</span>.<span class="hljs-title function_">stringify</span>({ <span class="hljs-attr">username</span>: username.<span class="hljs-title function_">trim</span>(), code })
+    })
+    <span class="hljs-keyword">if</span> (response.<span class="hljs-property">status</span> === <span class="hljs-number">401</span>) <span class="hljs-keyword">return</span> <span class="hljs-title function_">setError</span>(<span class="hljs-string">&#x27;Identifiants incorrects.&#x27;</span>)
+    <span class="hljs-keyword">if</span> (!response.<span class="hljs-property">ok</span>) <span class="hljs-keyword">return</span> <span class="hljs-title function_">setError</span>(<span class="hljs-string">&#x27;Service indisponible.&#x27;</span>)
+    <span class="hljs-keyword">const</span> { token } = <span class="hljs-keyword">await</span> response.<span class="hljs-title function_">json</span>()
+    <span class="hljs-title function_">onLogin</span>(token)
+  } <span class="hljs-keyword">catch</span> {
+    <span class="hljs-title function_">setError</span>(<span class="hljs-string">&#x27;Service indisponible.&#x27;</span>)
+  } <span class="hljs-keyword">finally</span> {
+    <span class="hljs-title function_">setPending</span>(<span class="hljs-literal">false</span>)
+  }
+}
+</code></pre>
+<p>Branchez <code>onSubmit</code> sur le formulaire et <code>disabled={pending}</code> sur le bouton. <code>finally</code> s’exécute aussi en cas de refus. Envoyer la connexion dans un effet la lierait aux rendus et aux changements de champs.</p>
+</div>
+</article>
+<article id="slide-3" class="slide-card" aria-labelledby="titre-2" hidden>
+<p class="question-kicker">Protéger les routes<span class="pill">03 / 05</span></p>
+<div class="prose"><h2 id="titre-2">Envoyer le jeton lors de la lecture des étudiants</h2><p>Dans la fonction réseau du chapitre sur les routes, recevez <code>token</code> en plus du signal. Limitez l’envoi à l’API de l’application.</p>
+<pre><code class="language-js"><span class="hljs-keyword">async</span> <span class="hljs-keyword">function</span> <span class="hljs-title function_">fetchStudents</span>(<span class="hljs-params">token, signal</span>) {
+  <span class="hljs-keyword">const</span> response = <span class="hljs-keyword">await</span> <span class="hljs-title function_">fetch</span>(<span class="hljs-string">&#x27;/api/eleves&#x27;</span>, {
+    signal, <span class="hljs-attr">headers</span>: { <span class="hljs-title class_">Authorization</span>: <span class="hljs-string">&#x27;Bearer &#x27;</span> + token }
+  })
+  <span class="hljs-keyword">if</span> (!response.<span class="hljs-property">ok</span>) {
+    <span class="hljs-keyword">const</span> error = <span class="hljs-keyword">new</span> <span class="hljs-title class_">Error</span>(<span class="hljs-string">&#x27;Lecture impossible&#x27;</span>)
+    error.<span class="hljs-property">status</span> = response.<span class="hljs-property">status</span>
+    <span class="hljs-keyword">throw</span> error
+  }
+  <span class="hljs-keyword">const</span> students = <span class="hljs-keyword">await</span> response.<span class="hljs-title function_">json</span>()
+  <span class="hljs-keyword">if</span> (!<span class="hljs-title class_">Array</span>.<span class="hljs-title function_">isArray</span>(students)) <span class="hljs-keyword">throw</span> <span class="hljs-keyword">new</span> <span class="hljs-title class_">Error</span>(<span class="hljs-string">&#x27;Liste attendue&#x27;</span>)
+  <span class="hljs-keyword">return</span> students
+}
+</code></pre>
+<p>Dans l’effet, appelez <code>fetchStudents(token, request.signal)</code>. Avec le traitement des erreurs de la fiche suivante, les dépendances deviennent <code>[token, setToken, setExpired]</code>. Conservez le nettoyage et ignorez les réponses annulées.</p>
+</div>
+</article>
+<article id="slide-4" class="slide-card" aria-labelledby="titre-3" hidden>
+<p class="question-kicker">Protéger les routes<span class="pill">04 / 05</span></p>
+<div class="prose"><h2 id="titre-3">Distinguer une session expirée d’une panne réseau</h2><pre><code class="language-js">.<span class="hljs-title function_">catch</span>(<span class="hljs-function"><span class="hljs-params">error</span> =&gt;</span> {
+  <span class="hljs-keyword">if</span> (request.<span class="hljs-property">signal</span>.<span class="hljs-property">aborted</span>) <span class="hljs-keyword">return</span>
+  <span class="hljs-keyword">if</span> (error.<span class="hljs-property">status</span> === <span class="hljs-number">401</span>) {
+    <span class="hljs-title function_">setExpired</span>(<span class="hljs-literal">true</span>)
+    <span class="hljs-keyword">return</span> <span class="hljs-title function_">setToken</span>(<span class="hljs-literal">null</span>)
+  }
+  <span class="hljs-title function_">setState</span>({
+    <span class="hljs-attr">status</span>: error.<span class="hljs-property">status</span> === <span class="hljs-number">403</span> ? <span class="hljs-string">&#x27;forbidden&#x27;</span> : <span class="hljs-string">&#x27;error&#x27;</span>
+  })
+})
+</code></pre>
+<p>Remplacez le <code>.catch</code> de la <a href="api.html#4">lecture du fichier JSON</a> par ce bloc. Sur une réponse 401, <code>setExpired(true)</code> prépare le message puis <code>setToken(null)</code> déclenche le retour au formulaire. Comparez avec un clic sur « Se déconnecter ». Dans ce second cas, aucun message d’expiration ne doit apparaître. Pour 403, affichez « Accès refusé » avant d’accéder à <code>state.students</code>. Pour un incident réseau, proposez une nouvelle lecture.</p>
+<p><strong>Choix du TP</strong> — Jeton court en mémoire. Un rechargement exige une reconnexion. La déconnexion locale ne révoque pas une copie déjà émise. L’expiration est constatée à la requête suivante. Une faille XSS reste dangereuse. <a href="https://cheatsheetseries.owasp.org/cheatsheets/HTML5_Security_Cheat_Sheet.html">Stockage côté navigateur et limites</a></p>
+</div>
+</article>
+<article id="slide-5" class="slide-card exercise" aria-labelledby="titre-4" hidden>
+<p class="question-kicker">Application<span class="pill">Diapo 05 / 05</span></p>
+<div class="prose"><h2 id="titre-4">Exercice 23 · Garder la session pendant une panne réseau</h2><p class="work-files"><a target="_blank" rel="noopener" href="http://localhost:5173/#23">Ouvrir la fiche 23 dans la sandbox ↗</a> · <a href="ressources.html#2">Démarrer la sandbox</a><br>Dans <code>sandbox-react</code> · <code>exercices/23/App.jsx</code></p><p>Une coupure réseau renvoie le professeur au formulaire de connexion. Il devrait pouvoir réessayer la lecture sans saisir son code une deuxième fois.</p>
+<p><strong>Objectif</strong> — Adapter la réaction de l’interface à la cause d’un échec de lecture.</p>
+<p><strong>Départ</strong> — Dans <code>Dashboard</code>, le bloc <code>catch</code> de la lecture efface systématiquement la session. Les vues d’erreur et le bouton « Réessayer » existent déjà. Les comptes <code>prof</code> et <code>visiteur</code> utilisent <code>atelier</code>. Travaillez sur la lecture de la liste uniquement.</p>
+<ol>
+<li>Distinguez l’annulation volontaire, la session expirée (401), le refus d’accès (403) et la panne réseau.</li>
+<li>Gardez une possibilité de déconnexion après un refus. Après une panne, permettez de relancer uniquement la lecture.</li>
+<li>Ouvrez l’aperçu seul. Essayez <code>visiteur</code> puis déconnectez-vous. Dans les outils réseau, bloquez uniquement <code>/api/eleves</code>, laissez <code>/api/login</code> disponible et connectez-vous avec <code>prof</code>.</li>
+</ol>
+<p><strong>Vérification</strong> — Le visiteur doit voir « Accès refusé » et pouvoir se déconnecter. Le professeur doit voir « Réessayer ». Débloquez la requête et cliquez sur ce bouton. La liste réapparaît sans nouvelle connexion.</p>
+<p><strong>À rendre</strong> — Le traitement des erreurs et le résultat des deux parcours. Dans quel cas faut-il vraiment effacer le jeton ?</p>
+<details><summary>Indices progressifs</summary><ol>
+<li>Une requête annulée doit-elle déclencher une nouvelle vue ?</li>
+<li>Quelle différence y a-t-il entre un statut HTTP de refus et une absence de réponse ?</li>
+</ol>
+</details></div>
+<div class="chapter-end"><a class="button primary" href="acces.html">Valider une progression privée →</a></div></article>
+</div><nav class="card-controls" aria-label="Navigation des slides"><button class="button" id="previous" disabled>← Précédente</button><span class="page-number" id="page-number"></span><button class="button primary" id="next">Suivante →</button></nav>
+</div></div></main>
+<footer class="site-footer"><span>Le labo React / CODA</span><a href="index.html#j3">Retour au parcours ↑</a></footer>
+
+<script defer src="assets/slides.js"></script></body></html>

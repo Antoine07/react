@@ -1,0 +1,17 @@
+node_modules
+dist
+exports
+coverage
+.env
+.env.*
+!.env.example
+.DS_Store
+.vscode
+*.log
+correction/
+corrections/
+**/correction/
+**/corrections/
+**/Solution.jsx
+**/*-formateur.zip
+**/correction*.zip

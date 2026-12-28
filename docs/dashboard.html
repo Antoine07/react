@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f7f8f2"><title>Les premières cartes du dashboard · Le labo React</title>
+<link rel="stylesheet" href="assets/site.css"><link rel="stylesheet" href="assets/slides.css"><link rel="stylesheet" href="assets/labo.css">
+<noscript><style>.slide-card[hidden]{display:block!important}.slide-card{margin-bottom:24px}.card-controls,.deck-toolbar,.edit-actions,.editor,.qcm-submit{display:none!important}.print-answer{display:block!important}</style></noscript></head>
+<body class="deck-page"><a class="skip-link" href="#contenu">Aller au contenu</a>
+<header class="site-header"><a class="brand" href="index.html"><span class="brand-icon" aria-hidden="true">r.</span> Le labo React <span class="brand-course">/ CODA</span></a>
+<nav class="header-actions" aria-label="Navigation principale"><a class="back-link" href="index.html#j1">← Le parcours</a><button class="icon-button" id="fullscreen" title="Plein écran (F)" aria-label="Passer en plein écran">⤢</button></nav></header>
+<main class="learning-main" id="contenu">
+<div class="page-heading"><div><p class="eyebrow">Jour 1 / Fondamentaux · TP · Jalon 1</p><h1>Les premières cartes du dashboard</h1><p>Afficher la promotion, valider un exercice et recalculer le total de la classe.</p></div><span class="chapter-count">4 slides</span></div>
+<div class="deck-toolbar"><div class="mode-switch" role="group" aria-label="Mode d’affichage"><button id="mode-slides" aria-pressed="true">Slides</button><button id="mode-reading" aria-pressed="false">Lecture continue</button></div>
+<div class="toolbar-actions"><button class="text-button" id="print">Imprimer / PDF ↗</button><button class="text-button mobile-only" id="toggle-outline" aria-expanded="false" aria-controls="outline">Sommaire ☰</button></div></div>
+<div class="progress-line"><span id="position" role="status" aria-live="polite">Slide 1 sur 4</span><span id="progress-label"></span></div><progress id="progress" max="4" value="1" aria-label="Progression du chapitre"></progress>
+<div class="learning-layout"><aside class="sidebar" id="outline"><p class="sidebar-title">DANS CE CHAPITRE</p><nav class="slide-list" aria-label="Sommaire des slides">
+<a class="slide-link" href="#1" data-slide-link="1"><small>01</small><span>Partager l’état en le plaçant dans le parent</span></a>
+<a class="slide-link" href="#2" data-slide-link="2"><small>02</small><span>Afficher une liste avec map et choisir une clé stable</span></a>
+<a class="slide-link" href="#3" data-slide-link="3"><small>03</small><span>Modifier une fiche avec map et calculer le total avec reduce</span></a>
+<a class="slide-link" href="#4" data-slide-link="4"><span>Atelier 08 · Mettre à jour une fiche et le total de la classe</span></a></nav>
+<p class="keyboard-note"><kbd>←</kbd> <kbd>→</kbd> Naviguer · <kbd>F</kbd> Plein écran</p><a class="source-link" href="projet.html">Projet fil rouge ↗</a><a class="source-link" href="ressources.html">Exemples et ressources ↗</a></aside>
+<div class="content-column"><div id="slides">
+<article id="slide-1" class="slide-card" aria-labelledby="titre-0" >
+<p class="question-kicker">Les premières cartes du dashboard<span class="pill">01 / 04</span></p>
+<div class="prose"><h2 id="titre-0">Partager l’état en le plaçant dans le parent</h2><p>Chaque compteur sait afficher son score. Comment afficher leur somme au-dessus des deux cartes ? La carte d’Ada ignore les points de Lin et le bandeau doit connaître les deux valeurs.</p>
+<p><strong>Remonter l’état</strong> consiste à déplacer les données dans le parent commun le plus proche. Ici, <code>App</code> conserve les deux scores. Il donne à chaque carte son nombre et une fonction de validation. Il peut ainsi recalculer le total à partir des mêmes données.</p>
+<pre><code class="language-js"><span class="hljs-keyword">const</span> initialStudents = [
+  { <span class="hljs-attr">id</span>: <span class="hljs-string">&#x27;ada&#x27;</span>, <span class="hljs-attr">name</span>: <span class="hljs-string">&#x27;Ada&#x27;</span>, <span class="hljs-attr">completed</span>: <span class="hljs-number">2</span> },
+  { <span class="hljs-attr">id</span>: <span class="hljs-string">&#x27;lin&#x27;</span>, <span class="hljs-attr">name</span>: <span class="hljs-string">&#x27;Lin&#x27;</span>, <span class="hljs-attr">completed</span>: <span class="hljs-number">0</span> }
+]
+</code></pre>
+<p><strong>Jalon 1</strong> — Reprenez le projet Vite et ajoutez <code>src/App.jsx</code>. Placez <code>initialStudents</code> au niveau du module. Le parent conservera les deux fiches dans le même tableau. Le compteur redeviendra une vue pilotée par ses props.</p>
+</div>
+</article>
+<article id="slide-2" class="slide-card" aria-labelledby="titre-1" hidden>
+<p class="question-kicker">Les premières cartes du dashboard<span class="pill">02 / 04</span></p>
+<div class="prose"><h2 id="titre-1">Afficher une liste avec map et choisir une clé stable</h2><pre><code class="language-jsx">{students.<span class="hljs-title function_">map</span>(<span class="hljs-function"><span class="hljs-params">student</span> =&gt;</span> (
+  <span class="language-xml"><span class="hljs-tag">&lt;<span class="hljs-name">Counter</span> <span class="hljs-attr">key</span>=<span class="hljs-string">{student.id}</span> <span class="hljs-attr">name</span>=<span class="hljs-string">{student.name}</span> <span class="hljs-attr">value</span>=<span class="hljs-string">{student.completed}</span>
+            <span class="hljs-attr">increment</span>=<span class="hljs-string">{()</span> =&gt;</span> validateExercise(student.id)} /&gt;</span>
+))}
+</code></pre>
+<p><strong>Exemple.</strong> Si Lin passe en première position après un tri, son identifiant reste <code>'lin'</code> mais son indice passe de 1 à 0. Une note personnelle attachée à la première position risquerait alors de se retrouver sur la mauvaise carte. Vous pourrez <a href="qualite.html#1">reproduire cette erreur de tri</a>.</p>
+<p><code>map</code> renvoie une nouvelle liste avec une carte par étudiant. <code>key</code> aide React à reconnaître chaque carte lors d’un tri ou d’une insertion. L’identifiant stable accompagne la personne. Un indice accompagne seulement sa position.</p>
+<p><code>key</code> est réservé à React. La fonction fléchée conserve ici l’identifiant à utiliser au prochain clic. Pour que l’enfant lise cet identifiant, donnez-lui une prop distincte.</p>
+</div>
+</article>
+<article id="slide-3" class="slide-card" aria-labelledby="titre-2" hidden>
+<p class="question-kicker">Les premières cartes du dashboard<span class="pill">03 / 04</span></p>
+<div class="prose"><h2 id="titre-2">Modifier une fiche avec map et calculer le total avec reduce</h2><pre><code class="language-js"><span class="hljs-keyword">function</span> <span class="hljs-title function_">validateExercise</span>(<span class="hljs-params">id</span>) {
+  <span class="hljs-title function_">setStudents</span>(<span class="hljs-function"><span class="hljs-params">list</span> =&gt;</span> list.<span class="hljs-title function_">map</span>(<span class="hljs-function"><span class="hljs-params">student</span> =&gt;</span>
+    student.<span class="hljs-property">id</span> === id
+      ? { ...student, <span class="hljs-attr">completed</span>: <span class="hljs-title class_">Math</span>.<span class="hljs-title function_">min</span>(<span class="hljs-number">5</span>, student.<span class="hljs-property">completed</span> + <span class="hljs-number">1</span>) }
+      : student
+  ))
+}
+<span class="hljs-keyword">const</span> total = students.<span class="hljs-title function_">reduce</span>(<span class="hljs-function">(<span class="hljs-params">sum, student</span>) =&gt;</span> sum + student.<span class="hljs-property">completed</span>, <span class="hljs-number">0</span>)
+</code></pre>
+<p>Placez ces lignes dans <code>App</code> après <code>useState</code>. Pour <code>validateExercise('lin')</code>, le premier objet est conservé et le second est remplacé. Le nouveau tableau déclenche un rendu. <code>reduce</code> accumule les valeurs depuis 0, le total passe de 2 à 3.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Étape de <code>validateExercise('lin')</code></th>
+<th style="text-align:right">Ada</th>
+<th style="text-align:right">Lin</th>
+<th style="text-align:right">Total calculé</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Avant le clic</td>
+<td style="text-align:right">2</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">2</td>
+</tr>
+<tr>
+<td>Après la mise à jour</td>
+<td style="text-align:right">2</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">3</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>À vous.</strong> Si vous remplacez <code>'lin'</code> par <code>'ada'</code> en partant des mêmes données, le total permet-il de savoir si le bon étudiant a progressé ? Vérifiez aussi les deux scores. Dans les deux cas, le total vaut 3.</p>
+<p><strong>Erreur à éviter</strong> — Si vous créez un second état pour <code>total</code> et oubliez de le modifier au clic, Lin passe à 1 et le bilan reste à 2. Calculez <code>total</code> avec <code>reduce</code> à chaque rendu. Vérifiez que le premier clic sur Lin fait passer le bilan de 2 à 3.</p>
+</div>
+</article>
+<article id="slide-4" class="slide-card exercise" aria-labelledby="titre-3" hidden>
+<p class="question-kicker">Projet fil rouge<span class="pill">Diapo 04 / 04</span></p>
+<div class="prose"><h2 id="titre-3">Atelier 08 · Mettre à jour une fiche et le total de la classe</h2><p class="work-files"><a target="_blank" rel="noopener" href="http://localhost:5173/#08">Ouvrir la fiche 08 dans la sandbox ↗</a> · <a href="ressources.html#2">Démarrer la sandbox</a><br>Dans <code>sandbox-react</code> · <code>exercices/08/App.jsx</code> · <code>exercices/08/Counter.jsx</code> · <code>exercices/08/main.jsx</code></p><p>Le formateur veut voir à la fois les validations de chaque étudiant et le total de la classe. Chaque personne peut valider cinq exercices.</p>
+<p><strong>Objectif</strong> — Choisir où conserver une donnée utilisée par plusieurs composants.</p>
+<p><strong>Départ</strong> — <code>main.jsx</code> affiche deux compteurs à zéro. <code>App.jsx</code> contient déjà les bonnes données dans <code>initialStudents</code>, avec deux validations pour Ada et aucune pour Lin. <code>Counter.jsx</code> affiche une carte.</p>
+<ol>
+<li>Dessinez les liens entre <code>App</code> et les deux cartes. Choisissez où conserver les progressions.</li>
+<li>Affichez le total au-dessus des cartes et la progression de chacun sur cinq. Un clic doit modifier une seule fiche.</li>
+<li>Affichez <code>App</code> depuis <code>main.jsx</code> et testez le plafond individuel.</li>
+</ol>
+<p><strong>Vérification</strong> — Suivez ces actions dans l’ordre.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Action</th>
+<th>Ada</th>
+<th>Lin</th>
+<th>Total</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ouverture</td>
+<td>2 / 5</td>
+<td>0 / 5</td>
+<td>2</td>
+</tr>
+<tr>
+<td>Trois clics pour Ada</td>
+<td>5 / 5, bouton désactivé</td>
+<td>0 / 5</td>
+<td>5</td>
+</tr>
+<tr>
+<td>Un clic pour Lin</td>
+<td>5 / 5</td>
+<td>1 / 5</td>
+<td>6</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>À rendre</strong> — Les trois fichiers et le schéma. Pourquoi le total peut-il dépasser cinq ?</p>
+<details><summary>Indices progressifs</summary><ol>
+<li>Quel composant a besoin des deux progressions ?</li>
+<li>Le total peut-il changer indépendamment des deux cartes ?</li>
+</ol>
+</details></div>
+<div class="chapter-end"><a class="button primary" href="qcm-1.html">Bilan du jour 1 →</a></div></article>
+</div><nav class="card-controls" aria-label="Navigation des slides"><button class="button" id="previous" disabled>← Précédente</button><span class="page-number" id="page-number"></span><button class="button primary" id="next">Suivante →</button></nav>
+</div></div></main>
+<footer class="site-footer"><span>Le labo React / CODA</span><a href="index.html#j1">Retour au parcours ↑</a></footer>
+
+<script defer src="assets/slides.js"></script></body></html>

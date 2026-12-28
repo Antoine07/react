@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f7f8f2"><title>Comprendre une session JWT · Le labo React</title>
+<link rel="stylesheet" href="assets/site.css"><link rel="stylesheet" href="assets/slides.css"><link rel="stylesheet" href="assets/labo.css">
+<noscript><style>.slide-card[hidden]{display:block!important}.slide-card{margin-bottom:24px}.card-controls,.deck-toolbar,.edit-actions,.editor,.qcm-submit{display:none!important}.print-answer{display:block!important}</style></noscript></head>
+<body class="deck-page"><a class="skip-link" href="#contenu">Aller au contenu</a>
+<header class="site-header"><a class="brand" href="index.html"><span class="brand-icon" aria-hidden="true">r.</span> Le labo React <span class="brand-course">/ CODA</span></a>
+<nav class="header-actions" aria-label="Navigation principale"><a class="back-link" href="index.html#j3">← Le parcours</a><button class="icon-button" id="fullscreen" title="Plein écran (F)" aria-label="Passer en plein écran">⤢</button></nav></header>
+<main class="learning-main" id="contenu">
+<div class="page-heading"><div><p class="eyebrow">Jour 3 / Routes et accès · Authentification</p><h1>Comprendre une session JWT</h1><p>Suivre une connexion et expliquer les vérifications faites par le serveur.</p></div><span class="chapter-count">6 slides</span></div>
+<div class="deck-toolbar"><div class="mode-switch" role="group" aria-label="Mode d’affichage"><button id="mode-slides" aria-pressed="true">Slides</button><button id="mode-reading" aria-pressed="false">Lecture continue</button></div>
+<div class="toolbar-actions"><button class="text-button" id="print">Imprimer / PDF ↗</button><button class="text-button mobile-only" id="toggle-outline" aria-expanded="false" aria-controls="outline">Sommaire ☰</button></div></div>
+<div class="progress-line"><span id="position" role="status" aria-live="polite">Slide 1 sur 6</span><span id="progress-label"></span></div><progress id="progress" max="6" value="1" aria-label="Progression du chapitre"></progress>
+<div class="learning-layout"><aside class="sidebar" id="outline"><p class="sidebar-title">DANS CE CHAPITRE</p><nav class="slide-list" aria-label="Sommaire des slides">
+<a class="slide-link" href="#1" data-slide-link="1"><small>01</small><span>Pourquoi le serveur doit-il contrôler les accès ?</span></a>
+<a class="slide-link" href="#2" data-slide-link="2"><small>02</small><span>Installer le service local</span></a>
+<a class="slide-link" href="#3" data-slide-link="3"><small>03</small><span>Lire la réponse du serveur pour chaque requête</span></a>
+<a class="slide-link" href="#4" data-slide-link="4"><small>04</small><span>JWT · Distinguer lecture du contenu et vérification de la signature</span></a>
+<a class="slide-link" href="#5" data-slide-link="5"><small>05</small><span>Lire la vérification côté serveur</span></a>
+<a class="slide-link" href="#6" data-slide-link="6"><span>Exercice 22 · Prédire la réponse du serveur</span></a></nav>
+<p class="keyboard-note"><kbd>←</kbd> <kbd>→</kbd> Naviguer · <kbd>F</kbd> Plein écran</p><a class="source-link" href="projet.html">Projet fil rouge ↗</a><a class="source-link" href="ressources.html">Exemples et ressources ↗</a></aside>
+<div class="content-column"><div id="slides">
+<article id="slide-1" class="slide-card" aria-labelledby="titre-0" >
+<p class="question-kicker">Comprendre une session JWT<span class="pill">01 / 06</span></p>
+<div class="prose"><h2 id="titre-0">Pourquoi le serveur doit-il contrôler les accès ?</h2><p>Dans le chapitre sur les routes, toute personne connaissant <code>/eleves.json</code> pouvait lire les données. Retirer un lien du menu ne change rien à cette réponse. Dans cette étape, la liste devient une ressource contrôlée par le serveur.</p>
+<ul>
+<li><strong>Authentification</strong> — Le service vérifie une identité. Le compte « visiteur » peut réussir cette étape.</li>
+<li><strong>Autorisation</strong> — Pour chaque action, le service décide si cette identité y a droit. Seul « prof » peut consulter ou modifier la classe.</li>
+<li><strong>Interface</strong> — React montre le formulaire, la liste ou le refus reçu.</li>
+</ul>
+<p><strong>Objectif</strong> — Expliquer pourquoi le serveur doit prendre la décision même lorsque l’interface masque les liens.</p>
+</div>
+</article>
+<article id="slide-2" class="slide-card" aria-labelledby="titre-1" hidden>
+<p class="question-kicker">Comprendre une session JWT<span class="pill">02 / 06</span></p>
+<div class="prose"><h2 id="titre-1">Installer le service local</h2><p>Reprenez votre <a href="recherche.html#2">projet avec les routes</a>. Dans la sandbox, le service est déjà installé et vous pouvez passer à la fiche suivante. Arrêtez Vite. Conservez une copie de votre configuration puis décompressez <a href="exemples/api.zip">l’API du TP</a> à la racine du projet. Elle fournit <code>api.js</code> et <code>vite.config.js</code> pour monter le service local dans Vite.</p>
+<pre><code class="language-bash">npm install jose@5.10.0
+npm run dev
+</code></pre>
+<p>Retirez le fichier de démonstration <code>public/eleves.json</code> de la distribution. Vérifiez dans l’onglet Réseau que l’ancienne adresse ne livre plus de JSON. Une page HTML de repli peut encore renvoyer 200.</p>
+<p>Les comptes fictifs <code>prof</code> et <code>visiteur</code> utilisent le code <code>atelier</code>. Utilisez exclusivement ce serveur local et ces données fictives. Les comptes sont partagés pour la démonstration.</p>
+</div>
+</article>
+<article id="slide-3" class="slide-card" aria-labelledby="titre-2" hidden>
+<p class="question-kicker">Comprendre une session JWT<span class="pill">03 / 06</span></p>
+<div class="prose"><h2 id="titre-2">Lire la réponse du serveur pour chaque requête</h2><div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Requête</th>
+<th>Résultat dans le TP</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>POST /api/login</code> avec <code>username</code> et <code>code</code></td>
+<td><code>200</code> avec <code>{ token }</code> ou <code>401</code></td>
+</tr>
+<tr>
+<td><code>GET /api/eleves</code> sans session valide</td>
+<td><code>401</code></td>
+</tr>
+<tr>
+<td>Même lecture avec le compte visiteur</td>
+<td><code>403</code></td>
+</tr>
+<tr>
+<td>Même lecture avec le compte prof</td>
+<td><code>200</code> avec le tableau</td>
+</tr>
+<tr>
+<td><code>POST /api/eleves/ada/validation</code> avec prof</td>
+<td><code>200</code> avec la fiche actualisée</td>
+</tr>
+</tbody>
+</table></div>
+<p>Le client envoie le jeton dans le champ HTTP <code>Authorization</code> sous la forme <code>Bearer &lt;jeton&gt;</code>. Quiconque le détient peut l’utiliser tant qu’il est accepté. Ne le placez ni dans l’URL, ni dans les journaux, ni dans une capture de soutenance. Hors de cet atelier local, utilisez HTTPS.</p>
+</div>
+</article>
+<article id="slide-4" class="slide-card" aria-labelledby="titre-3" hidden>
+<p class="question-kicker">Comprendre une session JWT<span class="pill">04 / 06</span></p>
+<div class="prose"><h2 id="titre-3">JWT · Distinguer lecture du contenu et vérification de la signature</h2><p>Après la connexion, le serveur remet au navigateur une chaîne de caractères appelée <strong>jeton</strong>. Le navigateur la joint aux requêtes suivantes. Dans cet atelier, cette chaîne respecte le format JWT. Qui peut en lire le contenu ? Qui peut vérifier qu’il est authentique ?</p>
+<p>Le JWT signé de l’atelier possède trois parties séparées par des points. L’en-tête indique le format, la charge utile contient des déclarations et la dernière partie permet au serveur de vérifier l’intégrité.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Champ</th>
+<th>Question du serveur</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>sub</code></td>
+<td>De quel compte s’agit-il ?</td>
+</tr>
+<tr>
+<td><code>iss</code>, <code>aud</code></td>
+<td>Qui a émis ce jeton et pour quel service ?</td>
+</tr>
+<tr>
+<td><code>exp</code></td>
+<td>Est-il encore dans sa période de validité ?</td>
+</tr>
+<tr>
+<td><code>role</code></td>
+<td>Quel droit accorder dans cette application ?</td>
+</tr>
+</tbody>
+</table></div>
+<p>La charge utile de ce jeton est lisible. N’y mettez aucun secret. Décoder une valeur dans le navigateur ne prouve pas sa validité. <a href="https://www.rfc-editor.org/rfc/rfc8725.html">Bonnes pratiques JWT, RFC 8725</a></p>
+</div>
+</article>
+<article id="slide-5" class="slide-card" aria-labelledby="titre-4" hidden>
+<p class="question-kicker">Comprendre une session JWT<span class="pill">05 / 06</span></p>
+<div class="prose"><h2 id="titre-4">Lire la vérification côté serveur</h2><p>Dans <code>api.js</code>, repérez les deux contrôles exécutés par Node. Le premier vérifie le jeton, le second vérifie le rôle. La clé aléatoire du serveur reste dans le code serveur.</p>
+<pre><code class="language-js"><span class="hljs-keyword">let</span> session
+<span class="hljs-keyword">try</span> {
+  <span class="hljs-keyword">const</span> { payload } = <span class="hljs-keyword">await</span> <span class="hljs-title function_">jwtVerify</span>(token, secret, {
+    <span class="hljs-attr">algorithms</span>: [<span class="hljs-string">&#x27;HS256&#x27;</span>], issuer, audience, <span class="hljs-attr">requiredClaims</span>: [<span class="hljs-string">&#x27;exp&#x27;</span>, <span class="hljs-string">&#x27;sub&#x27;</span>]
+  })
+  session = payload
+} <span class="hljs-keyword">catch</span> {
+  <span class="hljs-keyword">return</span> <span class="hljs-title function_">send</span>(<span class="hljs-number">401</span>, {})
+}
+<span class="hljs-keyword">if</span> (session.<span class="hljs-property">role</span> !== <span class="hljs-string">&#x27;prof&#x27;</span>) <span class="hljs-keyword">return</span> <span class="hljs-title function_">send</span>(<span class="hljs-number">403</span>, {})
+</code></pre>
+<p>La bibliothèque <code>jose</code> vérifie l’intégrité et les contraintes de validité configurées. Le bloc appelant traduit un jeton absent ou invalide en 401. Le rôle n’est consulté qu’après vérification. Pour des groupes multiples, contrôlez aussi l’appartenance de chaque ressource au groupe autorisé.</p>
+<p><a href="https://cheatsheetseries.owasp.org/cheatsheets/REST_Security_Cheat_Sheet.html">Recommandations OWASP sur les API REST</a></p>
+</div>
+</article>
+<article id="slide-6" class="slide-card exercise" aria-labelledby="titre-5" hidden>
+<p class="question-kicker">Application<span class="pill">Diapo 06 / 06</span></p>
+<div class="prose"><h2 id="titre-5">Exercice 22 · Prédire la réponse du serveur</h2><p class="work-files"><a target="_blank" rel="noopener" href="http://localhost:5173/#22">Ouvrir la fiche 22 dans la sandbox ↗</a> · <a href="ressources.html#2">Démarrer la sandbox</a><br>Dans <code>sandbox-react</code> · <code>exercices/22/reponses.md</code></p><p>Le support reçoit deux signalements. Une personne ne peut pas se connecter, une autre se connecte mais ne peut pas consulter la liste. Faut-il leur proposer la même action ?</p>
+<p><strong>Objectif</strong> — Distinguer authentification et autorisation en lisant les réponses HTTP.</p>
+<p><strong>Départ</strong> — Les comptes fictifs <code>prof</code> et <code>visiteur</code> utilisent le code <code>atelier</code>. Seul <code>prof</code> peut lire la liste. Une connexion réussie renvoie 200 et un jeton valable cinq minutes. Une identité invalide ou expirée donne 401. Un compte reconnu sans autorisation reçoit 403.</p>
+<ol>
+<li>Prévoyez la réponse à une connexion de <code>prof</code> avec un mauvais code.</li>
+<li>Prévoyez la réponse à une connexion de <code>visiteur</code> avec le bon code.</li>
+<li>Ce visiteur demande aussitôt la liste. Prévoyez la réponse à cette autre requête.</li>
+<li>Un professeur s’est connecté correctement. Il demande la liste six minutes plus tard avec le jeton reçu à la connexion.</li>
+</ol>
+<p><strong>Vérification</strong> — Utilisez le tableau de bord fourni et l’onglet Réseau du navigateur pour contrôler les trois premières opérations. Pour la quatrième, comparez la durée de validité et le temps écoulé. Ne recopiez aucun jeton.</p>
+<p><strong>À rendre</strong> — Quatre lignes dans <code>reponses.md</code>. Indiquez l’opération, le code attendu et l’action à proposer. Expliquez les deux réponses du visiteur.</p>
+<details><summary>Indices progressifs</summary><ol>
+<li>Repérez séparément la connexion et la lecture de la liste.</li>
+<li>Une nouvelle connexion résout-elle un manque de droits ?</li>
+</ol>
+</details></div>
+<div class="chapter-end"><a class="button primary" href="session.html">Protéger les routes →</a></div></article>
+</div><nav class="card-controls" aria-label="Navigation des slides"><button class="button" id="previous" disabled>← Précédente</button><span class="page-number" id="page-number"></span><button class="button primary" id="next">Suivante →</button></nav>
+</div></div></main>
+<footer class="site-footer"><span>Le labo React / CODA</span><a href="index.html#j3">Retour au parcours ↑</a></footer>
+
+<script defer src="assets/slides.js"></script></body></html>

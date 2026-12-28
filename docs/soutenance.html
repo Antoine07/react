@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f7f8f2"><title>Démonstration et soutenance · Le labo React</title>
+<link rel="stylesheet" href="assets/site.css"><link rel="stylesheet" href="assets/slides.css"><link rel="stylesheet" href="assets/labo.css">
+<noscript><style>.slide-card[hidden]{display:block!important}.slide-card{margin-bottom:24px}.card-controls,.deck-toolbar,.edit-actions,.editor,.qcm-submit{display:none!important}.print-answer{display:block!important}</style></noscript></head>
+<body class="deck-page"><a class="skip-link" href="#contenu">Aller au contenu</a>
+<header class="site-header"><a class="brand" href="index.html"><span class="brand-icon" aria-hidden="true">r.</span> Le labo React <span class="brand-course">/ CODA</span></a>
+<nav class="header-actions" aria-label="Navigation principale"><a class="back-link" href="index.html#j5">← Le parcours</a><button class="icon-button" id="fullscreen" title="Plein écran (F)" aria-label="Passer en plein écran">⤢</button></nav></header>
+<main class="learning-main" id="contenu">
+<div class="page-heading"><div><p class="eyebrow">Jour 5 / Qualité · TP · Jalon 5</p><h1>Démonstration et soutenance</h1><p>Présenter un parcours complet et défendre les décisions techniques.</p></div><span class="chapter-count">4 slides</span></div>
+<div class="deck-toolbar"><div class="mode-switch" role="group" aria-label="Mode d’affichage"><button id="mode-slides" aria-pressed="true">Slides</button><button id="mode-reading" aria-pressed="false">Lecture continue</button></div>
+<div class="toolbar-actions"><button class="text-button" id="print">Imprimer / PDF ↗</button><button class="text-button mobile-only" id="toggle-outline" aria-expanded="false" aria-controls="outline">Sommaire ☰</button></div></div>
+<div class="progress-line"><span id="position" role="status" aria-live="polite">Slide 1 sur 4</span><span id="progress-label"></span></div><progress id="progress" max="4" value="1" aria-label="Progression du chapitre"></progress>
+<div class="learning-layout"><aside class="sidebar" id="outline"><p class="sidebar-title">DANS CE CHAPITRE</p><nav class="slide-list" aria-label="Sommaire des slides">
+<a class="slide-link" href="#1" data-slide-link="1"><small>01</small><span>Livrables de l’équipe</span></a>
+<a class="slide-link" href="#2" data-slide-link="2"><span>Atelier 34 · Présenter et justifier le fonctionnement du tableau de bord</span></a>
+<a class="slide-link" href="#3" data-slide-link="3"><small>03</small><span>Grille proposée sur 20</span></a>
+<a class="slide-link" href="#4" data-slide-link="4"><small>04</small><span>Ce qui a changé depuis le premier clic</span></a></nav>
+<p class="keyboard-note"><kbd>←</kbd> <kbd>→</kbd> Naviguer · <kbd>F</kbd> Plein écran</p><a class="source-link" href="projet.html">Projet fil rouge ↗</a><a class="source-link" href="ressources.html">Exemples et ressources ↗</a></aside>
+<div class="content-column"><div id="slides">
+<article id="slide-1" class="slide-card" aria-labelledby="titre-0" >
+<p class="question-kicker">Démonstration et soutenance<span class="pill">01 / 04</span></p>
+<div class="prose"><h2 id="titre-0">Livrables de l’équipe</h2><p>Fournissez un seul dépôt exécutable avec son historique de progression. Le fichier README doit permettre à un autre groupe de reproduire la démonstration.</p>
+<ol>
+<li>Précisez la version de Node, les commandes, les comptes de démonstration et les limites du service local.</li>
+<li>Donnez le rôle de trois modules et les propriétaires du filtre, de la sélection et des progressions.</li>
+<li>Joignez vos tests et un relevé de recette qui contient au moins un refus et une erreur réseau.</li>
+<li>Chacun rédige un diagnostic individuel avec symptôme, hypothèse, correction et preuve.</li>
+</ol>
+<p>N’incluez ni dépendances installées, ni secrets réels, ni jetons dans les captures.</p>
+</div>
+</article>
+<article id="slide-2" class="slide-card exercise" aria-labelledby="titre-1" hidden>
+<p class="question-kicker">Projet fil rouge<span class="pill">Diapo 02 / 04</span></p>
+<div class="prose"><h2 id="titre-1">Atelier 34 · Présenter et justifier le fonctionnement du tableau de bord</h2><p class="work-files"><a target="_blank" rel="noopener" href="http://localhost:5173/#34">Ouvrir la fiche 34 dans la sandbox ↗</a> · <a href="ressources.html#2">Démarrer la sandbox</a><br>Dans <code>sandbox-react</code> · <code>exercices/34/reponses.md</code></p><p>Vous présentez à un formateur un tableau de bord qui suit les validations de sa classe. Il veut vérifier la fiabilité des scores et les droits des utilisateurs.</p>
+<p><strong>Objectif</strong> — Défendre des choix de conception à partir d’une démonstration reproductible.</p>
+<p><strong>Départ</strong> — La sandbox contient un tableau de bord utilisable dans <code>dashboard</code>, les tests de parcours et une trame de présentation dans <code>reponses.md</code>. Les comptes <code>prof</code> et <code>visiteur</code> utilisent le code <code>atelier</code>. Vous pouvez également présenter votre propre version du projet.</p>
+<ol>
+<li>Connectez-vous comme professeur. Présentez le besoin, relevez le total actuel et choisissez une personne sous le plafond de cinq.</li>
+<li>Filtrez son nom, annoncez le prochain total, validez, ouvrez sa fiche et revenez à la liste. Comparez le résultat à votre prévision.</li>
+<li>Montrez le refus de lecture du visiteur. Présentez un test de parcours fourni, puis justifiez un choix technique et une limite du prototype.</li>
+</ol>
+<p><strong>Vérification</strong> — Le filtre persiste, la validation ajoute exactement un point au total et le visiteur ne voit aucun score. Si les deux personnes sont au plafond, utilisez le scénario de validation simulé par les tests.</p>
+<p><strong>À préparer</strong> — Une démonstration, le tableau des résultats observés et une trace de test de secours. Expliquez comment le serveur contrôle les accès.</p>
+<p>Dans un terminal ouvert dans <code>sandbox-react</code></p><pre><code>docker compose exec sandbox npm test -- tests/dashboard.test.jsx</code></pre><details><summary>Indices progressifs</summary><ol>
+<li>Quel total la classe devrait-elle conserver quand une carte est masquée ?</li>
+<li>Quel test permet de montrer le parcours même si les données de démonstration ont changé ?</li>
+</ol>
+</details></div>
+</article>
+<article id="slide-3" class="slide-card" aria-labelledby="titre-2" hidden>
+<p class="question-kicker">Démonstration et soutenance<span class="pill">03 / 04</span></p>
+<div class="prose"><h2 id="titre-2">Grille proposée sur 20</h2><div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Critère</th>
+<th style="text-align:right">Points</th>
+<th>Preuve</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Usage du dashboard</td>
+<td style="text-align:right">5</td>
+<td>Recherche, fiche, retour, validation et plafond</td>
+</tr>
+<tr>
+<td>Rendu et circulation des données</td>
+<td style="text-align:right">4</td>
+<td>Clés stables, mise à jour immuable, total cohérent</td>
+</tr>
+<tr>
+<td>Réseau et accès</td>
+<td style="text-align:right">4</td>
+<td>Quatre états réseau, 401, 403 et déconnexion</td>
+</tr>
+<tr>
+<td>Architecture et tests</td>
+<td style="text-align:right">4</td>
+<td>Règles isolées, test de composant, scénario reproductible</td>
+</tr>
+<tr>
+<td>Soutenance</td>
+<td style="text-align:right">3</td>
+<td>Démonstration claire, décision justifiée, bilan individuel</td>
+</tr>
+</tbody>
+</table></div>
+<p>Un point doit pouvoir être relié à un comportement montré, à un test ou à une explication du code.</p>
+</div>
+</article>
+<article id="slide-4" class="slide-card" aria-labelledby="titre-3" hidden>
+<p class="question-kicker">Démonstration et soutenance<span class="pill">04 / 04</span></p>
+<div class="prose"><h2 id="titre-3">Ce qui a changé depuis le premier clic</h2><p>Le premier compteur demandait de mettre à jour le nombre et le bouton à la main. Le dashboard final décrit ces deux éléments à partir de la même donnée.</p>
+<p>L’état conserve ce qui doit survivre au rendu. Le calcul du rendu reste pur. Les gestionnaires traitent les actions et les effets synchronisent ce qui dépend d’un système extérieur.</p>
+<p>Pour diagnostiquer un écart, remontez du texte affiché vers sa donnée, puis vers l’événement ou la réponse qui l’a modifiée. Terminez par un test qui reproduit cet écart.</p>
+<h3>Poursuivre après la soutenance</h3>
+<p>Selon le temps disponible, choisissez <a href="zustand.html">Zustand · Favoris partagés</a> ou <a href="tanstack-query.html">TanStack Query · Progression par groupe</a>. Chaque chapitre propose une démonstration et un exercice indépendant du projet noté.</p>
+</div>
+<div class="chapter-end"><a class="button primary" href="qcm-5.html">Bilan du jour 5 →</a></div></article>
+</div><nav class="card-controls" aria-label="Navigation des slides"><button class="button" id="previous" disabled>← Précédente</button><span class="page-number" id="page-number"></span><button class="button primary" id="next">Suivante →</button></nav>
+</div></div></main>
+<footer class="site-footer"><span>Le labo React / CODA</span><a href="index.html#j5">Retour au parcours ↑</a></footer>
+
+<script defer src="assets/slides.js"></script></body></html>

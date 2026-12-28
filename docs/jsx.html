@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f7f8f2"><title>Introduction au JSX · Le labo React</title>
+<link rel="stylesheet" href="assets/site.css"><link rel="stylesheet" href="assets/slides.css"><link rel="stylesheet" href="assets/labo.css">
+<noscript><style>.slide-card[hidden]{display:block!important}.slide-card{margin-bottom:24px}.card-controls,.deck-toolbar,.edit-actions,.editor,.qcm-submit{display:none!important}.print-answer{display:block!important}</style></noscript></head>
+<body class="deck-page"><a class="skip-link" href="#contenu">Aller au contenu</a>
+<header class="site-header"><a class="brand" href="index.html"><span class="brand-icon" aria-hidden="true">r.</span> Le labo React <span class="brand-course">/ CODA</span></a>
+<nav class="header-actions" aria-label="Navigation principale"><a class="back-link" href="index.html#j1">← Le parcours</a><button class="icon-button" id="fullscreen" title="Plein écran (F)" aria-label="Passer en plein écran">⤢</button></nav></header>
+<main class="learning-main" id="contenu">
+<div class="page-heading"><div><p class="eyebrow">Jour 1 / Fondamentaux · Syntaxe</p><h1>Introduction au JSX</h1><p>Traduire les appels imbriqués en balises et distinguer texte, valeur et fonction.</p></div><span class="chapter-count">5 slides</span></div>
+<div class="deck-toolbar"><div class="mode-switch" role="group" aria-label="Mode d’affichage"><button id="mode-slides" aria-pressed="true">Slides</button><button id="mode-reading" aria-pressed="false">Lecture continue</button></div>
+<div class="toolbar-actions"><button class="text-button" id="print">Imprimer / PDF ↗</button><button class="text-button mobile-only" id="toggle-outline" aria-expanded="false" aria-controls="outline">Sommaire ☰</button></div></div>
+<div class="progress-line"><span id="position" role="status" aria-live="polite">Slide 1 sur 5</span><span id="progress-label"></span></div><progress id="progress" max="5" value="1" aria-label="Progression du chapitre"></progress>
+<div class="learning-layout"><aside class="sidebar" id="outline"><p class="sidebar-title">DANS CE CHAPITRE</p><nav class="slide-list" aria-label="Sommaire des slides">
+<a class="slide-link" href="#1" data-slide-link="1"><small>01</small><span>JSX · Insérer une valeur JavaScript dans une balise</span></a>
+<a class="slide-link" href="#2" data-slide-link="2"><small>02</small><span>Comment le JSX devient du JavaScript</span></a>
+<a class="slide-link" href="#3" data-slide-link="3"><small>03</small><span>Erreurs à éviter · Le bouton ne réagit pas</span></a>
+<a class="slide-link" href="#4" data-slide-link="4"><small>04</small><span>Expérience · Vérifier l’équivalence</span></a>
+<a class="slide-link" href="#5" data-slide-link="5"><span>Exercice 03 · Corriger un bouton qui se déclenche tout seul</span></a></nav>
+<p class="keyboard-note"><kbd>←</kbd> <kbd>→</kbd> Naviguer · <kbd>F</kbd> Plein écran</p><a class="source-link" href="projet.html">Projet fil rouge ↗</a><a class="source-link" href="ressources.html">Exemples et ressources ↗</a></aside>
+<div class="content-column"><div id="slides">
+<article id="slide-1" class="slide-card" aria-labelledby="titre-0" >
+<p class="question-kicker">Introduction au JSX<span class="pill">01 / 05</span></p>
+<div class="prose"><h2 id="titre-0">JSX · Insérer une valeur JavaScript dans une balise</h2><p>Comparez <code>h('output', null, count)</code> et <code>&lt;output&gt;{count}&lt;/output&gt;</code>. Si <code>count</code> vaut 3, les deux expressions décrivent le même élément qui affiche 3. Dans <code>&lt;output&gt;count&lt;/output&gt;</code>, le navigateur afficherait le mot « count ». C’est le rôle des accolades de demander la valeur de la variable.</p>
+<p>À trois niveaux d’imbrication, repérer la parenté des éléments dans les appels à <code>h</code> devient difficile. Le <strong>JSX</strong> permet d’écrire une description de l’interface avec des balises dans JavaScript.</p>
+<pre><code class="language-jsx"><span class="hljs-keyword">const</span> view = (
+  <span class="language-xml"><span class="hljs-tag">&lt;<span class="hljs-name">section</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">output</span>&gt;</span>{count}<span class="hljs-tag">&lt;/<span class="hljs-name">output</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">button</span> <span class="hljs-attr">onClick</span>=<span class="hljs-string">{increment}</span> <span class="hljs-attr">disabled</span>=<span class="hljs-string">{count</span> &gt;</span>= 5}&gt;+1<span class="hljs-tag">&lt;/<span class="hljs-name">button</span>&gt;</span>
+  <span class="hljs-tag">&lt;/<span class="hljs-name">section</span>&gt;</span></span>
+)
+root.<span class="hljs-title function_">render</span>(view)
+</code></pre>
+<p>Lisez-le de haut en bas. La section contient deux enfants. Les accolades réintroduisent des expressions JavaScript. Évaluez ce bloc dans <code>renderCounter</code> pour que <code>view</code> soit recalculée après chaque clic.</p>
+</div>
+</article>
+<article id="slide-2" class="slide-card" aria-labelledby="titre-1" hidden>
+<p class="question-kicker">Introduction au JSX<span class="pill">02 / 05</span></p>
+<div class="prose"><h2 id="titre-1">Comment le JSX devient du JavaScript</h2><p>Un navigateur ne comprend pas directement le JSX. Dans <code>03.html</code>, le script <code>type=&quot;text/jsx&quot;</code> contient le code source. Le fichier local <code>lib/jsx.js</code> utilise Sucrase pour produire du JavaScript.</p>
+<pre><code class="language-jsx">&lt;output className=<span class="hljs-string">&quot;total&quot;</span>&gt;{count + <span class="hljs-number">1</span>}&lt;/output&gt;
+</code></pre>
+<p>Avec la transformation classique utilisée ici, cela revient à écrire ce code.</p>
+<pre><code class="language-js"><span class="hljs-title class_">React</span>.<span class="hljs-title function_">createElement</span>(<span class="hljs-string">&#x27;output&#x27;</span>, { <span class="hljs-attr">className</span>: <span class="hljs-string">&#x27;total&#x27;</span> }, count + <span class="hljs-number">1</span>)
+</code></pre>
+<p>Pour <code>count = 2</code>, le texte vaut 3 et <code>count</code> reste égal à 2. La transformation automatique de Vite peut produire des appels au runtime JSX de React. Le principe reste le même.</p>
+</div>
+</article>
+<article id="slide-3" class="slide-card" aria-labelledby="titre-2" hidden>
+<p class="question-kicker">Introduction au JSX<span class="pill">03 / 05</span></p>
+<div class="prose"><h2 id="titre-2">Erreurs à éviter · Le bouton ne réagit pas</h2><div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Symptôme</th>
+<th>Cause</th>
+<th>Correction</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Le mot « count » reste affiché.</td>
+<td>Dans <code>&lt;output&gt;count&lt;/output&gt;</code>, le texte est littéral.</td>
+<td>Évaluez la variable avec <code>&lt;output&gt;{count}&lt;/output&gt;</code>.</td>
+</tr>
+<tr>
+<td>Le compteur démarre tout seul ou la page se bloque.</td>
+<td><code>onClick={increment()}</code> appelle la fonction pendant le rendu.</td>
+<td>Passez <code>onClick={increment}</code>. La fonction attendra le clic.</td>
+</tr>
+<tr>
+<td>Le bouton est grisé dès le départ.</td>
+<td><code>disabled=&quot;false&quot;</code> fournit une chaîne non vide.</td>
+<td>Donnez un booléen avec <code>disabled={count &gt;= 5}</code>.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Vérification</strong> — Rechargez. Le compteur affiche 0. Un clic affiche 1. Le bouton devient inactif au cinquième clic.</p>
+<p>Fermez toutes les balises, y compris <code>&lt;input /&gt;</code>. Pour grouper des voisins sans ajouter un élément au DOM, utilisez un fragment <code>&lt;&gt;…&lt;/&gt;</code>.</p>
+<p>Une instruction <code>if</code> peut précéder le <code>return</code>. Entre accolades, utilisez une expression comme <code>count === 5 ? 'Fini' : 'En cours'</code>.</p>
+</div>
+</article>
+<article id="slide-4" class="slide-card" aria-labelledby="titre-3" hidden>
+<p class="question-kicker">Introduction au JSX<span class="pill">04 / 05</span></p>
+<div class="prose"><h2 id="titre-3">Expérience · Vérifier l’équivalence</h2><p>Dépliez « Modifier le code et tester ». Comparez le code avec <a href="react-html.html#4">celui du compteur 02</a>. Repérez <code>count</code>, <code>root</code> et <code>increment</code>. Quelle partie de <code>renderCounter</code> a été réécrite en JSX ?</p>
+<div data-lab><iframe title="Compteur · Étape 3" src="exemples/03.html" class=""></iframe>
+<details><summary>Modifier le code et tester</summary>
+<textarea class="editor" aria-label="Code de la démonstration" rows="15" spellcheck="false">const root = ReactDOM.createRoot(document.getElementById('root'))
+let count = 0
+function increment() {
+  count += 1
+  renderCounter()
+}
+function renderCounter() {
+  root.render(
+    &lt;section&gt;
+      &lt;output&gt;{count}&lt;/output&gt;
+      &lt;button onClick={increment} disabled={count &gt;= 5}&gt;+1&lt;/button&gt;
+    &lt;/section&gt;
+  )
+}
+renderCounter()</textarea>
+<div class="edit-actions"><button class="button primary" data-run>Exécuter →</button><button class="button" data-reset>Réinitialiser</button></div>
+</details><template>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Compteur · Étape 3</title><style>body{font:1rem system-ui;color:#203b36;background:#f7f8f2;display:grid;place-content:center;min-height:94vh;margin:0}section{display:flex;align-items:center;justify-content:center;gap:clamp(8px,4vw,25px);padding:10px}output{font-size:2rem;font-weight:650;min-width:1ch}button{background:#275c47;color:white;border:0;border-radius:12px;padding:12px 20px;font:inherit;cursor:pointer}button:disabled{opacity:.45}#erreur{color:#943623;max-width:80vw;overflow-wrap:anywhere}</style>
+
+<div id="root"></div>
+<p id="erreur" role="alert"></p>
+<script>window.addEventListener("error",event=>document.getElementById("erreur").textContent=event.message)</script>
+<script src="exemples/lib/react.js"></script><script src="exemples/lib/react-dom.js"></script>
+<script type="text/jsx">
+/* SOURCE */
+</script>
+<script src="exemples/lib/jsx.js"></script>
+</template>
+<a class="source" href="exemples/03.html" target="_blank" rel="noopener">Ouvrir l’exemple seul ↗</a></div>
+<p>Dans <code>&lt;output&gt;</code>, remplacez <code>{count}</code> par <code>{5 - count}</code>. Cliquez sur « Exécuter », puis deux fois sur « +1 ». Pourquoi le nombre affiché passe-t-il de 5 à 3 ? Quand le bouton se désactive-t-il ?</p>
+</div>
+</article>
+<article id="slide-5" class="slide-card exercise" aria-labelledby="titre-4" hidden>
+<p class="question-kicker">Manipulation guidée<span class="pill">Diapo 05 / 05</span></p>
+<div class="prose"><h2 id="titre-4">Exercice 03 · Corriger un bouton qui se déclenche tout seul</h2><p class="work-files"><a target="_blank" rel="noopener" href="http://localhost:5173/#03">Ouvrir la fiche 03 dans la sandbox ↗</a> · <a href="ressources.html#2">Démarrer la sandbox</a><br>Dans <code>sandbox-react</code> · <code>exercices/03/main.jsx</code></p><p>Un animateur valide cinq étapes de jeu. Le bouton doit attendre le clic et indiquer le nombre d’étapes restantes.</p>
+<p><strong>Objectif</strong> — Distinguer une fonction transmise à React d’une fonction exécutée pendant le rendu.</p>
+<p><strong>Départ</strong> — Le fichier fourni fonctionne. Un collègue propose de remplacer son bouton par cette ligne. Analysez-la sur papier, sans l’exécuter.</p>
+<pre><code class="language-jsx">&lt;button disabled=<span class="hljs-string">&quot;false&quot;</span> onClick={<span class="hljs-title function_">increment</span>()}&gt;<span class="hljs-title class_">Valider</span>&lt;/button&gt;
+</code></pre>
+<ol>
+<li>Repérez ce qui déclencherait <code>increment</code> avant le premier clic et ce qui rendrait le bouton inactif.</li>
+<li>Dans le fichier fourni, gardez le nombre d’étapes réalisées dans <code>output</code>. Adaptez le bouton pour afficher le nombre restant.</li>
+<li>Bloquez la validation à cinq étapes.</li>
+</ol>
+<p><strong>Vérification</strong> — Au départ, lisez 0 et « Valider · 5 à faire ». Après un clic, lisez 1 et « Valider · 4 à faire ». Après cinq clics, lisez 5 et « Valider · 0 à faire » sur un bouton désactivé.</p>
+<p><strong>À rendre</strong> — Le JSX du bouton et une phrase pour chacune des deux erreurs de la proposition.</p>
+<details><summary>Indices progressifs</summary><ol>
+<li>Quelle différence y a-t-il entre <code>increment</code> et <code>increment()</code> ?</li>
+<li>La chaîne <code>&quot;false&quot;</code> et le booléen <code>false</code> ont-ils le même type ?</li>
+</ol>
+</details></div>
+<div class="chapter-end"><a class="button primary" href="composants.html">Composants et props →</a></div></article>
+</div><nav class="card-controls" aria-label="Navigation des slides"><button class="button" id="previous" disabled>← Précédente</button><span class="page-number" id="page-number"></span><button class="button primary" id="next">Suivante →</button></nav>
+</div></div></main>
+<footer class="site-footer"><span>Le labo React / CODA</span><a href="index.html#j1">Retour au parcours ↑</a></footer>
+<script defer src="assets/runtime-local.js"></script>
+<script defer src="assets/slides.js"></script></body></html>

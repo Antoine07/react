@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Compteur · Étape 4</title><style>body{font:1rem system-ui;color:#203b36;background:#f7f8f2;display:grid;place-content:center;min-height:94vh;margin:0}section{display:flex;align-items:center;justify-content:center;gap:clamp(8px,4vw,25px);padding:10px}output{font-size:2rem;font-weight:650;min-width:1ch}button{background:#275c47;color:white;border:0;border-radius:12px;padding:12px 20px;font:inherit;cursor:pointer}button:disabled{opacity:.45}#erreur{color:#943623;max-width:80vw;overflow-wrap:anywhere}</style></head>
+<body>
+<div id="root"></div>
+<p id="erreur" role="alert"></p>
+<script>window.addEventListener("error",event=>document.getElementById("erreur").textContent=event.message)</script>
+<script src="lib/react.js"></script>
+<script src="lib/react-dom.js"></script>
+<script type="text/jsx">
+const root = ReactDOM.createRoot(document.getElementById('root'))
+let count = 0
+function Counter({ name, value, increment }) {
+  return (
+    <section>
+      <strong>{name}</strong>
+      <output>{value}</output>
+      <button onClick={increment} disabled={value >= 5}>+1</button>
+    </section>
+  )
+}
+function increment() {
+  count += 1
+  renderCounter()
+}
+function renderCounter() {
+  root.render(<>
+    <Counter name="Ada" value={count} increment={increment} />
+    <Counter name="Lin" value={count} increment={increment} />
+  </>)
+}
+renderCounter()
+</script>
+<script src="lib/jsx.js"></script>
+</body></html>

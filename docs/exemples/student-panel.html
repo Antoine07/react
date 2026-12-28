@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Conserver ou perdre la saisie de deux champs</title><style>body{font:1rem system-ui;color:#203b36;background:#f7f8f2;display:grid;place-content:center;min-height:94vh;margin:0}section{display:flex;align-items:center;justify-content:center;gap:clamp(8px,4vw,25px);padding:10px}output{font-size:2rem;font-weight:650;min-width:1ch}button{background:#275c47;color:white;border:0;border-radius:12px;padding:12px 20px;font:inherit;cursor:pointer}button:disabled{opacity:.45}#erreur{color:#943623;max-width:80vw;overflow-wrap:anywhere}main{width:min(92vw,26rem);padding:10px 0}main div{display:flex;gap:.5rem;margin-top:8px}input{min-width:0;flex:1;font:inherit;border:1px solid #718478;border-radius:10px;padding:8px}main button{padding:10px}ul{padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin:6px 0;min-height:32px}li{padding:6px 10px;background:#e2f299;border-radius:10px}main p{margin:10px 0 0}main output{font-size:1.15rem}main div{align-items:flex-start;gap:12px}main label{display:grid;gap:6px;flex:1;min-width:0;font-size:.92rem}main input{box-sizing:border-box;width:100%}main>button{width:100%}#erreur:empty{display:none}</style></head>
+<body>
+<div id="root"></div>
+<p id="erreur" role="alert"></p>
+<script>window.addEventListener("error",event=>document.getElementById("erreur").textContent=event.message)</script>
+<script src="lib/react.js"></script>
+<script src="lib/react-dom.js"></script>
+<script type="text/jsx">
+function StudentPanel({ label, visible }) {
+  const [query, setQuery] = React.useState('')
+
+  if (!visible) return null
+
+  return (
+    <label>
+      {label}
+      <input value={query} onChange={event => setQuery(event.target.value)} />
+    </label>
+  )
+}
+
+function App() {
+  const [visible, setVisible] = React.useState(true)
+
+  return (
+    <main>
+      <button onClick={() => setVisible(!visible)}>
+        {visible ? 'Masquer les champs' : 'Réafficher les champs'}
+      </button>
+      <div>
+        <StudentPanel label="A · Reste monté" visible={visible} />
+        {visible && <StudentPanel label="B · Est retiré" visible={true} />}
+      </div>
+    </main>
+  )
+}
+
+ReactDOM.createRoot(document.getElementById('root')).render(<App />)
+</script>
+<script src="lib/jsx.js"></script>
+</body></html>

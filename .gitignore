@@ -1,0 +1,21 @@
+# Corrigés privés à tous les niveaux du dépôt, y compris sur Linux
+[Cc]orrection*
+[Cc]orrig[eé]*
+[Ss]olution*
+*[-_][Cc]orrection.*
+*[-_][Cc]orrig[eé].*
+*[-_][Ss]olution.*
+*-[Ff]ormateur.zip
+
+# Anciens emplacements des projets résolus et des exports
+/cours/dashboard/
+/cours/jour2.jsx
+/docs/exemples/jour1.zip
+/docs/exemples/jour2.zip
+/docs/exemples/routes.zip
+/sandbox-react/exports/
+
+# Dépendances et fichiers générés
+node_modules/
+dist/
+.DS_Store

@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f7f8f2"><title>Exemples et ressources · Le labo React</title>
+<link rel="stylesheet" href="assets/site.css"><link rel="stylesheet" href="assets/slides.css"><link rel="stylesheet" href="assets/labo.css">
+<noscript><style>.slide-card[hidden]{display:block!important}.slide-card{margin-bottom:24px}.card-controls,.deck-toolbar,.edit-actions,.editor,.qcm-submit{display:none!important}.print-answer{display:block!important}</style></noscript></head>
+<body class="deck-page"><a class="skip-link" href="#contenu">Aller au contenu</a>
+<header class="site-header"><a class="brand" href="index.html"><span class="brand-icon" aria-hidden="true">r.</span> Le labo React <span class="brand-course">/ CODA</span></a>
+<nav class="header-actions" aria-label="Navigation principale"><a class="back-link" href="index.html">← Le parcours</a><button class="icon-button" id="fullscreen" title="Plein écran (F)" aria-label="Passer en plein écran">⤢</button></nav></header>
+<main class="learning-main" id="contenu">
+<div class="page-heading"><div><p class="eyebrow">React / 3ᵉ année</p><h1>Exemples et ressources</h1><p>Pour démarrer, réviser ou retrouver les fichiers du projet.</p></div><span class="chapter-count">5 slides</span></div>
+<div class="deck-toolbar"><div class="mode-switch" role="group" aria-label="Mode d’affichage"><button id="mode-slides" aria-pressed="true">Slides</button><button id="mode-reading" aria-pressed="false">Lecture continue</button></div>
+<div class="toolbar-actions"><button class="text-button" id="print">Imprimer / PDF ↗</button><button class="text-button mobile-only" id="toggle-outline" aria-expanded="false" aria-controls="outline">Sommaire ☰</button></div></div>
+<div class="progress-line"><span id="position" role="status" aria-live="polite">Slide 1 sur 5</span><span id="progress-label"></span></div><progress id="progress" max="5" value="1" aria-label="Progression du chapitre"></progress>
+<div class="learning-layout"><aside class="sidebar" id="outline"><p class="sidebar-title">DANS CE CHAPITRE</p><nav class="slide-list" aria-label="Sommaire des slides">
+<a class="slide-link" href="#1" data-slide-link="1"><small>01</small><span>Les cinq compteurs</span></a>
+<a class="slide-link" href="#2" data-slide-link="2"><small>02</small><span>Fichiers pour la pratique</span></a>
+<a class="slide-link" href="#3" data-slide-link="3"><small>03</small><span>Questions de révision</span></a>
+<a class="slide-link" href="#4" data-slide-link="4"><small>04</small><span>Références pour approfondir</span></a>
+<a class="slide-link" href="#5" data-slide-link="5"><small>05</small><span>Exercices et ateliers par numéro</span></a></nav>
+<p class="keyboard-note"><kbd>←</kbd> <kbd>→</kbd> Naviguer · <kbd>F</kbd> Plein écran</p><a class="source-link" href="projet.html">Projet fil rouge ↗</a><a class="source-link" href="ressources.html">Exemples et ressources ↗</a></aside>
+<div class="content-column"><div id="slides">
+<article id="slide-1" class="slide-card" aria-labelledby="titre-0" >
+<p class="question-kicker">Exemples et ressources<span class="pill">01 / 05</span></p>
+<div class="prose"><h2 id="titre-0">Les cinq compteurs</h2><p>Téléchargez et <strong>décompressez</strong> <a href="exemples/compteurs.zip">l’archive des compteurs</a>. Gardez le dossier <code>lib</code> à côté des pages HTML. Ouvrez-les par double-clic dans un navigateur et comparez leur code avec un éditeur.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Étape</th>
+<th>Exemple autonome</th>
+<th>Point à observer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><a href="exemples/01.html">DOM</a></td>
+<td>Les écritures dans la page</td>
+</tr>
+<tr>
+<td>2</td>
+<td><a href="exemples/02.html">createElement</a></td>
+<td>La description des éléments</td>
+</tr>
+<tr>
+<td>3</td>
+<td><a href="exemples/03.html">JSX</a></td>
+<td>Le même arbre en balises</td>
+</tr>
+<tr>
+<td>4</td>
+<td><a href="exemples/04.html">Composants</a></td>
+<td>Deux vues partagent la valeur</td>
+</tr>
+<tr>
+<td>5</td>
+<td><a href="exemples/05.html">État</a></td>
+<td>Chaque instance garde sa mémoire</td>
+</tr>
+</tbody>
+</table></div>
+<p>Les fichiers locaux incluent React et React DOM 18.3.1. Le petit transformateur JSX utilise Sucrase. <a href="exemples/lib/LICENCES.txt">Licences des bibliothèques</a></p>
+<p><a href="guide-hooks.html">Guide des Hooks et cas d’usage</a> · <a href="exemples/recherche.html">Démo de recherche autonome</a></p>
+</div>
+</article>
+<article id="slide-2" class="slide-card" aria-labelledby="titre-1" hidden>
+<p class="question-kicker">Exemples et ressources<span class="pill">02 / 05</span></p>
+<div class="prose"><h2 id="titre-1">Fichiers pour la pratique</h2><p>Les 36 fiches peuvent être ouvertes directement par numéro. Pour travailler dans les fichiers fournis, décompressez l’archive étudiante et ouvrez un terminal dans <code>sandbox-react</code>, à côté de <code>compose.yaml</code>.</p>
+<pre><code class="language-bash">docker compose up --build
+</code></pre>
+<p>Une fois Vite démarré, ouvrez <a href="http://localhost:5173/">la sandbox</a> ou le lien de la fiche dans le cours. Les chemins partent de <code>sandbox-react</code>. Gardez ce terminal ouvert. Pour une commande d’exercice, ouvrez un second terminal au même endroit.</p>
+<p><strong>Avec Node 24 installé localement</strong>, vous pouvez aussi exécuter <code>npm ci</code> puis <code>npm run dev</code> dans <code>sandbox-react</code>. Utilisez l’adresse indiquée par Vite et omettez <code>docker compose exec sandbox</code> dans les commandes des fiches.</p>
+<p><strong>Projet fil rouge.</strong> Chaque étape du tableau de bord fournit un point de départ. Conservez une copie à chaque jalon si vous poursuivez votre propre projet. Les archives suivantes permettent d’explorer les démonstrations séparément.</p>
+<ul>
+<li><a href="exemples/depart.zip">Compteur prêt pour Vite</a> · Départ de l’atelier J1.</li>
+<li><a href="exemples/eleves.json">Données de démonstration</a> · À placer dans <code>public/</code> au début du jour 3.</li>
+<li><a href="exemples/ateliers.zip">Ateliers des jours 2 et 4 et approfondissements</a> · Dossier séparé. Lancez <code>npm ci</code> puis <code>npm run dev</code>. <a href="exemples/ateliers/index.html">Ouvrir les démonstrations</a> · <a href="exemples/ateliers/licences.md">Licences</a>.</li>
+<li><a href="exemples/api.zip">API locale à intégrer au jour 3</a> · <a href="jwt.html#2">Lire les consignes d’installation</a>.</li>
+</ul>
+<p><a href="guide-hooks.html#11">Récapitulatif des 19 Hooks</a> · <a href="approfondir.html">Démonstrations complémentaires</a> · <a href="ressources.html#exercices">Exercices et ateliers par numéro</a></p>
+<h3>Après les cinq jours · Approfondissements facultatifs</h3>
+<ul>
+<li><a href="zustand.html">Zustand · exercice 35</a> pour retrouver ses favoris dans une autre vue.</li>
+<li><a href="tanstack-query.html">TanStack Query · exercice 36</a> pour relire les scores du groupe modifié.</li>
+</ul>
+<p>Les démonstrations fonctionnent dans ces pages. Pour modifier le code, ouvrez la sandbox avec <code>docker compose up --build</code> depuis <code>sandbox-react</code>, ou décompressez <a href="exemples/ateliers.zip">les ateliers Vite</a> et suivez leur README.</p>
+</div>
+</article>
+<article id="slide-3" class="slide-card" aria-labelledby="titre-2" hidden>
+<p class="question-kicker">Exemples et ressources<span class="pill">03 / 05</span></p>
+<div class="prose"><h2 id="titre-2">Questions de révision</h2><p>Répondez de mémoire en dessinant le trajet d’une validation, puis confrontez votre réponse aux bilans.</p>
+<ol>
+<li>Pourquoi le compteur natif peut-il afficher une valeur périmée ?</li>
+<li>Que devient une balise JSX avant son exécution ?</li>
+<li>Qu’est-ce qui distingue un état d’une valeur calculée ?</li>
+<li>Quand une action doit-elle rester dans un gestionnaire ?</li>
+<li>Comment éviter une réponse réseau devenue obsolète ?</li>
+<li>Pourquoi une route privée ne suffit-elle pas à protéger la liste ?</li>
+<li>Quel module contrôle les erreurs HTTP ?</li>
+<li>Comment prouver qu’un filtre ne modifie pas une progression ?</li>
+</ol>
+<p><a href="qcm-1.html">QCM J1</a> · <a href="qcm-2.html">QCM J2</a> · <a href="qcm-3.html">QCM J3</a> · <a href="qcm-4.html">QCM J4</a> · <a href="qcm-5.html">QCM J5</a></p>
+</div>
+</article>
+<article id="slide-4" class="slide-card" aria-labelledby="titre-3" hidden>
+<p class="question-kicker">Exemples et ressources<span class="pill">04 / 05</span></p>
+<div class="prose"><h2 id="titre-3">Références pour approfondir</h2><ul>
+<li><a href="https://react.dev/learn/render-and-commit">React, rendu et commit</a> et <a href="https://react.dev/reference/react-dom/client/createRoot">création de la racine</a></li>
+<li><a href="https://react.dev/learn/synchronizing-with-effects">React, synchroniser un système extérieur</a></li>
+<li><a href="https://zustand.docs.pmnd.rs/reference/apis/create">Zustand · créer un store</a></li>
+<li><a href="https://zod.dev/basics">Zod</a>, <a href="https://react-hook-form.com/get-started">React Hook Form</a> et <a href="https://tanstack.com/query/latest/docs/framework/react/guides/important-defaults">TanStack Query</a></li>
+<li><a href="https://vite.dev/guide/">Vite, guide de démarrage</a> et <a href="https://reactrouter.com/start/declarative/routing">React Router, routes déclaratives</a></li>
+<li><a href="https://www.rfc-editor.org/rfc/rfc8725.html">RFC 8725, validation des JWT</a> et <a href="https://cheatsheetseries.owasp.org/cheatsheets/REST_Security_Cheat_Sheet.html">OWASP, sécurité des services REST</a></li>
+<li><a href="https://vitest.dev/guide/environment.html">Vitest, environnements</a> et <a href="https://testing-library.com/docs/user-event/intro/">Testing Library, interactions</a></li>
+</ul>
+<p><strong>À retenir</strong> — Une même donnée alimente plusieurs vues. Cherchez d’abord qui la possède, puis ce qui peut la modifier et comment en vérifier le résultat.</p>
+</div>
+</article>
+<article id="slide-5" class="slide-card" aria-labelledby="titre-4" hidden>
+<p class="question-kicker">Exemples et ressources<span class="pill">05 / 05</span></p>
+<div class="prose"><h2 id="titre-4">Exercices et ateliers par numéro</h2><div id="exercices"><p>En <strong>manipulation guidée</strong>, suivez les étapes et observez le résultat. En <strong>application</strong>, adaptez l’exemple à un nouveau besoin. En <strong>exercice autonome</strong>, choisissez et justifiez la solution. Le <strong>projet fil rouge</strong> réunit les étapes du tableau de bord. Chaque fiche fournit aussi son propre point de départ. Essayez avant d’ouvrir les indices, puis vérifiez le résultat avec le scénario de la fiche.</p><h3>Jour 1 · Fondamentaux</h3><ul><li><a href="dom.html#5">Exercice 01 · Remettre le compteur à zéro</a></li><li><a href="react-html.html#5">Exercice 02 · Afficher un message de fin</a></li><li><a href="jsx.html#5">Exercice 03 · Corriger un bouton qui se déclenche tout seul</a></li><li><a href="composants.html#5">Exercice 04 · Personnaliser un composant avec les props</a></li><li><a href="etat.html#3">Exercice 05 · Corriger une validation et repartir de zéro</a></li><li><a href="etat.html#8">Exercice 06 · Ajouter deux points sans dépasser cinq</a></li><li><a href="vite.html#5">Exercice 07 · Réparer un import et vérifier la version compilée</a></li><li><a href="dashboard.html#4">Atelier 08 · Mettre à jour une fiche et le total de la classe</a></li></ul><h3>Jour 2 · Interactions</h3><ul><li><a href="guide-hooks.html#5">Exercice 09 · Effacer la saisie et replacer le curseur</a></li><li><a href="guide-hooks.html#7">Exercice 10 · Créer un compte à rebours de 30 secondes</a></li><li><a href="guide-hooks.html#9">Exercice 11 · Éviter de retrier un catalogue de produits</a></li><li><a href="guide-hooks.html#10">Exercice 12 · Choisir entre un calcul, un clic et un effet</a></li><li><a href="hooks.html#6">Exercice 13 · Suivre la recherche dans le titre de l’onglet</a></li><li><a href="hooks.html#8">Atelier 14 · Filtrer les cartes sans modifier le total</a></li><li><a href="formulaires.html#2">Exercice 15 · Annuler une modification</a></li><li><a href="formulaires.html#4">Exercice 16 · Empêcher un prénom trop long</a></li><li><a href="formulaires.html#6">Exercice 17 · Tester les limites sans ouvrir le formulaire</a></li><li><a href="formulaires.html#8">Atelier 18 · Inscrire un étudiant et confirmer le mot de passe</a></li></ul><h3>Jour 3 · Routes et accès</h3><ul><li><a href="api.html#6">Exercice 19 · Attendre les données avant d’annoncer une fiche absente</a></li><li><a href="recherche.html#2">Atelier 20 · Retrouver la recherche en revenant d’une fiche</a></li><li><a href="contexte.html#2">Exercice 21 · Partager un thème entre les cartes</a></li><li><a href="jwt.html#6">Exercice 22 · Prédire la réponse du serveur</a></li><li><a href="session.html#5">Exercice 23 · Garder la session pendant une panne réseau</a></li><li><a href="acces.html#2">Atelier 24 · Enregistrer une validation sur le serveur</a></li></ul><h3>Jour 4 · Architecture</h3><ul><li><a href="architecture.html#5">Exercice 25 · Tester la recherche sans afficher de composant</a></li><li><a href="patterns.html#3">Exercice 26 · Créer deux recherches indépendantes avec un Hook personnalisé</a></li><li><a href="patterns.html#5">Exercice 27 · Mettre à jour une seule ligne du panier</a></li><li><a href="optimisation.html#2">Exercice 28 · Éviter des rendus inutiles dans un carnet d’adresses</a></li><li><a href="optimisation.html#4">Exercice 29 · Vérifier quand la liste est relue</a></li><li><a href="refactorisation.html#2">Atelier 30 · Réorganiser le code sans perdre la recherche</a></li></ul><h3>Jour 5 · Qualité</h3><ul><li><a href="tests.html#4">Exercice 31 · Tester le refus d’une adresse invalide</a></li><li><a href="tests.html#6">Exercice 32 · Vérifier que le sixième clic est impossible</a></li><li><a href="qualite.html#4">Exercice 33 · Retrouver la note d’Ada après un tri</a></li><li><a href="soutenance.html#2">Atelier 34 · Présenter et justifier le fonctionnement du tableau de bord</a></li></ul><h3>Approfondissements facultatifs</h3><ul><li><a href="zustand.html#4">Exercice 35 · Partager les favoris avec Zustand</a></li><li><a href="tanstack-query.html#4">Exercice 36 · Actualiser la progression avec TanStack Query</a></li></ul></div></div>
+<div class="chapter-end"><a class="button primary" href="zustand.html">Zustand · Partager un état →</a></div></article>
+</div><nav class="card-controls" aria-label="Navigation des slides"><button class="button" id="previous" disabled>← Précédente</button><span class="page-number" id="page-number"></span><button class="button primary" id="next">Suivante →</button></nav>
+</div></div></main>
+<footer class="site-footer"><span>Le labo React / CODA</span><a href="index.html">Retour au parcours ↑</a></footer>
+<script defer src="assets/runtime-local.js"></script>
+<script defer src="assets/slides.js"></script></body></html>
