@@ -1,10 +1,10 @@
 ## Fiche de révision · La qualité
-- Vérifiez les règles pures et les actions accessibles de l’interface.
-- Attendez les résultats asynchrones observables.
-- Complétez les simulations par une recette réelle au clavier.
-- Reproduisez le projet avec son fichier de verrouillage et son README.
+- Un test décrit une action et le résultat attendu.
+- Si la réponse arrive plus tard, le test attend ce que l’utilisateur verra.
+- Un essai au clavier complète les tests automatisés.
+- Un autre groupe doit pouvoir démarrer le projet avec le README.
 
-**À l’oral** — Quelle régression détecte votre test préféré ? Que faudrait-il encore vérifier avant un usage réel ?
+**À l’oral** — Quelle erreur votre test détecte-t-il ?
 ? Comment cibler le bouton de Lin dans un test ?
 Par son ordre dans la liste|Par sa couleur|*Par son rôle et son nom accessible|Par une classe générée
 Le rôle et le nom correspondent à la manière dont le bouton est présenté à l’utilisateur.

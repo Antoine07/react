@@ -16,7 +16,7 @@
 <a class="slide-link" href="#1" data-slide-link="1"><small>01</small><span>Livrables de l’équipe</span></a>
 <a class="slide-link" href="#2" data-slide-link="2"><span>Atelier 34 · Présenter le tableau de bord</span></a>
 <a class="slide-link" href="#3" data-slide-link="3"><small>03</small><span>Grille proposée sur 20</span></a>
-<a class="slide-link" href="#4" data-slide-link="4"><small>04</small><span>Ce qui a changé depuis le premier clic</span></a></nav>
+<a class="slide-link" href="#4" data-slide-link="4"><small>04</small><span>Que se passe-t-il quand Lin gagne un point ?</span></a></nav>
 <p class="keyboard-note"><kbd>←</kbd> <kbd>→</kbd> Naviguer · <kbd>F</kbd> Plein écran</p><a class="source-link" href="projet.html">Projet fil rouge ↗</a><a class="source-link" href="ressources.html">Exemples et ressources ↗</a></aside>
 <div class="content-column"><div id="slides">
 <article id="slide-1" class="slide-card" aria-labelledby="titre-0" >
@@ -24,9 +24,9 @@
 <div class="prose"><h2 id="titre-0">Livrables de l’équipe</h2><p>Un autre groupe doit pouvoir démarrer le projet en suivant le README. Prévoyez un dépôt exécutable avec l’historique de votre travail.</p>
 <ol>
 <li>Précisez la version de Node, les commandes, les comptes de démonstration et les limites du service local.</li>
-<li>Donnez le rôle de trois modules et les propriétaires du filtre, de la sélection et des progressions.</li>
-<li>Joignez vos tests et un relevé de recette qui contient au moins un refus et une erreur réseau.</li>
-<li>Chacun rédige un diagnostic individuel avec symptôme, hypothèse, correction et preuve.</li>
+<li>Expliquez où le code conserve la recherche, la sélection et les scores.</li>
+<li>Montrez vos tests, dont un refus d’accès et une panne réseau.</li>
+<li>Chacun décrit un problème, sa cause probable et le test qui confirme la correction.</li>
 </ol>
 <p>N’incluez ni dépendances installées, ni secrets réels, ni jetons dans les captures.</p>
 </div>
@@ -81,11 +81,15 @@
 </article>
 <article id="slide-4" class="slide-card" aria-labelledby="titre-3" hidden>
 <p class="question-kicker">Démonstration et soutenance<span class="pill">04 / 04</span></p>
-<div class="prose"><h2 id="titre-3">Ce qui a changé depuis le premier clic</h2><p>Le premier compteur demandait de mettre à jour le nombre et le bouton à la main. Le dashboard final décrit ces deux éléments à partir de la même donnée.</p>
-<p>L’état conserve ce qui doit survivre au rendu. Le calcul du rendu reste pur. Les gestionnaires traitent les actions et les effets synchronisent ce qui dépend d’un système extérieur.</p>
-<p>Pour diagnostiquer un écart, remontez du texte affiché vers sa donnée, puis vers l’événement ou la réponse qui l’a modifiée. Terminez par un test qui reproduit cet écart.</p>
-<h3>Poursuivre après la soutenance</h3>
-<p>Selon le temps disponible, choisissez <a href="zustand.html">Zustand · Favoris partagés</a> ou <a href="tanstack-query.html">TanStack Query · Progression par groupe</a>. Chaque chapitre propose une démonstration et un exercice indépendant du projet noté.</p>
+<div class="prose"><h2 id="titre-3">Que se passe-t-il quand Lin gagne un point ?</h2><p>Ada a 2 points et Lin 0. Le total vaut 2.</p>
+<ol>
+<li>Un clic sur « Valider pour Lin » envoie la demande au serveur.</li>
+<li>Le serveur confirme que Lin a maintenant 1 point.</li>
+<li>Le parent remplace la fiche de Lin et recalcule le total.</li>
+<li>React affiche <strong>Ada 2, Lin 1, total 3</strong>.</li>
+</ol>
+<p>Si le total affiche 1 après une recherche sur Lin, vérifiez quelle liste sert au calcul. Les points d’Ada comptent même quand sa carte est masquée.</p>
+<p><a href="https://fr.react.dev/learn/thinking-in-react">Revoir comment penser en React</a> · <a href="zustand.html">Zustand</a> · <a href="tanstack-query.html">TanStack Query</a></p>
 </div>
 <div class="chapter-end"><a class="button primary" href="qcm-5.html">Bilan du jour 5 →</a></div></article>
 </div><nav class="card-controls" aria-label="Navigation des slides"><button class="button" id="previous" disabled>← Précédente</button><span class="page-number" id="page-number"></span><button class="button primary" id="next">Suivante →</button></nav>

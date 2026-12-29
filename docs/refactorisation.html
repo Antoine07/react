@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#f7f8f2"><title>Refactoriser sans régression · Le labo React</title>
+<meta name="theme-color" content="#f7f8f2"><title>Réorganiser le code · Le labo React</title>
 <link rel="stylesheet" href="assets/site.css"><link rel="stylesheet" href="assets/slides.css"><link rel="stylesheet" href="assets/labo.css">
 
 <noscript><style>.slide-card[hidden]{display:block!important}.slide-card{margin-bottom:24px}.card-controls,.deck-toolbar,.edit-actions,.editor,.qcm-submit{display:none!important}.print-answer{display:block!important}</style></noscript></head>
@@ -8,7 +8,7 @@
 <header class="site-header"><a class="brand" href="index.html"><span class="brand-icon" aria-hidden="true">r.</span> Le labo React <span class="brand-course">/ CODA</span></a>
 <nav class="header-actions" aria-label="Navigation principale"><a class="back-link" href="index.html#j4">← Le parcours</a><button class="icon-button" id="fullscreen" title="Plein écran (F)" aria-label="Passer en plein écran">⤢</button></nav></header>
 <main class="learning-main" id="contenu">
-<div class="page-heading"><div><p class="eyebrow">Jour 4 / Architecture · TP · Jalon 4</p><h1>Refactoriser sans régression</h1><p>Déplacer le code par étapes et justifier chaque frontière.</p></div><span class="chapter-count">3 slides</span></div>
+<div class="page-heading"><div><p class="eyebrow">Jour 4 / Architecture · TP · Jalon 4</p><h1>Réorganiser le code</h1><p>Réorganiser le code sans changer le résultat à l’écran.</p></div><span class="chapter-count">3 slides</span></div>
 <div class="deck-toolbar"><div class="mode-switch" role="group" aria-label="Mode d’affichage"><button id="mode-slides" aria-pressed="true">Slides</button><button id="mode-reading" aria-pressed="false">Lecture continue</button></div>
 <div class="toolbar-actions"><button class="text-button" id="print">Imprimer / PDF ↗</button><button class="text-button mobile-only" id="toggle-outline" aria-expanded="false" aria-controls="outline">Sommaire ☰</button></div></div>
 <div class="progress-line"><span id="position" role="status" aria-live="polite">Slide 1 sur 3</span><span id="progress-label"></span></div><progress id="progress" max="3" value="1" aria-label="Progression du chapitre"></progress>
@@ -19,7 +19,7 @@
 <p class="keyboard-note"><kbd>←</kbd> <kbd>→</kbd> Naviguer · <kbd>F</kbd> Plein écran</p><a class="source-link" href="projet.html">Projet fil rouge ↗</a><a class="source-link" href="ressources.html">Exemples et ressources ↗</a></aside>
 <div class="content-column"><div id="slides">
 <article id="slide-1" class="slide-card" aria-labelledby="titre-0" >
-<p class="question-kicker">Refactoriser sans régression<span class="pill">01 / 03</span></p>
+<p class="question-kicker">Réorganiser le code<span class="pill">01 / 03</span></p>
 <div class="prose"><h2 id="titre-0">Décrire les comportements à conserver avant de réorganiser le code</h2><p>Relevez le comportement de la liste avant de déplacer le code. Remplissez la dernière colonne après chaque modification.</p>
 <div class="table-wrap"><table>
 <thead>
@@ -53,7 +53,7 @@
 </tbody>
 </table></div>
 <p>Si vous travaillez sur votre tableau de bord complet, vérifiez aussi le retour depuis une fiche, la persistance des validations côté serveur et le refus d’accès du visiteur.</p>
-<p>La refactorisation conserve ces comportements. Ajouter une fonctionnalité au même moment rendrait l’origine d’une régression plus difficile à isoler.</p>
+<p>On appelle <strong>refactorisation</strong> une réorganisation du code qui conserve les mêmes comportements.</p>
 </div>
 </article>
 <article id="slide-2" class="slide-card exercise" aria-labelledby="titre-1" hidden>
@@ -64,10 +64,10 @@
 </div>
 </article>
 <article id="slide-3" class="slide-card" aria-labelledby="titre-2" hidden>
-<p class="question-kicker">Refactoriser sans régression<span class="pill">03 / 03</span></p>
+<p class="question-kicker">Réorganiser le code<span class="pill">03 / 03</span></p>
 <div class="prose"><h2 id="titre-2">Relecture croisée</h2><p>Échangez le code avec un binôme. Retrouvez où changer l’adresse de lecture, où le bouton est désactivé et où la validation met à jour le score.</p>
 <p>Pour cette liste, quelques props suffisent. Un contexte devient utile lorsque plusieurs branches éloignées ont besoin des mêmes données.</p>
-<p><strong>Bilan</strong> — Le Hook organise les interactions avec l’extérieur, le reducer décrit les transitions, la vue affiche le résultat.</p>
+<p>Le Hook demande la liste, le reducer décide du prochain état et le composant affiche les cartes.</p>
 </div>
 <div class="chapter-end"><a class="button primary" href="qcm-4.html">Bilan du jour 4 →</a></div></article>
 </div><nav class="card-controls" aria-label="Navigation des slides"><button class="button" id="previous" disabled>← Précédente</button><span class="page-number" id="page-number"></span><button class="button primary" id="next">Suivante →</button></nav>

@@ -8,28 +8,30 @@
 <header class="site-header"><a class="brand" href="index.html"><span class="brand-icon" aria-hidden="true">r.</span> Le labo React <span class="brand-course">/ CODA</span></a>
 <nav class="header-actions" aria-label="Navigation principale"><a class="back-link" href="index.html#j4">← Le parcours</a><button class="icon-button" id="fullscreen" title="Plein écran (F)" aria-label="Passer en plein écran">⤢</button></nav></header>
 <main class="learning-main" id="contenu">
-<div class="page-heading"><div><p class="eyebrow">Jour 4 / Architecture · Approfondissement</p><h1>Rendus et données en cache</h1><p>Observer les rendus de deux cartes et vérifier ce qui provoque une nouvelle lecture de la liste.</p></div><span class="chapter-count">4 slides</span></div>
+<div class="page-heading"><div><p class="eyebrow">Jour 4 / Architecture · Approfondissement</p><h1>Rendus et données en cache</h1><p>Éviter de refaire un travail quand les données sont identiques.</p></div><span class="chapter-count">4 slides</span></div>
 <div class="deck-toolbar"><div class="mode-switch" role="group" aria-label="Mode d’affichage"><button id="mode-slides" aria-pressed="true">Slides</button><button id="mode-reading" aria-pressed="false">Lecture continue</button></div>
 <div class="toolbar-actions"><button class="text-button" id="print">Imprimer / PDF ↗</button><button class="text-button mobile-only" id="toggle-outline" aria-expanded="false" aria-controls="outline">Sommaire ☰</button></div></div>
 <div class="progress-line"><span id="position" role="status" aria-live="polite">Slide 1 sur 4</span><span id="progress-label"></span></div><progress id="progress" max="4" value="1" aria-label="Progression du chapitre"></progress>
 <div class="learning-layout"><aside class="sidebar" id="outline"><p class="sidebar-title">DANS CE CHAPITRE</p><nav class="slide-list" aria-label="Sommaire des slides">
-<a class="slide-link" href="#1" data-slide-link="1"><small>01</small><span>useCallback · Conserver une fonction entre deux rendus</span></a>
+<a class="slide-link" href="#1" data-slide-link="1"><small>01</small><span>useCallback · Pourquoi les cartes réagissent-elles au bouton d’aide ?</span></a>
 <a class="slide-link" href="#2" data-slide-link="2"><span>Exercice 28 · Éviter les rendus inutiles des contacts</span></a>
-<a class="slide-link" href="#3" data-slide-link="3"><small>03</small><span>TanStack Query · Faut-il relire une liste à chaque retour ?</span></a>
+<a class="slide-link" href="#3" data-slide-link="3"><small>03</small><span>TanStack Query · Faut-il relire la liste à chaque retour ?</span></a>
 <a class="slide-link" href="#4" data-slide-link="4"><span>Exercice 29 · Réutiliser une liste pendant trois secondes</span></a></nav>
 <p class="keyboard-note"><kbd>←</kbd> <kbd>→</kbd> Naviguer · <kbd>F</kbd> Plein écran</p><a class="source-link" href="projet.html">Projet fil rouge ↗</a><a class="source-link" href="ressources.html">Exemples et ressources ↗</a></aside>
 <div class="content-column"><div id="slides">
 <article id="slide-1" class="slide-card" aria-labelledby="titre-0" >
 <p class="question-kicker">Rendus et données en cache<span class="pill">01 / 04</span></p>
-<div class="prose"><h2 id="titre-0">useCallback · Conserver une fonction entre deux rendus</h2><p>Afficher l’aide provoque un rendu du parent. Pourquoi les cartes de contact se mettent-elles aussi à jour alors que leurs noms restent identiques ?</p>
-<p>Ouvrez la console et basculez l’aide deux fois. Comptez les rendus d’Ada et de Lin. Le code se trouve dans <code>src/Selection.jsx</code> de <a href="exemples/ateliers.zip">l’archive</a>.</p>
+<div class="prose"><h2 id="titre-0">useCallback · Pourquoi les cartes réagissent-elles au bouton d’aide ?</h2><p>Afficher l’aide laisse les noms d’Ada et de Lin inchangés. Pourtant, la console signale que React exécute à nouveau les deux cartes.</p>
 <iframe title="Sélection et aide" src="exemples/ateliers/index.html?demo=selection" style="height:300px"></iframe><a class="source" href="exemples/ateliers/index.html?demo=selection" target="_blank" rel="noopener">Ouvrir l’atelier seul ↗</a>
-<p><code>memo</code> permet de sauter le rendu d’une carte quand ses props restent identiques. Ici le parent crée une nouvelle fonction <code>selectStudent</code> à chaque rendu. Pour React, la prop <code>onSelect</code> a donc changé.</p>
-<p><code>useCallback</code> permet de conserver la même fonction tant que ses dépendances ne changent pas.</p>
+<p>Les cartes reçoivent un prénom et une fonction. Le parent recrée la fonction à chaque rendu. Pour React, cette prop a changé.</p>
+<pre><code class="language-jsx"><span class="hljs-keyword">const</span> <span class="hljs-title function_">selectStudent</span> = name =&gt; <span class="hljs-title function_">setSelected</span>(name)
+</code></pre>
+<p>Avec <code>useCallback</code>, React peut fournir la même fonction aux cartes.</p>
 <pre><code class="language-jsx"><span class="hljs-keyword">const</span> selectStudent = <span class="hljs-title function_">useCallback</span>(<span class="hljs-function"><span class="hljs-params">name</span> =&gt;</span> <span class="hljs-title function_">setSelected</span>(name), [])
 </code></pre>
-<p>Ici, <code>setSelected</code> est stable. Si la fonction lit aussi une prop, cette prop doit figurer dans les dépendances.</p>
-<p>Pour une fonction, utilisez <code>useCallback</code>. Pour le résultat d’un calcul coûteux, envisagez <code>useMemo</code>. <a href="https://react.dev/reference/react/useCallback">Lire la documentation de useCallback</a>.</p>
+<p>Ici, <code>setSelected</code> est stable. Les cartes utilisent déjà <code>memo</code>, qui peut éviter un nouveau rendu si toutes leurs props restent identiques. Dans cet exemple simple, on pourrait aussi passer directement <code>setSelected</code>.</p>
+<p><strong>Repère</strong> — <code>useCallback</code> garde une fonction. <code>useMemo</code> garde le résultat d’un calcul.</p>
+<p><a href="https://fr.react.dev/reference/react/useCallback">useCallback</a> · <a href="https://fr.react.dev/reference/react/memo">memo</a></p>
 </div>
 </article>
 <article id="slide-2" class="slide-card exercise" aria-labelledby="titre-1" hidden>
@@ -40,15 +42,10 @@
 </article>
 <article id="slide-3" class="slide-card" aria-labelledby="titre-2" hidden>
 <p class="question-kicker">Rendus et données en cache<span class="pill">03 / 04</span></p>
-<div class="prose"><h2 id="titre-2">TanStack Query · Faut-il relire une liste à chaque retour ?</h2><p><strong>Découverte facultative.</strong> Vous pouvez passer directement à <a href="refactorisation.html">la refactorisation</a> et reprendre cette expérience avant le <a href="tanstack-query.html">chapitre TanStack Query</a>.</p>
-<p>Au jour 3, <code>fetch</code> lisait les données et le composant gérait l’attente et les erreurs. Une bibliothèque peut aussi garder le résultat d’une lecture pendant que la liste est masquée.</p>
-<ol>
-<li>Attendez <strong>Lecture n° 1</strong>. Le chargement de 400 ms est simulé en mémoire.</li>
-<li>Masquez puis réaffichez la liste en moins d’une minute. La même lecture suffit.</li>
-<li>Cliquez sur <strong>Actualiser</strong>. Cette demande explicite fait apparaître <strong>Lecture n° 2</strong>.</li>
-</ol>
+<div class="prose"><h2 id="titre-2">TanStack Query · Faut-il relire la liste à chaque retour ?</h2><p>Masquez la liste puis réaffichez-la dans la minute. Le numéro de lecture reste à <strong>1</strong>. Cliquez sur « Actualiser ». Il passe à <strong>2</strong>.</p>
 <iframe title="Cache des inscriptions" src="exemples/ateliers/index.html?demo=cache" style="height:300px"></iframe><a class="source" href="exemples/ateliers/index.html?demo=cache" target="_blank" rel="noopener">Ouvrir l’atelier seul ↗</a>
-<p><code>QueryClient</code> gère le cache. Il reste présent quand la liste disparaît. <code>QueryClientProvider</code> le rend accessible à la liste.</p>
+<p>Le <strong>cache</strong> conserve une copie de la dernière réponse. Ici, TanStack Query peut la réutiliser pendant une minute. « Actualiser » demande une nouvelle lecture immédiatement.</p>
+<details><summary>Voir les options de la requête</summary>
 <pre><code class="language-jsx"><span class="hljs-keyword">const</span> { data, isPending, isError, isFetching, refetch } = <span class="hljs-title function_">useQuery</span>({
   <span class="hljs-attr">queryKey</span>: [<span class="hljs-string">&#x27;students&#x27;</span>],
   <span class="hljs-attr">queryFn</span>: fetchStudents,
@@ -56,8 +53,9 @@
   <span class="hljs-attr">refetchOnWindowFocus</span>: <span class="hljs-literal">false</span>
 })
 </code></pre>
-<p><code>queryKey</code> identifie la liste. <code>queryFn</code> effectue la lecture. Avec <code>staleTime: 60000</code>, le résultat reste frais une minute. Passé ce délai, rouvrir la liste peut lancer une lecture. Attendre seul ne déclenche rien.</p>
-<p><code>isPending</code> indique l’attente initiale. <code>isFetching</code> signale une lecture en cours, même si l’ancienne liste reste visible. <code>refetch()</code> relance la lecture. <a href="https://tanstack.com/query/latest/docs/framework/react/guides/important-defaults">Comportement du cache</a>.</p>
+<p><code>queryKey</code> identifie la liste. <code>queryFn</code> indique comment la lire. <code>staleTime</code> fixe la durée de fraîcheur. Une fois la minute écoulée, rouvrir la liste peut déclencher une lecture.</p>
+</details>
+<p><a href="tanstack-query.html">Approfondir TanStack Query</a></p>
 </div>
 </article>
 <article id="slide-4" class="slide-card exercise" aria-labelledby="titre-3" hidden>
@@ -66,7 +64,7 @@
 <p><strong>Essai</strong> — Masquez la liste et rouvrez-la aussitôt. Le numéro de lecture reste identique. Masquez-la quatre secondes puis rouvrez-la. Le numéro doit augmenter après la réponse.</p>
 <p><strong>Bonus</strong> — Laissez la liste visible quatre secondes sans intervenir. Une nouvelle lecture se produit-elle ?</p>
 </div>
-<div class="chapter-end"><a class="button primary" href="refactorisation.html">Refactoriser sans régression →</a></div></article>
+<div class="chapter-end"><a class="button primary" href="refactorisation.html">Réorganiser le code →</a></div></article>
 </div><nav class="card-controls" aria-label="Navigation des slides"><button class="button" id="previous" disabled>← Précédente</button><span class="page-number" id="page-number"></span><button class="button primary" id="next">Suivante →</button></nav>
 </div></div></main>
 <footer class="site-footer"><span>Le labo React / CODA</span><a href="index.html#j4">Retour au parcours ↑</a></footer>

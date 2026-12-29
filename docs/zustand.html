@@ -8,7 +8,7 @@
 <header class="site-header"><a class="brand" href="index.html"><span class="brand-icon" aria-hidden="true">r.</span> Le labo React <span class="brand-course">/ CODA</span></a>
 <nav class="header-actions" aria-label="Navigation principale"><a class="back-link" href="index.html#suite">← Le parcours</a><button class="icon-button" id="fullscreen" title="Plein écran (F)" aria-label="Passer en plein écran">⤢</button></nav></header>
 <main class="learning-main" id="contenu">
-<div class="page-heading"><div><p class="eyebrow">Approfondissement facultatif · État partagé</p><h1>Zustand · Partager un état</h1><p>Une sélection commune à plusieurs composants, puis une liste de favoris à retrouver en changeant de vue.</p></div><span class="chapter-count">5 slides</span></div>
+<div class="page-heading"><div><p class="eyebrow">Approfondissement facultatif · État partagé</p><h1>Zustand · Partager un état</h1><p>Garder la sélection à jour dans les cartes et le bandeau.</p></div><span class="chapter-count">5 slides</span></div>
 <div class="deck-toolbar"><div class="mode-switch" role="group" aria-label="Mode d’affichage"><button id="mode-slides" aria-pressed="true">Slides</button><button id="mode-reading" aria-pressed="false">Lecture continue</button></div>
 <div class="toolbar-actions"><button class="text-button" id="print">Imprimer / PDF ↗</button><button class="text-button mobile-only" id="toggle-outline" aria-expanded="false" aria-controls="outline">Sommaire ☰</button></div></div>
 <div class="progress-line"><span id="position" role="status" aria-live="polite">Slide 1 sur 5</span><span id="progress-label"></span></div><progress id="progress" max="5" value="1" aria-label="Progression du chapitre"></progress>
@@ -17,7 +17,7 @@
 <a class="slide-link" href="#2" data-slide-link="2"><small>02</small><span>Une sélection, trois composants</span></a>
 <a class="slide-link" href="#3" data-slide-link="3"><small>03</small><span>Suivre un clic sur Lin</span></a>
 <a class="slide-link" href="#4" data-slide-link="4"><span>Exercice 35 · Partager des favoris avec Zustand</span></a>
-<a class="slide-link" href="#5" data-slide-link="5"><small>05</small><span>Pourquoi le compteur peut-il rester bloqué ?</span></a></nav>
+<a class="slide-link" href="#5" data-slide-link="5"><small>05</small><span>Pourquoi le compteur de favoris reste-t-il bloqué ?</span></a></nav>
 <p class="keyboard-note"><kbd>←</kbd> <kbd>→</kbd> Naviguer · <kbd>F</kbd> Plein écran</p><a class="source-link" href="projet.html">Projet fil rouge ↗</a><a class="source-link" href="ressources.html">Exemples et ressources ↗</a></aside>
 <div class="content-column"><div id="slides">
 <article id="slide-1" class="slide-card" aria-labelledby="titre-0" >
@@ -104,12 +104,9 @@
 </article>
 <article id="slide-5" class="slide-card" aria-labelledby="titre-4" hidden>
 <p class="question-kicker">Zustand · Partager un état<span class="pill">05 / 05</span></p>
-<div class="prose"><h2 id="titre-4">Pourquoi le compteur peut-il rester bloqué ?</h2><p><strong>Symptôme.</strong> Après l’ajout de Lin, la vue et le compteur ne concordent plus. Un clic sur un autre bouton fait parfois apparaître le changement.</p>
-<p><strong>Cause.</strong> Avec <code>state.ids.push(id)</code>, le tableau est modifié sur place. Un composant abonné à <code>state.ids</code> reçoit la même référence et peut manquer la mise à jour. Et <code>push</code> renvoie un nombre, donc <code>ids: state.ids.push(id)</code> remplacerait le tableau par sa longueur.</p>
-<p><strong>Correction.</strong> Créez un nouveau tableau dans <code>set</code>. Gardez uniquement les identifiants dans le store et déduisez le compteur de leur longueur.</p>
-<p><strong>Test.</strong> Ajoutez Lin, retirez-la puis ajoutez-la de nouveau. Une seule carte doit apparaître dans les favoris. Rechargez complètement la page. Le compteur revient à zéro, car ce store vit uniquement en mémoire.</p>
-<p><strong>Défi facultatif.</strong> Ajoutez une action « Tout retirer ». Elle doit vider les favoris depuis la navigation et se désactiver à zéro. Vérifiez que la liste complète reste intacte.</p>
-<p><a href="https://zustand.docs.pmnd.rs/reference/apis/create">Référence Zustand · create et les sélecteurs</a> · <a href="tanstack-query.html">Suite facultative · Lire et actualiser les données du serveur</a></p>
+<div class="prose"><h2 id="titre-4">Pourquoi le compteur de favoris reste-t-il bloqué ?</h2><p>On ajoute Lin, mais le compteur reste à zéro. Avec <code>state.ids.push(id)</code>, on modifie le tableau existant. Le composant qui observe ce tableau peut manquer le changement.</p>
+<p>Créez un nouveau tableau et calculez le nombre de favoris avec <code>ids.length</code>. Après l’ajout de Lin, le compteur affiche <strong>1</strong>. Après son retrait, il revient à <strong>0</strong>.</p>
+<p><a href="https://zustand.docs.pmnd.rs/reference/apis/create">Créer un store Zustand</a> · <a href="tanstack-query.html">TanStack Query</a></p>
 </div>
 <div class="chapter-end"><a class="button primary" href="tanstack-query.html">TanStack Query · Actualiser les données →</a></div></article>
 </div><nav class="card-controls" aria-label="Navigation des slides"><button class="button" id="previous" disabled>← Précédente</button><span class="page-number" id="page-number"></span><button class="button primary" id="next">Suivante →</button></nav>

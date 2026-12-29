@@ -1,24 +1,35 @@
-## Quand faut-il redemander les données ?
-Un atelier dispose de trois places. Le navigateur lit la disponibilité. Puis une personne réserve une place. Comment retrouver le nombre confirmé par le serveur ?
-
-Une lecture demande combien de places restent. Une écriture réserve une place. La [découverte du cache](optimisation.html#4) permet de revoir ce principe.
-
-**Faites une prédiction.** Après une réservation acceptée, combien reste-t-il de places ? Et si la demande est refusée ? Essayez les deux cas dans cet ordre. Attendez la fin de chaque opération.
+## Combien reste-t-il de places ?
+Trois places sont libres. Une réservation acceptée fait passer le nombre à **2**. Une réservation refusée laisse **2** places.
 
 @atelier booking 315 Réserver une place et observer les lectures
 
-| Action | Places | Lecture |
+| Action | Places | Numéro de lecture |
 |---|---:|---:|
 | Ouvrir la démo | 3 | 1 |
 | Réserver | 2 | 2 |
 | Simuler un refus | 2 | 2 |
 
-Dans cette démo, les fonctions asynchrones jouent le rôle d’un serveur en mémoire. Un refus intervient avant l’écriture. Rechargez la page pour repartir de trois places.
+Dans cette démo, le serveur est simulé. Après une réservation acceptée, la page lui redemande combien de places restent.
 
-## Lire une donnée avec useQuery
-Le **cache** conserve une copie du dernier résultat. `queryKey` identifie cette copie. `queryFn` demande une réponse au serveur.
+## useQuery · Lire le nombre de places
+TanStack Query conserve une copie de la dernière réponse dans un **cache**.
 
-Ouvrez `src/Bookings.jsx` dans [l’archive des ateliers](exemples/ateliers.zip). TanStack Query 5 est déjà installé.
+```jsx
+const list = useQuery({
+  queryKey: ['places'],
+  queryFn: readPlaces,
+  staleTime: 60000,
+  refetchOnWindowFocus: false
+})
+```
+
+- `queryKey` donne un nom à cette donnée.
+- `queryFn` indique comment la lire. Le résultat arrive dans `list.data`.
+- `staleTime` permet ici de réutiliser la réponse pendant une minute.
+
+Au premier chargement, `list.isPending` permet de montrer un message d’attente. Pendant une actualisation, les anciennes données peuvent rester visibles.
+
+<details><summary>Où se trouve le cache ?</summary>
 
 ```jsx
 import { QueryClient, QueryClientProvider, useQuery } from '@tanstack/react-query'
@@ -30,29 +41,14 @@ function Bookings() {
 }
 ```
 
-Le client garde les réponses en mémoire dans un **cache**. Le fournisseur le rend accessible à `Workshop`. Créer le client à chaque rendu ferait perdre le bénéfice de ce cache.
+On crée le client en dehors du composant pour conserver le cache entre les rendus.
 
-```jsx
-const list = useQuery({
-  queryKey: ['places'],
-  queryFn: readPlaces,
-  staleTime: 60000,
-  refetchOnWindowFocus: false
-})
-```
+</details>
 
-- `queryKey` identifie la donnée. Deux composants qui lisent les places du même atelier peuvent utiliser la même clé.
-- `queryFn` est la fonction à appeler pour obtenir la réponse. On passe `readPlaces` sans parenthèses. Le résultat arrive dans `list.data`.
-- `staleTime` vaut ici 60 000 ms. Pendant une minute, une nouvelle vue peut réutiliser cette réponse fraîche. Le délai écoulé ne lance pas à lui seul une lecture.
-
-Avant la première réponse, `isPending` permet de montrer l’attente. Pendant une nouvelle lecture, `isFetching` peut être vrai alors que les données précédentes restent visibles.
-
-## Écrire avec useMutation puis vérifier la réponse
-Une **mutation** envoie un changement au serveur. Le cache contient encore la dernière réponse. Comment lui signaler que cette copie est périmée ?
+## useMutation · Réserver puis actualiser
+Une **mutation** demande au serveur de modifier une donnée. Après la réservation, le serveur compte 2 places mais la copie locale en indique encore 3.
 
 @schema cache
-
-Dans `Workshop`, `bookPlace` simule la réservation. Après le succès, `invalidateQueries` marque les données concernées comme périmées.
 
 ```jsx
 const cache = useQueryClient()
@@ -62,12 +58,9 @@ const booking = useMutation({
 })
 ```
 
-1. Un clic sur « Réserver » appelle `booking.mutate(false)`. La valeur `false` signifie que nous ne simulons pas de refus. Le bouton est désactivé pendant l’opération.
-2. Après l’écriture, la réponse gardée en mémoire indique toujours trois places. `invalidateQueries` signale que cette réponse doit être actualisée, même pendant la minute de fraîcheur.
-3. La vue est ouverte. Sa requête active relit la disponibilité et affiche deux places. `onSuccess` renvoie la promesse de cette actualisation, ce qui prolonge `booking.isPending` jusqu’à sa fin.
-4. Si `bookPlace` rejette la demande, `booking.isError` permet de signaler le refus. `onSuccess` ne se lance pas.
+`bookPlace` envoie la demande. En cas de succès, `invalidateQueries` marque la réponse précédente comme périmée. La vue ouverte relit le nombre de places et affiche **2**.
 
-**Avant l’exercice**, imaginez maintenant deux groupes qui ont chacun leur progression. Si les deux lectures utilisent la clé `['progress']`, comment le cache peut-il savoir quelle réponse appartient à quel groupe ?
+Si la demande est refusée, `onSuccess` ne s’exécute pas. `booking.isError` permet d’afficher le refus.
 
 ## @exercice 36
 

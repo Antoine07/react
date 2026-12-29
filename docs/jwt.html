@@ -16,7 +16,7 @@
 <a class="slide-link" href="#1" data-slide-link="1"><small>01</small><span>Pourquoi le serveur doit-il contrôler les accès ?</span></a>
 <a class="slide-link" href="#2" data-slide-link="2"><small>02</small><span>Installer le service local</span></a>
 <a class="slide-link" href="#3" data-slide-link="3"><small>03</small><span>Lire la réponse du serveur pour chaque requête</span></a>
-<a class="slide-link" href="#4" data-slide-link="4"><small>04</small><span>JWT · Distinguer lecture du contenu et vérification de la signature</span></a>
+<a class="slide-link" href="#4" data-slide-link="4"><small>04</small><span>JWT · Pourquoi vérifier la signature ?</span></a>
 <a class="slide-link" href="#5" data-slide-link="5"><small>05</small><span>Lire la vérification côté serveur</span></a>
 <a class="slide-link" href="#6" data-slide-link="6"><span>Exercice 22 · Distinguer une erreur de connexion d’un accès refusé</span></a></nav>
 <p class="keyboard-note"><kbd>←</kbd> <kbd>→</kbd> Naviguer · <kbd>F</kbd> Plein écran</p><a class="source-link" href="projet.html">Projet fil rouge ↗</a><a class="source-link" href="ressources.html">Exemples et ressources ↗</a></aside>
@@ -79,8 +79,8 @@ npm run dev
 </article>
 <article id="slide-4" class="slide-card" aria-labelledby="titre-3" hidden>
 <p class="question-kicker">Comprendre une session JWT<span class="pill">04 / 06</span></p>
-<div class="prose"><h2 id="titre-3">JWT · Distinguer lecture du contenu et vérification de la signature</h2><p>Après la connexion, le serveur envoie un <strong>jeton</strong>. L’application le joint ensuite à ses requêtes privées. Ici, le jeton est un JWT signé.</p>
-<p>Le JWT signé de l’atelier possède trois parties séparées par des points. L’en-tête indique le format, la charge utile contient des déclarations et la dernière partie permet au serveur de vérifier l’intégrité.</p>
+<div class="prose"><h2 id="titre-3">JWT · Pourquoi vérifier la signature ?</h2><p>Après la connexion, le serveur envoie un <strong>jeton</strong>. L’application le joint ensuite à ses requêtes privées. Ici, le jeton est un JWT signé.</p>
+<p>Le contenu du jeton est lisible. Avant de se fier au rôle annoncé, le serveur vérifie la signature et les conditions de validité du jeton.</p>
 <div class="table-wrap"><table>
 <thead>
 <tr>
@@ -107,7 +107,7 @@ npm run dev
 </tr>
 </tbody>
 </table></div>
-<p>La charge utile de ce jeton est lisible. N’y mettez aucun secret. Décoder une valeur dans le navigateur ne prouve pas sa validité. <a href="https://www.rfc-editor.org/rfc/rfc8725.html">Bonnes pratiques JWT, RFC 8725</a></p>
+<p>Un rôle affiché dans le navigateur ne suffit donc jamais à autoriser une opération. Ne placez aucun secret dans le contenu du jeton. <a href="https://www.rfc-editor.org/rfc/rfc8725.html">Bonnes pratiques JWT, RFC 8725</a></p>
 </div>
 </article>
 <article id="slide-5" class="slide-card" aria-labelledby="titre-4" hidden>

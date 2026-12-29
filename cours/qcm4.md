@@ -1,10 +1,9 @@
 ## Fiche de révision · L’architecture
-- Une valeur a un propriétaire. L’URL sélectionne la fiche.
-- `http` traduit les réponses, le Hook gère les requêtes.
-- Un reducer associe une action et un état à un nouvel état.
-- Une refactorisation se vérifie par des scénarios stables.
+- Une fonction calcule les résultats. Un composant les affiche.
+- Un Hook personnalisé permet de réutiliser le code de recherche.
+- Un reducer calcule le prochain état à partir de l’état actuel et d’une action.
 
-**À l’oral** — Pourquoi le Hook est-il appelé au-dessus des routes ? Quel changement devrait rester cantonné à la vue ?
+**À l’oral** — Pourquoi deux champs qui utilisent le même Hook peuvent-ils contenir des textes différents ?
 ? Deux cartes appellent chacune useSearch, qui crée son propre état avec useState. Qu’obtient-on ?
 Un état unique|*La même logique de recherche et deux saisies indépendantes|Le même nœud DOM|Une requête dédupliquée automatiquement
 Un Hook personnalisé permet de réutiliser une logique. Chaque appel possède ses propres Hooks internes.

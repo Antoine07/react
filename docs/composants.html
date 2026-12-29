@@ -8,34 +8,44 @@
 <header class="site-header"><a class="brand" href="index.html"><span class="brand-icon" aria-hidden="true">r.</span> Le labo React <span class="brand-course">/ CODA</span></a>
 <nav class="header-actions" aria-label="Navigation principale"><a class="back-link" href="index.html#j1">← Le parcours</a><button class="icon-button" id="fullscreen" title="Plein écran (F)" aria-label="Passer en plein écran">⤢</button></nav></header>
 <main class="learning-main" id="contenu">
-<div class="page-heading"><div><p class="eyebrow">Jour 1 / Fondamentaux · Composition</p><h1>Composants et props</h1><p>Réutiliser la même vue pour deux étudiants et composer une carte avec children.</p></div><span class="chapter-count">5 slides</span></div>
+<div class="page-heading"><div><p class="eyebrow">Jour 1 / Fondamentaux · Composition</p><h1>Composants et props</h1><p>Utiliser deux fois la même carte avec des prénoms différents.</p></div><span class="chapter-count">5 slides</span></div>
 <div class="deck-toolbar"><div class="mode-switch" role="group" aria-label="Mode d’affichage"><button id="mode-slides" aria-pressed="true">Slides</button><button id="mode-reading" aria-pressed="false">Lecture continue</button></div>
 <div class="toolbar-actions"><button class="text-button" id="print">Imprimer / PDF ↗</button><button class="text-button mobile-only" id="toggle-outline" aria-expanded="false" aria-controls="outline">Sommaire ☰</button></div></div>
 <div class="progress-line"><span id="position" role="status" aria-live="polite">Slide 1 sur 5</span><span id="progress-label"></span></div><progress id="progress" max="5" value="1" aria-label="Progression du chapitre"></progress>
 <div class="learning-layout"><aside class="sidebar" id="outline"><p class="sidebar-title">DANS CE CHAPITRE</p><nav class="slide-list" aria-label="Sommaire des slides">
-<a class="slide-link" href="#1" data-slide-link="1"><small>01</small><span>Créer un composant et lui passer des props</span></a>
-<a class="slide-link" href="#2" data-slide-link="2"><small>02</small><span>Passer une fonction au bouton d’un composant</span></a>
+<a class="slide-link" href="#1" data-slide-link="1"><small>01</small><span>Composants et props · Une carte, deux prénoms</span></a>
+<a class="slide-link" href="#2" data-slide-link="2"><small>02</small><span>Une fonction peut-elle être une prop ?</span></a>
 <a class="slide-link" href="#3" data-slide-link="3"><small>03</small><span>Pourquoi un clic modifie-t-il les deux compteurs ?</span></a>
-<a class="slide-link" href="#4" data-slide-link="4"><small>04</small><span>Composer avec children</span></a>
+<a class="slide-link" href="#4" data-slide-link="4"><small>04</small><span>children · Choisir le contenu d’une carte</span></a>
 <a class="slide-link" href="#5" data-slide-link="5"><span>Exercice 04 · Personnaliser un composant avec les props</span></a></nav>
 <p class="keyboard-note"><kbd>←</kbd> <kbd>→</kbd> Naviguer · <kbd>F</kbd> Plein écran</p><a class="source-link" href="projet.html">Projet fil rouge ↗</a><a class="source-link" href="ressources.html">Exemples et ressources ↗</a></aside>
 <div class="content-column"><div id="slides">
 <article id="slide-1" class="slide-card" aria-labelledby="titre-0" >
 <p class="question-kicker">Composants et props<span class="pill">01 / 05</span></p>
-<div class="prose"><h2 id="titre-0">Créer un composant et lui passer des props</h2><p>Un <strong>composant</strong> est une fonction qui décrit une partie de la page. Ses <strong>props</strong> sont les informations que vous lui passez. Par exemple, une même carte peut afficher Ada ou Lin.</p>
+<div class="prose"><h2 id="titre-0">Composants et props · Une carte, deux prénoms</h2><p>Un <strong>composant</strong> est une fonction qui décrit une partie de la page. Une <strong>prop</strong> est une information que le parent lui donne.</p>
 <pre><code class="language-jsx"><span class="hljs-keyword">function</span> <span class="hljs-title function_">Welcome</span>(<span class="hljs-params">{ name }</span>) {
   <span class="hljs-keyword">return</span> <span class="language-xml"><span class="hljs-tag">&lt;<span class="hljs-name">h2</span>&gt;</span>Bonjour {name}<span class="hljs-tag">&lt;/<span class="hljs-name">h2</span>&gt;</span></span>
 }
 
 <span class="hljs-keyword">function</span> <span class="hljs-title function_">App</span>(<span class="hljs-params"></span>) {
-  <span class="hljs-keyword">return</span> <span class="language-xml"><span class="hljs-tag">&lt;&gt;</span><span class="hljs-tag">&lt;<span class="hljs-name">Welcome</span> <span class="hljs-attr">name</span>=<span class="hljs-string">&quot;Ada&quot;</span> /&gt;</span><span class="hljs-tag">&lt;<span class="hljs-name">Welcome</span> <span class="hljs-attr">name</span>=<span class="hljs-string">&quot;Lin&quot;</span> /&gt;</span><span class="hljs-tag">&lt;/&gt;</span></span>
+  <span class="hljs-keyword">return</span> <span class="language-xml"><span class="hljs-tag">&lt;&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">Welcome</span> <span class="hljs-attr">name</span>=<span class="hljs-string">&quot;Ada&quot;</span> /&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">Welcome</span> <span class="hljs-attr">name</span>=<span class="hljs-string">&quot;Lin&quot;</span> /&gt;</span>
+  <span class="hljs-tag">&lt;/&gt;</span></span>
 }
 </code></pre>
-<p>Le premier appel affiche « Bonjour Ada ». Le second affiche « Bonjour Lin ». <code>App</code> est le parent et les deux <code>Welcome</code> sont ses enfants.</p>
-<h3>De la carte aux éléments de la page</h3>
-<p>Dans le schéma, <code>App</code> affiche maintenant deux compteurs. Sélectionnez une carte pour retrouver les éléments qu’elle produit.</p>
+<p>Les balises <code>&lt;&gt;</code> et <code>&lt;/&gt;</code> regroupent les deux titres sans ajouter de balise HTML. <code>App</code> affiche <strong>Bonjour Ada</strong> puis <strong>Bonjour Lin</strong>. Le même composant <code>Welcome</code> reçoit deux valeurs différentes pour <code>name</code>.</p>
+<h3>Que voit le navigateur ?</h3>
+<p>Ici, <code>App</code> affiche deux composants <code>Counter</code>. Chaque compteur produit une section HTML dans le DOM.</p>
 <figure class="dg" data-diagram="trees"><figcaption>Où retrouve-t-on les deux cartes ?</figcaption><div class="dg-row"><div class="dg-column"><span class="dg-label">Composants React</span><div class="dg-tree"><div class="dg-node component"><b>App</b></div><div class="dg-fork"><div><div class="dg-node component"><b>Counter · Ada</b><span>2 / 5</span></div></div><div><div class="dg-node component"><b>Counter · Lin</b><span>0 / 5</span></div></div></div></div></div><div class="dg-column"><span class="dg-label">Éléments du DOM</span><div class="dg-tree"><div class="dg-node dom"><b>div#root</b></div><div class="dg-fork"><div><div class="dg-node dom"><b>&lt;section&gt;</b></div><ul class="dg-leaves"><li>strong <b>Ada</b></li><li>output <b>2</b></li><li>button <b>+1</b></li></ul></div><div><div class="dg-node dom"><b>&lt;section&gt;</b></div><ul class="dg-leaves"><li>strong <b>Lin</b></li><li>output <b>0</b></li><li>button <b>+1</b></li></ul></div></div></div></div></div><div class="dg-controls"><button type="button" data-do="ada">Repérer Ada</button><button type="button" data-do="lin">Repérer Lin</button></div><div class="dg-status" role="status">Ici, App affiche deux Counter. Chaque Counter produit une section dans la page.</div></figure>
-<p>Voici le composant utilisé pour une carte. Il reçoit aussi une fonction, <code>increment</code>, à appeler au clic.</p>
+<p><a href="https://fr.react.dev/learn/passing-props-to-a-component">Passer des props à un composant</a></p>
+</div>
+</article>
+<article id="slide-2" class="slide-card" aria-labelledby="titre-1" hidden>
+<p class="question-kicker">Composants et props<span class="pill">02 / 05</span></p>
+<div class="prose"><h2 id="titre-1">Une fonction peut-elle être une prop ?</h2><p>La carte d’Ada affiche son prénom, son score et un bouton. Son parent lui fournit ces trois informations.</p>
+<pre><code class="language-jsx">&lt;<span class="hljs-title class_">Counter</span> name=<span class="hljs-string">&quot;Ada&quot;</span> value={<span class="hljs-number">2</span>} increment={validateExercise} /&gt;
+</code></pre>
 <pre><code class="language-jsx"><span class="hljs-keyword">function</span> <span class="hljs-title function_">Counter</span>(<span class="hljs-params">{ name, value, increment }</span>) {
   <span class="hljs-keyword">return</span> (
     <span class="language-xml"><span class="hljs-tag">&lt;<span class="hljs-name">section</span>&gt;</span>
@@ -46,58 +56,13 @@
   )
 }
 </code></pre>
-<p>La majuscule de <code>Counter</code> désigne le composant. Les minuscules de <code>section</code> et <code>button</code> désignent des éléments HTML. La fonction reçoit trois props et les lit sans les modifier.</p>
-<h3>Lire un appel ligne par ligne</h3>
-<pre><code class="language-jsx">&lt;<span class="hljs-title class_">Counter</span> name=<span class="hljs-string">&quot;Ada&quot;</span> value={<span class="hljs-number">2</span>} increment={validateExercise} /&gt;
-</code></pre>
-<div class="table-wrap"><table>
-<thead>
-<tr>
-<th>Prop reçue par <code>Counter</code></th>
-<th>Valeur transmise</th>
-<th>Utilisation</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>name</code></td>
-<td>Le texte « Ada »</td>
-<td>Afficher un nom</td>
-</tr>
-<tr>
-<td><code>value</code></td>
-<td>Le nombre 2</td>
-<td>Afficher le score et le comparer à 5</td>
-</tr>
-<tr>
-<td><code>increment</code></td>
-<td>La fonction <code>validateExercise</code></td>
-<td>L’appeler au clic</td>
-</tr>
-</tbody>
-</table></div>
-<p>À chaque appel, <code>Counter</code> reçoit ses propres valeurs. Modifier seulement <code>name</code> change le prénom affiché.</p>
-</div>
-</article>
-<article id="slide-2" class="slide-card" aria-labelledby="titre-1" hidden>
-<p class="question-kicker">Composants et props<span class="pill">02 / 05</span></p>
-<div class="prose"><h2 id="titre-1">Passer une fonction au bouton d’un composant</h2><p>Un bouton doit attendre le clic. <code>onClick={increment}</code> lui transmet une fonction. Avec <code>onClick={increment()}</code>, cette fonction serait appelée pendant le rendu.</p>
-<p>Voici volontairement deux cartes reliées au même nombre.</p>
-<pre><code class="language-jsx"><span class="hljs-keyword">function</span> <span class="hljs-title function_">renderCounter</span>(<span class="hljs-params"></span>) {
-  root.<span class="hljs-title function_">render</span>(<span class="language-xml"><span class="hljs-tag">&lt;&gt;</span>
-    <span class="hljs-tag">&lt;<span class="hljs-name">Counter</span> <span class="hljs-attr">name</span>=<span class="hljs-string">&quot;Ada&quot;</span> <span class="hljs-attr">value</span>=<span class="hljs-string">{count}</span> <span class="hljs-attr">increment</span>=<span class="hljs-string">{increment}</span> /&gt;</span>
-    <span class="hljs-tag">&lt;<span class="hljs-name">Counter</span> <span class="hljs-attr">name</span>=<span class="hljs-string">&quot;Lin&quot;</span> <span class="hljs-attr">value</span>=<span class="hljs-string">{count}</span> <span class="hljs-attr">increment</span>=<span class="hljs-string">{increment}</span> /&gt;</span>
-  <span class="hljs-tag">&lt;/&gt;</span></span>)
-}
-</code></pre>
-<p>Chaque utilisation de <code>Counter</code> crée une <strong>instance</strong>. Ici, les deux instances reçoivent le même <code>count</code>.</p>
-<p>Au clic, <code>increment</code> ajoute 1 à <code>count</code> puis rappelle <code>renderCounter</code>.</p>
-<p><strong>Avant l’essai</strong> — Si vous cliquez pour Ada, quel nombre verra Lin ?</p>
+<p>La carte affiche <strong>Ada</strong> et <strong>2</strong>. Au clic, elle appelle <code>increment</code>. C’est le nom donné ici à la fonction <code>validateExercise</code> du parent.</p>
+<p>La majuscule de <code>Counter</code> indique un composant React. La minuscule de <code>button</code> indique une balise HTML.</p>
 </div>
 </article>
 <article id="slide-3" class="slide-card" aria-labelledby="titre-2" hidden>
 <p class="question-kicker">Composants et props<span class="pill">03 / 05</span></p>
-<div class="prose"><h2 id="titre-2">Pourquoi un clic modifie-t-il les deux compteurs ?</h2><p>Cliquez une fois pour Ada et comparez les deux scores.</p>
+<div class="prose"><h2 id="titre-2">Pourquoi un clic modifie-t-il les deux compteurs ?</h2><p>Cliquez sur « +1 » pour Ada. Lin gagne aussi un point. Pourquoi ?</p>
 <div data-lab><iframe title="Compteur · Étape 4" src="exemples/04.html" class="double"></iframe>
 <details><summary>Modifier le code et tester</summary>
 <textarea class="editor" aria-label="Code de la démonstration" rows="17" spellcheck="false">const root = ReactDOM.createRoot(document.getElementById('root'))
@@ -137,12 +102,17 @@ renderCounter()</textarea>
 <script src="exemples/lib/jsx.js"></script>
 </template>
 <a class="source" href="exemples/04.html" target="_blank" rel="noopener">Ouvrir l’exemple seul ↗</a></div>
-<p>Les deux cartes lisent la même variable. Pour suivre deux progressions, il faut mémoriser deux nombres.</p>
+<pre><code class="language-jsx">&lt;&gt;
+  <span class="language-xml"><span class="hljs-tag">&lt;<span class="hljs-name">Counter</span> <span class="hljs-attr">name</span>=<span class="hljs-string">&quot;Ada&quot;</span> <span class="hljs-attr">value</span>=<span class="hljs-string">{count}</span> <span class="hljs-attr">increment</span>=<span class="hljs-string">{increment}</span> /&gt;</span></span>
+  <span class="language-xml"><span class="hljs-tag">&lt;<span class="hljs-name">Counter</span> <span class="hljs-attr">name</span>=<span class="hljs-string">&quot;Lin&quot;</span> <span class="hljs-attr">value</span>=<span class="hljs-string">{count}</span> <span class="hljs-attr">increment</span>=<span class="hljs-string">{increment}</span> /&gt;</span></span>
+&lt;/&gt;
+</code></pre>
+<p>Les prénoms diffèrent, mais <strong>les deux cartes lisent le même nombre</strong>. Quand <code>count</code> passe de 0 à 1, elles affichent toutes les deux 1. Pour suivre deux scores, il faut retenir deux nombres.</p>
 </div>
 </article>
 <article id="slide-4" class="slide-card" aria-labelledby="titre-3" hidden>
 <p class="question-kicker">Composants et props<span class="pill">04 / 05</span></p>
-<div class="prose"><h2 id="titre-3">Composer avec children</h2><p>Un cadre commun peut accueillir un compteur, un lien ou une note. La prop <code>children</code> reçoit le contenu situé entre les balises du composant.</p>
+<div class="prose"><h2 id="titre-3">children · Choisir le contenu d’une carte</h2><p>On veut garder le même cadre et changer ce qu’il contient. React transmet le contenu placé entre <code>&lt;Card&gt;</code> et <code>&lt;/Card&gt;</code> dans la prop <code>children</code>.</p>
 <pre><code class="language-jsx"><span class="hljs-keyword">function</span> <span class="hljs-title function_">Card</span>(<span class="hljs-params">{ title, children }</span>) {
   <span class="hljs-keyword">return</span> <span class="language-xml"><span class="hljs-tag">&lt;<span class="hljs-name">article</span>&gt;</span>
     <span class="hljs-tag">&lt;<span class="hljs-name">h2</span>&gt;</span>{title}<span class="hljs-tag">&lt;/<span class="hljs-name">h2</span>&gt;</span>
@@ -152,11 +122,11 @@ renderCounter()</textarea>
 
 <span class="hljs-keyword">const</span> view = (
   <span class="language-xml"><span class="hljs-tag">&lt;<span class="hljs-name">Card</span> <span class="hljs-attr">title</span>=<span class="hljs-string">&quot;Atelier React&quot;</span>&gt;</span>
-    <span class="hljs-tag">&lt;<span class="hljs-name">Counter</span> <span class="hljs-attr">name</span>=<span class="hljs-string">&quot;Ada&quot;</span> <span class="hljs-attr">value</span>=<span class="hljs-string">{2}</span> <span class="hljs-attr">increment</span>=<span class="hljs-string">{increment}</span> /&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">p</span>&gt;</span>Ada a validé 2 exercices.<span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span>
   <span class="hljs-tag">&lt;/<span class="hljs-name">Card</span>&gt;</span></span>
 )
 </code></pre>
-<p>Le titre vient de <code>Card</code>. Le compteur affiche 2 car sa prop est ici une constante. Pour une vue interactive, passez la valeur recalculée à chaque rendu.</p>
+<p>La carte affiche <strong>Atelier React</strong> puis le paragraphe. En remplaçant le paragraphe par un compteur, on garde le titre et le cadre.</p>
 </div>
 </article>
 <article id="slide-5" class="slide-card exercise" aria-labelledby="titre-4" hidden>
@@ -168,7 +138,7 @@ renderCounter()</textarea>
 </code></pre>
 <p><strong>Essai</strong> — Donnez la valeur 3 à Ada dans le JSX. Sa carte doit afficher « Terminé ». Celle de Lin doit rester identique.</p>
 </div>
-<div class="chapter-end"><a class="button primary" href="etat.html">État, rendu et effets de bord →</a></div></article>
+<div class="chapter-end"><a class="button primary" href="etat.html">La mémoire du composant →</a></div></article>
 </div><nav class="card-controls" aria-label="Navigation des slides"><button class="button" id="previous" disabled>← Précédente</button><span class="page-number" id="page-number"></span><button class="button primary" id="next">Suivante →</button></nav>
 </div></div></main>
 <footer class="site-footer"><span>Le labo React / CODA</span><a href="index.html#j1">Retour au parcours ↑</a></footer>

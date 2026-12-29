@@ -63,15 +63,9 @@ Après l’effacement, le sélecteur d’Ada donne encore `false`. Ce changement
 
 ## @exercice 35
 
-## Pourquoi le compteur peut-il rester bloqué ?
-**Symptôme.** Après l’ajout de Lin, la vue et le compteur ne concordent plus. Un clic sur un autre bouton fait parfois apparaître le changement.
+## Pourquoi le compteur de favoris reste-t-il bloqué ?
+On ajoute Lin, mais le compteur reste à zéro. Avec `state.ids.push(id)`, on modifie le tableau existant. Le composant qui observe ce tableau peut manquer le changement.
 
-**Cause.** Avec `state.ids.push(id)`, le tableau est modifié sur place. Un composant abonné à `state.ids` reçoit la même référence et peut manquer la mise à jour. Et `push` renvoie un nombre, donc `ids: state.ids.push(id)` remplacerait le tableau par sa longueur.
+Créez un nouveau tableau et calculez le nombre de favoris avec `ids.length`. Après l’ajout de Lin, le compteur affiche **1**. Après son retrait, il revient à **0**.
 
-**Correction.** Créez un nouveau tableau dans `set`. Gardez uniquement les identifiants dans le store et déduisez le compteur de leur longueur.
-
-**Test.** Ajoutez Lin, retirez-la puis ajoutez-la de nouveau. Une seule carte doit apparaître dans les favoris. Rechargez complètement la page. Le compteur revient à zéro, car ce store vit uniquement en mémoire.
-
-**Défi facultatif.** Ajoutez une action « Tout retirer ». Elle doit vider les favoris depuis la navigation et se désactiver à zéro. Vérifiez que la liste complète reste intacte.
-
-[Référence Zustand · create et les sélecteurs](https://zustand.docs.pmnd.rs/reference/apis/create) · [Suite facultative · Lire et actualiser les données du serveur](tanstack-query.html)
+[Créer un store Zustand](https://zustand.docs.pmnd.rs/reference/apis/create) · [TanStack Query](tanstack-query.html)

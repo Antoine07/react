@@ -11,10 +11,10 @@ write('assets/runtime-local.js','window.demoRuntime = '+JSON.stringify(runtime)+
 const pad = n=>String(n).padStart(2,'0')
 const days = [
   ['Fondamentaux','Du DOM aux composants','Pourquoi le nombre affiché peut-il être faux après un clic ? Créez un compteur, un panier et une liste de tâches. Réunissez ensuite les scores d’Ada et de Lin.'],
-  ['Interactions','Hooks et formulaires','Ciblez un champ, arrêtez un minuteur et mesurez les tris du catalogue. Construisez ensuite une inscription avec Zod et React Hook Form.'],
-  ['Routes et accès','Des routes à l’API privée','Ouvrez une fiche par son URL, partagez un thème avec useContext puis vérifiez les droits sur le serveur.'],
-  ['Architecture','Refactoriser le dashboard','Réutilisez la recherche, testez un reducer puis réorganisez le code. L’expérience sur le cache peut attendre la fin du parcours.'],
-  ['Qualité','Tests et soutenance','Prouvez qu’un élève conserve sa progression après un filtre, puis défendez vos choix en démonstration.']
+  ['Interactions','Hooks et formulaires','Filtrez une liste, mettez un chronomètre en pause et vérifiez une inscription.'],
+  ['Routes et accès','Des routes à l’API privée','Ouvrez la fiche de Lin, retrouvez la recherche au retour et vérifiez les droits d’accès.'],
+  ['Architecture','Organiser le tableau de bord','Réutilisez une recherche et regroupez les règles qui font évoluer un panier.'],
+  ['Qualité','Tests et soutenance','Testez la recherche et la validation d’un exercice. Présentez le résultat.']
 ]
 function page(title,body,chapter) {
   const back=chapter?.optional?'index.html#suite':chapter?.day?'index.html#j'+chapter.day:'index.html'
@@ -93,8 +93,8 @@ const chapters=days.flatMap((_,i)=>[
     return {slug,title,kind,desc,day:i+1,items:slides(content.join('\n'))}
   }),quiz(i+1)])
 const extensions = [
-  ['zustand', 'Zustand · Partager un état', 'Une sélection commune à plusieurs composants, puis une liste de favoris à retrouver en changeant de vue.', 'État partagé'],
-  ['tanstack-query', 'TanStack Query · Actualiser les données', 'Réservez une place, observez les lectures puis actualisez la progression du bon groupe après une validation.', 'Données distantes']
+  ['zustand', 'Zustand · Partager un état', 'Garder la sélection à jour dans les cartes et le bandeau.', 'État partagé'],
+  ['tanstack-query', 'TanStack Query · Actualiser les données', 'Afficher les places restantes après une réservation.', 'Données distantes']
 ].map(([slug,title,desc,kind])=>({slug,title,desc,kind,optional:true,items:slides(fs.readFileSync(slug+'.md','utf8'))}))
 const other = [['approfondir','Hooks · Pour aller plus loin','Démonstrations facultatives et repères de version. Retournez au guide pour les exercices essentiels.'],['projet','Projet fil rouge','Un tableau de bord pour suivre les exercices de la promotion.'],['ressources','Exemples et ressources','Pour démarrer, réviser ou retrouver les fichiers du projet.']].map(([slug,title,desc])=>({slug,title,desc,kind:'CODA',items:slides(fs.readFileSync(slug+'.md','utf8'))}))
 const exerciseIndex = days.map(([name], dayIndex) => {

@@ -675,7 +675,7 @@ async function verify() {
           const expected = 'useState useReducer useOptimistic useContext useRef useImperativeHandle useEffect useLayoutEffect useEffectEvent useInsertionEffect useMemo useCallback useTransition useDeferredValue useId useSyncExternalStore useDebugValue useActionState useFormStatus'.split(' ')
           assert.deepEqual(hooks.sort(),expected.sort())
           await checkSearch(doc, false)
-          await runExample(path, $('#slide-3 [data-lab]'), checkProfile)
+          await runExample(path, $('#slide-3 iframe[src="exemples/profile.html"]').closest('[data-lab]'), checkProfile)
           await checkGuideExamples(path, w.document, [[5,4]])
           await checkPractice(w.document, path)
           await checkHookOrder(path, $('#slide-3'))

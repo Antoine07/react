@@ -167,3 +167,10 @@ body{min-width:320px}
 .install-card a { color: var(--green); font-weight: 650; }
 .install-card code { background: #fff; padding: 2px 4px; }
 .install-card code:last-child { display: inline-block; }
+
+@media screen and (max-width: 540px) {
+  .slide-card:not(.exercise) .prose pre code {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+}

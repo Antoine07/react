@@ -8,13 +8,13 @@
 <header class="site-header"><a class="brand" href="index.html"><span class="brand-icon" aria-hidden="true">r.</span> Le labo React <span class="brand-course">/ CODA</span></a>
 <nav class="header-actions" aria-label="Navigation principale"><a class="back-link" href="index.html#j1">← Le parcours</a><button class="icon-button" id="fullscreen" title="Plein écran (F)" aria-label="Passer en plein écran">⤢</button></nav></header>
 <main class="learning-main" id="contenu">
-<div class="page-heading"><div><p class="eyebrow">Jour 1 / Fondamentaux · Outillage</p><h1>Passer à Vite</h1><p>Installer les dépendances, importer le compteur et construire le projet JavaScript.</p></div><span class="chapter-count">5 slides</span></div>
+<div class="page-heading"><div><p class="eyebrow">Jour 1 / Fondamentaux · Outillage</p><h1>Passer à Vite</h1><p>Répartir le compteur et son affichage dans deux fichiers.</p></div><span class="chapter-count">5 slides</span></div>
 <div class="deck-toolbar"><div class="mode-switch" role="group" aria-label="Mode d’affichage"><button id="mode-slides" aria-pressed="true">Slides</button><button id="mode-reading" aria-pressed="false">Lecture continue</button></div>
 <div class="toolbar-actions"><button class="text-button" id="print">Imprimer / PDF ↗</button><button class="text-button mobile-only" id="toggle-outline" aria-expanded="false" aria-controls="outline">Sommaire ☰</button></div></div>
 <div class="progress-line"><span id="position" role="status" aria-live="polite">Slide 1 sur 5</span><span id="progress-label"></span></div><progress id="progress" max="5" value="1" aria-label="Progression du chapitre"></progress>
 <div class="learning-layout"><aside class="sidebar" id="outline"><p class="sidebar-title">DANS CE CHAPITRE</p><nav class="slide-list" aria-label="Sommaire des slides">
-<a class="slide-link" href="#1" data-slide-link="1"><small>01</small><span>Pourquoi utiliser Vite pour un projet React ?</span></a>
-<a class="slide-link" href="#2" data-slide-link="2"><small>02</small><span>Créer et lancer un projet React avec Vite</span></a>
+<a class="slide-link" href="#1" data-slide-link="1"><small>01</small><span>Pourquoi utiliser Vite ?</span></a>
+<a class="slide-link" href="#2" data-slide-link="2"><small>02</small><span>Lancer un projet Vite</span></a>
 <a class="slide-link" href="#3" data-slide-link="3"><small>03</small><span>Exporter le compteur</span></a>
 <a class="slide-link" href="#4" data-slide-link="4"><small>04</small><span>Afficher le composant depuis main.jsx</span></a>
 <a class="slide-link" href="#5" data-slide-link="5"><span>Exercice 07 · Organiser une liste de tâches avec Vite</span></a></nav>
@@ -22,29 +22,31 @@
 <div class="content-column"><div id="slides">
 <article id="slide-1" class="slide-card" aria-labelledby="titre-0" >
 <p class="question-kicker">Passer à Vite<span class="pill">01 / 05</span></p>
-<div class="prose"><h2 id="titre-0">Pourquoi utiliser Vite pour un projet React ?</h2><p>Avec les fichiers HTML, chaque page charge ses scripts dans un ordre précis et transforme le JSX dans le navigateur. Le tableau de bord va multiplier les fichiers.</p>
+<div class="prose"><h2 id="titre-0">Pourquoi utiliser Vite ?</h2><p>Le compteur tient dans une page. Avec plusieurs composants, on préfère les répartir dans des fichiers.</p>
 <ul>
-<li><strong>npm</strong> installe les paquets déclarés dans <code>package.json</code>. Le fichier <code>package-lock.json</code> fixe les versions résolues.</li>
-<li>Un <strong>module ES</strong> exporte une valeur. Un autre module peut l’importer sans dépendre d’une variable globale.</li>
-<li><strong>Vite</strong> sert les fichiers pendant le développement, transforme le JSX et prépare une version distribuable.</li>
+<li><code>Counter.jsx</code> décrit le compteur.</li>
+<li><code>main.jsx</code> importe le compteur et l’affiche.</li>
+<li><strong>Vite</strong> transforme le JSX et actualise la page quand un fichier change.</li>
+<li><strong>npm</strong> installe les bibliothèques utilisées par le projet.</li>
 </ul>
-<p>Conservez le compteur de l’étape 5. Dans Vite, vous allez importer React et répartir le code entre plusieurs fichiers. Le compteur conservera le même état.</p>
+<p>Le compteur fonctionne toujours avec <code>useState</code>.</p>
 </div>
 </article>
 <article id="slide-2" class="slide-card" aria-labelledby="titre-1" hidden>
 <p class="question-kicker">Passer à Vite<span class="pill">02 / 05</span></p>
-<div class="prose"><h2 id="titre-1">Créer et lancer un projet React avec Vite</h2><p>Voici comment créer un projet Vite indépendant.</p>
-<p>Pour cet atelier, utilisez Node.js 24 et npm. Dans un terminal, vérifiez les versions puis créez le projet avec le modèle React JavaScript.</p>
-<pre><code class="language-bash">node -v
-npm -v
-npm create vite@latest suivi -- --template react
+<div class="prose"><h2 id="titre-1">Lancer un projet Vite</h2><p>Un projet déjà créé se lance depuis le dossier qui contient <code>package.json</code>.</p>
+<pre><code class="language-bash">npm install
+npm run dev
+</code></pre>
+<p>La première commande installe les dépendances. La seconde affiche l’adresse locale du projet.</p>
+<details><summary>Créer un projet indépendant avec Node.js 24</summary>
+<pre><code class="language-bash">npm create vite@latest suivi -- --template react
 <span class="hljs-built_in">cd</span> suivi
 npm install
 npm run dev
 </code></pre>
-<p>Ouvrez l’URL indiquée dans le terminal. Si l’assistant a déjà installé et démarré le projet, ouvrez directement cette URL. Le modèle <code>react</code> produit des fichiers <code>.jsx</code>.</p>
-<p>Vous pouvez aussi décompresser le <a href="exemples/depart.zip">compteur Vite préparé</a> et lancer <code>npm install</code> puis <code>npm run dev</code> dans le dossier contenant <code>package.json</code>. <a href="https://vite.dev/guide/">Guide Vite</a></p>
-</div>
+<p><a href="https://vite.dev/guide/">Guide de Vite</a></p>
+</details></div>
 </article>
 <article id="slide-3" class="slide-card" aria-labelledby="titre-2" hidden>
 <p class="question-kicker">Passer à Vite<span class="pill">03 / 05</span></p>
@@ -61,7 +63,7 @@ npm run dev
   <span class="hljs-tag">&lt;/<span class="hljs-name">section</span>&gt;</span></span>
 }
 </code></pre>
-<p>Chaque fichier peut avoir un export par défaut. Ici c’est le composant. Le JSX est transformé par l’outillage, vous pouvez retirer le script Sucrase et les références globales.</p>
+<p><code>import { useState }</code> permet d’écrire <code>useState(0)</code> au lieu de <code>React.useState(0)</code>. Avec <code>export default</code>, un autre fichier pourra importer <code>Counter</code>.</p>
 </div>
 </article>
 <article id="slide-4" class="slide-card" aria-labelledby="titre-3" hidden>
@@ -75,7 +77,8 @@ npm run dev
   <span class="hljs-tag">&lt;<span class="hljs-name">Counter</span> <span class="hljs-attr">name</span>=<span class="hljs-string">&quot;Lin&quot;</span> /&gt;</span>
 <span class="hljs-tag">&lt;/&gt;</span></span>)
 </code></pre>
-<p>Les accolades importent l’export nommé <code>createRoot</code>. Le chemin relatif commence par <code>./</code> car le composant est un fichier voisin. Cliquez sur Ada et vérifiez que Lin garde sa valeur.</p>
+<p><code>Counter</code> vient du fichier voisin <code>./Counter.jsx</code>. On l’utilise deux fois. Chaque compteur démarre à zéro et garde son propre score.</p>
+<p><a href="https://fr.react.dev/learn/importing-and-exporting-components">Importer et exporter des composants</a></p>
 </div>
 </article>
 <article id="slide-5" class="slide-card exercise" aria-labelledby="titre-4" hidden>
@@ -84,7 +87,7 @@ npm run dev
 <p>Chaque tâche possède une case à cocher. Quand on la coche, son texte est barré.</p>
 <p><strong>Essai</strong> — Cochez puis décochez la première tâche. La seconde reste intacte. Vérifiez aussi que la compilation réussit.</p>
 </div>
-<div class="chapter-end"><a class="button primary" href="dashboard.html">Les premières cartes du dashboard →</a></div></article>
+<div class="chapter-end"><a class="button primary" href="dashboard.html">Le tableau de bord de la classe →</a></div></article>
 </div><nav class="card-controls" aria-label="Navigation des slides"><button class="button" id="previous" disabled>← Précédente</button><span class="page-number" id="page-number"></span><button class="button primary" id="next">Suivante →</button></nav>
 </div></div></main>
 <footer class="site-footer"><span>Le labo React / CODA</span><a href="index.html#j1">Retour au parcours ↑</a></footer>

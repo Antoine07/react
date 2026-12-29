@@ -1,11 +1,10 @@
 ## Fiche de révision · La session
-- Le routeur choisit une vue. La lecture peut être en attente, en erreur, vide ou réussie.
-- La connexion vérifie l’identité. Le contrôle des droits protège chaque opération.
-- La signature ou le code d’authentification protège l’intégrité du jeton.
-- Le serveur contrôle aussi l’émetteur, l’audience et l’expiration.
-- Le client du TP oublie son jeton au rechargement.
+- L’adresse choisit la fiche. Le parent garde la recherche.
+- Pendant la lecture, la page indique qu’elle attend. Ensuite, elle affiche la liste, un message de liste vide ou une erreur.
+- Le serveur vérifie l’identité et les droits à chaque demande privée.
+- Dans cet atelier, recharger la page efface le jeton du navigateur.
 
-**À l’oral** — Pourquoi supprimer la copie publique du JSON ? Dans quel cas la déconnexion locale laisse-t-elle encore un jeton utilisable ?
+**À l’oral** — Pourquoi un visiteur connecté peut-il recevoir un refus ?
 ? Qui décide si une validation est autorisée ?
 Le bouton|Le routeur|Le formulaire|*Le serveur qui reçoit la demande
 Les contrôles d’interface servent au parcours. Chaque opération sur les données doit être autorisée côté serveur.

@@ -47,8 +47,14 @@ Répondez de mémoire en dessinant le trajet d’une validation, puis confrontez
 [QCM J1](qcm-1.html) · [QCM J2](qcm-2.html) · [QCM J3](qcm-3.html) · [QCM J4](qcm-4.html) · [QCM J5](qcm-5.html)
 
 ## Références pour approfondir
-- [React, rendu et commit](https://react.dev/learn/render-and-commit) et [création de la racine](https://react.dev/reference/react-dom/client/createRoot)
-- [React, synchroniser un système extérieur](https://react.dev/learn/synchronizing-with-effects)
+Pour découvrir une notion, commencez par [Apprendre React](https://fr.react.dev/learn). Pour vérifier un paramètre ou une valeur de retour, ouvrez la [référence de React en français](https://fr.react.dev/reference/react).
+
+- [Composants et props](https://fr.react.dev/learn/passing-props-to-a-component) · [État](https://fr.react.dev/learn/state-a-components-memory) · [Rendu](https://fr.react.dev/learn/render-and-commit)
+- [useState](https://fr.react.dev/reference/react/useState) · [useRef](https://fr.react.dev/reference/react/useRef) · [useEffect](https://fr.react.dev/reference/react/useEffect) · [useMemo](https://fr.react.dev/reference/react/useMemo)
+- [useContext](https://fr.react.dev/reference/react/useContext) · [useReducer](https://fr.react.dev/reference/react/useReducer) · [useCallback](https://fr.react.dev/reference/react/useCallback)
+
+### Autres outils
+
 - [Zustand · créer un store](https://zustand.docs.pmnd.rs/reference/apis/create)
 - [Zod](https://zod.dev/basics), [React Hook Form](https://react-hook-form.com/get-started) et [TanStack Query](https://tanstack.com/query/latest/docs/framework/react/guides/important-defaults)
 - [Vite, guide de démarrage](https://vite.dev/guide/) et [React Router, routes déclaratives](https://reactrouter.com/start/declarative/routing)

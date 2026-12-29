@@ -15,12 +15,12 @@
 <div class="learning-layout"><aside class="sidebar" id="outline"><p class="sidebar-title">DANS CE CHAPITRE</p><nav class="slide-list" aria-label="Sommaire des slides">
 <a class="slide-link" href="#1" data-slide-link="1"><small>01</small><span>Choisir le comportement à vérifier</span></a>
 <a class="slide-link" href="#2" data-slide-link="2"><small>02</small><span>Préparer Vitest et le navigateur simulé</span></a>
-<a class="slide-link" href="#3" data-slide-link="3"><small>03</small><span>Tester une fonction sans afficher de composant</span></a>
+<a class="slide-link" href="#3" data-slide-link="3"><small>03</small><span>Tester la recherche sans afficher la page</span></a>
 <a class="slide-link" href="#4" data-slide-link="4"><span>Exercice 31 · Tester une adresse e-mail invalide</span></a>
-<a class="slide-link" href="#5" data-slide-link="5"><small>05</small><span>Vérifier ce que déclenche un clic sur une carte</span></a>
+<a class="slide-link" href="#5" data-slide-link="5"><small>05</small><span>Un clic appelle-t-il la fonction du parent ?</span></a>
 <a class="slide-link" href="#6" data-slide-link="6"><span>Exercice 32 · Tester la limite de cinq validations</span></a>
-<a class="slide-link" href="#7" data-slide-link="7"><small>07</small><span>Attendre le résultat visible d’une opération asynchrone</span></a>
-<a class="slide-link" href="#8" data-slide-link="8"><small>08</small><span>Erreur à éviter · Un test passe trop tôt</span></a></nav>
+<a class="slide-link" href="#7" data-slide-link="7"><small>07</small><span>Attendre le résultat d’un clic</span></a>
+<a class="slide-link" href="#8" data-slide-link="8"><small>08</small><span>Pourquoi un test peut-il réussir trop tôt ?</span></a></nav>
 <p class="keyboard-note"><kbd>←</kbd> <kbd>→</kbd> Naviguer · <kbd>F</kbd> Plein écran</p><a class="source-link" href="projet.html">Projet fil rouge ↗</a><a class="source-link" href="ressources.html">Exemples et ressources ↗</a></aside>
 <div class="content-column"><div id="slides">
 <article id="slide-1" class="slide-card" aria-labelledby="titre-0" >
@@ -73,8 +73,7 @@ npm pkg <span class="hljs-built_in">set</span> scripts.test=<span class="hljs-st
 </article>
 <article id="slide-3" class="slide-card" aria-labelledby="titre-2" hidden>
 <p class="question-kicker">Tester les règles et l’interface<span class="pill">03 / 08</span></p>
-<div class="prose"><h2 id="titre-2">Tester une fonction sans afficher de composant</h2><p>Une fonction pure donne le même résultat pour les mêmes arguments et ne modifie rien à l’extérieur. Pour tester une recherche, il suffit donc de lui fournir une liste et un texte.</p>
-<p>Créez <code>src/model.test.js</code>. Séparez la préparation, l’action et la vérification.</p>
+<div class="prose"><h2 id="titre-2">Tester la recherche sans afficher la page</h2><p>La recherche « LIN » entourée d’espaces doit trouver Lin et laisser la liste de départ intacte.</p>
 <pre><code class="language-js"><span class="hljs-keyword">import</span> { expect, test } <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;vitest&#x27;</span>
 <span class="hljs-keyword">import</span> { filterStudents } <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;./features/students/model.js&#x27;</span>
 
@@ -85,7 +84,7 @@ npm pkg <span class="hljs-built_in">set</span> scripts.test=<span class="hljs-st
   <span class="hljs-title function_">expect</span>(students).<span class="hljs-title function_">toHaveLength</span>(<span class="hljs-number">2</span>)
 })
 </code></pre>
-<p>Lancez <code>npm test</code>. Retirez temporairement <code>trim()</code> dans la fonction. Le cas doit échouer car les espaces sont conservés. Restaurez le code et relancez. Vérifier qu’un test peut échouer confirme sa sensibilité au défaut.</p>
+<p>La première vérification attend un seul résultat, Lin. La seconde vérifie que la liste initiale compte toujours deux personnes. Si on retire <code>trim()</code>, les espaces empêchent de retrouver Lin et le test échoue.</p>
 </div>
 </article>
 <article id="slide-4" class="slide-card exercise" aria-labelledby="titre-3" hidden>
@@ -97,8 +96,7 @@ npm pkg <span class="hljs-built_in">set</span> scripts.test=<span class="hljs-st
 </article>
 <article id="slide-5" class="slide-card" aria-labelledby="titre-4" hidden>
 <p class="question-kicker">Tester les règles et l’interface<span class="pill">05 / 08</span></p>
-<div class="prose"><h2 id="titre-4">Vérifier ce que déclenche un clic sur une carte</h2><p>Un clic sur le bouton d’Ada doit appeler la fonction du parent une fois. Une fonction espion créée avec <code>vi.fn()</code> enregistre les appels. Vous pouvez les compter sans contacter le serveur.</p>
-<p>Revenez dans le tableau de bord. Créez <code>src/counter.test.jsx</code>. Le nom accessible du bouton contient l’étudiant concerné.</p>
+<div class="prose"><h2 id="titre-4">Un clic appelle-t-il la fonction du parent ?</h2><p>Ada a 4 points. Un clic sur « Valider pour Ada » doit appeler <code>increment</code> une fois.</p>
 <pre><code class="language-jsx"><span class="hljs-keyword">import</span> { afterEach, expect, test, vi } <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;vitest&#x27;</span>
 <span class="hljs-keyword">import</span> { render, screen, cleanup } <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;@testing-library/react&#x27;</span>
 <span class="hljs-keyword">import</span> userEvent <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;@testing-library/user-event&#x27;</span>
@@ -114,7 +112,8 @@ npm pkg <span class="hljs-built_in">set</span> scripts.test=<span class="hljs-st
   <span class="hljs-title function_">expect</span>(increment).<span class="hljs-title function_">toHaveBeenCalledTimes</span>(<span class="hljs-number">1</span>)
 })
 </code></pre>
-<p>La carte contrôlée reçoit toujours 4 tant que le parent ne change pas sa prop. <code>cleanup</code> retire l’arbre entre les tests. <a href="https://testing-library.com/docs/user-event/intro/">Simuler les interactions</a></p>
+<p><code>vi.fn()</code> enregistre les appels. Le test vérifie ce que la carte demande au parent. Pour vérifier le passage de 4 à 5 à l’écran, il faut aussi tester le parent qui modifie le score.</p>
+<p><a href="https://testing-library.com/docs/user-event/intro/">Simuler un clic</a></p>
 </div>
 </article>
 <article id="slide-6" class="slide-card exercise" aria-labelledby="titre-5" hidden>
@@ -126,29 +125,44 @@ npm pkg <span class="hljs-built_in">set</span> scripts.test=<span class="hljs-st
 </article>
 <article id="slide-7" class="slide-card" aria-labelledby="titre-6" hidden>
 <p class="question-kicker">Tester les règles et l’interface<span class="pill">07 / 08</span></p>
-<div class="prose"><h2 id="titre-6">Attendre le résultat visible d’une opération asynchrone</h2><p><code>getByRole</code> cherche immédiatement un élément. Si une réponse réseau doit d’abord arriver, utilisez <code>await screen.findByRole(...)</code> pour attendre son apparition.</p>
-<p>Pour le parcours complet, montez <code>App</code> dans <code>MemoryRouter</code>, un routeur dont l’historique vit dans le test. Simulez les réponses de <code>fetch</code> dans l’ordre connexion, liste, validation.</p>
-<pre><code class="language-jsx"><span class="hljs-keyword">const</span> user = <span class="hljs-keyword">await</span> <span class="hljs-title function_">signIn</span>(<span class="hljs-title class_">Response</span>.<span class="hljs-title function_">json</span>([ada, lin]), <span class="hljs-title class_">Response</span>.<span class="hljs-title function_">json</span>({ ...lin, <span class="hljs-attr">completed</span>: <span class="hljs-number">1</span> }))
-<span class="hljs-keyword">await</span> screen.<span class="hljs-title function_">findByText</span>(<span class="hljs-string">&#x27;Ada&#x27;</span>)
-<span class="hljs-keyword">await</span> user.<span class="hljs-title function_">type</span>(screen.<span class="hljs-title function_">getByLabelText</span>(<span class="hljs-string">&#x27;Chercher un étudiant&#x27;</span>), <span class="hljs-string">&#x27;LIN&#x27;</span>)
-<span class="hljs-title function_">expect</span>(screen.<span class="hljs-title function_">queryByText</span>(<span class="hljs-string">&#x27;Ada&#x27;</span>)).<span class="hljs-title function_">toBeNull</span>()
-<span class="hljs-keyword">await</span> user.<span class="hljs-title function_">click</span>(screen.<span class="hljs-title function_">getByRole</span>(<span class="hljs-string">&#x27;button&#x27;</span>, { <span class="hljs-attr">name</span>: <span class="hljs-string">&#x27;Valider pour Lin&#x27;</span> }))
+<div class="prose"><h2 id="titre-6">Attendre le résultat d’un clic</h2><p>Lin gagne un point. Le total passe à <strong>3</strong> quand le serveur confirme la validation. Le test doit attendre que le nouveau total apparaisse.</p>
+<pre><code class="language-jsx"><span class="hljs-keyword">await</span> user.<span class="hljs-title function_">click</span>(screen.<span class="hljs-title function_">getByRole</span>(<span class="hljs-string">&#x27;button&#x27;</span>, { <span class="hljs-attr">name</span>: <span class="hljs-string">&#x27;Valider pour Lin&#x27;</span> }))
 <span class="hljs-keyword">await</span> screen.<span class="hljs-title function_">findByText</span>(<span class="hljs-string">&#x27;Total de la classe · 3&#x27;</span>)
 </code></pre>
-<p>Ce fragment illustre le début du parcours. Il suppose que votre test définit deux fiches, <code>ada</code> et <code>lin</code>, et une fonction <code>signIn</code> qui simule une connexion réussie et renvoie le pilote des interactions. Ses deux arguments fournissent ensuite la liste initiale et la fiche mise à jour. <code>getBy</code> exige une présence immédiate, <code>queryBy</code> permet de constater une absence et <code>findBy</code> attend une apparition. Évitez les pauses fixes qui rendent les tests lents et fragiles. <a href="https://testing-library.com/docs/queries/about/">Choisir une requête</a></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Question</th>
+<th>Méthode</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Le bouton est-il déjà présent ?</td>
+<td><code>getByRole</code> le cherche immédiatement</td>
+</tr>
+<tr>
+<td>Le nouveau total apparaît-il ?</td>
+<td><code>findByText</code> attend le texte</td>
+</tr>
+<tr>
+<td>Ada a-t-elle disparu ?</td>
+<td><code>queryByText</code> renvoie <code>null</code> si le nom est absent</td>
+</tr>
+</tbody>
+</table></div>
+<p><a href="https://testing-library.com/docs/queries/about/">Choisir une méthode de recherche</a></p>
 </div>
 </article>
 <article id="slide-8" class="slide-card" aria-labelledby="titre-7" hidden>
 <p class="question-kicker">Tester les règles et l’interface<span class="pill">08 / 08</span></p>
-<div class="prose"><h2 id="titre-7">Erreur à éviter · Un test passe trop tôt</h2><p><strong>Symptôme</strong> — Un test censé vérifier la disparition d’Ada passe même si la recherche est cassée.</p>
-<p><strong>Cause</strong> — Pendant le chargement, <code>queryByText('Ada')</code> renvoie déjà <code>null</code>. Le test vérifie l’absence avant que la liste existe.</p>
-<p><strong>Correction</strong> — Après <code>signIn</code>, prouvez la présence initiale, saisissez le filtre et contrôlez aussi le résultat qui doit rester.</p>
+<div class="prose"><h2 id="titre-7">Pourquoi un test peut-il réussir trop tôt ?</h2><p>Pendant le chargement, Ada est absente. Un test qui vérifie seulement son absence peut donc réussir avant la première recherche.</p>
 <pre><code class="language-jsx"><span class="hljs-keyword">await</span> screen.<span class="hljs-title function_">findByText</span>(<span class="hljs-string">&#x27;Ada&#x27;</span>)
 <span class="hljs-keyword">await</span> user.<span class="hljs-title function_">type</span>(screen.<span class="hljs-title function_">getByLabelText</span>(<span class="hljs-string">&#x27;Chercher un étudiant&#x27;</span>), <span class="hljs-string">&#x27;LIN&#x27;</span>)
 <span class="hljs-title function_">expect</span>(screen.<span class="hljs-title function_">queryByText</span>(<span class="hljs-string">&#x27;Ada&#x27;</span>)).<span class="hljs-title function_">toBeNull</span>()
 <span class="hljs-title function_">expect</span>(screen.<span class="hljs-title function_">getByText</span>(<span class="hljs-string">&#x27;Lin&#x27;</span>)).<span class="hljs-title function_">toBeTruthy</span>()
 </code></pre>
-<p><strong>Vérifiez votre test</strong> — Affichez temporairement toute la liste malgré la recherche. Le test doit détecter la présence d’Ada. Remettez ensuite le filtre.</p>
+<p>On attend d’abord de voir Ada. Après la recherche, on vérifie qu’Ada a disparu et que Lin reste visible. Une page entièrement vide ferait maintenant échouer le test.</p>
 </div>
 <div class="chapter-end"><a class="button primary" href="qualite.html">Préparer la livraison →</a></div></article>
 </div><nav class="card-controls" aria-label="Navigation des slides"><button class="button" id="previous" disabled>← Précédente</button><span class="page-number" id="page-number"></span><button class="button primary" id="next">Suivante →</button></nav>

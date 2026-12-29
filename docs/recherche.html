@@ -13,46 +13,39 @@
 <div class="toolbar-actions"><button class="text-button" id="print">Imprimer / PDF ↗</button><button class="text-button mobile-only" id="toggle-outline" aria-expanded="false" aria-controls="outline">Sommaire ☰</button></div></div>
 <div class="progress-line"><span id="position" role="status" aria-live="polite">Slide 1 sur 3</span><span id="progress-label"></span></div><progress id="progress" max="3" value="1" aria-label="Progression du chapitre"></progress>
 <div class="learning-layout"><aside class="sidebar" id="outline"><p class="sidebar-title">DANS CE CHAPITRE</p><nav class="slide-list" aria-label="Sommaire des slides">
-<a class="slide-link" href="#1" data-slide-link="1"><small>01</small><span>Conserver la recherche en revenant à la liste</span></a>
+<a class="slide-link" href="#1" data-slide-link="1"><small>01</small><span>Pourquoi ma recherche disparaît-elle au retour ?</span></a>
 <a class="slide-link" href="#2" data-slide-link="2"><span>Atelier 20 · Retrouver sa recherche au retour d’une fiche</span></a>
 <a class="slide-link" href="#3" data-slide-link="3"><small>03</small><span>Vérifier la navigation en binôme</span></a></nav>
 <p class="keyboard-note"><kbd>←</kbd> <kbd>→</kbd> Naviguer · <kbd>F</kbd> Plein écran</p><a class="source-link" href="projet.html">Projet fil rouge ↗</a><a class="source-link" href="ressources.html">Exemples et ressources ↗</a></aside>
 <div class="content-column"><div id="slides">
 <article id="slide-1" class="slide-card" aria-labelledby="titre-0" >
 <p class="question-kicker">Retrouver un étudiant<span class="pill">01 / 03</span></p>
-<div class="prose"><h2 id="titre-0">Conserver la recherche en revenant à la liste</h2><p>La liste affiche uniquement Lin. Vous ouvrez sa fiche, puis revenez. Si la recherche appartient à la liste, React la perd en retirant cette vue. Un parent qui reste affiché peut la conserver.</p>
+<div class="prose"><h2 id="titre-0">Pourquoi ma recherche disparaît-elle au retour ?</h2><p>Tapez « Lin », ouvrez sa fiche, puis revenez à la liste. Vous voulez retrouver « Lin » dans le champ.</p>
+<p>Si le composant <code>StudentList</code> garde la recherche, React l’oublie quand il retire la liste pour afficher la fiche.</p>
+<p><strong>Le parent reste présent pendant la navigation.</strong> En gardant <code>query</code> dans ce parent, on retrouve la saisie au retour.</p>
 <div class="table-wrap"><table>
 <thead>
 <tr>
-<th>Donnée</th>
-<th>Propriétaire</th>
-<th>Durée de vie</th>
+<th>Information</th>
+<th>Où la retrouver ?</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Saisie</td>
-<td>Parent des routes</td>
-<td>Navigation dans l’application</td>
+<td>Étudiant affiché</td>
+<td>Dans l’adresse <code>/eleves/lin</code></td>
 </tr>
 <tr>
-<td>Identifiant</td>
-<td>URL</td>
-<td>Recharge et lien partagé</td>
+<td>Recherche en cours</td>
+<td>Dans l’état du parent</td>
 </tr>
 <tr>
-<td>Liste initiale</td>
-<td>Réponse JSON</td>
-<td>Chargement</td>
-</tr>
-<tr>
-<td>Validations locales</td>
-<td>Liste chargée dans le parent</td>
-<td>Jusqu’au rechargement</td>
+<td>Cartes visibles</td>
+<td>En filtrant la liste avec <code>query</code></td>
 </tr>
 </tbody>
 </table></div>
-<p>Conservez une seule liste complète. La recherche détermine les cartes visibles et la fiche retrouve son étudiant dans cette liste.</p>
+<p><a href="https://fr.react.dev/learn/preserving-and-resetting-state">Préserver ou réinitialiser l’état</a></p>
 </div>
 </article>
 <article id="slide-2" class="slide-card exercise" aria-labelledby="titre-1" hidden>

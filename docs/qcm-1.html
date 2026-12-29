@@ -26,13 +26,12 @@
 <article id="slide-1" class="slide-card" aria-labelledby="titre-0" >
 <p class="question-kicker">Bilan du jour 1<span class="pill">01 / 08</span></p>
 <div class="prose"><h2 id="titre-0">Fiche de révision · Le compteur</h2><ul>
-<li>Le DOM représente la page. Un événement appelle un gestionnaire.</li>
-<li><code>createRoot</code> relie React à un conteneur. Le JSX décrit une vue.</li>
-<li>Les props entrent dans le composant. L’état survit aux rendus.</li>
-<li>Une mise à jour fonctionnelle part de la valeur en attente.</li>
-<li>Les effets de bord restent en dehors du calcul de la vue.</li>
+<li>Le DOM représente les éléments de la page.</li>
+<li>Un composant décrit ce que React doit afficher.</li>
+<li>Le parent transmet les props. Chaque compteur garde son score avec <code>useState</code>.</li>
+<li>Le clic demande une mise à jour. React recalcule la vue puis modifie le DOM si nécessaire.</li>
 </ul>
-<p><strong>À l’oral</strong> — Pourquoi les deux compteurs de l’étape 4 avançaient-ils ensemble ? Quelle modification les a rendus indépendants ?</p>
+<p><strong>À l’oral</strong> — Quand Ada gagne un point, pourquoi le score de Lin peut-il rester à zéro ?</p>
 </div>
 </article>
 <article id="slide-2" class="slide-card" aria-labelledby="titre-1" hidden>

@@ -15,8 +15,8 @@
 <div class="learning-layout"><aside class="sidebar" id="outline"><p class="sidebar-title">DANS CE CHAPITRE</p><nav class="slide-list" aria-label="Sommaire des slides">
 <a class="slide-link" href="#1" data-slide-link="1"><small>01</small><span>Enregistrer une validation sur le serveur</span></a>
 <a class="slide-link" href="#2" data-slide-link="2"><span>Atelier 24 · Enregistrer une validation sur le serveur</span></a>
-<a class="slide-link" href="#3" data-slide-link="3"><small>03</small><span>Erreur à éviter · Valider deux fois après une coupure</span></a>
-<a class="slide-link" href="#4" data-slide-link="4"><small>04</small><span>Recette · Trois accès</span></a></nav>
+<a class="slide-link" href="#3" data-slide-link="3"><small>03</small><span>Pourquoi un clic peut-il compter deux fois ?</span></a>
+<a class="slide-link" href="#4" data-slide-link="4"><small>04</small><span>Vérifier les accès sans compte, en visiteur et en professeur</span></a></nav>
 <p class="keyboard-note"><kbd>←</kbd> <kbd>→</kbd> Naviguer · <kbd>F</kbd> Plein écran</p><a class="source-link" href="projet.html">Projet fil rouge ↗</a><a class="source-link" href="ressources.html">Exemples et ressources ↗</a></aside>
 <div class="content-column"><div id="slides">
 <article id="slide-1" class="slide-card" aria-labelledby="titre-0" >
@@ -40,15 +40,13 @@
 </article>
 <article id="slide-3" class="slide-card" aria-labelledby="titre-2" hidden>
 <p class="question-kicker">Valider une progression privée<span class="pill">03 / 04</span></p>
-<div class="prose"><h2 id="titre-2">Erreur à éviter · Valider deux fois après une coupure</h2><p><strong>Symptôme</strong> — Lin part de 0. Le serveur enregistre le clic, mais le navigateur ne reçoit pas la réponse. Une nouvelle tentative automatique peut faire passer Lin à 2 pour un seul exercice.</p>
-<p><strong>Cause</strong> — L’absence de réponse laisse le résultat de l’écriture inconnu. La répéter peut modifier les données une seconde fois.</p>
-<p><strong>Correction</strong> — Affichez « Enregistrement incertain », bloquez la validation, puis proposez de relire la liste. Remplacez la ligne par la progression confirmée.</p>
-<p><strong>Test</strong> — Simulez une écriture dont la réponse échoue, puis une lecture qui renvoie Lin à 1. Vérifiez qu’un seul envoi de validation a eu lieu et que le bilan affiche 3.</p>
+<div class="prose"><h2 id="titre-2">Pourquoi un clic peut-il compter deux fois ?</h2><p>Lin part de zéro. Le serveur enregistre le point, mais la connexion se coupe avant la réponse. Si le navigateur renvoie la demande, le score risque de passer à <strong>2</strong>.</p>
+<p>Affichez « Enregistrement incertain » et relisez la liste avant de proposer un nouvel envoi. Si le serveur renvoie <strong>1</strong>, le premier clic a bien été enregistré.</p>
 </div>
 </article>
 <article id="slide-4" class="slide-card" aria-labelledby="titre-3" hidden>
 <p class="question-kicker">Valider une progression privée<span class="pill">04 / 04</span></p>
-<div class="prose"><h2 id="titre-3">Recette · Trois accès</h2><ol>
+<div class="prose"><h2 id="titre-3">Vérifier les accès sans compte, en visiteur et en professeur</h2><ol>
 <li>Ouvrez la fiche dans un nouvel onglet. Sans session en mémoire, le formulaire doit apparaître.</li>
 <li>Connectez le visiteur. Observez le 403 de lecture et l’absence de données dans la page. Déconnectez-le.</li>
 <li>Connectez le professeur. Validez un exercice, vérifiez le total, puis déconnectez-vous. Le bouton précédent ne doit pas réafficher la liste.</li>

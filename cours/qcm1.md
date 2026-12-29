@@ -1,11 +1,10 @@
 ## Fiche de révision · Le compteur
-- Le DOM représente la page. Un événement appelle un gestionnaire.
-- `createRoot` relie React à un conteneur. Le JSX décrit une vue.
-- Les props entrent dans le composant. L’état survit aux rendus.
-- Une mise à jour fonctionnelle part de la valeur en attente.
-- Les effets de bord restent en dehors du calcul de la vue.
+- Le DOM représente les éléments de la page.
+- Un composant décrit ce que React doit afficher.
+- Le parent transmet les props. Chaque compteur garde son score avec `useState`.
+- Le clic demande une mise à jour. React recalcule la vue puis modifie le DOM si nécessaire.
 
-**À l’oral** — Pourquoi les deux compteurs de l’étape 4 avançaient-ils ensemble ? Quelle modification les a rendus indépendants ?
+**À l’oral** — Quand Ada gagne un point, pourquoi le score de Lin peut-il rester à zéro ?
 ? Qui modifie le DOM dans le premier compteur natif ?
 Le moteur JSX|*La fonction renderCounter|La modification de count seule|Le fichier HTML à chaque clic
 L’affectation à textContent se trouve dans renderCounter. Une variable JavaScript seule ne met pas à jour la page.

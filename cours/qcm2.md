@@ -1,11 +1,11 @@
 ## Fiche de révision · Les interactions
-- À chaque rendu du même composant, les appels à `useState` doivent se suivre dans le même ordre.
-- Un champ contrôlé lit `value` et remonte les changements.
-- Une référence donne accès au DOM après le commit.
-- Un effet synchronise une ressource externe et peut renvoyer un nettoyage.
-- Un schéma Zod décrit les valeurs admises. React Hook Form relie les champs au schéma.
+- `useState` garde le texte du champ.
+- `useRef` permet de replacer le curseur.
+- `useEffect` démarre et arrête le minuteur.
+- `useMemo` peut éviter un nouveau tri.
+- Zod vérifie les valeurs. React Hook Form relie les erreurs aux champs.
 
-**À l’oral** — Pourquoi changer le thème ne devrait-il pas relancer un tri ? À quel moment valider une inscription ?
+**À l’oral** — Pourquoi changer le thème ne devrait-il pas relancer un tri ?
 ? Quelle paire rend une saisie contrôlée et modifiable ?
 defaultValue et key|ref et id|*value et onChange qui met à jour l’état|value et readOnly
 Le gestionnaire doit répercuter la valeur du champ dans l’état utilisé au rendu.
