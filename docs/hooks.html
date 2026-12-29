@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#f7f8f2"><title>La recherche du tableau de bord · Le labo React</title>
+<meta name="theme-color" content="#f7f8f2"><title>Une recherche en direct · Le labo React</title>
 <link rel="stylesheet" href="assets/site.css"><link rel="stylesheet" href="assets/slides.css"><link rel="stylesheet" href="assets/labo.css">
 
 <noscript><style>.slide-card[hidden]{display:block!important}.slide-card{margin-bottom:24px}.card-controls,.deck-toolbar,.edit-actions,.editor,.qcm-submit{display:none!important}.print-answer{display:block!important}</style></noscript></head>
@@ -8,7 +8,7 @@
 <header class="site-header"><a class="brand" href="index.html"><span class="brand-icon" aria-hidden="true">r.</span> Le labo React <span class="brand-course">/ CODA</span></a>
 <nav class="header-actions" aria-label="Navigation principale"><a class="back-link" href="index.html#j2">← Le parcours</a><button class="icon-button" id="fullscreen" title="Plein écran (F)" aria-label="Passer en plein écran">⤢</button></nav></header>
 <main class="learning-main" id="contenu">
-<div class="page-heading"><div><p class="eyebrow">Jour 2 / Interactions · TP · Jalon 2</p><h1>La recherche du tableau de bord</h1><p>Filtrer les cartes et afficher le nombre de résultats dans l’onglet.</p></div><span class="chapter-count">8 slides</span></div>
+<div class="page-heading"><div><p class="eyebrow">Jour 2 / Interactions · Recherche</p><h1>Une recherche en direct</h1><p>Filtrer une liste et afficher le nombre de résultats dans l’onglet.</p></div><span class="chapter-count">8 slides</span></div>
 <div class="deck-toolbar"><div class="mode-switch" role="group" aria-label="Mode d’affichage"><button id="mode-slides" aria-pressed="true">Slides</button><button id="mode-reading" aria-pressed="false">Lecture continue</button></div>
 <div class="toolbar-actions"><button class="text-button" id="print">Imprimer / PDF ↗</button><button class="text-button mobile-only" id="toggle-outline" aria-expanded="false" aria-controls="outline">Sommaire ☰</button></div></div>
 <div class="progress-line"><span id="position" role="status" aria-live="polite">Slide 1 sur 8</span><span id="progress-label"></span></div><progress id="progress" max="8" value="1" aria-label="Progression du chapitre"></progress>
@@ -18,34 +18,30 @@
 <a class="slide-link" href="#3" data-slide-link="3"><small>03</small><span>Rechercher à chaque frappe ou à la confirmation ?</span></a>
 <a class="slide-link" href="#4" data-slide-link="4"><small>04</small><span>Effacer et recommencer à écrire</span></a>
 <a class="slide-link" href="#5" data-slide-link="5"><small>05</small><span>useEffect · Afficher le nombre de résultats dans l’onglet</span></a>
-<a class="slide-link" href="#6" data-slide-link="6"><span>Exercice 13 · Afficher le nombre de résultats dans l’onglet</span></a>
+<a class="slide-link" href="#6" data-slide-link="6"><span>Exercice 13 · Afficher le nombre de films dans l’onglet</span></a>
 <a class="slide-link" href="#7" data-slide-link="7"><small>07</small><span>Erreurs à éviter · Une recherche incohérente</span></a>
 <a class="slide-link" href="#8" data-slide-link="8"><span>Atelier 14 · Filtrer les cartes sans modifier le total</span></a></nav>
 <p class="keyboard-note"><kbd>←</kbd> <kbd>→</kbd> Naviguer · <kbd>F</kbd> Plein écran</p><a class="source-link" href="projet.html">Projet fil rouge ↗</a><a class="source-link" href="ressources.html">Exemples et ressources ↗</a></aside>
 <div class="content-column"><div id="slides">
 <article id="slide-1" class="slide-card" aria-labelledby="titre-0" >
-<p class="question-kicker">La recherche du tableau de bord<span class="pill">01 / 08</span></p>
-<div class="prose"><h2 id="titre-0">Filtrer la liste sans perdre de données</h2><p>Cherchez « Lin », puis effacez le champ. Les deux cartes réapparaissent.</p>
-<div data-lab><iframe title="Recherche dans la promotion" src="exemples/recherche.html" class="double"></iframe>
+<p class="question-kicker">Une recherche en direct<span class="pill">01 / 08</span></p>
+<div class="prose"><h2 id="titre-0">Filtrer la liste sans perdre de données</h2><p>Cherchez « Ni », puis effacez le champ. Les trois villes réapparaissent.</p>
+<div data-lab><iframe title="Recherche de villes" src="exemples/recherche.html" class="double"></iframe>
 <details><summary>Modifier le code et tester</summary>
-<textarea class="editor" aria-label="Code de la démonstration" rows="17" spellcheck="false">const students = [
-  { id: 'ada', name: 'Ada', completed: 2 },
-  { id: 'lin', name: 'Lin', completed: 0 }
-]
+<textarea class="editor" aria-label="Code de la démonstration" rows="17" spellcheck="false">const cities = ['Lyon', 'Nantes', 'Nice']
 
-function StudentSearch() {
+function CitySearch() {
   const [query, setQuery] = React.useState('')
   const inputRef = React.useRef(null)
   const searchTerm = query.trim().toLowerCase()
-  const visibleStudents = students.filter(student =&gt;
-    student.name.toLowerCase().includes(searchTerm)
+  const results = cities.filter(city =&gt;
+    city.toLowerCase().includes(searchTerm)
   )
-  const total = students.reduce((sum, student) =&gt; sum + student.completed, 0)
-  const resultCount = visibleStudents.length
+  const resultCount = results.length
 
   React.useEffect(() =&gt; {
     const previousTitle = document.title
-    document.title = resultCount + ' résultat(s)'
+    document.title = resultCount + (resultCount === 1 ? ' résultat' : ' résultats')
     return () =&gt; { document.title = previousTitle }
   }, [resultCount])
 
@@ -55,7 +51,7 @@ function StudentSearch() {
   }
 
   return &lt;main&gt;
-    &lt;label htmlFor=&quot;search&quot;&gt;Chercher un étudiant&lt;/label&gt;
+    &lt;label htmlFor=&quot;search&quot;&gt;Chercher une ville&lt;/label&gt;
     &lt;div&gt;
       &lt;input id=&quot;search&quot; ref={inputRef} value={query}
         onChange={event =&gt; setQuery(event.target.value)} /&gt;
@@ -63,23 +59,20 @@ function StudentSearch() {
     &lt;/div&gt;
     &lt;p role=&quot;status&quot;&gt;{resultCount === 0 ? 'Aucun résultat' :
       resultCount + (resultCount === 1 ? ' résultat' : ' résultats')}&lt;/p&gt;
-    &lt;ul&gt;{visibleStudents.map(student =&gt;
-      &lt;li key={student.id}&gt;{student.name} · {student.completed} / 5&lt;/li&gt;
-    )}&lt;/ul&gt;
-    &lt;strong&gt;Total de la classe · &lt;output&gt;{total}&lt;/output&gt;&lt;/strong&gt;
+    &lt;ul&gt;{results.map(city =&gt; &lt;li key={city}&gt;{city}&lt;/li&gt;)}&lt;/ul&gt;
   &lt;/main&gt;
 }
 
-ReactDOM.createRoot(document.getElementById('root')).render(&lt;StudentSearch /&gt;)</textarea>
+ReactDOM.createRoot(document.getElementById('root')).render(&lt;CitySearch /&gt;)</textarea>
 <div class="edit-actions"><button class="button primary" data-run>Exécuter →</button><button class="button" data-reset>Réinitialiser</button></div>
 </details><template>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Recherche dans la promotion</title><style>body{font:1rem system-ui;color:#203b36;background:#f7f8f2;display:grid;place-content:center;min-height:94vh;margin:0}section{display:flex;align-items:center;justify-content:center;gap:clamp(8px,4vw,25px);padding:10px}output{font-size:2rem;font-weight:650;min-width:1ch}button{background:#275c47;color:white;border:0;border-radius:12px;padding:12px 20px;font:inherit;cursor:pointer}button:disabled{opacity:.45}#erreur{color:#943623;max-width:80vw;overflow-wrap:anywhere}main{width:min(92vw,26rem);padding:10px 0}main div{display:flex;gap:.5rem;margin-top:8px}input{min-width:0;flex:1;font:inherit;border:1px solid #718478;border-radius:10px;padding:8px}main button{padding:10px}ul{padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin:6px 0;min-height:32px}li{padding:6px 10px;background:#e2f299;border-radius:10px}main p{margin:10px 0 0}main output{font-size:1.15rem}</style>
+<title>Recherche de villes</title><style>body{font:1rem system-ui;color:#203b36;background:#f7f8f2;display:grid;place-content:center;min-height:94vh;margin:0}section{display:flex;align-items:center;justify-content:center;gap:clamp(8px,4vw,25px);padding:10px}output{font-size:2rem;font-weight:650;min-width:1ch}button{background:#275c47;color:white;border:0;border-radius:12px;padding:12px 20px;font:inherit;cursor:pointer}button:disabled{opacity:.45}#erreur{color:#943623;max-width:80vw;overflow-wrap:anywhere}main{width:min(92vw,26rem);padding:10px 0}main div{display:flex;gap:.5rem;margin-top:8px}input{min-width:0;flex:1;font:inherit;border:1px solid #718478;border-radius:10px;padding:8px}main button{padding:10px}ul{padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin:6px 0;min-height:32px}li{padding:6px 10px;background:#e2f299;border-radius:10px}main p{margin:10px 0 0}main output{font-size:1.15rem}</style>
 
 <div id="root"></div>
 <p id="erreur" role="alert"></p>
 <script>window.addEventListener("error",event=>document.getElementById("erreur").textContent=event.message)</script>
-<script src="exemples/lib/react.js"></script><script src="exemples/lib/react-dom.js"></script>
+<script src="exemples/lib/react19.js"></script>
 <script type="text/jsx">
 /* SOURCE */
 </script>
@@ -88,33 +81,33 @@ ReactDOM.createRoot(document.getElementById('root')).render(&lt;StudentSearch /&
 <a class="source" href="exemples/recherche.html" target="_blank" rel="noopener">Ouvrir l’exemple seul ↗</a></div>
 <pre><code class="language-jsx"><span class="hljs-keyword">const</span> [query, setQuery] = <span class="hljs-title function_">useState</span>(<span class="hljs-string">&#x27;&#x27;</span>)
 <span class="hljs-keyword">const</span> searchTerm = query.<span class="hljs-title function_">trim</span>().<span class="hljs-title function_">toLowerCase</span>()
-<span class="hljs-keyword">const</span> visibleStudents = students.<span class="hljs-title function_">filter</span>(<span class="hljs-function"><span class="hljs-params">student</span> =&gt;</span>
-  student.<span class="hljs-property">name</span>.<span class="hljs-title function_">toLowerCase</span>().<span class="hljs-title function_">includes</span>(searchTerm)
+<span class="hljs-keyword">const</span> results = cities.<span class="hljs-title function_">filter</span>(<span class="hljs-function"><span class="hljs-params">city</span> =&gt;</span>
+  city.<span class="hljs-title function_">toLowerCase</span>().<span class="hljs-title function_">includes</span>(searchTerm)
 )
 </code></pre>
-<p><code>filter</code> crée la liste visible à partir de <code>students</code>. La recherche « LIN » retrouve Lin grâce à <code>toLowerCase()</code>. Quand <code>query</code> est vide, tous les noms correspondent.</p>
-<p>Si on remplace la liste complète par le résultat filtré, on perd la fiche d’Ada.</p>
+<p><code>filter</code> crée la liste visible à partir de <code>cities</code>. La recherche « NI » retrouve Nice grâce à <code>toLowerCase()</code>. Quand <code>query</code> est vide, toutes les villes correspondent.</p>
+<p>Si on remplace la liste complète par le résultat filtré, on perd les autres villes.</p>
 </div>
 </article>
 <article id="slide-2" class="slide-card" aria-labelledby="titre-1" hidden>
-<p class="question-kicker">La recherche du tableau de bord<span class="pill">02 / 08</span></p>
-<div class="prose"><h2 id="titre-1">Pourquoi un champ peut-il rester bloqué ?</h2><p>On tape « L ». La lettre apparaît, puis disparaît. Le champ reçoit toujours sa valeur précédente de React.</p>
-<pre><code class="language-jsx">&lt;label htmlFor=<span class="hljs-string">&quot;search&quot;</span>&gt;<span class="hljs-title class_">Chercher</span> un étudiant&lt;/label&gt;
+<p class="question-kicker">Une recherche en direct<span class="pill">02 / 08</span></p>
+<div class="prose"><h2 id="titre-1">Pourquoi un champ peut-il rester bloqué ?</h2><p>Vous tapez « N » et la lettre disparaît. Si <code>value</code> reste une chaîne vide, React remet le champ à vide. Voici comment garder la lettre.</p>
+<pre><code class="language-jsx">&lt;label htmlFor=<span class="hljs-string">&quot;search&quot;</span>&gt;<span class="hljs-title class_">Chercher</span> une ville&lt;/label&gt;
 <span class="language-xml"><span class="hljs-tag">&lt;<span class="hljs-name">input</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;search&quot;</span> <span class="hljs-attr">value</span>=<span class="hljs-string">{query}</span>
        <span class="hljs-attr">onChange</span>=<span class="hljs-string">{event</span> =&gt;</span> setQuery(event.target.value)} /&gt;</span>
-<span class="language-xml"><span class="hljs-tag">&lt;<span class="hljs-name">p</span> <span class="hljs-attr">role</span>=<span class="hljs-string">&quot;status&quot;</span>&gt;</span>{visibleStudents.length} résultat(s)<span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span></span>
+<span class="language-xml"><span class="hljs-tag">&lt;<span class="hljs-name">p</span> <span class="hljs-attr">role</span>=<span class="hljs-string">&quot;status&quot;</span>&gt;</span>{results.length} résultat(s)<span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span></span>
 </code></pre>
 <ul>
 <li><code>value={query}</code> indique le texte à afficher. On appelle cela un <strong>champ contrôlé</strong>.</li>
 <li><code>onChange</code> lit la nouvelle saisie dans <code>event.target.value</code> et appelle <code>setQuery</code>.</li>
 </ul>
-<p>Au rendu suivant, <code>query</code> vaut « L ». Le champ garde la lettre et la liste affiche Lin.</p>
+<p>Au rendu suivant, <code>query</code> vaut « N ». Le champ garde la lettre. Les trois villes restent visibles car elles contiennent toutes un « n ».</p>
 <p><a href="https://fr.react.dev/reference/react-dom/components/input">Les champs de saisie en React</a></p>
 </div>
 </article>
 <article id="slide-3" class="slide-card" aria-labelledby="titre-2" hidden>
-<p class="question-kicker">La recherche du tableau de bord<span class="pill">03 / 08</span></p>
-<div class="prose"><h2 id="titre-2">Rechercher à chaque frappe ou à la confirmation ?</h2><p>Une recherche instantanée filtre dès la première lettre. Avec un bouton « Rechercher », on peut écrire « Lin » tout en gardant les anciens résultats jusqu’à la confirmation.</p>
+<p class="question-kicker">Une recherche en direct<span class="pill">03 / 08</span></p>
+<div class="prose"><h2 id="titre-2">Rechercher à chaque frappe ou à la confirmation ?</h2><p>Une recherche instantanée filtre dès la première lettre. Avec un bouton « Rechercher », on peut écrire « Nice » tout en gardant les anciens résultats jusqu’à la confirmation.</p>
 <pre><code class="language-jsx"><span class="hljs-keyword">function</span> <span class="hljs-title function_">SearchForm</span>(<span class="hljs-params">{ onConfirm }</span>) {
   <span class="hljs-keyword">const</span> [draft, setDraft] = <span class="hljs-title function_">useState</span>(<span class="hljs-string">&#x27;&#x27;</span>)
 
@@ -124,7 +117,7 @@ ReactDOM.createRoot(document.getElementById('root')).render(&lt;StudentSearch /&
   }
 
   <span class="hljs-keyword">return</span> <span class="language-xml"><span class="hljs-tag">&lt;<span class="hljs-name">form</span> <span class="hljs-attr">onSubmit</span>=<span class="hljs-string">{handleSubmit}</span>&gt;</span>
-    <span class="hljs-tag">&lt;<span class="hljs-name">label</span>&gt;</span>Nom <span class="hljs-tag">&lt;<span class="hljs-name">input</span> <span class="hljs-attr">value</span>=<span class="hljs-string">{draft}</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">label</span>&gt;</span>Ville <span class="hljs-tag">&lt;<span class="hljs-name">input</span> <span class="hljs-attr">value</span>=<span class="hljs-string">{draft}</span>
       <span class="hljs-attr">onChange</span>=<span class="hljs-string">{event</span> =&gt;</span> setDraft(event.target.value)} /&gt;<span class="hljs-tag">&lt;/<span class="hljs-name">label</span>&gt;</span>
     <span class="hljs-tag">&lt;<span class="hljs-name">button</span>&gt;</span>Rechercher<span class="hljs-tag">&lt;/<span class="hljs-name">button</span>&gt;</span>
   <span class="hljs-tag">&lt;/<span class="hljs-name">form</span>&gt;</span></span>
@@ -134,7 +127,7 @@ ReactDOM.createRoot(document.getElementById('root')).render(&lt;StudentSearch /&
 </div>
 </article>
 <article id="slide-4" class="slide-card" aria-labelledby="titre-3" hidden>
-<p class="question-kicker">La recherche du tableau de bord<span class="pill">04 / 08</span></p>
+<p class="question-kicker">Une recherche en direct<span class="pill">04 / 08</span></p>
 <div class="prose"><h2 id="titre-3">Effacer et recommencer à écrire</h2><p>Après « Effacer », l’utilisateur veut taper directement dans le champ.</p>
 <pre><code class="language-jsx"><span class="hljs-keyword">const</span> inputRef = <span class="hljs-title function_">useRef</span>(<span class="hljs-literal">null</span>)
 
@@ -153,9 +146,9 @@ ReactDOM.createRoot(document.getElementById('root')).render(&lt;StudentSearch /&
 </div>
 </article>
 <article id="slide-5" class="slide-card" aria-labelledby="titre-4" hidden>
-<p class="question-kicker">La recherche du tableau de bord<span class="pill">05 / 08</span></p>
-<div class="prose"><h2 id="titre-4">useEffect · Afficher le nombre de résultats dans l’onglet</h2><p>La page affiche deux cartes. L’onglet indique « 2 résultats ». Quand on cherche Lin, l’onglet doit lui aussi passer à « 1 résultat ».</p>
-<pre><code class="language-jsx"><span class="hljs-keyword">const</span> resultCount = visibleStudents.<span class="hljs-property">length</span>
+<p class="question-kicker">Une recherche en direct<span class="pill">05 / 08</span></p>
+<div class="prose"><h2 id="titre-4">useEffect · Afficher le nombre de résultats dans l’onglet</h2><p><a href="exemples/recherche.html">Ouvrez la recherche dans un onglet</a>. Son titre indique « 3 résultats ». Tapez « Ni ». L’onglet doit afficher « 1 résultat ».</p>
+<pre><code class="language-jsx"><span class="hljs-keyword">const</span> resultCount = results.<span class="hljs-property">length</span>
 <span class="hljs-title function_">useEffect</span>(<span class="hljs-function">() =&gt;</span> {
   <span class="hljs-keyword">const</span> previousTitle = <span class="hljs-variable language_">document</span>.<span class="hljs-property">title</span>
   <span class="hljs-variable language_">document</span>.<span class="hljs-property">title</span> = resultCount + (resultCount === <span class="hljs-number">1</span> ? <span class="hljs-string">&#x27; résultat&#x27;</span> : <span class="hljs-string">&#x27; résultats&#x27;</span>)
@@ -169,12 +162,12 @@ ReactDOM.createRoot(document.getElementById('root')).render(&lt;StudentSearch /&
 </article>
 <article id="slide-6" class="slide-card exercise" aria-labelledby="titre-5" hidden>
 <p class="question-kicker">Application<span class="pill">Diapo 06 / 08</span></p>
-<div class="prose"><h2 id="titre-5">Exercice 13 · Afficher le nombre de résultats dans l’onglet</h2><p>Faites suivre au titre de l’onglet le nombre de résultats de la recherche. Lorsque la liste disparaît, rétablissez le titre initial.</p>
-<p><strong>Essai</strong> — Ouvrez l’exercice seul. Notez le titre de départ, cherchez « Lin », puis « xyz ». L’onglet doit indiquer 1 résultat, puis 0. Cliquez sur « Masquer la liste » et vérifiez le retour au titre initial.</p>
+<div class="prose"><h2 id="titre-5">Exercice 13 · Afficher le nombre de films dans l’onglet</h2><p>Le catalogue permet de rechercher un film. Affichez le nombre de films visibles dans le titre de l’onglet. Quand on masque le catalogue, rétablissez le titre initial.</p>
+<p><strong>Essai</strong> — Ouvrez la page seule. Cherchez « Dune », puis « xyz ». L’onglet doit annoncer 1 film puis 0 film. Cliquez sur « Masquer le catalogue » et vérifiez le retour du titre initial.</p>
 </div>
 </article>
 <article id="slide-7" class="slide-card" aria-labelledby="titre-6" hidden>
-<p class="question-kicker">La recherche du tableau de bord<span class="pill">07 / 08</span></p>
+<p class="question-kicker">Une recherche en direct<span class="pill">07 / 08</span></p>
 <div class="prose"><h2 id="titre-6">Erreurs à éviter · Une recherche incohérente</h2><div class="table-wrap"><table>
 <thead>
 <tr>
@@ -186,8 +179,8 @@ ReactDOM.createRoot(document.getElementById('root')).render(&lt;StudentSearch /&
 <tbody>
 <tr>
 <td>Après « xyz », effacer laisse la liste vide.</td>
-<td><code>setStudents(visibleStudents)</code> a remplacé la liste complète.</td>
-<td>Modifiez uniquement <code>query</code>. Effacez et retrouvez Ada et Lin.</td>
+<td>On a remplacé la liste complète par <code>results</code>.</td>
+<td>Modifiez uniquement <code>query</code>. Effacez et retrouvez les trois villes.</td>
 </tr>
 <tr>
 <td>Le champ reste vide quand on tape.</td>
@@ -195,9 +188,9 @@ ReactDOM.createRoot(document.getElementById('root')).render(&lt;StudentSearch /&
 <td>Dans <code>onChange</code>, appelez <code>setQuery(event.target.value)</code>. Tapez deux lettres puis retirez-en une.</td>
 </tr>
 <tr>
-<td>L’onglet affiche toujours deux résultats.</td>
+<td>L’onglet affiche toujours trois résultats.</td>
 <td>Avec <code>[]</code>, l’effet ne relit pas le nouveau nombre.</td>
-<td>Déclarez <code>[resultCount]</code>. Cherchez Lin puis effacez. Le titre doit passer de 1 à 2.</td>
+<td>Déclarez <code>[resultCount]</code>. Cherchez Nice puis effacez. Le titre doit passer de 1 à 3.</td>
 </tr>
 </tbody>
 </table></div>

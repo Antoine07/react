@@ -136,7 +136,7 @@ La réservation retire une place, puis envoie le signal `change`. React relit al
 [Lire une donnée externe](https://fr.react.dev/reference/react/useSyncExternalStore)
 
 ## Versions et imports
-**Dans les fichiers HTML** — Les cinq compteurs et les démonstrations du guide et des compléments utilisent React 18.3.1, sauf le [formulaire de la fiche 3](approfondir.html#3) qui embarque React 19.2.8. Dans les éditeurs, écrivez par exemple `React.useState`.
+**Dans les fichiers HTML** — Le premier compteur utilise uniquement le DOM. Les démos React utilisent React et React DOM 19.3.1 en mode développement. Le [premier fichier React](react-html.html#1) utilise `createElement`. Le [fichier suivant](jsx.html#2) introduit JSX.
 
 **Dans Vite** — Importez les Hooks depuis `react`. `useFormStatus` vient de `react-dom`. Vérifiez les versions disponibles dans `package.json`.
 

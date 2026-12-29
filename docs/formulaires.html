@@ -8,24 +8,64 @@
 <header class="site-header"><a class="brand" href="index.html"><span class="brand-icon" aria-hidden="true">r.</span> Le labo React <span class="brand-course">/ CODA</span></a>
 <nav class="header-actions" aria-label="Navigation principale"><a class="back-link" href="index.html#j2">← Le parcours</a><button class="icon-button" id="fullscreen" title="Plein écran (F)" aria-label="Passer en plein écran">⤢</button></nav></header>
 <main class="learning-main" id="contenu">
-<div class="page-heading"><div><p class="eyebrow">Jour 2 / Interactions · Zod et React Hook Form</p><h1>Valider un formulaire</h1><p>Confirmer une inscription et expliquer les erreurs de saisie.</p></div><span class="chapter-count">8 slides</span></div>
+<div class="page-heading"><div><p class="eyebrow">Jour 2 / Interactions · Zod et React Hook Form</p><h1>Valider un formulaire</h1><p>Confirmer une inscription et expliquer les erreurs de saisie.</p></div><span class="chapter-count">9 slides</span></div>
 <div class="deck-toolbar"><div class="mode-switch" role="group" aria-label="Mode d’affichage"><button id="mode-slides" aria-pressed="true">Slides</button><button id="mode-reading" aria-pressed="false">Lecture continue</button></div>
 <div class="toolbar-actions"><button class="text-button" id="print">Imprimer / PDF ↗</button><button class="text-button mobile-only" id="toggle-outline" aria-expanded="false" aria-controls="outline">Sommaire ☰</button></div></div>
-<div class="progress-line"><span id="position" role="status" aria-live="polite">Slide 1 sur 8</span><span id="progress-label"></span></div><progress id="progress" max="8" value="1" aria-label="Progression du chapitre"></progress>
+<div class="progress-line"><span id="position" role="status" aria-live="polite">Slide 1 sur 9</span><span id="progress-label"></span></div><progress id="progress" max="9" value="1" aria-label="Progression du chapitre"></progress>
 <div class="learning-layout"><aside class="sidebar" id="outline"><p class="sidebar-title">DANS CE CHAPITRE</p><nav class="slide-list" aria-label="Sommaire des slides">
-<a class="slide-link" href="#1" data-slide-link="1"><small>01</small><span>Pourquoi garder deux prénoms en mémoire ?</span></a>
-<a class="slide-link" href="#2" data-slide-link="2"><span>Exercice 15 · Annuler la modification d’un prénom</span></a>
+<a class="slide-link" href="#1" data-slide-link="1"><small>01</small><span>Champ contrôlé · Convertir une distance</span></a>
+<a class="slide-link" href="#2" data-slide-link="2"><span>Exercice 15 · Convertir un nombre décimal en binaire</span></a>
 <a class="slide-link" href="#3" data-slide-link="3"><small>03</small><span>Refuser un prénom trop court</span></a>
-<a class="slide-link" href="#4" data-slide-link="4"><span>Exercice 16 · Contrôler la longueur d’un prénom</span></a>
+<a class="slide-link" href="#4" data-slide-link="4"><span>Exercice 16 · Inscrire chaque personne une seule fois</span></a>
 <a class="slide-link" href="#5" data-slide-link="5"><small>05</small><span>Zod · Décrire une inscription valide</span></a>
 <a class="slide-link" href="#6" data-slide-link="6"><span>Exercice 17 · Valider des inscriptions avec Zod</span></a>
 <a class="slide-link" href="#7" data-slide-link="7"><small>07</small><span>React Hook Form · Afficher l’erreur au bon endroit</span></a>
-<a class="slide-link" href="#8" data-slide-link="8"><span>Atelier 18 · Créer un formulaire d’inscription</span></a></nav>
+<a class="slide-link" href="#8" data-slide-link="8"><span>Atelier 18 · Créer un formulaire d’inscription</span></a>
+<a class="slide-link" href="#9" data-slide-link="9"><small>09</small><span>Synthèse du jour 2 · Le tableau de bord</span></a></nav>
 <p class="keyboard-note"><kbd>←</kbd> <kbd>→</kbd> Naviguer · <kbd>F</kbd> Plein écran</p><a class="source-link" href="projet.html">Projet fil rouge ↗</a><a class="source-link" href="ressources.html">Exemples et ressources ↗</a></aside>
 <div class="content-column"><div id="slides">
 <article id="slide-1" class="slide-card" aria-labelledby="titre-0" >
-<p class="question-kicker">Valider un formulaire<span class="pill">01 / 08</span></p>
-<div class="prose"><h2 id="titre-0">Pourquoi garder deux prénoms en mémoire ?</h2><p>Confirmez « Ada », puis tapez « Lin ». L’aperçu affiche <strong>Lin</strong> et la dernière confirmation reste <strong>Ada</strong>.</p>
+<p class="question-kicker">Valider un formulaire<span class="pill">01 / 09</span></p>
+<div class="prose"><h2 id="titre-0">Champ contrôlé · Convertir une distance</h2><p>Tapez 3 dans le champ. La page affiche 300 cm. Effacez la saisie. Le nombre disparaît.</p>
+<div data-lab><iframe title="Convertir des mètres en centimètres" src="exemples/distance.html" class="double"></iframe>
+<details><summary>Modifier le code et tester</summary>
+<textarea class="editor" aria-label="Code de la démonstration" rows="14" spellcheck="false">function Distance() {
+  const [meters, setMeters] = React.useState('2')
+  const centimeters = meters === '' ? '' : Number(meters) * 100
+
+  return &lt;main&gt;
+    &lt;label htmlFor=&quot;meters&quot;&gt;Mètres&lt;/label&gt;
+    &lt;input id=&quot;meters&quot; type=&quot;number&quot; value={meters}
+      onChange={event =&gt; setMeters(event.target.value)} /&gt;
+    &lt;output&gt;{centimeters} cm&lt;/output&gt;
+    &lt;button onClick={() =&gt; setMeters('')}&gt;Effacer&lt;/button&gt;
+  &lt;/main&gt;
+}
+
+ReactDOM.createRoot(document.getElementById('root')).render(&lt;Distance /&gt;)</textarea>
+<div class="edit-actions"><button class="button primary" data-run>Exécuter →</button><button class="button" data-reset>Réinitialiser</button></div>
+</details><template>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Convertir des mètres en centimètres</title><style>body{font:1rem system-ui;color:#203b36;background:#f7f8f2;display:grid;place-content:center;min-height:94vh;margin:0}section{display:flex;align-items:center;justify-content:center;gap:clamp(8px,4vw,25px);padding:10px}output{font-size:2rem;font-weight:650;min-width:1ch}button{background:#275c47;color:white;border:0;border-radius:12px;padding:12px 20px;font:inherit;cursor:pointer}button:disabled{opacity:.45}#erreur{color:#943623;max-width:80vw;overflow-wrap:anywhere}main{width:min(92vw,26rem);padding:10px 0}main div{display:flex;gap:.5rem;margin-top:8px}input{min-width:0;flex:1;font:inherit;border:1px solid #718478;border-radius:10px;padding:8px}main button{padding:10px}ul{padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin:6px 0;min-height:32px}li{padding:6px 10px;background:#e2f299;border-radius:10px}main p{margin:10px 0 0}main output{font-size:1.15rem}main{display:grid;gap:12px;width:min(90vw,24rem)}main p,main ul{margin:0}main section{justify-content:space-between;padding:0;gap:6px}main section button{min-width:9rem}main label{cursor:pointer;align-self:center}main output{background:#e2f299;padding:3px 8px;border-radius:8px}main input:focus{outline:3px solid #275c47;outline-offset:1px}#erreur:empty{display:none}</style>
+
+<div id="root"></div>
+<p id="erreur" role="alert"></p>
+<script>window.addEventListener("error",event=>document.getElementById("erreur").textContent=event.message)</script>
+<script src="exemples/lib/react19.js"></script>
+<script type="text/jsx">
+/* SOURCE */
+</script>
+<script src="exemples/lib/jsx.js"></script>
+</template>
+<a class="source" href="exemples/distance.html" target="_blank" rel="noopener">Ouvrir l’exemple seul ↗</a></div>
+<p>Un <strong>champ contrôlé</strong> affiche la valeur que React lui donne. À chaque frappe, <code>onChange</code> met à jour cette valeur.</p>
+<pre><code class="language-jsx"><span class="hljs-keyword">const</span> [meters, setMeters] = <span class="hljs-title class_">React</span>.<span class="hljs-title function_">useState</span>(<span class="hljs-string">&#x27;2&#x27;</span>)
+<span class="hljs-keyword">const</span> centimeters = meters === <span class="hljs-string">&#x27;&#x27;</span> ? <span class="hljs-string">&#x27;&#x27;</span> : <span class="hljs-title class_">Number</span>(meters) * <span class="hljs-number">100</span>
+</code></pre>
+<p>Seule la saisie est mémorisée. Les centimètres se calculent pendant le rendu. Un deuxième état risquerait de conserver un ancien résultat.</p>
+<p><strong>Pourquoi tester le champ vide ?</strong> <code>Number('')</code> vaut 0. Sans ce test, effacer la saisie donnerait le même résultat que taper zéro.</p>
+<details><summary>Quand faut-il vraiment retenir deux valeurs ?</summary>
+<p>Confirmez « Ada », puis tapez « Lin ». L’aperçu affiche <strong>Lin</strong> et la dernière confirmation reste <strong>Ada</strong>.</p>
 <iframe title="Saisie d’un prénom" src="exemples/ateliers/index.html?demo=controlled" style="height:300px"></iframe><a class="source" href="exemples/ateliers/index.html?demo=controlled" target="_blank" rel="noopener">Ouvrir l’atelier seul ↗</a>
 <pre><code class="language-jsx"><span class="hljs-keyword">const</span> [name, setName] = <span class="hljs-title function_">useState</span>(<span class="hljs-string">&#x27;&#x27;</span>)
 <span class="hljs-keyword">const</span> [confirmed, setConfirmed] = <span class="hljs-title function_">useState</span>(<span class="hljs-string">&#x27;&#x27;</span>)
@@ -35,20 +75,56 @@
 <li><code>confirmed</code> change seulement à l’envoi du formulaire, avec <code>setConfirmed(name.trim())</code>.</li>
 </ul>
 <p>Si les deux lignes affichaient <code>name</code>, une simple frappe modifierait aussi la confirmation.</p>
-</div>
+</details>
+<details><summary>Repère JavaScript · Écrire un nombre en base 2</summary>
+<pre><code class="language-js"><span class="hljs-keyword">const</span> value = <span class="hljs-number">6</span>
+value.<span class="hljs-title function_">toString</span>(<span class="hljs-number">2</span>)       <span class="hljs-comment">// &#x27;110&#x27;</span>
+<span class="hljs-title class_">Number</span>.<span class="hljs-built_in">parseInt</span>(<span class="hljs-string">&#x27;110&#x27;</span>, <span class="hljs-number">2</span>) <span class="hljs-comment">// 6</span>
+</code></pre>
+<p>En base 2, on utilise seulement 0 et 1. Le nombre 110 se lit 1 × 4 + 1 × 2 + 0 × 1, soit 6.</p>
+</details>
+<details><summary>Et si les deux champs sont modifiables ?</summary>
+<p>Gardez la dernière saisie et son unité dans le parent. L’autre champ affiche la conversion de cette saisie.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Dernière action</th>
+<th>Données du parent</th>
+<th>Mètres</th>
+<th>Centimètres</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Taper 3 en mètres</td>
+<td><code>{ value: '3', unit: 'm' }</code></td>
+<td>3</td>
+<td>300</td>
+</tr>
+<tr>
+<td>Taper 250 en centimètres</td>
+<td><code>{ value: '250', unit: 'cm' }</code></td>
+<td>2,5</td>
+<td>250</td>
+</tr>
+</tbody>
+</table></div>
+<p>Si chaque champ garde sa propre distance, ils peuvent se contredire. Ici, une seule valeur détermine les deux affichages.</p>
+</details></div>
 </article>
 <article id="slide-2" class="slide-card exercise" aria-labelledby="titre-1" hidden>
-<p class="question-kicker">Pratique<span class="pill">Diapo 02 / 08</span></p>
-<div class="prose"><h2 id="titre-1">Exercice 15 · Annuler la modification d’un prénom</h2><p>Créez un formulaire avec un champ « Prénom », un aperçu de la saisie et deux boutons.</p>
-<ul>
-<li>« Confirmer » mémorise le prénom saisi.</li>
-<li>« Annuler » rétablit le dernier prénom confirmé, ou un champ vide si rien n’a été confirmé.</li>
-</ul>
-<p><strong>Essai</strong> — Confirmez « Ada », tapez « Lin » puis annulez. Le champ et l’aperçu affichent de nouveau « Ada ».</p>
+<p class="question-kicker">Pratique<span class="pill">Diapo 02 / 09</span></p>
+<div class="prose"><h2 id="titre-1">Exercice 15 · Convertir un nombre décimal en binaire</h2><p>Créez un champ « Décimal » et affichez sa valeur en binaire à chaque frappe. Acceptez les entiers de 0 à 255. Si la saisie est invalide, remplacez le résultat par « Nombre invalide ».</p>
+<p><strong>Résultat attendu</strong></p>
+<pre><code class="language-text">Décimal    [ 12 ]
+Binaire      1100
+</code></pre>
+<p><strong>Essai</strong> — Tapez 0, puis 256. Vous devez lire 0 puis « Nombre invalide ». Effacez le champ pour effacer le résultat.</p>
+<p><strong>Bonus</strong> — Rendez le champ « Binaire » modifiable. En tapant 101, on doit lire 5 dans « Décimal ».</p>
 </div>
 </article>
 <article id="slide-3" class="slide-card" aria-labelledby="titre-2" hidden>
-<p class="question-kicker">Valider un formulaire<span class="pill">03 / 08</span></p>
+<p class="question-kicker">Valider un formulaire<span class="pill">03 / 09</span></p>
 <div class="prose"><h2 id="titre-2">Refuser un prénom trop court</h2><p>« A » est refusé. « Ada » est accepté. Des espaces autour de « A » ne doivent rien changer.</p>
 <iframe title="Contrôle manuel du prénom" src="exemples/ateliers/index.html?demo=manual" style="height:300px"></iframe><a class="source" href="exemples/ateliers/index.html?demo=manual" target="_blank" rel="noopener">Ouvrir l’atelier seul ↗</a>
 <pre><code class="language-jsx"><span class="hljs-keyword">const</span> value = name.<span class="hljs-title function_">trim</span>()
@@ -60,17 +136,22 @@
 <span class="hljs-title function_">setConfirmed</span>(value)
 </code></pre>
 <p><code>trim()</code> retire les espaces aux extrémités. Si le prénom restant fait moins de deux caractères, <code>return</code> arrête la fonction. Sans lui, la ligne suivante effacerait l’erreur et le prénom serait confirmé.</p>
-</div>
+<details><summary>Comment repérer un doublon dans une liste ?</summary>
+<pre><code class="language-js"><span class="hljs-keyword">const</span> colors = [<span class="hljs-string">&#x27;Vert&#x27;</span>, <span class="hljs-string">&#x27;Bleu&#x27;</span>]
+<span class="hljs-keyword">const</span> value = <span class="hljs-string">&#x27; bleu &#x27;</span>.<span class="hljs-title function_">trim</span>().<span class="hljs-title function_">toLowerCase</span>()
+<span class="hljs-keyword">const</span> exists = colors.<span class="hljs-title function_">some</span>(<span class="hljs-function"><span class="hljs-params">color</span> =&gt;</span> color.<span class="hljs-title function_">toLowerCase</span>() === value)
+</code></pre>
+<p><code>some</code> répond <code>true</code> dès qu’un élément correspond. Ici, « Bleu » et « bleu » désignent la même couleur.</p>
+</details></div>
 </article>
 <article id="slide-4" class="slide-card exercise" aria-labelledby="titre-3" hidden>
-<p class="question-kicker">Application<span class="pill">Diapo 04 / 08</span></p>
-<div class="prose"><h2 id="titre-3">Exercice 16 · Contrôler la longueur d’un prénom</h2><p>Acceptez les prénoms de 2 à 20 caractères, sans compter les espaces au début et à la fin.</p>
-<p>En cas d’erreur, affichez un message sous le champ et conservez la dernière confirmation. Le message disparaît à la prochaine confirmation valide.</p>
-<p><strong>Essai</strong> — « Ada » est accepté. « A » et un prénom de 21 lettres sont refusés. Un prénom de 20 lettres passe.</p>
+<p class="question-kicker">Application<span class="pill">Diapo 04 / 09</span></p>
+<div class="prose"><h2 id="titre-3">Exercice 16 · Inscrire chaque personne une seule fois</h2><p>Transformez le formulaire en liste d’inscriptions. Le bouton « Ajouter » ajoute le prénom à la liste et vide le champ. Refusez les prénoms de moins de deux caractères et les doublons.</p>
+<p><strong>Essai</strong> — Ajoutez « Sofia », puis essayez « sofia » avec des espaces autour et « A ». Chaque refus doit afficher une erreur sans changer la liste. Ajoutez « Malo ». L’erreur disparaît et la liste contient Sofia et Malo.</p>
 </div>
 </article>
 <article id="slide-5" class="slide-card" aria-labelledby="titre-4" hidden>
-<p class="question-kicker">Valider un formulaire<span class="pill">05 / 08</span></p>
+<p class="question-kicker">Valider un formulaire<span class="pill">05 / 09</span></p>
 <div class="prose"><h2 id="titre-4">Zod · Décrire une inscription valide</h2><p>Un prénom de deux caractères minimum, une adresse e-mail valide et un âge de 18 ans ou plus. <strong>Zod</strong> rassemble ces règles dans un objet appelé <em>schéma</em>.</p>
 <iframe title="Validation de trois champs avec Zod" src="exemples/ateliers/index.html?demo=schema" style="height:475px"></iframe><a class="source" href="exemples/ateliers/index.html?demo=schema" target="_blank" rel="noopener">Ouvrir l’atelier seul ↗</a>
 <p>Voici la règle du prénom.</p>
@@ -100,13 +181,13 @@
 </div>
 </article>
 <article id="slide-6" class="slide-card exercise" aria-labelledby="titre-5" hidden>
-<p class="question-kicker">Pratique<span class="pill">Diapo 06 / 08</span></p>
+<p class="question-kicker">Pratique<span class="pill">Diapo 06 / 09</span></p>
 <div class="prose"><h2 id="titre-5">Exercice 17 · Valider des inscriptions avec Zod</h2><p>Écrivez un schéma Zod pour une inscription. Le prénom doit contenir de 2 à 20 caractères après suppression des espaces aux extrémités. L’e-mail doit être valide et l’âge doit être un nombre entier supérieur ou égal à 18.</p>
 <p><strong>Essai</strong> — Dans le script fourni, testez successivement <code>17</code>, <code>18</code>, <code>'18'</code>, puis un prénom de 21 lettres avec l’âge <code>18</code>. Affichez le champ concerné pour chaque refus.</p>
 </div>
 </article>
 <article id="slide-7" class="slide-card" aria-labelledby="titre-6" hidden>
-<p class="question-kicker">Valider un formulaire<span class="pill">07 / 08</span></p>
+<p class="question-kicker">Valider un formulaire<span class="pill">07 / 09</span></p>
 <div class="prose"><h2 id="titre-6">React Hook Form · Afficher l’erreur au bon endroit</h2><p>Saisissez 17 ans. Le message apparaît sous l’âge. Avec 18 ans et les autres champs valides, le formulaire confirme l’inscription.</p>
 <iframe title="Inscription avec React Hook Form" src="exemples/ateliers/index.html?demo=registration" style="height:475px"></iframe><a class="source" href="exemples/ateliers/index.html?demo=registration" target="_blank" rel="noopener">Ouvrir l’atelier seul ↗</a>
 <p><strong>Zod</strong> décide si les valeurs sont acceptées. <strong>React Hook Form</strong> lit les champs et fournit les erreurs correspondantes.</p>
@@ -126,7 +207,7 @@
 </details></div>
 </article>
 <article id="slide-8" class="slide-card exercise" aria-labelledby="titre-7" hidden>
-<p class="question-kicker">Exercice autonome · Facultatif<span class="pill">Diapo 08 / 08</span></p>
+<p class="question-kicker">Exercice autonome · Facultatif<span class="pill">Diapo 08 / 09</span></p>
 <div class="prose"><h2 id="titre-7">Atelier 18 · Créer un formulaire d’inscription</h2><p>Avec React Hook Form et Zod, créez un formulaire pour le prénom, le nom, l’e-mail, l’âge et un mot de passe fictif à confirmer.</p>
 <ul>
 <li>Le prénom et le nom exigent au moins deux caractères. L’e-mail doit être valide et l’âge entier d’au moins 18 ans.</li>
@@ -135,9 +216,47 @@
 </ul>
 <p><strong>Essai</strong> — Deux mots de passe différents doivent empêcher la confirmation sans effacer les autres champs.</p>
 </div>
+</article>
+<article id="slide-9" class="slide-card" aria-labelledby="titre-8" hidden>
+<p class="question-kicker">Valider un formulaire<span class="pill">09 / 09</span></p>
+<div class="prose"><h2 id="titre-8">Synthèse du jour 2 · Le tableau de bord</h2><p>Un formateur recherche un étudiant. Le nombre de résultats suit la recherche. Le total porte sur toute la promotion.</p>
+<p>Vérifiez le <a href="hooks.html#8">tableau de bord</a> avec ce scénario.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Action</th>
+<th>Cartes visibles</th>
+<th>Total</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ouvrir la page</td>
+<td>Ada et Lin</td>
+<td>2</td>
+</tr>
+<tr>
+<td>Taper « Lin »</td>
+<td>Lin</td>
+<td>2</td>
+</tr>
+<tr>
+<td>Taper « xyz » à la place</td>
+<td>Aucune</td>
+<td>2</td>
+</tr>
+<tr>
+<td>Effacer</td>
+<td>Ada et Lin</td>
+<td>2</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Dernier essai</strong> — Cherchez Lin et validez un exercice. Effacez la recherche. Ada a toujours 2 points, Lin en a 1 et le total vaut 3.</p>
+</div>
 <div class="chapter-end"><a class="button primary" href="qcm-2.html">Bilan du jour 2 →</a></div></article>
 </div><nav class="card-controls" aria-label="Navigation des slides"><button class="button" id="previous" disabled>← Précédente</button><span class="page-number" id="page-number"></span><button class="button primary" id="next">Suivante →</button></nav>
 </div></div></main>
 <footer class="site-footer"><span>Le labo React / CODA</span><a href="index.html#j2">Retour au parcours ↑</a></footer>
-
+<script defer src="assets/runtime-local.js"></script>
 <script defer src="assets/slides.js"></script></body></html>

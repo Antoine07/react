@@ -1,3 +1,3 @@
-export function filterStudents(students, query) {
-  return students.filter(student => student.name.startsWith(query))
+export function filterBooks(books, query) {
+  return books.filter(book => book.title.startsWith(query))
 }

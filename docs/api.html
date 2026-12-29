@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#f7f8f2"><title>Routes et données distantes · Le labo React</title>
+<meta name="theme-color" content="#f7f8f2"><title>Un blog avec React Router · Le labo React</title>
 <link rel="stylesheet" href="assets/site.css"><link rel="stylesheet" href="assets/slides.css"><link rel="stylesheet" href="assets/labo.css">
 
 <noscript><style>.slide-card[hidden]{display:block!important}.slide-card{margin-bottom:24px}.card-controls,.deck-toolbar,.edit-actions,.editor,.qcm-submit{display:none!important}.print-answer{display:block!important}</style></noscript></head>
@@ -8,41 +8,41 @@
 <header class="site-header"><a class="brand" href="index.html"><span class="brand-icon" aria-hidden="true">r.</span> Le labo React <span class="brand-course">/ CODA</span></a>
 <nav class="header-actions" aria-label="Navigation principale"><a class="back-link" href="index.html#j3">← Le parcours</a><button class="icon-button" id="fullscreen" title="Plein écran (F)" aria-label="Passer en plein écran">⤢</button></nav></header>
 <main class="learning-main" id="contenu">
-<div class="page-heading"><div><p class="eyebrow">Jour 3 / Routes et accès · Navigation et API</p><h1>Routes et données distantes</h1><p>Faire correspondre une URL à une fiche et traiter les quatre états du réseau.</p></div><span class="chapter-count">6 slides</span></div>
+<div class="page-heading"><div><p class="eyebrow">Jour 3 / Routes et accès · Navigation et API</p><h1>Un blog avec React Router</h1><p>Ouvrir un article par son adresse et gérer l’attente, les erreurs et la liste vide.</p></div><span class="chapter-count">6 slides</span></div>
 <div class="deck-toolbar"><div class="mode-switch" role="group" aria-label="Mode d’affichage"><button id="mode-slides" aria-pressed="true">Slides</button><button id="mode-reading" aria-pressed="false">Lecture continue</button></div>
 <div class="toolbar-actions"><button class="text-button" id="print">Imprimer / PDF ↗</button><button class="text-button mobile-only" id="toggle-outline" aria-expanded="false" aria-controls="outline">Sommaire ☰</button></div></div>
 <div class="progress-line"><span id="position" role="status" aria-live="polite">Slide 1 sur 6</span><span id="progress-label"></span></div><progress id="progress" max="6" value="1" aria-label="Progression du chapitre"></progress>
 <div class="learning-layout"><aside class="sidebar" id="outline"><p class="sidebar-title">DANS CE CHAPITRE</p><nav class="slide-list" aria-label="Sommaire des slides">
 <a class="slide-link" href="#1" data-slide-link="1"><small>01</small><span>Comment une adresse choisit-elle la page ?</span></a>
-<a class="slide-link" href="#2" data-slide-link="2"><small>02</small><span>useParams · Afficher la fiche de Lin</span></a>
-<a class="slide-link" href="#3" data-slide-link="3"><small>03</small><span>fetch · Récupérer les prénoms</span></a>
+<a class="slide-link" href="#2" data-slide-link="2"><small>02</small><span>useParams · Quel article afficher ?</span></a>
+<a class="slide-link" href="#3" data-slide-link="3"><small>03</small><span>fetch · Charger les titres du blog</span></a>
 <a class="slide-link" href="#4" data-slide-link="4"><small>04</small><span>useEffect · Quelle réponse doit rester à l’écran ?</span></a>
 <a class="slide-link" href="#5" data-slide-link="5"><small>05</small><span>La liste est-elle vide ou encore en cours de chargement ?</span></a>
-<a class="slide-link" href="#6" data-slide-link="6"><span>Exercice 19 · Attendre les données avant d’annoncer une fiche absente</span></a></nav>
+<a class="slide-link" href="#6" data-slide-link="6"><span>Exercice 19 · Charger un article de blog</span></a></nav>
 <p class="keyboard-note"><kbd>←</kbd> <kbd>→</kbd> Naviguer · <kbd>F</kbd> Plein écran</p><a class="source-link" href="projet.html">Projet fil rouge ↗</a><a class="source-link" href="ressources.html">Exemples et ressources ↗</a></aside>
 <div class="content-column"><div id="slides">
 <article id="slide-1" class="slide-card" aria-labelledby="titre-0" >
-<p class="question-kicker">Routes et données distantes<span class="pill">01 / 06</span></p>
-<div class="prose"><h2 id="titre-0">Comment une adresse choisit-elle la page ?</h2><p>Une <strong>route</strong> associe une adresse à un composant. React Router regarde l’adresse et affiche le composant correspondant.</p>
+<p class="question-kicker">Un blog avec React Router<span class="pill">01 / 06</span></p>
+<div class="prose"><h2 id="titre-0">Comment une adresse choisit-elle la page ?</h2><p>Un blog propose deux articles. Cliquez sur « Le marché du port » et l’adresse se termine par <code>/articles/port</code>. React Router associe cette adresse à un composant. C’est une <strong>route</strong>.</p>
 <div class="table-wrap"><table>
 <thead>
 <tr>
 <th>Adresse</th>
-<th>Ce qui apparaît</th>
+<th>Page</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><code>/</code></td>
-<td>La liste des étudiants</td>
+<td>Liste des articles</td>
 </tr>
 <tr>
-<td><code>/eleves/ada</code></td>
-<td>La fiche d’Ada</td>
+<td><code>/articles/port</code></td>
+<td>Le marché du port</td>
 </tr>
 <tr>
-<td><code>/eleves/lin</code></td>
-<td>La fiche de Lin</td>
+<td><code>/articles/velo</code></td>
+<td>Une balade à vélo</td>
 </tr>
 <tr>
 <td><code>/autre</code></td>
@@ -50,127 +50,128 @@
 </tr>
 </tbody>
 </table></div>
-<p>Les deux fiches utilisent la même route. Dans <code>/eleves/:id</code>, <code>:id</code> représente la partie qui varie.</p>
-<details><summary>Voir les routes dans le composant Pages</summary>
-<p>Dans cet exemple, <code>BrowserRouter</code> entoure <code>App</code>. Le parent fournit les données à <code>Pages</code>.</p>
+<p>Les deux articles utilisent le même composant. Dans <code>/articles/:id</code>, seule la partie <code>:id</code> change.</p>
+<details><summary>Voir les routes du blog</summary>
+<p><code>BrowserRouter</code> entoure <code>App</code>. Une fois les données reçues, <code>App</code> affiche <code>Pages</code>.</p>
 <pre><code class="language-jsx"><span class="hljs-keyword">import</span> { <span class="hljs-title class_">Routes</span>, <span class="hljs-title class_">Route</span>, <span class="hljs-title class_">Link</span>, useParams } <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;react-router&#x27;</span>
 
-<span class="hljs-keyword">function</span> <span class="hljs-title function_">Pages</span>(<span class="hljs-params">{ students, query, setQuery, validateExercise }</span>) {
+<span class="hljs-keyword">function</span> <span class="hljs-title function_">Pages</span>(<span class="hljs-params">{ posts }</span>) {
   <span class="hljs-keyword">return</span> <span class="language-xml"><span class="hljs-tag">&lt;<span class="hljs-name">Routes</span>&gt;</span>
-    <span class="hljs-tag">&lt;<span class="hljs-name">Route</span> <span class="hljs-attr">path</span>=<span class="hljs-string">&quot;/&quot;</span> <span class="hljs-attr">element</span>=<span class="hljs-string">{</span>&lt;<span class="hljs-attr">StudentList</span> <span class="hljs-attr">students</span>=<span class="hljs-string">{students}</span>
-      <span class="hljs-attr">query</span>=<span class="hljs-string">{query}</span> <span class="hljs-attr">setQuery</span>=<span class="hljs-string">{setQuery}</span> <span class="hljs-attr">validateExercise</span>=<span class="hljs-string">{validateExercise}</span> /&gt;</span>} /&gt;
-    <span class="hljs-tag">&lt;<span class="hljs-name">Route</span> <span class="hljs-attr">path</span>=<span class="hljs-string">&quot;/eleves/:id&quot;</span> <span class="hljs-attr">element</span>=<span class="hljs-string">{</span>&lt;<span class="hljs-attr">StudentProfile</span> <span class="hljs-attr">students</span>=<span class="hljs-string">{students}</span> /&gt;</span>} /&gt;
+    <span class="hljs-tag">&lt;<span class="hljs-name">Route</span> <span class="hljs-attr">path</span>=<span class="hljs-string">&quot;/&quot;</span> <span class="hljs-attr">element</span>=<span class="hljs-string">{</span>&lt;<span class="hljs-attr">PostList</span> <span class="hljs-attr">posts</span>=<span class="hljs-string">{posts}</span> /&gt;</span>} /&gt;
+    <span class="hljs-tag">&lt;<span class="hljs-name">Route</span> <span class="hljs-attr">path</span>=<span class="hljs-string">&quot;/articles/:id&quot;</span> <span class="hljs-attr">element</span>=<span class="hljs-string">{</span>&lt;<span class="hljs-attr">PostPage</span> <span class="hljs-attr">posts</span>=<span class="hljs-string">{posts}</span> /&gt;</span>} /&gt;
     <span class="hljs-tag">&lt;<span class="hljs-name">Route</span> <span class="hljs-attr">path</span>=<span class="hljs-string">&quot;*&quot;</span> <span class="hljs-attr">element</span>=<span class="hljs-string">{</span>&lt;<span class="hljs-attr">p</span>&gt;</span>Page introuvable<span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span>} /&gt;
   <span class="hljs-tag">&lt;/<span class="hljs-name">Routes</span>&gt;</span></span>
 }
 </code></pre>
-<p>La dernière route, <code>*</code>, affiche le message si aucune autre route ne correspond.</p>
+<p><code>*</code> correspond aux adresses qui ne suivent aucune autre route.</p>
 </details>
 <p><a href="https://reactrouter.com/start/declarative/routing">Les routes dans React Router</a></p>
 </div>
 </article>
 <article id="slide-2" class="slide-card" aria-labelledby="titre-1" hidden>
-<p class="question-kicker">Routes et données distantes<span class="pill">02 / 06</span></p>
-<div class="prose"><h2 id="titre-1">useParams · Afficher la fiche de Lin</h2><p>Pour <code>/eleves/lin</code>, le Hook <code>useParams()</code> de React Router fournit <code>id</code> avec la valeur <code>'lin'</code>. La fonction <code>find</code> cherche cette personne dans la liste.</p>
-<pre><code class="language-jsx"><span class="hljs-keyword">function</span> <span class="hljs-title function_">StudentProfile</span>(<span class="hljs-params">{ students }</span>) {
+<p class="question-kicker">Un blog avec React Router<span class="pill">02 / 06</span></p>
+<div class="prose"><h2 id="titre-1">useParams · Quel article afficher ?</h2><p>À l’adresse <code>/articles/port</code>, le Hook <code>useParams()</code> fournit <code>id</code> avec la valeur <code>'port'</code>. La fonction <code>find</code> retrouve l’article qui possède cet identifiant.</p>
+<pre><code class="language-jsx"><span class="hljs-keyword">function</span> <span class="hljs-title function_">PostPage</span>(<span class="hljs-params">{ posts }</span>) {
   <span class="hljs-keyword">const</span> { id } = <span class="hljs-title function_">useParams</span>()
-  <span class="hljs-keyword">const</span> student = students.<span class="hljs-title function_">find</span>(<span class="hljs-function"><span class="hljs-params">student</span> =&gt;</span> student.<span class="hljs-property">id</span> === id)
+  <span class="hljs-keyword">const</span> post = posts.<span class="hljs-title function_">find</span>(<span class="hljs-function"><span class="hljs-params">post</span> =&gt;</span> post.<span class="hljs-property">id</span> === id)
   <span class="hljs-keyword">return</span> <span class="language-xml"><span class="hljs-tag">&lt;&gt;</span>
     <span class="hljs-tag">&lt;<span class="hljs-name">Link</span> <span class="hljs-attr">to</span>=<span class="hljs-string">&quot;/&quot;</span>&gt;</span>Retour à la liste<span class="hljs-tag">&lt;/<span class="hljs-name">Link</span>&gt;</span>
-    {student
-      ? <span class="hljs-tag">&lt;<span class="hljs-name">h1</span>&gt;</span>{student.name} · {student.completed} / 5<span class="hljs-tag">&lt;/<span class="hljs-name">h1</span>&gt;</span>
-      : <span class="hljs-tag">&lt;<span class="hljs-name">p</span>&gt;</span>Étudiant introuvable<span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span>}
+    {post
+      ? <span class="hljs-tag">&lt;<span class="hljs-name">article</span>&gt;</span><span class="hljs-tag">&lt;<span class="hljs-name">h1</span>&gt;</span>{post.title}<span class="hljs-tag">&lt;/<span class="hljs-name">h1</span>&gt;</span><span class="hljs-tag">&lt;<span class="hljs-name">p</span>&gt;</span>{post.body}<span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">article</span>&gt;</span>
+      : <span class="hljs-tag">&lt;<span class="hljs-name">p</span>&gt;</span>Article introuvable<span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span>}
   <span class="hljs-tag">&lt;/&gt;</span></span>
 }
 </code></pre>
-<p>Si l’identifiant existe, la page affiche le nom et le score. Avec <code>/eleves/inconnu</code>, la route existe mais la personne est introuvable.</p>
+<p><strong>Que se passe-t-il avec <code>/articles/inconnu</code> ?</strong> L’adresse correspond à la route. Mais <code>find</code> ne trouve aucun article. La page affiche « Article introuvable ».</p>
 <p><a href="https://fr.react.dev/learn/conditional-rendering">Choisir quoi afficher en JSX</a></p>
 </div>
 </article>
 <article id="slide-3" class="slide-card" aria-labelledby="titre-2" hidden>
-<p class="question-kicker">Routes et données distantes<span class="pill">03 / 06</span></p>
-<div class="prose"><h2 id="titre-2">fetch · Récupérer les prénoms</h2><p>Le navigateur demande <a href="exemples/eleves.json">le fichier des étudiants</a> au serveur. Il reçoit d’abord une réponse HTTP. Il doit ensuite lire son contenu.</p>
-<pre><code class="language-js"><span class="hljs-keyword">const</span> response = <span class="hljs-keyword">await</span> <span class="hljs-title function_">fetch</span>(<span class="hljs-string">&#x27;/eleves.json&#x27;</span>)
+<p class="question-kicker">Un blog avec React Router<span class="pill">03 / 06</span></p>
+<div class="prose"><h2 id="titre-2">fetch · Charger les titres du blog</h2><p>Le navigateur demande <a href="exemples/posts.json">le fichier des articles</a> au serveur. Dans un projet Vite indépendant, placez ce fichier dans <code>public/</code>.</p>
+<pre><code class="language-js"><span class="hljs-keyword">const</span> response = <span class="hljs-keyword">await</span> <span class="hljs-title function_">fetch</span>(<span class="hljs-string">&#x27;/posts.json&#x27;</span>)
 <span class="hljs-keyword">if</span> (!response.<span class="hljs-property">ok</span>) <span class="hljs-keyword">throw</span> <span class="hljs-keyword">new</span> <span class="hljs-title class_">Error</span>(<span class="hljs-string">&#x27;Lecture impossible&#x27;</span>)
-<span class="hljs-keyword">const</span> students = <span class="hljs-keyword">await</span> response.<span class="hljs-title function_">json</span>()
-<span class="hljs-keyword">const</span> names = students.<span class="hljs-title function_">map</span>(<span class="hljs-function"><span class="hljs-params">student</span> =&gt;</span> student.<span class="hljs-property">name</span>)
+<span class="hljs-keyword">const</span> posts = <span class="hljs-keyword">await</span> response.<span class="hljs-title function_">json</span>()
+<span class="hljs-keyword">const</span> titles = posts.<span class="hljs-title function_">map</span>(<span class="hljs-function"><span class="hljs-params">post</span> =&gt;</span> post.<span class="hljs-property">title</span>)
 </code></pre>
-<p>Dans ce projet, le fichier <code>eleves.json</code> se trouve dans <code>public/</code>. <code>await</code> attend le résultat de chaque opération. <code>response.json()</code> transforme le contenu en données JavaScript. <code>map</code> en extrait les prénoms. On obtient <code>['Ada', 'Lin']</code>.</p>
-<details><summary>Afficher la liste dans React</summary>
-<pre><code class="language-jsx"><span class="hljs-keyword">function</span> <span class="hljs-title function_">Names</span>(<span class="hljs-params">{ students }</span>) {
-  <span class="hljs-keyword">return</span> <span class="language-xml"><span class="hljs-tag">&lt;<span class="hljs-name">ul</span>&gt;</span>{students.map(student =&gt;
-    <span class="hljs-tag">&lt;<span class="hljs-name">li</span> <span class="hljs-attr">key</span>=<span class="hljs-string">{student.id}</span>&gt;</span>{student.name}<span class="hljs-tag">&lt;/<span class="hljs-name">li</span>&gt;</span>
+<p><code>await fetch(…)</code> attend la réponse HTTP. <code>response.json()</code> lit le contenu et le transforme en données JavaScript. <code>map</code> en extrait les titres.</p>
+<details><summary>Transformer les titres en liens</summary>
+<pre><code class="language-jsx"><span class="hljs-keyword">function</span> <span class="hljs-title function_">PostList</span>(<span class="hljs-params">{ posts }</span>) {
+  <span class="hljs-keyword">return</span> <span class="language-xml"><span class="hljs-tag">&lt;<span class="hljs-name">ul</span>&gt;</span>{posts.map(post =&gt;
+    <span class="hljs-tag">&lt;<span class="hljs-name">li</span> <span class="hljs-attr">key</span>=<span class="hljs-string">{post.id}</span>&gt;</span>
+      <span class="hljs-tag">&lt;<span class="hljs-name">Link</span> <span class="hljs-attr">to</span>=<span class="hljs-string">{</span>&#x27;/<span class="hljs-attr">articles</span>/&#x27; + <span class="hljs-attr">post.id</span>}&gt;</span>{post.title}<span class="hljs-tag">&lt;/<span class="hljs-name">Link</span>&gt;</span>
+    <span class="hljs-tag">&lt;/<span class="hljs-name">li</span>&gt;</span>
   )}<span class="hljs-tag">&lt;/<span class="hljs-name">ul</span>&gt;</span></span>
 }
 </code></pre>
-<p>Avec un tableau vide, <code>Names</code> n’affiche aucun prénom. Il faut donc savoir si la lecture est terminée pour annoncer « Aucune inscription ».</p>
+<p>Le premier lien ouvre <code>/articles/port</code>, le second <code>/articles/velo</code>.</p>
 </details>
 <p><a href="https://developer.mozilla.org/fr/docs/Web/API/Fetch_API/Using_Fetch">Utiliser fetch</a></p>
 </div>
 </article>
 <article id="slide-4" class="slide-card" aria-labelledby="titre-3" hidden>
-<p class="question-kicker">Routes et données distantes<span class="pill">04 / 06</span></p>
-<div class="prose"><h2 id="titre-3">useEffect · Quelle réponse doit rester à l’écran ?</h2><p>Cliquez sur le groupe A puis aussitôt sur le groupe B. B répond le premier. <strong>La fiche de Lin doit rester affichée</strong>, même après le délai du groupe A.</p>
-<div data-lab><iframe title="Ignorer la réponse du groupe précédent" src="exemples/groups.html" class="double"></iframe>
+<p class="question-kicker">Un blog avec React Router<span class="pill">04 / 06</span></p>
+<div class="prose"><h2 id="titre-3">useEffect · Quelle réponse doit rester à l’écran ?</h2><p>Cliquez sur « Port » puis aussitôt sur « Vélo ». L’article sur le vélo arrive le premier. <strong>Son titre doit rester affiché</strong>, même quand la première demande se termine.</p>
+<div data-lab><iframe title="Retrouver le dernier article demandé" src="exemples/groups.html" class="double"></iframe>
 <details><summary>Modifier le code et tester</summary>
 <textarea class="editor" aria-label="Code de la démonstration" rows="17" spellcheck="false">// Le délai simule la réponse du serveur.
-const groups = {
-  A: { delay: 2200, name: 'Ada' },
-  B: { delay: 350, name: 'Lin' }
+const posts = {
+  port: { delay: 2200, title: 'Le marché du port' },
+  velo: { delay: 350, title: 'Une balade à vélo' }
 }
 
-function Group() {
-  const [group, setGroup] = React.useState(null)
-  const [student, setStudent] = React.useState('')
+function Post() {
+  const [postId, setPostId] = React.useState(null)
+  const [title, setTitle] = React.useState('')
 
   React.useEffect(() =&gt; {
-    if (!group) return
-    const { delay, name } = groups[group]
-    const timerId = setTimeout(() =&gt; setStudent(name), delay)
+    if (!postId) return
+    const { delay, title } = posts[postId]
+    const timerId = setTimeout(() =&gt; setTitle(title), delay)
     return () =&gt; clearTimeout(timerId)
-  }, [group])
+  }, [postId])
 
-  function selectGroup(id) {
-    setStudent('')
-    setGroup(id)
+  function selectPost(id) {
+    setTitle('')
+    setPostId(id)
   }
 
   return (
     &lt;main&gt;
       &lt;div&gt;
-        &lt;button disabled={group === 'A'} onClick={() =&gt; selectGroup('A')}&gt;Groupe A · lent&lt;/button&gt;
-        &lt;button disabled={group === 'B'} onClick={() =&gt; selectGroup('B')}&gt;Groupe B · rapide&lt;/button&gt;
+        &lt;button disabled={postId === 'port'} onClick={() =&gt; selectPost('port')}&gt;Port · lent&lt;/button&gt;
+        &lt;button disabled={postId === 'velo'} onClick={() =&gt; selectPost('velo')}&gt;Vélo · rapide&lt;/button&gt;
       &lt;/div&gt;
-      &lt;p&gt;Groupe demandé · &lt;output&gt;{group || 'aucun'}&lt;/output&gt;&lt;/p&gt;
-      &lt;p role=&quot;status&quot;&gt;{!group ? 'Choisissez un groupe' : student || 'Chargement…'}&lt;/p&gt;
+      &lt;p&gt;Article demandé · &lt;output&gt;{postId || 'aucun'}&lt;/output&gt;&lt;/p&gt;
+      &lt;p role=&quot;status&quot;&gt;{!postId ? 'Choisissez un article' : title || 'Chargement…'}&lt;/p&gt;
     &lt;/main&gt;
   )
 }
 
-ReactDOM.createRoot(document.getElementById('root')).render(&lt;Group /&gt;)</textarea>
+ReactDOM.createRoot(document.getElementById('root')).render(&lt;Post /&gt;)</textarea>
 <div class="edit-actions"><button class="button primary" data-run>Exécuter →</button><button class="button" data-reset>Réinitialiser</button></div>
 </details><template>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ignorer la réponse du groupe précédent</title><style>body{font:1rem system-ui;color:#203b36;background:#f7f8f2;display:grid;place-content:center;min-height:94vh;margin:0}section{display:flex;align-items:center;justify-content:center;gap:clamp(8px,4vw,25px);padding:10px}output{font-size:2rem;font-weight:650;min-width:1ch}button{background:#275c47;color:white;border:0;border-radius:12px;padding:12px 20px;font:inherit;cursor:pointer}button:disabled{opacity:.45}#erreur{color:#943623;max-width:80vw;overflow-wrap:anywhere}main{width:min(92vw,26rem);padding:10px 0}main div{display:flex;gap:.5rem;margin-top:8px}input{min-width:0;flex:1;font:inherit;border:1px solid #718478;border-radius:10px;padding:8px}main button{padding:10px}ul{padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin:6px 0;min-height:32px}li{padding:6px 10px;background:#e2f299;border-radius:10px}main p{margin:10px 0 0}main output{font-size:1.15rem}main{display:grid;gap:12px;width:min(90vw,24rem)}main p,main ul{margin:0}main section{justify-content:space-between;padding:0;gap:6px}main section button{min-width:9rem}main label{cursor:pointer;align-self:center}main output{background:#e2f299;padding:3px 8px;border-radius:8px}main input:focus{outline:3px solid #275c47;outline-offset:1px}#erreur:empty{display:none}</style>
+<title>Retrouver le dernier article demandé</title><style>body{font:1rem system-ui;color:#203b36;background:#f7f8f2;display:grid;place-content:center;min-height:94vh;margin:0}section{display:flex;align-items:center;justify-content:center;gap:clamp(8px,4vw,25px);padding:10px}output{font-size:2rem;font-weight:650;min-width:1ch}button{background:#275c47;color:white;border:0;border-radius:12px;padding:12px 20px;font:inherit;cursor:pointer}button:disabled{opacity:.45}#erreur{color:#943623;max-width:80vw;overflow-wrap:anywhere}main{width:min(92vw,26rem);padding:10px 0}main div{display:flex;gap:.5rem;margin-top:8px}input{min-width:0;flex:1;font:inherit;border:1px solid #718478;border-radius:10px;padding:8px}main button{padding:10px}ul{padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin:6px 0;min-height:32px}li{padding:6px 10px;background:#e2f299;border-radius:10px}main p{margin:10px 0 0}main output{font-size:1.15rem}main{display:grid;gap:12px;width:min(90vw,24rem)}main p,main ul{margin:0}main section{justify-content:space-between;padding:0;gap:6px}main section button{min-width:9rem}main label{cursor:pointer;align-self:center}main output{background:#e2f299;padding:3px 8px;border-radius:8px}main input:focus{outline:3px solid #275c47;outline-offset:1px}#erreur:empty{display:none}</style>
 
 <div id="root"></div>
 <p id="erreur" role="alert"></p>
 <script>window.addEventListener("error",event=>document.getElementById("erreur").textContent=event.message)</script>
-<script src="exemples/lib/react.js"></script><script src="exemples/lib/react-dom.js"></script>
+<script src="exemples/lib/react19.js"></script>
 <script type="text/jsx">
 /* SOURCE */
 </script>
 <script src="exemples/lib/jsx.js"></script>
 </template>
 <a class="source" href="exemples/groups.html" target="_blank" rel="noopener">Ouvrir l’exemple seul ↗</a></div>
-<p>La démo simule deux réponses avec des minuteurs. Quand le groupe change, React exécute le nettoyage de l’effet précédent.</p>
+<p>La démo simule deux réponses avec des minuteurs. Quand on change d’article, React exécute le nettoyage de l’effet précédent.</p>
 <pre><code class="language-jsx"><span class="hljs-keyword">return</span> <span class="hljs-function">() =&gt;</span> <span class="hljs-built_in">clearTimeout</span>(timerId)
 </code></pre>
-<p>Cette ligne annule le minuteur de A. Sans elle, Ada remplacerait Lin alors que B est sélectionné.</p>
+<p>Sans cette ligne, « Le marché du port » remplacerait « Une balade à vélo » alors que le lecteur vient de choisir le vélo.</p>
 <details><summary>Annuler une vraie requête avec AbortController</summary>
 <p>Pour une liste chargée à l’ouverture, on peut interrompre <code>fetch</code> quand React retire le composant. La fonction de lecture vérifie la réponse.</p>
-<pre><code class="language-js"><span class="hljs-keyword">async</span> <span class="hljs-keyword">function</span> <span class="hljs-title function_">fetchStudents</span>(<span class="hljs-params">signal</span>) {
-  <span class="hljs-keyword">const</span> response = <span class="hljs-keyword">await</span> <span class="hljs-title function_">fetch</span>(<span class="hljs-string">&#x27;/eleves.json&#x27;</span>, { signal })
+<pre><code class="language-js"><span class="hljs-keyword">async</span> <span class="hljs-keyword">function</span> <span class="hljs-title function_">fetchPosts</span>(<span class="hljs-params">signal</span>) {
+  <span class="hljs-keyword">const</span> response = <span class="hljs-keyword">await</span> <span class="hljs-title function_">fetch</span>(<span class="hljs-string">&#x27;/posts.json&#x27;</span>, { signal })
   <span class="hljs-keyword">if</span> (!response.<span class="hljs-property">ok</span>) <span class="hljs-keyword">throw</span> <span class="hljs-keyword">new</span> <span class="hljs-title class_">Error</span>(<span class="hljs-string">&#x27;HTTP &#x27;</span> + response.<span class="hljs-property">status</span>)
   <span class="hljs-keyword">const</span> list = <span class="hljs-keyword">await</span> response.<span class="hljs-title function_">json</span>()
   <span class="hljs-keyword">if</span> (!<span class="hljs-title class_">Array</span>.<span class="hljs-title function_">isArray</span>(list)) <span class="hljs-keyword">throw</span> <span class="hljs-keyword">new</span> <span class="hljs-title class_">Error</span>(<span class="hljs-string">&#x27;Liste attendue&#x27;</span>)
@@ -181,10 +182,10 @@ ReactDOM.createRoot(document.getElementById('root')).render(&lt;Group /&gt;)</te
 <pre><code class="language-jsx"><span class="hljs-keyword">const</span> [state, setState] = <span class="hljs-title function_">useState</span>({ <span class="hljs-attr">status</span>: <span class="hljs-string">&#x27;loading&#x27;</span> })
 <span class="hljs-title function_">useEffect</span>(<span class="hljs-function">() =&gt;</span> {
   <span class="hljs-keyword">const</span> request = <span class="hljs-keyword">new</span> <span class="hljs-title class_">AbortController</span>()
-  <span class="hljs-title function_">fetchStudents</span>(request.<span class="hljs-property">signal</span>)
-    .<span class="hljs-title function_">then</span>(<span class="hljs-function"><span class="hljs-params">students</span> =&gt;</span> {
+  <span class="hljs-title function_">fetchPosts</span>(request.<span class="hljs-property">signal</span>)
+    .<span class="hljs-title function_">then</span>(<span class="hljs-function"><span class="hljs-params">posts</span> =&gt;</span> {
       <span class="hljs-keyword">if</span> (!request.<span class="hljs-property">signal</span>.<span class="hljs-property">aborted</span>)
-        <span class="hljs-title function_">setState</span>({ <span class="hljs-attr">status</span>: <span class="hljs-string">&#x27;success&#x27;</span>, students })
+        <span class="hljs-title function_">setState</span>({ <span class="hljs-attr">status</span>: <span class="hljs-string">&#x27;success&#x27;</span>, posts })
     })
     .<span class="hljs-title function_">catch</span>(<span class="hljs-function">() =&gt;</span> {
       <span class="hljs-keyword">if</span> (!request.<span class="hljs-property">signal</span>.<span class="hljs-property">aborted</span>) <span class="hljs-title function_">setState</span>({ <span class="hljs-attr">status</span>: <span class="hljs-string">&#x27;error&#x27;</span> })
@@ -192,14 +193,14 @@ ReactDOM.createRoot(document.getElementById('root')).render(&lt;Group /&gt;)</te
   <span class="hljs-keyword">return</span> <span class="hljs-function">() =&gt;</span> request.<span class="hljs-title function_">abort</span>()
 }, [])
 </code></pre>
-<p>Ici, l’adresse est fixe. Si l’adresse dépend du groupe, il faut aussi déclarer ce groupe dans les dépendances de l’effet.</p>
+<p>Ici, l’adresse est fixe. Si l’adresse dépend de l’article, il faut aussi déclarer son identifiant dans les dépendances de l’effet.</p>
 </details>
 <p><a href="https://fr.react.dev/reference/react/useEffect">Charger des données avec un effet</a></p>
 </div>
 </article>
 <article id="slide-5" class="slide-card" aria-labelledby="titre-4" hidden>
-<p class="question-kicker">Routes et données distantes<span class="pill">05 / 06</span></p>
-<div class="prose"><h2 id="titre-4">La liste est-elle vide ou encore en cours de chargement ?</h2><p>Une page sans prénom peut vouloir dire plusieurs choses. Le message dépend de la réponse du serveur.</p>
+<p class="question-kicker">Un blog avec React Router<span class="pill">05 / 06</span></p>
+<div class="prose"><h2 id="titre-4">La liste est-elle vide ou encore en cours de chargement ?</h2><p>Pendant le chargement, le navigateur ne sait pas encore si l’article existe. Afficher « Article introuvable » à ce moment-là serait trompeur.</p>
 <div class="table-wrap"><table>
 <thead>
 <tr>
@@ -218,53 +219,44 @@ ReactDOM.createRoot(document.getElementById('root')).render(&lt;Group /&gt;)</te
 </tr>
 <tr>
 <td>La lecture a réussi et la liste est vide</td>
-<td>Aucune inscription</td>
+<td>Aucun article publié</td>
 </tr>
 <tr>
-<td>La liste contient des étudiants</td>
-<td>Les cartes</td>
+<td>La liste contient des articles</td>
+<td>La liste ou l’article demandé</td>
 </tr>
 </tbody>
 </table></div>
-<p>Dans <code>App</code>, on choisit le contenu après les appels aux Hooks.</p>
-<pre><code class="language-jsx"><span class="hljs-keyword">if</span> (state.<span class="hljs-property">status</span> === <span class="hljs-string">&#x27;loading&#x27;</span>)
-  <span class="hljs-keyword">return</span> <span class="language-xml"><span class="hljs-tag">&lt;<span class="hljs-name">p</span> <span class="hljs-attr">role</span>=<span class="hljs-string">&quot;status&quot;</span>&gt;</span>Chargement…<span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span></span>
-<span class="hljs-keyword">if</span> (state.<span class="hljs-property">status</span> === <span class="hljs-string">&#x27;error&#x27;</span>)
-  <span class="hljs-keyword">return</span> <span class="language-xml"><span class="hljs-tag">&lt;<span class="hljs-name">p</span> <span class="hljs-attr">role</span>=<span class="hljs-string">&quot;alert&quot;</span>&gt;</span>Données indisponibles.<span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span></span>
-<span class="hljs-keyword">if</span> (!state.<span class="hljs-property">students</span>.<span class="hljs-property">length</span>)
-  <span class="hljs-keyword">return</span> <span class="language-xml"><span class="hljs-tag">&lt;<span class="hljs-name">p</span>&gt;</span>Aucune inscription.<span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span></span>
-<span class="hljs-keyword">return</span> <span class="language-xml"><span class="hljs-tag">&lt;<span class="hljs-name">Pages</span> <span class="hljs-attr">students</span>=<span class="hljs-string">{state.students}</span> <span class="hljs-attr">query</span>=<span class="hljs-string">{query}</span>
-  <span class="hljs-attr">setQuery</span>=<span class="hljs-string">{setQuery}</span> <span class="hljs-attr">validateExercise</span>=<span class="hljs-string">{validateExercise}</span> /&gt;</span></span>
-</code></pre>
-<p>Si une recherche masque toutes les cartes, le message devient « Aucun résultat ». La liste de départ contient toujours des étudiants.</p>
+<p>Le composant décide d’abord s’il peut afficher le blog. Ensuite seulement, <code>PostPage</code> peut vérifier si l’article existe.</p>
+<p><strong>À distinguer</strong> — Une liste vide <code>[]</code> est une réponse valide. Un fichier incomplet comme <code>[</code> empêche <code>response.json()</code> de lire les données.</p>
 </div>
 </article>
 <article id="slide-6" class="slide-card exercise" aria-labelledby="titre-5" hidden>
 <p class="question-kicker">Débogage<span class="pill">Diapo 06 / 06</span></p>
-<div class="prose"><h2 id="titre-5">Exercice 19 · Attendre les données avant d’annoncer une fiche absente</h2><p>Corrigez la page d’Ada. Elle affiche brièvement « Étudiant introuvable » avant de recevoir les données. Affichez un message de chargement pendant l’attente.</p>
-<p><strong>Essais</strong> — Testez la fiche d’Ada dans les quatre situations suivantes. Restaurez le fichier JSON après les essais.</p>
+<div class="prose"><h2 id="titre-5">Exercice 19 · Charger un article de blog</h2><p>En ouvrant un article, on lit « Article introuvable » avant de voir son contenu. Affichez « Chargement… » pendant l’attente et traitez les différents résultats de la lecture.</p>
+<p><strong>Essais</strong> — Rechargez la page dans chaque cas. Restaurez le fichier JSON après les essais.</p>
 <div class="table-wrap"><table>
 <thead>
 <tr>
-<th>Cas</th>
-<th>Affichage attendu après chargement</th>
+<th>Situation</th>
+<th>Résultat attendu</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Fichier initial</td>
-<td>Fiche d’Ada</td>
+<td>Adresse terminée par <code>/port</code></td>
+<td>Le marché du port et son texte</td>
 </tr>
 <tr>
 <td>Adresse terminée par <code>/inconnu</code></td>
-<td>Étudiant introuvable</td>
+<td>Article introuvable</td>
 </tr>
 <tr>
 <td>Fichier contenant <code>[]</code></td>
-<td>Aucune inscription</td>
+<td>Aucun article publié</td>
 </tr>
 <tr>
-<td>Fichier contenant uniquement <code>[</code></td>
+<td>Fichier contenant seulement <code>[</code></td>
 <td>Données indisponibles</td>
 </tr>
 </tbody>

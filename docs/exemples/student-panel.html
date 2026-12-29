@@ -5,8 +5,7 @@
 <div id="root"></div>
 <p id="erreur" role="alert"></p>
 <script>window.addEventListener("error",event=>document.getElementById("erreur").textContent=event.message)</script>
-<script src="lib/react.js"></script>
-<script src="lib/react-dom.js"></script>
+<script src="lib/react19.js"></script>
 <script type="text/jsx">
 function StudentPanel({ label, visible }) {
   const [query, setQuery] = React.useState('')

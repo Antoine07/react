@@ -8,14 +8,19 @@ const activities = catalog.map((item) =>
   readBrief(item, readFileSync('exercices/' + item.id + '/README.md', 'utf8')),
 )
 
-test('les 34 activités des cinq jours précèdent les deux approfondissements', () => {
+test('les 34 activités des cinq jours précèdent les sept exercices facultatifs', () => {
   expect([...new Set(activities.map((item) => item.day))]).toEqual([1, 2, 3, 4, 5, null])
   expect(activities.filter((item) => item.day === null).map((item) => item.id)).toEqual([
     '35',
     '36',
+    '37',
+    '38',
+    '39',
+    '40',
+    '41',
   ])
   expect(activities.map((item) => item.id)).toEqual(
-    Array.from({ length: 36 }, (_, index) => String(index + 1).padStart(2, '0')),
+    Array.from({ length: 41 }, (_, index) => String(index + 1).padStart(2, '0')),
   )
 })
 
@@ -34,7 +39,7 @@ test.each(activities)('la fiche $id se suffit à elle-même', ({ id, task, files
   }
   expect(Boolean(url || command || files.some((file) => file.endsWith('/reponses.md')))).toBe(true)
   if (url) expect(url.startsWith('/exercices/' + id + '/')).toBe(true)
-  if (url) expect(existsSync('.' + url.split('/eleves/')[0] + '/index.html'), url).toBe(true)
+  if (url) expect(existsSync(`exercices/${id}/index.html`), url).toBe(true)
   if (command) expect(command).toMatch(/^docker compose exec sandbox (npm|node) /)
 })
 

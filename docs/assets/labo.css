@@ -52,7 +52,7 @@
   .hook-guide td:last-child{color:#405345;padding-top:0;padding-bottom:15px}
 }
 
-@media(min-width:761px){#suite .path-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:761px){#suite .path-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:760px){#suite .path-grid{grid-template-columns:1fr}}
 .prose [data-counter-source] mark{background:#e2f299;color:#203730;border-radius:4px;padding:2px 3px}
 .prose [data-version]{font-weight:650;color:var(--green);margin-bottom:0}

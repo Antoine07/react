@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f7f8f2"><title>TanStack Router · Navigation et filtres · Le labo React</title>
+<link rel="stylesheet" href="assets/site.css"><link rel="stylesheet" href="assets/slides.css"><link rel="stylesheet" href="assets/labo.css">
+
+<link rel="stylesheet" href="assets/routes.css"><noscript><style>.slide-card[hidden]{display:block!important}.slide-card{margin-bottom:24px}.card-controls,.deck-toolbar,.edit-actions,.editor,.qcm-submit{display:none!important}.print-answer{display:block!important}</style></noscript></head>
+<body class="deck-page"><a class="skip-link" href="#contenu">Aller au contenu</a>
+<header class="site-header"><a class="brand" href="index.html"><span class="brand-icon" aria-hidden="true">r.</span> Le labo React <span class="brand-course">/ CODA</span></a>
+<nav class="header-actions" aria-label="Navigation principale"><a class="back-link" href="index.html#suite">← Le parcours</a><button class="icon-button" id="fullscreen" title="Plein écran (F)" aria-label="Passer en plein écran">⤢</button></nav></header>
+<main class="learning-main" id="contenu">
+<div class="page-heading"><div><p class="eyebrow">Approfondissement facultatif · Navigation</p><h1>TanStack Router · Navigation et filtres</h1><p>Partager une recherche par son adresse et ouvrir la fiche d’un livre.</p></div><span class="chapter-count">8 slides</span></div>
+<div class="deck-toolbar"><div class="mode-switch" role="group" aria-label="Mode d’affichage"><button id="mode-slides" aria-pressed="true">Slides</button><button id="mode-reading" aria-pressed="false">Lecture continue</button></div>
+<div class="toolbar-actions"><button class="text-button" id="print">Imprimer / PDF ↗</button><button class="text-button mobile-only" id="toggle-outline" aria-expanded="false" aria-controls="outline">Sommaire ☰</button></div></div>
+<div class="progress-line"><span id="position" role="status" aria-live="polite">Slide 1 sur 8</span><span id="progress-label"></span></div><progress id="progress" max="8" value="1" aria-label="Progression du chapitre"></progress>
+<div class="learning-layout"><aside class="sidebar" id="outline"><p class="sidebar-title">DANS CE CHAPITRE</p><nav class="slide-list" aria-label="Sommaire des slides">
+<a class="slide-link" href="#1" data-slide-link="1"><small>01</small><span>Pourquoi mettre une recherche dans l’adresse ?</span></a>
+<a class="slide-link" href="#2" data-slide-link="2"><small>02</small><span>Comment afficher la bonne page ?</span></a>
+<a class="slide-link" href="#3" data-slide-link="3"><small>03</small><span>Link et useParams · Ouvrir une fiche</span></a>
+<a class="slide-link" href="#4" data-slide-link="4"><small>04</small><span>useSearch · Retrouver les filtres</span></a>
+<a class="slide-link" href="#5" data-slide-link="5"><small>05</small><span>validateSearch · Que faire d’un prix invalide ?</span></a>
+<a class="slide-link" href="#6" data-slide-link="6"><span>Exercice 37 · Partager une recherche de livres</span></a>
+<a class="slide-link" href="#7" data-slide-link="7"><small>07</small><span>Router et Query · Qui fait quoi ?</span></a>
+<a class="slide-link" href="#8" data-slide-link="8"><span>Exercice 38 · Charger un catalogue par genre</span></a></nav>
+<p class="keyboard-note"><kbd>←</kbd> <kbd>→</kbd> Naviguer · <kbd>F</kbd> Plein écran</p><a class="source-link" href="projet.html">Projet fil rouge ↗</a><a class="source-link" href="ressources.html">Exemples et ressources ↗</a></aside>
+<div class="content-column"><div id="slides">
+<article id="slide-1" class="slide-card" aria-labelledby="titre-0" >
+<p class="question-kicker">TanStack Router · Navigation et filtres<span class="pill">01 / 08</span></p>
+<div class="prose"><h2 id="titre-0">Pourquoi mettre une recherche dans l’adresse ?</h2><p>Vous cherchez un concert de jazz à 30 € maximum. Vous envoyez le lien à un ami. Il ouvre la page et retrouve exactement vos filtres.</p>
+<figure class="route-map">
+<figcaption>Une adresse que l’on peut partager</figcaption>
+<div class="route-url"><b>/concerts</b><span>?style=jazz</span><span>&amp;maxPrice=30</span></div>
+<div class="route-parts"><span>Page<strong>Concerts</strong></span><span>Style<strong>Jazz</strong></span><span>Prix maximal<strong>30 €</strong></span></div>
+</figure>
+<p>Une recherche conservée uniquement dans <code>useState</code> disparaît au rechargement. Ici, la page relit les filtres dans l’URL.</p>
+<p><strong>TanStack Router</strong> associe une adresse à un composant. Il permet aussi de vérifier les paramètres de l’adresse et de les modifier depuis React.</p>
+</div>
+</article>
+<article id="slide-2" class="slide-card" aria-labelledby="titre-1" hidden>
+<p class="question-kicker">TanStack Router · Navigation et filtres<span class="pill">02 / 08</span></p>
+<div class="prose"><h2 id="titre-1">Comment afficher la bonne page ?</h2><p>Une <strong>route</strong> associe un chemin à une page. Le catalogue et la fiche d’un concert utilisent deux routes.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Adresse</th>
+<th>Page affichée</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/concerts</code></td>
+<td>Tous les concerts</td>
+</tr>
+<tr>
+<td><code>/concerts/42</code></td>
+<td>Fiche du concert 42</td>
+</tr>
+<tr>
+<td><code>/concerts/73</code></td>
+<td>Fiche du concert 73</td>
+</tr>
+</tbody>
+</table></div>
+<pre><code class="language-jsx"><span class="hljs-keyword">import</span> { createRootRoute, createRoute, createRouter, <span class="hljs-title class_">RouterProvider</span> } <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;@tanstack/react-router&#x27;</span>
+
+<span class="hljs-keyword">const</span> rootRoute = <span class="hljs-title function_">createRootRoute</span>()
+<span class="hljs-keyword">const</span> listRoute = <span class="hljs-title function_">createRoute</span>({
+  <span class="hljs-attr">getParentRoute</span>: <span class="hljs-function">() =&gt;</span> rootRoute,
+  <span class="hljs-attr">path</span>: <span class="hljs-string">&#x27;/concerts&#x27;</span>,
+  <span class="hljs-attr">component</span>: <span class="hljs-title class_">ConcertList</span>
+})
+<span class="hljs-keyword">const</span> concertRoute = <span class="hljs-title function_">createRoute</span>({
+  <span class="hljs-attr">getParentRoute</span>: <span class="hljs-function">() =&gt;</span> rootRoute,
+  <span class="hljs-attr">path</span>: <span class="hljs-string">&#x27;/concerts/$concertId&#x27;</span>,
+  <span class="hljs-attr">component</span>: <span class="hljs-title class_">ConcertPage</span>
+})
+</code></pre>
+<p><code>$concertId</code> représente la partie variable du chemin. Elle joue le même rôle que <code>:concertId</code> avec React Router.</p>
+<p>On rassemble les routes dans un arbre. <code>RouterProvider</code> affiche la page qui correspond à l’adresse actuelle.</p>
+<pre><code class="language-jsx"><span class="hljs-keyword">const</span> routeTree = rootRoute.<span class="hljs-title function_">addChildren</span>([listRoute, concertRoute])
+<span class="hljs-keyword">const</span> router = <span class="hljs-title function_">createRouter</span>({ routeTree })
+
+<span class="hljs-keyword">function</span> <span class="hljs-title function_">App</span>(<span class="hljs-params"></span>) {
+  <span class="hljs-keyword">return</span> <span class="language-xml"><span class="hljs-tag">&lt;<span class="hljs-name">RouterProvider</span> <span class="hljs-attr">router</span>=<span class="hljs-string">{router}</span> /&gt;</span></span>
+}
+</code></pre>
+<p><a href="https://tanstack.com/router/latest/docs/framework/react/routing/code-based-routing">Définir les routes en JavaScript</a></p>
+</div>
+</article>
+<article id="slide-3" class="slide-card" aria-labelledby="titre-2" hidden>
+<p class="question-kicker">TanStack Router · Navigation et filtres<span class="pill">03 / 08</span></p>
+<div class="prose"><h2 id="titre-2">Link et useParams · Ouvrir une fiche</h2><p>Dans le catalogue, le lien indique la route et le numéro du concert.</p>
+<pre><code class="language-jsx"><span class="hljs-keyword">import</span> { <span class="hljs-title class_">Link</span> } <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;@tanstack/react-router&#x27;</span>
+
+<span class="hljs-keyword">function</span> <span class="hljs-title function_">ConcertList</span>(<span class="hljs-params"></span>) {
+  <span class="hljs-keyword">return</span> <span class="language-xml"><span class="hljs-tag">&lt;<span class="hljs-name">Link</span> <span class="hljs-attr">to</span>=<span class="hljs-string">&quot;/concerts/$concertId&quot;</span> <span class="hljs-attr">params</span>=<span class="hljs-string">{{</span> <span class="hljs-attr">concertId:</span> &#x27;<span class="hljs-attr">42</span>&#x27; }}&gt;</span>
+    Jazz au parc
+  <span class="hljs-tag">&lt;/<span class="hljs-name">Link</span>&gt;</span></span>
+}
+</code></pre>
+<p>Le navigateur affiche <code>/concerts/42</code>. La fiche récupère le numéro avec <code>useParams</code>.</p>
+<pre><code class="language-jsx"><span class="hljs-keyword">function</span> <span class="hljs-title function_">ConcertPage</span>(<span class="hljs-params"></span>) {
+  <span class="hljs-keyword">const</span> { concertId } = concertRoute.<span class="hljs-title function_">useParams</span>()
+  <span class="hljs-keyword">return</span> <span class="language-xml"><span class="hljs-tag">&lt;<span class="hljs-name">h1</span>&gt;</span>Concert n° {concertId}<span class="hljs-tag">&lt;/<span class="hljs-name">h1</span>&gt;</span></span>
+}
+</code></pre>
+<p><strong>Résultat</strong> — La page affiche « Concert n° 42 ». Pour le concert suivant, le même composant reçoit un autre identifiant.</p>
+<p><strong>Erreur fréquente</strong> — <code>concertId</code> vaut ici <code>'42'</code>. Si le catalogue contient des identifiants numériques, <code>42 === '42'</code> vaut faux.</p>
+<p><a href="https://tanstack.com/router/latest/docs/framework/react/guide/path-params">Paramètres du chemin</a></p>
+</div>
+</article>
+<article id="slide-4" class="slide-card" aria-labelledby="titre-3" hidden>
+<p class="question-kicker">TanStack Router · Navigation et filtres<span class="pill">04 / 08</span></p>
+<div class="prose"><h2 id="titre-3">useSearch · Retrouver les filtres</h2><p>Dans <code>/concerts?style=jazz&amp;maxPrice=30</code>, les informations après <code>?</code> sont les <strong>paramètres de recherche</strong>. Ils précisent quels concerts afficher.</p>
+<p>Un lien peut modifier ces paramètres en restant sur la même page.</p>
+<pre><code class="language-jsx">&lt;<span class="hljs-title class_">Link</span> to=<span class="hljs-string">&quot;/concerts&quot;</span> search={{ <span class="hljs-attr">style</span>: <span class="hljs-string">&#x27;jazz&#x27;</span>, <span class="hljs-attr">maxPrice</span>: <span class="hljs-number">30</span> }}&gt;
+  <span class="hljs-title class_">Jazz</span> à <span class="hljs-number">30</span> € maximum
+&lt;/<span class="hljs-title class_">Link</span>&gt;
+</code></pre>
+<p>Dans <code>ConcertList</code>, le Hook <code>useSearch</code> lit les paramètres de la route.</p>
+<pre><code class="language-jsx"><span class="hljs-keyword">const</span> { style, maxPrice } = listRoute.<span class="hljs-title function_">useSearch</span>()
+</code></pre>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Besoin</th>
+<th>Où lire la valeur ?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Quel concert est ouvert ?</td>
+<td><code>concertRoute.useParams()</code></td>
+</tr>
+<tr>
+<td>Quel prix maximal a été choisi ?</td>
+<td><code>listRoute.useSearch()</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Quand le prix affiché vient de l’adresse, le bouton « Précédent » retrouve aussi le filtre précédent si chaque choix a créé une entrée dans l’historique.</p>
+</div>
+</article>
+<article id="slide-5" class="slide-card" aria-labelledby="titre-4" hidden>
+<p class="question-kicker">TanStack Router · Navigation et filtres<span class="pill">05 / 08</span></p>
+<div class="prose"><h2 id="titre-4">validateSearch · Que faire d’un prix invalide ?</h2><p>Quelqu’un ouvre <code>/concerts?maxPrice=bonjour</code>. Comparer les tarifs au mot « bonjour » risque de masquer tous les concerts.</p>
+<p>Zod décrit les valeurs acceptées. Dans la déclaration de <code>listRoute</code>, on ajoute <code>validateSearch</code>.</p>
+<pre><code class="language-jsx"><span class="hljs-keyword">import</span> { z } <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;zod&#x27;</span>
+
+<span class="hljs-keyword">const</span> filters = z.<span class="hljs-title function_">object</span>({
+  <span class="hljs-attr">style</span>: z.<span class="hljs-title function_">string</span>().<span class="hljs-title function_">catch</span>(<span class="hljs-string">&#x27;&#x27;</span>),
+  <span class="hljs-attr">maxPrice</span>: z.<span class="hljs-title function_">number</span>().<span class="hljs-title function_">nonnegative</span>().<span class="hljs-title function_">catch</span>(<span class="hljs-number">100</span>)
+})
+
+<span class="hljs-keyword">const</span> listRoute = <span class="hljs-title function_">createRoute</span>({
+  <span class="hljs-attr">getParentRoute</span>: <span class="hljs-function">() =&gt;</span> rootRoute,
+  <span class="hljs-attr">path</span>: <span class="hljs-string">&#x27;/concerts&#x27;</span>,
+  <span class="hljs-attr">validateSearch</span>: filters,
+  <span class="hljs-attr">component</span>: <span class="hljs-title class_">ConcertList</span>
+})
+</code></pre>
+<p>TanStack Router lit les paramètres et les transmet au schéma. <code>catch(100)</code> fournit une valeur de repli quand le prix est absent ou invalide.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Paramètre de l’adresse</th>
+<th>Valeur lue par le composant</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>maxPrice=30</code></td>
+<td>30</td>
+</tr>
+<tr>
+<td><code>maxPrice=0</code></td>
+<td>0, pour les concerts gratuits</td>
+</tr>
+<tr>
+<td><code>maxPrice=bonjour</code></td>
+<td>100</td>
+</tr>
+</tbody>
+</table></div>
+<p>La validation fournit une valeur utilisable au composant. L’adresse affichée peut encore contenir la saisie initiale.</p>
+<p><a href="https://tanstack.com/router/latest/docs/framework/react/guide/search-params">Valider les paramètres de recherche</a></p>
+</div>
+</article>
+<article id="slide-6" class="slide-card exercise" aria-labelledby="titre-5" hidden>
+<p class="question-kicker">Application · Facultatif<span class="pill">Diapo 06 / 08</span></p>
+<div class="prose"><h2 id="titre-5">Exercice 37 · Partager une recherche de livres</h2><p>Créez un catalogue à partir des cinq livres fournis. Affichez les titres et les prix. Ajoutez une recherche par titre et un prix maximal. Un clic sur un livre ouvre sa fiche.</p>
+<p>Les filtres doivent apparaître dans l’adresse. Le bouton « Précédent » doit retrouver la liste filtrée.</p>
+<p><strong>Essai</strong> — Cherchez « React » avec un budget de 30 €. Copiez l’adresse dans un nouvel onglet. Seul « React en pratique » doit apparaître.</p>
+</div>
+</article>
+<article id="slide-7" class="slide-card" aria-labelledby="titre-6" hidden>
+<p class="question-kicker">TanStack Router · Navigation et filtres<span class="pill">07 / 08</span></p>
+<div class="prose"><h2 id="titre-6">Router et Query · Qui fait quoi ?</h2><p>Le lecteur sélectionne « Jazz ». La page doit demander les concerts de jazz au serveur.</p>
+<figure class="route-map">
+<figcaption>Du filtre aux résultats</figcaption>
+<div class="route-flow"><span>Router<strong>style = jazz</strong></span><i aria-hidden="true">→</i><span>Query<strong>Concerts de jazz</strong></span><i aria-hidden="true">→</i><span>React<strong>Liste à l’écran</strong></span></div>
+</figure>
+<pre><code class="language-jsx"><span class="hljs-keyword">import</span> { useQuery } <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;@tanstack/react-query&#x27;</span>
+
+<span class="hljs-keyword">function</span> <span class="hljs-title function_">useConcerts</span>(<span class="hljs-params"></span>) {
+  <span class="hljs-keyword">const</span> { style } = listRoute.<span class="hljs-title function_">useSearch</span>()
+  <span class="hljs-keyword">return</span> <span class="hljs-title function_">useQuery</span>({
+    <span class="hljs-attr">queryKey</span>: [<span class="hljs-string">&#x27;concerts&#x27;</span>, style],
+    <span class="hljs-attr">queryFn</span>: <span class="hljs-function">(<span class="hljs-params">{ signal }</span>) =&gt;</span> <span class="hljs-title function_">fetchConcerts</span>(style, signal)
+  })
+}
+</code></pre>
+<p>Le composant appelle <code>useConcerts()</code> pour obtenir les données, l’état de chargement et les erreurs. <code>fetchConcerts</code> est la fonction du projet qui interroge le serveur. TanStack Query garde une copie de la réponse pour chaque style. Cette copie s’appelle le <strong>cache</strong>.</p>
+<p><strong>Erreur fréquente</strong> — Avec la seule clé <code>['concerts']</code>, le jazz et le rock partagent la même entrée. Chaque filtre utilisé par la requête doit faire partie de sa clé.</p>
+<p><a href="https://tanstack.com/query/latest/docs/framework/react/guides/query-keys">Choisir une clé de requête</a></p>
+</div>
+</article>
+<article id="slide-8" class="slide-card exercise" aria-labelledby="titre-7" hidden>
+<p class="question-kicker">Synthèse · Facultatif<span class="pill">Diapo 08 / 08</span></p>
+<div class="prose"><h2 id="titre-7">Exercice 38 · Charger un catalogue par genre</h2><p>Affichez les livres avec TanStack Query. Le lecteur peut choisir « Tous », « Roman » ou « Technique ». Conservez le genre dans l’adresse et vérifiez-le avec Zod.</p>
+<p>L’API <code>GET /api/books</code> renvoie tous les livres. Ajoutez <code>?genre=roman</code> ou <code>?genre=technique</code> pour limiter la réponse. Prévoyez un message pendant le chargement et en cas d’erreur.</p>
+<p><strong>Essai</strong> — Passez de « Roman » à « Technique ». La liste doit passer de deux à trois titres. Avec <code>?genre=inconnu</code> dans l’adresse de la page, les cinq livres doivent apparaître.</p>
+</div>
+<div class="chapter-end"><a class="button primary" href="dashboard-securise.html">Un tableau de bord sécurisé →</a></div></article>
+</div><nav class="card-controls" aria-label="Navigation des slides"><button class="button" id="previous" disabled>← Précédente</button><span class="page-number" id="page-number"></span><button class="button primary" id="next">Suivante →</button></nav>
+</div></div></main>
+<footer class="site-footer"><span>Le labo React / CODA</span><a href="index.html#suite">Retour au parcours ↑</a></footer>
+
+<script defer src="assets/slides.js"></script></body></html>

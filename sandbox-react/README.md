@@ -1,4 +1,4 @@
-# Sandbox React · 5 jours, 34 activités et 2 approfondissements
+# Sandbox React · 5 jours, 34 activités et 7 exercices facultatifs
 
 Le dossier `sandbox-react` contient tout le nécessaire pour travailler indépendamment du support de cours. La sandbox est réservée aux exercices. Les consignes sont en français. Le code utilise des noms de variables et de fonctions en anglais.
 
@@ -22,7 +22,7 @@ Chaque fiche décrit le résultat à obtenir. Comparez votre réalisation à l�
 
 Les activités de création fournissent un point de départ minimal. Pour le débogage, vous disposez d’une application à corriger. Les ateliers 08, 14, 20, 24, 30 et 34 portent sur le tableau de bord. Chaque dossier est indépendant.
 
-Vous pouvez ouvrir directement une fiche par numéro, par exemple [26 · Deux recherches indépendantes](http://localhost:5173/#26). Chaque fiche présente le besoin, l’objectif, les fichiers fournis et les observations à vérifier. Les mêmes consignes apparaissent dans le cours. Les chemins sont relatifs à `sandbox-react`.
+Vous pouvez ouvrir directement une fiche par numéro, par exemple [26 · Filtrer deux étagères indépendamment](http://localhost:5173/#26). Chaque fiche présente le besoin, l’objectif, les fichiers fournis et les observations à vérifier. Les mêmes consignes apparaissent dans le cours. Les chemins sont relatifs à `sandbox-react`.
 
 ### Ouvrir les fichiers
 
@@ -36,18 +36,23 @@ Vous pouvez ouvrir directement une fiche par numéro, par exemple [26 · Deux re
 
 ## Approfondissements facultatifs
 
-Après les cinq jours, les activités 35 et 36 se font dans l’ordre de votre choix. Leur progression est comptée séparément. L’activité 29 du jour 4 sert de découverte du cache. Vous pouvez la réserver pour cette séance.
+Après les cinq jours, les activités 35 à 41 sont facultatives. Leur progression est comptée séparément. L’activité 29 du jour 4 sert de découverte du cache. Vous pouvez la réserver pour cette séance.
 
 - [35 · Zustand](http://localhost:5173/#35) — Modifiez `exercices/35/Favorites.jsx` pour synchroniser la classe, le compteur et la vue des favoris.
 - [36 · TanStack Query](http://localhost:5173/#36) — Modifiez `exercices/36/Groups.jsx` pour que chaque groupe conserve sa progression.
 
-Ces deux activités utilisent des données en mémoire. Le rechargement complet de leur aperçu réinitialise leurs valeurs.
+- [37 · Librairie](http://localhost:5173/#37) et [38 · Genres](http://localhost:5173/#38) utilisent TanStack Router. Le catalogue est disponible localement et via `GET /api/books`.
+- [39 · Espace privé](http://localhost:5173/#39), [40 · Autorisations](http://localhost:5173/#40) et [41 · Tableau de bord](http://localhost:5173/#41) disposent chacun d’un formulaire de connexion et d’une page vide à compléter.
+
+Chaque application dispose de ses propres routes sous `/exercices/NN`. Par exemple, la route `/dashboard/profil` du 39 s’ouvre à l’adresse `/exercices/39/dashboard/profil`. Dans les composants, les chemins sont relatifs à la racine de l’application. Les exercices fournissent le routeur et un `QueryClientProvider`.
+
+Le contexte du routeur expose `auth.currentUser()` (compte ou `null`), `auth.request('/api/eleves')` (réponse HTTP avec le jeton envoyé dans la requête), `auth.logout()` (oubli local du jeton) et `queryClient`. Le formulaire ouvre `/dashboard` après connexion. Seul un onglet ouvert avec « Ouvrir seul » affiche l’adresse complète de l’exercice.
 
 ## API pédagogique
 
 Le service Vite héberge aussi `/api`. Les comptes fictifs `prof` et `visiteur` utilisent le code `atelier`. Seul `prof` peut consulter et modifier les progressions. Le jeton expire au bout de cinq minutes. Un rechargement complet de l’application demande de se reconnecter.
 
-Les exercices 23 et 24 utilisent la même API. Les validations de l’API restent en mémoire jusqu’au redémarrage du serveur. Pour retrouver Ada à 2 et Lin à 0, lancez `docker compose restart sandbox` et rechargez la page. Les coches de progression du parcours restent enregistrées.
+Les exercices 23, 24 et 39 à 41 utilisent la même API. Les validations de l’API restent en mémoire jusqu’au redémarrage du serveur. Pour retrouver Ada à 2 et Lin à 0, lancez `docker compose restart sandbox` et rechargez la page. Les coches de progression du parcours restent enregistrées.
 
 Les exercices 19 et 30 lisent chacun leur fichier JSON dans `public/exercices/`. Restaurez le contenu initial après les essais de données invalides.
 
@@ -77,7 +82,7 @@ Depuis le dossier contenant `compose.yaml`, avec le service démarré, lancez un
 
 ## Outils inclus
 
-React 19, React DOM, Vite, React Router, Zod, React Hook Form et ses résolveurs, Zustand, TanStack Query, jose, Markdown-it, Vitest, Testing Library, jsdom, ESLint, Prettier et fflate. Les versions sont fixées dans `package.json` et `package-lock.json`.
+React 19, React DOM, Vite, React Router, TanStack Router, Zod, React Hook Form et ses résolveurs, Zustand, TanStack Query, jose, Markdown-it, Vitest, Testing Library, jsdom, ESLint, Prettier et fflate. Les versions sont fixées dans `package.json` et `package-lock.json`.
 
 ## Distribution
 

@@ -1,14 +1,14 @@
-# Exercice 19 · Attendre les données avant d’annoncer une fiche absente
+# Exercice 19 · Charger un article de blog
 
-Fichiers de travail · `exercices/19/App.jsx` · `public/exercices/19/eleves.json`
+Fichiers de travail · `exercices/19/App.jsx` · `public/exercices/19/posts.json`
 
-Corrigez la page d’Ada. Elle affiche brièvement « Étudiant introuvable » avant de recevoir les données. Affichez un message de chargement pendant l’attente.
+En ouvrant un article, on lit « Article introuvable » avant de voir son contenu. Affichez « Chargement… » pendant l’attente et traitez les différents résultats de la lecture.
 
-**Essais** — Testez la fiche d’Ada dans les quatre situations suivantes. Restaurez le fichier JSON après les essais.
+**Essais** — Rechargez la page dans chaque cas. Restaurez le fichier JSON après les essais.
 
-| Cas | Affichage attendu après chargement |
+| Situation | Résultat attendu |
 |---|---|
-| Fichier initial | Fiche d’Ada |
-| Adresse terminée par `/inconnu` | Étudiant introuvable |
-| Fichier contenant `[]` | Aucune inscription |
-| Fichier contenant uniquement `[` | Données indisponibles |
+| Adresse terminée par `/port` | Le marché du port et son texte |
+| Adresse terminée par `/inconnu` | Article introuvable |
+| Fichier contenant `[]` | Aucun article publié |
+| Fichier contenant seulement `[` | Données indisponibles |

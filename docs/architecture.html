@@ -16,8 +16,8 @@
 <a class="slide-link" href="#1" data-slide-link="1"><small>01</small><span>Quel fichier faut-il modifier ?</span></a>
 <a class="slide-link" href="#2" data-slide-link="2"><small>02</small><span>Ranger les fichiers par fonctionnalité</span></a>
 <a class="slide-link" href="#3" data-slide-link="3"><small>03</small><span>Faut-il mémoriser cette valeur ?</span></a>
-<a class="slide-link" href="#4" data-slide-link="4"><small>04</small><span>Regrouper les appels au serveur dans une fonction</span></a>
-<a class="slide-link" href="#5" data-slide-link="5"><span>Exercice 25 · Écrire une recherche indépendante de React</span></a></nav>
+<a class="slide-link" href="#4" data-slide-link="4"><small>04</small><span>Une fonction de calcul peut-elle fonctionner sans écran ?</span></a>
+<a class="slide-link" href="#5" data-slide-link="5"><span>Exercice 25 · Rechercher un livre sans React</span></a></nav>
 <p class="keyboard-note"><kbd>←</kbd> <kbd>→</kbd> Naviguer · <kbd>F</kbd> Plein écran</p><a class="source-link" href="projet.html">Projet fil rouge ↗</a><a class="source-link" href="ressources.html">Exemples et ressources ↗</a></aside>
 <div class="content-column"><div id="slides">
 <article id="slide-1" class="slide-card" aria-labelledby="titre-0" >
@@ -104,7 +104,23 @@
 </article>
 <article id="slide-4" class="slide-card" aria-labelledby="titre-3" hidden>
 <p class="question-kicker">Organiser le code<span class="pill">04 / 05</span></p>
-<div class="prose"><h2 id="titre-3">Regrouper les appels au serveur dans une fonction</h2><p>Placez le code commun dans <code>services/http.js</code>. Le paramètre nommé <code>path</code> est un chemin relatif à l’API du projet.</p>
+<div class="prose"><h2 id="titre-3">Une fonction de calcul peut-elle fonctionner sans écran ?</h2><p>Une librairie veut afficher les livres à moins de 20 €. Cette règle peut se tester avec deux objets JavaScript.</p>
+<pre><code class="language-js"><span class="hljs-keyword">const</span> books = [
+  { <span class="hljs-attr">title</span>: <span class="hljs-string">&#x27;Dune&#x27;</span>, <span class="hljs-attr">price</span>: <span class="hljs-number">12</span> },
+  { <span class="hljs-attr">title</span>: <span class="hljs-string">&#x27;Fondation&#x27;</span>, <span class="hljs-attr">price</span>: <span class="hljs-number">20</span> }
+]
+
+<span class="hljs-keyword">function</span> <span class="hljs-title function_">belowPrice</span>(<span class="hljs-params">books, limit</span>) {
+  <span class="hljs-keyword">return</span> books.<span class="hljs-title function_">filter</span>(<span class="hljs-function"><span class="hljs-params">book</span> =&gt;</span> book.<span class="hljs-property">price</span> &lt; limit)
+}
+
+<span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-title function_">belowPrice</span>(books, <span class="hljs-number">20</span>)) <span class="hljs-comment">// [{ title: &#x27;Dune&#x27;, price: 12 }]</span>
+<span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(books.<span class="hljs-property">length</span>)          <span class="hljs-comment">// 2</span>
+</code></pre>
+<p>La fonction utilise seulement ses arguments et laisse la liste intacte. On dit qu’elle est <strong>pure</strong>. Le composant pourra afficher le résultat.</p>
+<p><strong>Erreur fréquente</strong> — Avec <code>&lt;=</code>, Fondation apparaît aussi. Un exemple au prix exact de 20 € permet de repérer l’erreur.</p>
+<details><summary>Où ranger le code qui contacte un serveur ?</summary>
+Placez le code commun dans `services/http.js`. Le paramètre nommé `path` est un chemin relatif à l’API du projet.
 <pre><code class="language-js"><span class="hljs-keyword">export</span> <span class="hljs-keyword">async</span> <span class="hljs-keyword">function</span> <span class="hljs-title function_">http</span>(<span class="hljs-params">path, { token, signal, method = <span class="hljs-string">&#x27;GET&#x27;</span> }</span>) {
   <span class="hljs-keyword">const</span> response = <span class="hljs-keyword">await</span> <span class="hljs-title function_">fetch</span>(<span class="hljs-string">&#x27;/api&#x27;</span> + path, {
     method, signal, <span class="hljs-attr">headers</span>: { <span class="hljs-title class_">Authorization</span>: <span class="hljs-string">&#x27;Bearer &#x27;</span> + token }
@@ -118,12 +134,12 @@
 }
 </code></pre>
 <p><code>http('/eleves', { token, signal })</code> renvoie les données ou une erreur structurée. L’adaptateur ne choisit aucun écran. Cet extrait concerne les routes privées avec réponse JSON. La connexion exige un corps JSON et aucun jeton.</p>
-</div>
+</details></div>
 </article>
 <article id="slide-5" class="slide-card exercise" aria-labelledby="titre-4" hidden>
 <p class="question-kicker">Pratique<span class="pill">Diapo 05 / 05</span></p>
-<div class="prose"><h2 id="titre-4">Exercice 25 · Écrire une recherche indépendante de React</h2><p>Écrivez une fonction <code>filterStudents(students, query)</code> qui retrouve les prénoms contenant le texte recherché. Ignorez la casse et les espaces autour de la saisie. Préservez le tableau d’origine.</p>
-<p><strong>Essai</strong> — Avec Ada et Lin, <code>' LIN '</code> et <code>'in'</code> renvoient uniquement Lin. Une saisie vide renvoie les deux étudiants.</p>
+<div class="prose"><h2 id="titre-4">Exercice 25 · Rechercher un livre sans React</h2><p>Écrivez <code>filterBooks(books, query)</code> pour retrouver les livres dont le titre contient la saisie. Ignorez les majuscules et les espaces autour de la recherche. Gardez la liste d’origine intacte.</p>
+<p><strong>Essai</strong> — Avec « Dune » et « Fondation », les recherches <code>' UNE '</code> et <code>'du'</code> renvoient uniquement « Dune ». Une recherche vide renvoie les deux livres.</p>
 </div>
 <div class="chapter-end"><a class="button primary" href="patterns.html">Hooks personnalisés et useReducer →</a></div></article>
 </div><nav class="card-controls" aria-label="Navigation des slides"><button class="button" id="previous" disabled>← Précédente</button><span class="page-number" id="page-number"></span><button class="button primary" id="next">Suivante →</button></nav>

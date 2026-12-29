@@ -3,7 +3,7 @@ Créez un tableau de bord pour un formateur. Il doit pouvoir rechercher un étud
 
 Si Lin gagne un point, sa carte, sa fiche et le total changent ensemble. Masquer Ada avec un filtre ne doit jamais retirer ses points du total.
 
-Vous pouvez construire un projet sur les cinq jours ou travailler séparément sur chaque atelier.
+Les exercices courts sont indépendants. En fin de journée, un atelier reprend le tableau de bord. Vous pouvez faire chaque atelier séparément ou enrichir le même projet pendant les cinq jours.
 
 [Commencer par le compteur natif](dom.html) · [Retrouver les fichiers de travail](ressources.html)
 
@@ -18,11 +18,11 @@ Au démarrage, Ada a validé deux exercices et Lin aucun. Le total initial vaut 
 
 Chaque étudiant peut valider cinq exercices. Un clic ajoute un point. Le compte visiteur permet de vérifier le refus d’accès.
 
-## Cinq jalons dans le même dépôt
+## Un atelier de synthèse par jour
 | Jour | Travail à réaliser | Comment vérifier le résultat |
 |---|---|---|
 | [J1](dashboard.html) | Cartes React, props et état commun | Validez une fois pour Lin. Lin passe à 1, Ada reste à 2 et le total passe à 3. |
-| [J2](hooks.html) | Recherche, focus et titre | Tapez « LIN » puis « xyz ». Le total reste à 2. Effacez et tapez de nouveau sans cliquer. |
+| [J2](formulaires.html#9) | Recherche, focus et titre | Tapez « LIN » puis « xyz ». Le total reste à 2. Effacez et tapez de nouveau sans cliquer. |
 | [J3](acces.html) | Routes, lecture, connexion et écriture | [Vérifiez le retour de fiche](recherche.html#2) et les quatre vues réseau. Le professeur peut valider. Le visiteur voit un refus. Vérifiez que le fichier public ne fournit plus la liste. |
 | [J4](refactorisation.html) | Service HTTP, Hook et reducer | Rejouez le scénario du jour 3. Un clic sur « Valider » doit produire une seule requête de validation. |
 | [J5](soutenance.html) | Tests et soutenance | Montrez le test du sixième clic, puis vérifiez dans le navigateur le total après filtrage et le refus du visiteur. |

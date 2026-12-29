@@ -1,8 +1,8 @@
 import { useState } from 'react'
-import { filterStudents } from './model.js'
+import { filterBooks } from './model.js'
 
-export function useSearch(students) {
+export function useSearch(books) {
   const [query, setQuery] = useState('')
-  const visibleStudents = filterStudents(students, query)
-  return { query, setQuery, visibleStudents }
+  const visibleBooks = filterBooks(books, query)
+  return { query, setQuery, visibleBooks }
 }

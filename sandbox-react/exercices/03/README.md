@@ -1,15 +1,15 @@
-# Exercice 03 · Afficher le nombre d’exercices restants en JSX
+# Exercice 03 · Réserver des places de cinéma en JSX
 
 Fichier de travail · `exercices/03/main.jsx`
 
-Créez une page en JSX pour suivre cinq exercices. Au départ, aucun exercice n’est validé. Chaque clic sur « Valider un exercice » augmente le nombre réalisé et diminue le nombre restant.
+Une séance de cinéma dispose de cinq places. Créez un bouton « Réserver » qui réserve une place par clic. Affichez les deux nombres en JSX.
 
 **Résultat attendu** après deux clics
 
 ```text
-Exercices réalisés : 2
-Exercices restants : 3
-[ Valider un exercice ]
+Places réservées    2
+Places disponibles  3
+[ Réserver ]
 ```
 
-À zéro exercice restant, désactivez le bouton.
+À la cinquième réservation, le bouton affiche « Complet » et se désactive.

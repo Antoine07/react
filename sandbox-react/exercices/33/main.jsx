@@ -1,29 +1,29 @@
 import * as ReactDOM from 'react-dom/client'
 import React from 'react'
-function Card({ student }) {
+function Card({ track }) {
   const [note, setNote] = React.useState('')
   return <div>
-    <label htmlFor={student.id}>{student.name} · note</label>
-    <input id={student.id} value={note}
+    <label htmlFor={track.id}>{track.title} · annotation</label>
+    <input id={track.id} value={note}
       onChange={event => setNote(event.target.value)} />
   </div>
 }
 
 function App() {
-  const [students, setStudents] = React.useState([
-    { id: 'ada', name: 'Ada', completed: 2 },
-    { id: 'lin', name: 'Lin', completed: 0 }
+  const [tracks, setTracks] = React.useState([
+    { id: 'brume', title: 'Brume', minutes: 3 },
+    { id: 'rivage', title: 'Rivage', minutes: 4 }
   ])
   const [total, setTotal] = React.useState(0)
   React.useEffect(() => {
-    setTotal(students.reduce((sum, student) => sum + student.completed, 0))
-  }, [students])
+    setTotal(tracks.reduce((sum, track) => sum + track.minutes, 0))
+  }, [tracks])
   return <main>
-    <strong>Total des points · {total}</strong>
-    {students.map((student, index) =>
-      <Card key={index} student={student} />
+    <strong>Durée totale · {total} minutes</strong>
+    {tracks.map((track, index) =>
+      <Card key={index} track={track} />
     )}
-    <button onClick={() => setStudents([...students].reverse())}>Inverser les cartes</button>
+    <button onClick={() => setTracks([...tracks].reverse())}>Inverser la liste</button>
   </main>
 }
 

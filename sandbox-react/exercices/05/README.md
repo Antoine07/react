@@ -1,9 +1,12 @@
-# Exercice 05 · Créer deux compteurs indépendants avec useState
+# Exercice 05 · Compter les points de deux équipes
 
 Fichier de travail · `exercices/05/main.jsx`
 
-Créez deux compteurs avec `useState`, un pour Ada et un pour Lin. Les deux commencent à zéro.
+Créez deux compteurs indépendants avec `useState`. Chaque équipe démarre à zéro et possède trois boutons.
 
-Chaque compteur possède ses propres boutons « +1 », « −1 » et « Réinitialiser ». Désactivez « −1 » à 0 et « +1 » à 5.
+```text
+Bleus   0   [ +1 ] [ +2 ] [ Remise à zéro ]
+Verts   0   [ +1 ] [ +2 ] [ Remise à zéro ]
+```
 
-**Essai** — Donnez deux points à Ada et un à Lin. Réinitialisez Ada. Elle revient à 0 et Lin reste à 1.
+**Essai** — Ajoutez 2 puis 1 aux Bleus et 1 aux Verts. Remettez les Bleus à zéro. Le score doit être de 0 à 1.

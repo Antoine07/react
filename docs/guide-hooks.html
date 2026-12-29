@@ -17,7 +17,7 @@
 <a class="slide-link" href="#2" data-slide-link="2"><small>02</small><span>useState · Retenir la recherche</span></a>
 <a class="slide-link" href="#3" data-slide-link="3"><small>03</small><span>Pourquoi appeler les Hooks avant un return ?</span></a>
 <a class="slide-link" href="#4" data-slide-link="4"><small>04</small><span>useRef · Replacer le curseur dans un champ</span></a>
-<a class="slide-link" href="#5" data-slide-link="5"><span>Exercice 09 · Effacer un champ et retrouver le curseur</span></a>
+<a class="slide-link" href="#5" data-slide-link="5"><span>Exercice 09 · Placer le curseur dans le premier champ vide</span></a>
 <a class="slide-link" href="#6" data-slide-link="6"><small>06</small><span>useEffect · Pourquoi le chronomètre s’arrête-t-il ?</span></a>
 <a class="slide-link" href="#7" data-slide-link="7"><span>Exercice 10 · Créer un compte à rebours</span></a>
 <a class="slide-link" href="#8" data-slide-link="8"><small>08</small><span>useMemo · Faut-il refaire le tri quand le thème change ?</span></a>
@@ -66,25 +66,21 @@
 </article>
 <article id="slide-2" class="slide-card" aria-labelledby="titre-1" hidden>
 <p class="question-kicker">Quatre Hooks en pratique<span class="pill">02 / 11</span></p>
-<div class="prose"><h2 id="titre-1">useState · Retenir la recherche</h2><p>Tapez « Lin ». La carte d’Ada disparaît. Effacez la recherche. Ada revient avec ses 2 points.</p>
+<div class="prose"><h2 id="titre-1">useState · Retenir la recherche</h2><p>Tapez « Ni ». Seule Nice reste à l’écran. Effacez la recherche pour retrouver les trois villes.</p>
 <div data-lab><iframe title="Filtrer les résultats avec useState" src="exemples/basic-search.html" class="double"></iframe>
 <details><summary>Modifier le code et tester</summary>
-<textarea class="editor" aria-label="Code de la démonstration" rows="17" spellcheck="false">const students = [
-  { id: 'ada', name: 'Ada', completed: 2 },
-  { id: 'lin', name: 'Lin', completed: 0 }
-]
+<textarea class="editor" aria-label="Code de la démonstration" rows="17" spellcheck="false">const cities = ['Lyon', 'Nantes', 'Nice']
 
-function StudentSearch() {
+function CitySearch() {
   const [query, setQuery] = React.useState('')
   const searchTerm = query.trim().toLowerCase()
-  const visibleStudents = students.filter(student =&gt;
-    student.name.toLowerCase().includes(searchTerm)
+  const results = cities.filter(city =&gt;
+    city.toLowerCase().includes(searchTerm)
   )
-  const total = students.reduce((sum, student) =&gt; sum + student.completed, 0)
-  const resultCount = visibleStudents.length
+  const resultCount = results.length
 
   return &lt;main&gt;
-    &lt;label htmlFor=&quot;search&quot;&gt;Chercher un étudiant&lt;/label&gt;
+    &lt;label htmlFor=&quot;search&quot;&gt;Chercher une ville&lt;/label&gt;
     &lt;div&gt;
       &lt;input id=&quot;search&quot; value={query}
         onChange={event =&gt; setQuery(event.target.value)} /&gt;
@@ -92,14 +88,11 @@ function StudentSearch() {
     &lt;/div&gt;
     &lt;p role=&quot;status&quot;&gt;{resultCount === 0 ? 'Aucun résultat' :
       resultCount + (resultCount === 1 ? ' résultat' : ' résultats')}&lt;/p&gt;
-    &lt;ul&gt;{visibleStudents.map(student =&gt;
-      &lt;li key={student.id}&gt;{student.name} · {student.completed} / 5&lt;/li&gt;
-    )}&lt;/ul&gt;
-    &lt;strong&gt;Total de la classe · &lt;output&gt;{total}&lt;/output&gt;&lt;/strong&gt;
+    &lt;ul&gt;{results.map(city =&gt; &lt;li key={city}&gt;{city}&lt;/li&gt;)}&lt;/ul&gt;
   &lt;/main&gt;
 }
 
-ReactDOM.createRoot(document.getElementById('root')).render(&lt;StudentSearch /&gt;)</textarea>
+ReactDOM.createRoot(document.getElementById('root')).render(&lt;CitySearch /&gt;)</textarea>
 <div class="edit-actions"><button class="button primary" data-run>Exécuter →</button><button class="button" data-reset>Réinitialiser</button></div>
 </details><template>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
@@ -108,7 +101,7 @@ ReactDOM.createRoot(document.getElementById('root')).render(&lt;StudentSearch /&
 <div id="root"></div>
 <p id="erreur" role="alert"></p>
 <script>window.addEventListener("error",event=>document.getElementById("erreur").textContent=event.message)</script>
-<script src="exemples/lib/react.js"></script><script src="exemples/lib/react-dom.js"></script>
+<script src="exemples/lib/react19.js"></script>
 <script type="text/jsx">
 /* SOURCE */
 </script>
@@ -119,7 +112,7 @@ ReactDOM.createRoot(document.getElementById('root')).render(&lt;StudentSearch /&
 </code></pre>
 <p>Comme dans le compteur, <code>React.useState</code> et <code>useState</code> importé depuis <code>react</code> désignent le même Hook.</p>
 <p><code>query</code> contient le texte du champ. À chaque frappe, <code>setQuery</code> demande à React de retenir le nouveau texte. Le composant filtre alors la liste complète.</p>
-<p><strong>Pourquoi le total reste-t-il à 2 ?</strong> La recherche change les cartes visibles. Le total additionne toujours les scores de toute la classe.</p>
+<p><strong>Pourquoi les villes reviennent-elles ?</strong> Seul le texte saisi change. À chaque rendu, le composant repart de la liste complète.</p>
 <p><a href="https://fr.react.dev/learn/choosing-the-state-structure">Choisir les données à garder en mémoire</a></p>
 </div>
 </article>
@@ -191,34 +184,28 @@ ReactDOM.createRoot(document.getElementById('root')).render(&lt;StudentSearch /&
 <div id="root"></div>
 <p id="erreur" role="alert"></p>
 <script>window.addEventListener("error",event=>document.getElementById("erreur").textContent=event.message)</script>
-<script src="exemples/lib/react.js"></script><script src="exemples/lib/react-dom.js"></script>
+<script src="exemples/lib/react19.js"></script>
 <script type="text/jsx">
 /* SOURCE */
-// L’éditeur ne montre que Counter. Cette limite d’erreur reste dans l’aperçu.
-class CounterPreview extends React.Component {
-  state = { error: null }
-
-  static getDerivedStateFromError(error) {
-    return { error }
-  }
-
-  render() {
-    const { error } = this.state
-    if (!error) return <Counter />
-    const extraHook = /#310\b|Rendered more hooks/.test(error.message)
-    return (
-      <main role="alert">
-        <strong>{extraHook ? 'Le nombre de Hooks a changé' : 'Erreur dans le compteur'}</strong>
-        <p>{extraHook
-          ? 'Avant le clic, Counter appelle useState une fois. Après le clic, il l’appelle deux fois. Quelle ligne a été sautée au premier rendu ?'
-          : error.message}</p>
-        <button onClick={() => this.setState({ error: null })}>Rejouer</button>
-      </main>
-    )
-  }
+function CounterError({ error }) {
+  const extraHook = /#310\b|Rendered more hooks/.test(error.message)
+  return (
+    <main role="alert">
+      <strong>{extraHook ? 'Le nombre de Hooks a changé' : 'Erreur dans le compteur'}</strong>
+      <p>{extraHook
+        ? 'Avant le clic, Counter appelle useState une fois. Après le clic, il l’appelle deux fois. Quelle ligne a été sautée au premier rendu ?'
+        : error.message}</p>
+      <button onClick={() => root.render(<Counter />)}>Rejouer</button>
+    </main>
+  )
 }
 
-ReactDOM.createRoot(document.getElementById('root')).render(<CounterPreview />)
+const root = ReactDOM.createRoot(document.getElementById('root'), {
+  onUncaughtError(error) {
+    setTimeout(() => root.render(<CounterError error={error} />), 0)
+  }
+})
+root.render(<Counter />)
 
 </script>
 <script src="exemples/lib/jsx.js"></script>
@@ -276,7 +263,7 @@ ReactDOM.createRoot(document.getElementById('root')).render(&lt;Profile /&gt;)</
 <div id="root"></div>
 <p id="erreur" role="alert"></p>
 <script>window.addEventListener("error",event=>document.getElementById("erreur").textContent=event.message)</script>
-<script src="exemples/lib/react.js"></script><script src="exemples/lib/react-dom.js"></script>
+<script src="exemples/lib/react19.js"></script>
 <script type="text/jsx">
 /* SOURCE */
 </script>
@@ -333,7 +320,7 @@ ReactDOM.createRoot(document.getElementById('root')).render(
 <div id="root"></div>
 <p id="erreur" role="alert"></p>
 <script>window.addEventListener("error",event=>document.getElementById("erreur").textContent=event.message)</script>
-<script src="exemples/lib/react.js"></script><script src="exemples/lib/react-dom.js"></script>
+<script src="exemples/lib/react19.js"></script>
 <script type="text/jsx">
 /* SOURCE */
 </script>
@@ -362,9 +349,8 @@ ReactDOM.createRoot(document.getElementById('root')).render(
 </article>
 <article id="slide-5" class="slide-card exercise" aria-labelledby="titre-4" hidden>
 <p class="question-kicker">Pratique<span class="pill">Diapo 05 / 11</span></p>
-<div class="prose"><h2 id="titre-4">Exercice 09 · Effacer un champ et retrouver le curseur</h2><p>Créez deux champs de recherche, « Groupe A » et « Groupe B ». Ajoutez un bouton « Effacer » à côté de chacun. Utilisez <code>useRef</code> pour gérer le focus.</p>
-<p>Un clic vide uniquement le champ concerné. Le curseur doit y revenir immédiatement.</p>
-<p><strong>Essai</strong> — Saisissez « Ada » dans A et « Lin » dans B. Effacez B puis tapez « Léa » sans cliquer ailleurs. A contient toujours « Ada ».</p>
+<div class="prose"><h2 id="titre-4">Exercice 09 · Placer le curseur dans le premier champ vide</h2><p>Créez un formulaire de livraison avec deux champs, « Rue » et « Ville », et un bouton « Valider ». Utilisez <code>useRef</code> pour placer le curseur dans le premier champ vide à la validation.</p>
+<p><strong>Essai</strong> — Validez sans rien remplir. Le curseur arrive dans « Rue ». Renseignez la rue et validez de nouveau. Le curseur passe dans « Ville ». Une fois les deux champs remplis, affichez « Adresse complète ».</p>
 </div>
 </article>
 <article id="slide-6" class="slide-card" aria-labelledby="titre-5" hidden>
@@ -401,14 +387,14 @@ ReactDOM.createRoot(document.getElementById('root')).render(&lt;Stopwatch /&gt;)
 <div id="root"></div>
 <p id="erreur" role="alert"></p>
 <script>window.addEventListener("error",event=>document.getElementById("erreur").textContent=event.message)</script>
-<script src="exemples/lib/react.js"></script><script src="exemples/lib/react-dom.js"></script>
+<script src="exemples/lib/react19.js"></script>
 <script type="text/jsx">
 /* SOURCE */
 </script>
 <script src="exemples/lib/jsx.js"></script>
 </template>
 <a class="source" href="exemples/timer.html" target="_blank" rel="noopener">Ouvrir l’exemple seul ↗</a></div>
-<p>Le bouton change <code>running</code>. <strong><code>useEffect</code> démarre ou arrête le minuteur du navigateur</strong> selon cette valeur.</p>
+<p>Un <strong>effet</strong> relie un composant à quelque chose qui fonctionne en dehors de React. Ici, le bouton change <code>running</code> et <code>useEffect</code> synchronise le minuteur du navigateur avec cette valeur.</p>
 <pre><code class="language-jsx"><span class="hljs-title class_">React</span>.<span class="hljs-title function_">useEffect</span>(<span class="hljs-function">() =&gt;</span> {
   <span class="hljs-keyword">if</span> (!running) <span class="hljs-keyword">return</span>
   <span class="hljs-keyword">const</span> timerId = <span class="hljs-built_in">setInterval</span>(<span class="hljs-function">() =&gt;</span> {
@@ -427,6 +413,54 @@ ReactDOM.createRoot(document.getElementById('root')).render(&lt;Stopwatch /&gt;)
 <details><summary>Que se passe-t-il quand on quitte la page du chronomètre ?</summary>
 <figure class="dg" data-diagram="effect"><figcaption>Quand le minuteur fonctionne-t-il ?</figcaption><div class="dg-flow"><div class="dg-node component"><b>Montage</b><span>running = false</span></div><svg class="dg-link" width="32" height="22" aria-hidden="true" viewBox="0 0 32 22"><path d="M3 11H28M21 4L28 11L21 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="dg-node event"><b>Démarrage</b><span>1 intervalle</span></div><svg class="dg-link" width="32" height="22" aria-hidden="true" viewBox="0 0 32 22"><path d="M3 11H28M21 4L28 11L21 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="dg-node event"><b>Pause</b><span>Nettoyage</span></div><svg class="dg-link" width="32" height="22" aria-hidden="true" viewBox="0 0 32 22"><path d="M3 11H28M21 4L28 11L21 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="dg-node dom"><b>Démontage</b><span>0 intervalle</span></div></div><div class="dg-controls"><button type="button" data-do="step">Démarrer</button>Intervalles actifs · <strong data-out="active">0</strong></div><div class="dg-status" role="status">Au montage, l’effet voit que running vaut false. Il ne lance rien.</div></figure>
 <p>Quand React retire le composant, il exécute aussi le nettoyage. Sans <code>clearInterval</code>, le minuteur continuerait à tourner.</p>
+</details>
+<details><summary>Autre exemple · Que devient l’horloge quand on la masque ?</summary>
+<div data-lab><iframe title="Afficher ou masquer une horloge" src="exemples/clock.html" class="double"></iframe>
+<details><summary>Modifier le code et tester</summary>
+<textarea class="editor" aria-label="Code de la démonstration" rows="17" spellcheck="false">function Clock() {
+  const [now, setNow] = React.useState(() =&gt; new Date())
+
+  React.useEffect(() =&gt; {
+    const timerId = setInterval(() =&gt; setNow(new Date()), 1000)
+    return () =&gt; clearInterval(timerId)
+  }, [])
+
+  return &lt;output&gt;{now.toLocaleTimeString('fr-FR')}&lt;/output&gt;
+}
+
+function App() {
+  const [visible, setVisible] = React.useState(true)
+  return &lt;main&gt;
+    {visible &amp;&amp; &lt;Clock /&gt;}
+    &lt;button onClick={() =&gt; setVisible(!visible)}&gt;
+      {visible ? 'Masquer' : 'Afficher'}
+    &lt;/button&gt;
+  &lt;/main&gt;
+}
+
+ReactDOM.createRoot(document.getElementById('root')).render(&lt;App /&gt;)</textarea>
+<div class="edit-actions"><button class="button primary" data-run>Exécuter →</button><button class="button" data-reset>Réinitialiser</button></div>
+</details><template>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Afficher ou masquer une horloge</title><style>body{font:1rem system-ui;color:#203b36;background:#f7f8f2;display:grid;place-content:center;min-height:94vh;margin:0}section{display:flex;align-items:center;justify-content:center;gap:clamp(8px,4vw,25px);padding:10px}output{font-size:2rem;font-weight:650;min-width:1ch}button{background:#275c47;color:white;border:0;border-radius:12px;padding:12px 20px;font:inherit;cursor:pointer}button:disabled{opacity:.45}#erreur{color:#943623;max-width:80vw;overflow-wrap:anywhere}main{width:min(92vw,26rem);padding:10px 0}main div{display:flex;gap:.5rem;margin-top:8px}input{min-width:0;flex:1;font:inherit;border:1px solid #718478;border-radius:10px;padding:8px}main button{padding:10px}ul{padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin:6px 0;min-height:32px}li{padding:6px 10px;background:#e2f299;border-radius:10px}main p{margin:10px 0 0}main output{font-size:1.15rem}main{display:grid;gap:12px;width:min(90vw,24rem)}main p,main ul{margin:0}main section{justify-content:space-between;padding:0;gap:6px}main section button{min-width:9rem}main label{cursor:pointer;align-self:center}main output{background:#e2f299;padding:3px 8px;border-radius:8px}main input:focus{outline:3px solid #275c47;outline-offset:1px}#erreur:empty{display:none}</style>
+
+<div id="root"></div>
+<p id="erreur" role="alert"></p>
+<script>window.addEventListener("error",event=>document.getElementById("erreur").textContent=event.message)</script>
+<script src="exemples/lib/react19.js"></script>
+<script type="text/jsx">
+/* SOURCE */
+</script>
+<script src="exemples/lib/jsx.js"></script>
+</template>
+<a class="source" href="exemples/clock.html" target="_blank" rel="noopener">Ouvrir l’exemple seul ↗</a></div>
+<p><code>Clock</code> affiche l’heure du navigateur. Une fois par seconde, le minuteur lit l’heure et demande un nouveau rendu.</p>
+<pre><code class="language-jsx"><span class="hljs-title class_">React</span>.<span class="hljs-title function_">useEffect</span>(<span class="hljs-function">() =&gt;</span> {
+  <span class="hljs-keyword">const</span> timerId = <span class="hljs-built_in">setInterval</span>(<span class="hljs-function">() =&gt;</span> <span class="hljs-title function_">setNow</span>(<span class="hljs-keyword">new</span> <span class="hljs-title class_">Date</span>()), <span class="hljs-number">1000</span>)
+  <span class="hljs-keyword">return</span> <span class="hljs-function">() =&gt;</span> <span class="hljs-built_in">clearInterval</span>(timerId)
+}, [])
+</code></pre>
+<p>Ici, <code>[]</code> indique que l’effet ne dépend d’aucune valeur qui change entre les rendus. Masquer l’horloge retire <code>Clock</code> de la page et arrête son minuteur. Réaffichez-la après quelques secondes. Elle indique l’heure actuelle.</p>
 </details>
 <p><a href="https://fr.react.dev/reference/react/useEffect">Comprendre useEffect et le nettoyage</a></p>
 </div>
@@ -491,7 +525,7 @@ ReactDOM.createRoot(document.getElementById('root')).render(&lt;Catalog /&gt;)</
 <div id="root"></div>
 <p id="erreur" role="alert"></p>
 <script>window.addEventListener("error",event=>document.getElementById("erreur").textContent=event.message)</script>
-<script src="exemples/lib/react.js"></script><script src="exemples/lib/react-dom.js"></script>
+<script src="exemples/lib/react19.js"></script>
 <script type="text/jsx">
 /* SOURCE */
 </script>
@@ -512,13 +546,13 @@ ReactDOM.createRoot(document.getElementById('root')).render(&lt;Catalog /&gt;)</
 </article>
 <article id="slide-10" class="slide-card exercise" aria-labelledby="titre-9" hidden>
 <p class="question-kicker">Analyse<span class="pill">Diapo 10 / 11</span></p>
-<div class="prose"><h2 id="titre-9">Exercice 12 · Choisir entre calcul, clic et effet</h2><p>Une page affiche les étudiants et leur progression sur cinq exercices. Pour chaque besoin, indiquez quand le code doit s’exécuter et pourquoi.</p>
+<div class="prose"><h2 id="titre-9">Exercice 12 · Choisir entre calcul, clic et effet</h2><p>Une salle de cinéma affiche ses séances. Pour chaque besoin, choisissez entre un calcul pendant le rendu, une action au clic et un effet. Justifiez votre choix en une phrase.</p>
 <ul>
-<li>Afficher le nombre d’exercices restants pour chaque étudiant.</li>
-<li>Vider la recherche et replacer le curseur au clic sur « Effacer ».</li>
-<li>Afficher le nombre de résultats dans le titre de l’onglet et restaurer le titre initial quand la liste disparaît.</li>
+<li>Afficher le nombre de places libres à partir de la capacité et des réservations.</li>
+<li>Imprimer un billet quand on clique sur « Imprimer ».</li>
+<li>Garder le titre de l’onglet à jour quand la séance sélectionnée change.</li>
 </ul>
-<p>Proposez un test pour chacun des trois comportements.</p>
+<p>Proposez un essai pour vérifier chaque comportement.</p>
 </div>
 </article>
 <article id="slide-11" class="slide-card" aria-labelledby="titre-10" hidden>
@@ -640,7 +674,7 @@ ReactDOM.createRoot(document.getElementById('root')).render(&lt;Catalog /&gt;)</
 </details>
 <p><a href="approfondir.html#5">Versions et imports</a> · <a href="approfondir.html">Démonstrations facultatives</a></p>
 </div>
-<div class="chapter-end"><a class="button primary" href="hooks.html">La recherche du tableau de bord →</a></div></article>
+<div class="chapter-end"><a class="button primary" href="hooks.html">Une recherche en direct →</a></div></article>
 </div><nav class="card-controls" aria-label="Navigation des slides"><button class="button" id="previous" disabled>← Précédente</button><span class="page-number" id="page-number"></span><button class="button primary" id="next">Suivante →</button></nav>
 </div></div></main>
 <footer class="site-footer"><span>Le labo React / CODA</span><a href="index.html#j2">Retour au parcours ↑</a></footer>

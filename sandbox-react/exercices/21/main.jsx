@@ -1,33 +1,21 @@
-import * as ReactDOM from 'react-dom/client'
-import React from 'react'
-const DisplayContext = React.createContext('completed')
+import { createRoot } from 'react-dom/client'
+import { useState } from 'react'
 
-function StudentCard({ name }) {
-  const [count, setCount] = React.useState(0)
-  const mode = React.useContext(DisplayContext)
-  const score = mode === 'completed' ? count : 5 - count
-  return <section>
-    <strong>{name}</strong>
-    <output>{score}</output>
-    <button disabled={count >= 5} onClick={() => setCount(count + 1)}>
-      Valider pour {name}
+function Post({ title }) {
+  const [favorite, setFavorite] = useState(false)
+  return <article>
+    <h2>{title}</h2>
+    <button aria-pressed={favorite} onClick={() => setFavorite(!favorite)}>
+      {favorite ? 'Retirer des favoris' : 'Ajouter aux favoris'}
     </button>
-  </section>
+  </article>
 }
 
-function App() {
-  const [mode, setMode] = React.useState('completed')
-  const completed = mode === 'completed'
+function Blog() {
   return <main>
-    <p>Exercices {completed ? 'validés' : 'restants'} sur 5</p>
-    <DisplayContext.Provider value={mode}>
-      <StudentCard name="Ada" />
-      <StudentCard name="Lin" />
-    </DisplayContext.Provider>
-    <button onClick={() => setMode(completed ? 'remaining' : 'completed')}>
-      {completed ? 'Voir le reste' : 'Voir les validations'}
-    </button>
+    <Post title="Le marché du port" />
+    <Post title="Une balade à vélo" />
   </main>
 }
 
-ReactDOM.createRoot(document.getElementById('root')).render(<App />)
+createRoot(document.getElementById('root')).render(<Blog />)

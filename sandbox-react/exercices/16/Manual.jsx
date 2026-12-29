@@ -18,7 +18,7 @@ export default function Manual() {
         value={name} onChange={event => setName(event.target.value)} />
     </label>
     <p id="error" role="alert">{error}</p>
-    <button>Confirmer</button>
+    <button>Ajouter</button>
     <p role="status">Dernière confirmation · {confirmed || 'aucune'}</p>
   </form>
 }

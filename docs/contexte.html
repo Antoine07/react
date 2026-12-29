@@ -14,7 +14,7 @@
 <div class="progress-line"><span id="position" role="status" aria-live="polite">Slide 1 sur 2</span><span id="progress-label"></span></div><progress id="progress" max="2" value="1" aria-label="Progression du chapitre"></progress>
 <div class="learning-layout"><aside class="sidebar" id="outline"><p class="sidebar-title">DANS CE CHAPITRE</p><nav class="slide-list" aria-label="Sommaire des slides">
 <a class="slide-link" href="#1" data-slide-link="1"><small>01</small><span>useContext · Changer toutes les cartes à la fois</span></a>
-<a class="slide-link" href="#2" data-slide-link="2"><span>Exercice 21 · Partager un thème avec useContext</span></a></nav>
+<a class="slide-link" href="#2" data-slide-link="2"><span>Exercice 21 · Changer le thème d’un blog</span></a></nav>
 <p class="keyboard-note"><kbd>←</kbd> <kbd>→</kbd> Naviguer · <kbd>F</kbd> Plein écran</p><a class="source-link" href="projet.html">Projet fil rouge ↗</a><a class="source-link" href="ressources.html">Exemples et ressources ↗</a></aside>
 <div class="content-column"><div id="slides">
 <article id="slide-1" class="slide-card" aria-labelledby="titre-0" >
@@ -61,7 +61,7 @@ ReactDOM.createRoot(document.getElementById('root')).render(&lt;App /&gt;)</text
 <div id="root"></div>
 <p id="erreur" role="alert"></p>
 <script>window.addEventListener("error",event=>document.getElementById("erreur").textContent=event.message)</script>
-<script src="exemples/lib/react.js"></script><script src="exemples/lib/react-dom.js"></script>
+<script src="exemples/lib/react19.js"></script>
 <script type="text/jsx">
 /* SOURCE */
 </script>
@@ -84,9 +84,8 @@ ReactDOM.createRoot(document.getElementById('root')).render(&lt;App /&gt;)</text
 </article>
 <article id="slide-2" class="slide-card exercise" aria-labelledby="titre-1" hidden>
 <p class="question-kicker">Pratique<span class="pill">Diapo 02 / 02</span></p>
-<div class="prose"><h2 id="titre-1">Exercice 21 · Partager un thème avec useContext</h2><p>Ajoutez un bouton pour passer du thème clair au thème sombre. Les deux cartes doivent changer de thème ensemble grâce à un contexte React.</p>
-<p>Conservez les scores et le mode d’affichage des exercices.</p>
-<p><strong>Essai</strong> — Validez une fois pour Ada, changez de thème puis cliquez sur « Voir le reste ». Ada affiche 4 et Lin 5. Repassez au thème clair. Les nombres restent identiques.</p>
+<div class="prose"><h2 id="titre-1">Exercice 21 · Changer le thème d’un blog</h2><p>Ajoutez un bouton « Clair / Sombre » au blog. Les deux articles doivent changer de couleur de fond et de texte ensemble. Partagez le thème avec <code>useContext</code>.</p>
+<p><strong>Essai</strong> — Ajoutez le premier article aux favoris. Passez au thème sombre, puis revenez au thème clair. Seul le premier article reste dans les favoris.</p>
 </div>
 <div class="chapter-end"><a class="button primary" href="jwt.html">Comprendre une session JWT →</a></div></article>
 </div><nav class="card-controls" aria-label="Navigation des slides"><button class="button" id="previous" disabled>← Précédente</button><span class="page-number" id="page-number"></span><button class="button primary" id="next">Suivante →</button></nav>

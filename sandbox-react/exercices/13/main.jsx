@@ -6,7 +6,7 @@ function Preview() {
   const [visible, setVisible] = useState(true)
   return <>
     <button onClick={() => setVisible(!visible)}>
-      {visible ? 'Masquer la liste' : 'Afficher la liste'}
+      {visible ? 'Masquer le catalogue' : 'Afficher le catalogue'}
     </button>
     {visible && <App />}
   </>

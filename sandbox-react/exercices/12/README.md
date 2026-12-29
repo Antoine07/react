@@ -2,10 +2,10 @@
 
 Fichier de travail · `exercices/12/reponses.md`
 
-Une page affiche les étudiants et leur progression sur cinq exercices. Pour chaque besoin, indiquez quand le code doit s’exécuter et pourquoi.
+Une salle de cinéma affiche ses séances. Pour chaque besoin, choisissez entre un calcul pendant le rendu, une action au clic et un effet. Justifiez votre choix en une phrase.
 
-- Afficher le nombre d’exercices restants pour chaque étudiant.
-- Vider la recherche et replacer le curseur au clic sur « Effacer ».
-- Afficher le nombre de résultats dans le titre de l’onglet et restaurer le titre initial quand la liste disparaît.
+- Afficher le nombre de places libres à partir de la capacité et des réservations.
+- Imprimer un billet quand on clique sur « Imprimer ».
+- Garder le titre de l’onglet à jour quand la séance sélectionnée change.
 
-Proposez un test pour chacun des trois comportements.
+Proposez un essai pour vérifier chaque comportement.

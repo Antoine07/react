@@ -2,8 +2,8 @@ import { createRoot } from 'react-dom/client'
 
 const root = createRoot(document.getElementById('root'))
 
-function Counter() {
-  return <p>Cartes des étudiants · à créer</p>
+function Post() {
+  return <p>Articles · à créer</p>
 }
 
-root.render(<Counter />)
+root.render(<Post />)

@@ -1,4 +1,5 @@
 // API pédagogique pour le serveur local Vite. Données fictives en mémoire.
+import { books } from './books.js'
 import { randomBytes } from 'node:crypto'
 import { SignJWT, jwtVerify } from 'jose'
 
@@ -19,6 +20,10 @@ export async function api(req, res, next) {
     res.end(JSON.stringify(data))
   }
   try {
+    if (path === '/api/books' && req.method === 'GET') {
+      const genre = new URL(req.url, 'http://localhost').searchParams.get('genre')
+      return send(200, genre ? books.filter(book => book.genre === genre) : books)
+    }
     if (path === '/api/login' && req.method === 'POST') {
       let body = ''
       for await (const chunk of req) {
@@ -45,6 +50,8 @@ export async function api(req, res, next) {
     } catch {
       return send(401, {})
     }
+    if (path === '/api/session' && req.method === 'GET')
+      return send(200, { username: session.sub, role: session.role })
     if (session.role !== 'prof') return send(403, {})
     if (!groups.has(session.sub)) groups.set(session.sub, structuredClone(initial))
     const students = groups.get(session.sub)

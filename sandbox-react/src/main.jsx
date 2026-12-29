@@ -118,6 +118,11 @@ function Activity({ item, done, onToggle, next }) {
     '30',
     '35',
     '36',
+    '37',
+    '38',
+    '39',
+    '40',
+    '41',
   ].includes(item.id)
   return (
     <article className="workspace" id="activity">

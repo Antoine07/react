@@ -1,7 +1,7 @@
-import { filterStudents } from './model.js'
+import { filterBooks } from './model.js'
 
-const students = [{ name: 'Ada' }, { name: 'Lin' }]
-console.log(filterStudents(students, ' LIN '))
-console.log(filterStudents(students, 'in'))
-console.log(filterStudents(students, ''))
-console.log('Liste d’origine', students)
+const books = [{ title: 'Dune' }, { title: 'Fondation' }]
+console.log(filterBooks(books, ' UNE '))
+console.log(filterBooks(books, 'du'))
+console.log(filterBooks(books, ''))
+console.log('Liste d’origine', books)

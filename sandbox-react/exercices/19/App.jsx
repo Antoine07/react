@@ -1,17 +1,17 @@
 import { useState, useEffect } from 'react'
 import { Route, Routes, Link, useParams } from 'react-router'
-function StudentProfile({ students }) {
+function PostPage({ posts }) {
   const { id } = useParams()
-  const student = students.find(student => student.id === id)
+  const post = posts.find(post => post.id === id)
   return <>
     <Link to="/">Retour à la liste</Link>
-    {student ? <h1>{student.name} · {student.completed} / 5</h1>
-      : <p>Étudiant introuvable</p>}
+    {post ? <article><h1>{post.title}</h1><p>{post.body}</p></article>
+      : <p>Article introuvable</p>}
   </>
 }
 
-async function fetchStudents(signal) {
-  const response = await fetch('/exercices/19/eleves.json', { signal })
+async function fetchPosts(signal) {
+  const response = await fetch('/exercices/19/posts.json', { signal })
   if (!response.ok) throw new Error('HTTP ' + response.status)
   const list = await response.json()
   if (!Array.isArray(list)) throw new Error('Liste attendue')
@@ -22,9 +22,9 @@ export default function App() {
   const [state, setState] = useState({ status: 'loading' })
   useEffect(() => {
     const request = new AbortController()
-    fetchStudents(request.signal)
-      .then(students => {
-        if (!request.signal.aborted) setState({ status: 'success', students })
+    fetchPosts(request.signal)
+      .then(posts => {
+        if (!request.signal.aborted) setState({ status: 'success', posts })
       })
       .catch(() => {
         if (!request.signal.aborted) setState({ status: 'error' })
@@ -34,12 +34,12 @@ export default function App() {
   return <main>
     <Routes>
       <Route path="/" element={<ul>
-        {(state.students ?? []).map(student =>
-          <li key={student.id}><Link to={'/eleves/' + student.id}>{student.name}</Link></li>
+        {(state.posts ?? []).map(post =>
+          <li key={post.id}><Link to={'/articles/' + post.id}>{post.title}</Link></li>
         )}
       </ul>} />
 
-      <Route path="/eleves/:id" element={<StudentProfile students={state.students ?? []} />} />
+      <Route path="/articles/:id" element={<PostPage posts={state.posts ?? []} />} />
       <Route path="*" element={<p>Page introuvable</p>} />
     </Routes>
   </main>

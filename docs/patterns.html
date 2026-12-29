@@ -15,7 +15,7 @@
 <div class="learning-layout"><aside class="sidebar" id="outline"><p class="sidebar-title">DANS CE CHAPITRE</p><nav class="slide-list" aria-label="Sommaire des slides">
 <a class="slide-link" href="#1" data-slide-link="1"><small>01</small><span>Fonction, Hook ou composant ?</span></a>
 <a class="slide-link" href="#2" data-slide-link="2"><small>02</small><span>Un Hook personnalisé pour deux recherches</span></a>
-<a class="slide-link" href="#3" data-slide-link="3"><span>Exercice 26 · Afficher deux recherches indépendantes</span></a>
+<a class="slide-link" href="#3" data-slide-link="3"><span>Exercice 26 · Filtrer deux étagères indépendamment</span></a>
 <a class="slide-link" href="#4" data-slide-link="4"><small>04</small><span>useReducer · Ajouter, retirer ou vider un panier</span></a>
 <a class="slide-link" href="#5" data-slide-link="5"><span>Exercice 27 · Modifier une seule ligne du panier</span></a>
 <a class="slide-link" href="#6" data-slide-link="6"><small>06</small><span>Comment une réponse change-t-elle la page ?</span></a></nav>
@@ -23,53 +23,79 @@
 <div class="content-column"><div id="slides">
 <article id="slide-1" class="slide-card" aria-labelledby="titre-0" >
 <p class="question-kicker">Hooks personnalisés et useReducer<span class="pill">01 / 06</span></p>
-<div class="prose"><h2 id="titre-0">Fonction, Hook ou composant ?</h2><p>Pour retrouver Lin dans une liste, trois parties du code travaillent ensemble.</p>
+<div class="prose"><h2 id="titre-0">Fonction, Hook ou composant ?</h2><p>Dans une librairie, tapez « Du ». Seul le livre « Dune » reste affiché. Quelles parties du code ont travaillé ?</p>
 <div class="table-wrap"><table>
 <thead>
 <tr>
 <th>Besoin</th>
-<th>Exemple</th>
+<th>Rôle</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Calculer les résultats</td>
-<td>La fonction <code>filterStudents</code> reçoit la liste et le texte. Elle renvoie les fiches qui correspondent.</td>
+<td>Retrouver les titres qui commencent par « Du »</td>
+<td>La fonction <code>filterBooks</code> calcule une liste.</td>
 </tr>
 <tr>
-<td>Retenir la saisie</td>
-<td>Le Hook <code>useSearch</code> utilise <code>useState</code> et appelle <code>filterStudents</code>.</td>
+<td>Se souvenir du texte tapé</td>
+<td>Le Hook <code>useSearch</code> garde la saisie et appelle <code>filterBooks</code>.</td>
 </tr>
 <tr>
-<td>Afficher la recherche</td>
-<td>Le composant <code>SearchPanel</code> renvoie le champ et les cartes en JSX.</td>
+<td>Afficher le champ et les livres</td>
+<td>Le composant <code>Shelf</code> renvoie du JSX.</td>
 </tr>
 </tbody>
 </table></div>
-<p>Un calcul qui utilise seulement ses arguments peut rester une simple fonction JavaScript.</p>
+<p>Une règle de recherche peut fonctionner sans React. Le composant décide comment afficher le résultat.</p>
 </div>
 </article>
 <article id="slide-2" class="slide-card" aria-labelledby="titre-1" hidden>
 <p class="question-kicker">Hooks personnalisés et useReducer<span class="pill">02 / 06</span></p>
-<div class="prose"><h2 id="titre-1">Un Hook personnalisé pour deux recherches</h2><p>Deux groupes ont chacun un champ de recherche. Taper « Lin » dans le premier doit laisser le second champ vide.</p>
-<p>Un <strong>Hook personnalisé</strong> regroupe du code qui utilise des Hooks React. Son nom commence par <code>use</code>. Ici, <code>filterStudents</code> renvoie les fiches dont le nom contient la saisie.</p>
-<pre><code class="language-jsx"><span class="hljs-keyword">export</span> <span class="hljs-keyword">function</span> <span class="hljs-title function_">useSearch</span>(<span class="hljs-params">students</span>) {
+<div class="prose"><h2 id="titre-1">Un Hook personnalisé pour deux recherches</h2><p>Un <strong>Hook personnalisé</strong> est une fonction dont le nom commence par <code>use</code> et qui utilise d’autres Hooks. Deux appels réutilisent le même code. Chacun garde sa propre saisie.</p>
+<pre><code class="language-jsx"><span class="hljs-keyword">export</span> <span class="hljs-keyword">function</span> <span class="hljs-title function_">useSearch</span>(<span class="hljs-params">books</span>) {
   <span class="hljs-keyword">const</span> [query, setQuery] = <span class="hljs-title function_">useState</span>(<span class="hljs-string">&#x27;&#x27;</span>)
-  <span class="hljs-keyword">const</span> visibleStudents = <span class="hljs-title function_">filterStudents</span>(students, query)
-  <span class="hljs-keyword">return</span> { query, setQuery, visibleStudents }
+  <span class="hljs-keyword">const</span> visibleBooks = <span class="hljs-title function_">filterBooks</span>(books, query)
+  <span class="hljs-keyword">return</span> { query, setQuery, visibleBooks }
 }
 </code></pre>
-<pre><code class="language-jsx"><span class="hljs-keyword">const</span> groupA = <span class="hljs-title function_">useSearch</span>(studentsA)
-<span class="hljs-keyword">const</span> groupB = <span class="hljs-title function_">useSearch</span>(studentsB)
+<p>Dans un composant, deux appels permettent d’obtenir deux champs indépendants.</p>
+<pre><code class="language-jsx"><span class="hljs-keyword">const</span> reading = <span class="hljs-title function_">useSearch</span>(books)
+<span class="hljs-keyword">const</span> gifts = <span class="hljs-title function_">useSearch</span>(books)
 </code></pre>
-<p>Chaque appel a son propre état. Après <code>groupA.setQuery('Lin')</code>, <code>groupA.query</code> vaut « Lin » et <code>groupB.query</code> reste vide.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Action</th>
+<th>À lire</th>
+<th>À offrir</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Au départ</td>
+<td>Dune, Fondation</td>
+<td>Dune, Fondation</td>
+</tr>
+<tr>
+<td>Taper « Du » à gauche</td>
+<td>Dune</td>
+<td>Dune, Fondation</td>
+</tr>
+<tr>
+<td>Taper « Fo » à droite</td>
+<td>Dune</td>
+<td>Fondation</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Si les deux listes changent ensemble</strong>, vérifiez si les deux champs utilisent le même <code>query</code>.</p>
 <p><a href="https://fr.react.dev/learn/reusing-logic-with-custom-hooks">Réutiliser de la logique avec un Hook personnalisé</a></p>
 </div>
 </article>
 <article id="slide-3" class="slide-card exercise" aria-labelledby="titre-2" hidden>
 <p class="question-kicker">Application<span class="pill">Diapo 03 / 06</span></p>
-<div class="prose"><h2 id="titre-2">Exercice 26 · Afficher deux recherches indépendantes</h2><p>Créez deux groupes A et B contenant chacun Ada et Lin. Chaque groupe possède son propre champ de recherche. Utilisez le Hook <code>useSearch</code> fourni. Il recherche le début du prénom et distingue majuscules et minuscules.</p>
-<p><strong>Essai</strong> — Tapez « Lin » dans A et « Ada » dans B. Effacez A. Les deux étudiants réapparaissent dans A et seule Ada reste dans B.</p>
+<div class="prose"><h2 id="titre-2">Exercice 26 · Filtrer deux étagères indépendamment</h2><p>Affichez deux étagères, « À lire » et « À offrir ». Chacune propose les livres Dune et Fondation et son propre champ de recherche. Utilisez <code>useSearch</code>, qui filtre les titres par leurs premières lettres et distingue les majuscules.</p>
+<p><strong>Essai</strong> — Tapez « Du » dans « À lire » et « Fo » dans « À offrir ». Effacez la première recherche. Les deux livres réapparaissent dans « À lire » et seul Fondation reste dans « À offrir ».</p>
 </div>
 </article>
 <article id="slide-4" class="slide-card" aria-labelledby="titre-3" hidden>
@@ -111,7 +137,7 @@ ReactDOM.createRoot(document.getElementById('root')).render(&lt;Cart /&gt;)</tex
 <div id="root"></div>
 <p id="erreur" role="alert"></p>
 <script>window.addEventListener("error",event=>document.getElementById("erreur").textContent=event.message)</script>
-<script src="exemples/lib/react.js"></script><script src="exemples/lib/react-dom.js"></script>
+<script src="exemples/lib/react19.js"></script>
 <script type="text/jsx">
 /* SOURCE */
 </script>

@@ -1,0 +1,63 @@
+.route-map {
+  margin: 1.4rem 0;
+  border: 1px solid #cddcd2;
+  border-radius: 1rem;
+  padding: clamp(.85rem, 3vw, 1.6rem);
+  background: #f5f8f2;
+  color: #23483e;
+  break-inside: avoid;
+}
+.route-map figcaption {
+  font-size: .85rem;
+  font-weight: 650;
+  letter-spacing: .02em;
+  margin-bottom: 1rem;
+}
+.route-url, .route-flow, .route-line {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.route-url {
+  flex-wrap: wrap;
+  justify-content: center;
+  padding: .8rem;
+  border-radius: .65rem;
+  background: #193d34;
+  color: white;
+  font: 600 clamp(.78rem, 2vw, 1rem)/1.6 ui-monospace, monospace;
+  overflow-wrap: anywhere;
+}
+.route-url span:nth-child(2) {color: #def6a2}
+.route-url span:nth-child(3) {color: #91e6db}
+.route-parts {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: .65rem;
+}
+.route-url + .route-parts {margin-top: .8rem}
+.route-flow {gap:.6rem}
+.route-flow i {font-size: 1.4rem; font-style: normal}
+.route-parts span, .route-flow span {
+  flex: 1;
+  background: white;
+  border: 1px solid #d5e0d8;
+  border-radius: .7rem;
+  padding: .8rem .35rem;
+  font-size: .86rem;
+  text-align: center;
+}
+.route-map strong {display:block; font-size:1.04rem; line-height:1.35; margin-top:.3rem}
+.route-line {padding: .7rem .8rem 0; font-size:.95rem}
+@media (max-width: 650px) {
+  .route-parts {grid-template-columns:1fr}
+  .route-parts span {display:flex;justify-content:space-between;align-items:center;padding:.5rem;gap:.45rem}
+  .route-parts strong {margin:0;text-align:right;font-size:.95rem}
+  .route-flow {flex-direction:column; gap:.3rem}
+  .route-flow span {width:100%}
+  .route-flow i {transform:rotate(90deg);line-height:1}
+}
+@media print {
+  .route-url {background: white; border: 1px solid currentColor}
+  .route-url, .route-url span:nth-child(n) {color: #193d34}
+}

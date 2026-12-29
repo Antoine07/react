@@ -4,7 +4,17 @@ import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import { api } from './api/api.js'
 
-const routes = ['exercices/19', 'exercices/20', 'exercices/23', 'exercices/24']
+const routes = [
+  'exercices/19',
+  'exercices/20',
+  'exercices/23',
+  'exercices/24',
+  'exercices/37',
+  'exercices/38',
+  'exercices/39',
+  'exercices/40',
+  'exercices/41',
+]
 const folders = readdirSync('exercices')
   .filter((name) => /^\d{2}$/.test(name))
   .map((name) => 'exercices/' + name)
@@ -16,11 +26,17 @@ const input = ['index.html', ...folders.map((name) => name + '/index.html')]
 function setup(server) {
   server.middlewares.use((request, response, next) => {
     const path = request.url.split('?')[0]
-    if (
-      path.startsWith('/dist/') ||
-      /(?:^|\/)(?:ateliers|dashboard|corrections?|corrigés?|solutions?|exports)(?:\/|\.|$)/i.test(
+    // Seules les pages de travail 39 à 41 utilisent ce segment de route.
+    const exercisePage =
+      /^\/exercices\/(39|40|41)\/dashboard(?:\/profil|\/students(?:\/[a-zA-Z0-9_-]+)?)?\/?$/.test(
         path,
       )
+    if (
+      !exercisePage &&
+      (path.startsWith('/dist/') ||
+        /(?:^|\/)(?:ateliers|dashboard|corrections?|corrigés?|solutions?|exports)(?:\/|\.|$)/i.test(
+          path,
+        ))
     ) {
       response.writeHead(404).end()
       return

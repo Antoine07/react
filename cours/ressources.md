@@ -9,7 +9,11 @@ Téléchargez et **décompressez** [l’archive des compteurs](exemples/compteur
 | 4 | [Composants](exemples/04.html) | Deux vues partagent la valeur |
 | 5 | [État](exemples/05.html) | Chaque instance garde sa mémoire |
 
-Les fichiers locaux incluent React et React DOM 18.3.1. Le petit transformateur JSX utilise Sucrase. [Licences des bibliothèques](exemples/lib/LICENCES.txt)
+Les exemples locaux utilisent React et React DOM 19.3.1 en mode développement. Sucrase transforme le JSX à partir de l’exemple 03. [Licences des bibliothèques](exemples/lib/LICENCES.txt)
+
+### Exemples à manipuler
+
+[Menu du restaurant](composants.html#4) · [Billetterie](etat.html#8) · [Chronomètre et horloge](guide-hooks.html#6) · [Conversion de distances](formulaires.html#1) · [Articles d’un blog](api.html#4)
 
 [Guide des Hooks et cas d’usage](guide-hooks.html) · [Démo de recherche autonome](exemples/recherche.html)
 
@@ -21,7 +25,7 @@ Les fichiers locaux incluent React et React DOM 18.3.1. Le petit transformateur 
 
 ## Fichiers pour la pratique
 - [Compteur prêt pour Vite](exemples/depart.zip) · Départ de l’atelier J1.
-- [Données de démonstration](exemples/eleves.json) · À placer dans `public/` au début du jour 3.
+- [Articles du blog](exemples/posts.json) · [Étudiants du tableau de bord](exemples/eleves.json) · Données publiques pour les exemples du jour 3.
 - [Ateliers des jours 2 et 4 et approfondissements](exemples/ateliers.zip) · Dossier séparé. Lancez `npm ci` puis `npm run dev`. [Ouvrir les démonstrations](exemples/ateliers/index.html) · [Licences](exemples/ateliers/licences.md).
 - [API locale à intégrer au jour 3](exemples/api.zip) · [Lire les consignes d’installation](jwt.html#2).
 
@@ -31,6 +35,9 @@ Les fichiers locaux incluent React et React DOM 18.3.1. Le petit transformateur 
 
 - [Zustand · exercice 35](zustand.html) pour retrouver ses favoris dans une autre vue.
 - [TanStack Query · exercice 36](tanstack-query.html) pour relire les scores du groupe modifié.
+- [TanStack Router · exercices 37 et 38](tanstack-router.html) pour filtrer un catalogue et partager la recherche.
+- [Tableau de bord sécurisé · exercices 39 à 41](dashboard-securise.html) pour gérer la session, les droits et les données privées.
+- [Rendu côté serveur et hydratation](ssr.html) pour [tester le compteur avant et après hydratation](ssr.html#2).
 
 ## Questions de révision
 Répondez de mémoire en dessinant le trajet d’une validation, puis confrontez votre réponse aux bilans.
@@ -58,6 +65,7 @@ Pour découvrir une notion, commencez par [Apprendre React](https://fr.react.dev
 - [Zustand · créer un store](https://zustand.docs.pmnd.rs/reference/apis/create)
 - [Zod](https://zod.dev/basics), [React Hook Form](https://react-hook-form.com/get-started) et [TanStack Query](https://tanstack.com/query/latest/docs/framework/react/guides/important-defaults)
 - [Vite, guide de démarrage](https://vite.dev/guide/) et [React Router, routes déclaratives](https://reactrouter.com/start/declarative/routing)
+- [TanStack Router, routes en JavaScript](https://tanstack.com/router/latest/docs/framework/react/routing/code-based-routing) et [accès aux routes privées](https://tanstack.com/router/latest/docs/framework/react/guide/authenticated-routes)
 - [RFC 8725, validation des JWT](https://www.rfc-editor.org/rfc/rfc8725.html) et [OWASP, sécurité des services REST](https://cheatsheetseries.owasp.org/cheatsheets/REST_Security_Cheat_Sheet.html)
 - [Vitest, environnements](https://vitest.dev/guide/environment.html) et [Testing Library, interactions](https://testing-library.com/docs/user-event/intro/)
 

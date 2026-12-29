@@ -8,12 +8,12 @@
 <header class="site-header"><a class="brand" href="index.html"><span class="brand-icon" aria-hidden="true">r.</span> Le labo React <span class="brand-course">/ CODA</span></a>
 <nav class="header-actions" aria-label="Navigation principale"><a class="back-link" href="index.html#j1">← Le parcours</a><button class="icon-button" id="fullscreen" title="Plein écran (F)" aria-label="Passer en plein écran">⤢</button></nav></header>
 <main class="learning-main" id="contenu">
-<div class="page-heading"><div><p class="eyebrow">Jour 1 / Fondamentaux · Premier rendu</p><h1>React dans index.html</h1><p>Décrire le compteur et laisser React mettre à jour la page.</p></div><span class="chapter-count">5 slides</span></div>
+<div class="page-heading"><div><p class="eyebrow">Jour 1 / Fondamentaux · Premier rendu</p><h1>React dans index.html</h1><p>Afficher un titre, puis un bouton et un compteur dans un fichier HTML.</p></div><span class="chapter-count">5 slides</span></div>
 <div class="deck-toolbar"><div class="mode-switch" role="group" aria-label="Mode d’affichage"><button id="mode-slides" aria-pressed="true">Slides</button><button id="mode-reading" aria-pressed="false">Lecture continue</button></div>
 <div class="toolbar-actions"><button class="text-button" id="print">Imprimer / PDF ↗</button><button class="text-button mobile-only" id="toggle-outline" aria-expanded="false" aria-controls="outline">Sommaire ☰</button></div></div>
 <div class="progress-line"><span id="position" role="status" aria-live="polite">Slide 1 sur 5</span><span id="progress-label"></span></div><progress id="progress" max="5" value="1" aria-label="Progression du chapitre"></progress>
 <div class="learning-layout"><aside class="sidebar" id="outline"><p class="sidebar-title">DANS CE CHAPITRE</p><nav class="slide-list" aria-label="Sommaire des slides">
-<a class="slide-link" href="#1" data-slide-link="1"><small>01</small><span>Que fait React au cinquième clic ?</span></a>
+<a class="slide-link" href="#1" data-slide-link="1"><small>01</small><span>Démarrer avec un seul fichier index.html</span></a>
 <a class="slide-link" href="#2" data-slide-link="2"><small>02</small><span>Afficher un premier bouton</span></a>
 <a class="slide-link" href="#3" data-slide-link="3"><small>03</small><span>Recalculer l’interface après un clic</span></a>
 <a class="slide-link" href="#4" data-slide-link="4"><small>04</small><span>Qu’est-ce qui change dans la page ?</span></a>
@@ -22,60 +22,54 @@
 <div class="content-column"><div id="slides">
 <article id="slide-1" class="slide-card" aria-labelledby="titre-0" >
 <p class="question-kicker">React dans index.html<span class="pill">01 / 05</span></p>
-<div class="prose"><h2 id="titre-0">Que fait React au cinquième clic ?</h2><p><strong>React</strong> est une bibliothèque JavaScript pour construire des interfaces. On lui décrit ce que la page doit afficher pour une valeur donnée.</p>
-<div class="table-wrap"><table>
-<thead>
-<tr>
-<th>Valeur de <code>count</code></th>
-<th>Nombre à afficher</th>
-<th>Bouton « +1 »</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>4</td>
-<td>4</td>
-<td>Actif</td>
-</tr>
-<tr>
-<td>5</td>
-<td>5</td>
-<td>Désactivé</td>
-</tr>
-</tbody>
-</table></div>
-<p>React DOM applique les changements nécessaires dans la page. Pour le compteur, les deux indications viennent du même nombre.</p>
-<details><summary>Où React affiche-t-il le compteur ?</summary>
-<p>Dans <a href="exemples/02.html">l’exemple autonome</a>, React prend en charge le contenu du <code>div</code> appelé <code>root</code>. Les deux scripts chargent React et React DOM.</p>
-<pre><code class="language-html"><span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;root&quot;</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
-<span class="hljs-tag">&lt;<span class="hljs-name">script</span> <span class="hljs-attr">src</span>=<span class="hljs-string">&quot;lib/react.js&quot;</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">script</span>&gt;</span>
-<span class="hljs-tag">&lt;<span class="hljs-name">script</span> <span class="hljs-attr">src</span>=<span class="hljs-string">&quot;lib/react-dom.js&quot;</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">script</span>&gt;</span>
+<div class="prose"><h2 id="titre-0">Démarrer avec un seul fichier index.html</h2><p><strong>React</strong> est une bibliothèque JavaScript pour construire des interfaces. Copiez ce code dans <code>index.html</code> et ouvrez le fichier avec une connexion Internet.</p>
+<pre><code class="language-html"><span class="hljs-meta">&lt;!doctype <span class="hljs-keyword">html</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">html</span> <span class="hljs-attr">lang</span>=<span class="hljs-string">&quot;fr&quot;</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">head</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">meta</span> <span class="hljs-attr">charset</span>=<span class="hljs-string">&quot;utf-8&quot;</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">title</span>&gt;</span>Premiers pas avec React<span class="hljs-tag">&lt;/<span class="hljs-name">title</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">head</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">body</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;root&quot;</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+
+  <span class="hljs-tag">&lt;<span class="hljs-name">script</span> <span class="hljs-attr">type</span>=<span class="hljs-string">&quot;module&quot;</span>&gt;</span><span class="language-javascript">
+    <span class="hljs-keyword">import</span> <span class="hljs-title class_">React</span> <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;https://esm.sh/react@19.3.1?dev&#x27;</span>
+    <span class="hljs-keyword">import</span> * <span class="hljs-keyword">as</span> <span class="hljs-title class_">ReactDOM</span> <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;https://esm.sh/react-dom@19.3.1/client?dev&#x27;</span>
+
+    <span class="hljs-keyword">const</span> root = <span class="hljs-title class_">ReactDOM</span>.<span class="hljs-title function_">createRoot</span>(<span class="hljs-variable language_">document</span>.<span class="hljs-title function_">getElementById</span>(<span class="hljs-string">&#x27;root&#x27;</span>))
+    root.<span class="hljs-title function_">render</span>(<span class="hljs-title class_">React</span>.<span class="hljs-title function_">createElement</span>(<span class="hljs-string">&#x27;h1&#x27;</span>, <span class="hljs-literal">null</span>, <span class="hljs-string">&#x27;Bonjour React !&#x27;</span>))
+  </span><span class="hljs-tag">&lt;/<span class="hljs-name">script</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">body</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">html</span>&gt;</span>
 </code></pre>
-</details>
-<p><a href="https://fr.react.dev/learn">Découvrir React</a></p>
-</div>
+<p><strong>Résultat attendu</strong> — La page affiche le titre « Bonjour React ! ».</p>
+<p><code>type=&quot;module&quot;</code> permet d’utiliser <code>import</code>. Les deux imports chargent React et React DOM dans la même version. <code>?dev</code> active les messages de développement.</p>
+<p>Au départ, le <code>div</code> est vide. <code>createRoot</code> confie son contenu à React. <code>createElement</code> décrit le titre et <code>render</code> l’affiche dans le <code>div</code>.</p>
+<details><summary>Travailler hors connexion</summary>
+<p>Décompressez <a href="exemples/compteurs.zip">l’archive des exemples</a>. À côté du dossier <code>lib</code>, créez <code>index.html</code> avec le même HTML. Remplacez le bloc <code>&lt;script type=&quot;module&quot;&gt;…&lt;/script&gt;</code> par ce code.</p>
+<pre><code class="language-html"><span class="hljs-tag">&lt;<span class="hljs-name">script</span> <span class="hljs-attr">src</span>=<span class="hljs-string">&quot;lib/react19.js&quot;</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">script</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">script</span>&gt;</span><span class="language-javascript">
+  <span class="hljs-keyword">const</span> root = <span class="hljs-title class_">ReactDOM</span>.<span class="hljs-title function_">createRoot</span>(<span class="hljs-variable language_">document</span>.<span class="hljs-title function_">getElementById</span>(<span class="hljs-string">&#x27;root&#x27;</span>))
+  root.<span class="hljs-title function_">render</span>(<span class="hljs-title class_">React</span>.<span class="hljs-title function_">createElement</span>(<span class="hljs-string">&#x27;h1&#x27;</span>, <span class="hljs-literal">null</span>, <span class="hljs-string">&#x27;Bonjour React !&#x27;</span>))
+</span><span class="hljs-tag">&lt;/<span class="hljs-name">script</span>&gt;</span>
+</code></pre>
+</details></div>
 </article>
 <article id="slide-2" class="slide-card" aria-labelledby="titre-1" hidden>
 <p class="question-kicker">React dans index.html<span class="pill">02 / 05</span></p>
-<div class="prose"><h2 id="titre-1">Afficher un premier bouton</h2><p>On veut afficher un bouton « +1 » désactivé dans <code>&lt;div id=&quot;root&quot;&gt;&lt;/div&gt;</code>.</p>
-<pre><code class="language-js"><span class="hljs-keyword">const</span> container = <span class="hljs-variable language_">document</span>.<span class="hljs-title function_">getElementById</span>(<span class="hljs-string">&#x27;root&#x27;</span>)
-<span class="hljs-keyword">const</span> root = <span class="hljs-title class_">ReactDOM</span>.<span class="hljs-title function_">createRoot</span>(container)
-
-<span class="hljs-keyword">const</span> button = <span class="hljs-title class_">React</span>.<span class="hljs-title function_">createElement</span>(<span class="hljs-string">&#x27;button&#x27;</span>, { <span class="hljs-attr">disabled</span>: <span class="hljs-literal">true</span> }, <span class="hljs-string">&#x27;+1&#x27;</span>)
+<div class="prose"><h2 id="titre-1">Afficher un premier bouton</h2><p>Dans le <a href="react-html.html#1">fichier index.html</a>, gardez la ligne <code>const root = …</code>. Remplacez la ligne <code>root.render(…)</code> par ces deux lignes.</p>
+<pre><code class="language-js"><span class="hljs-keyword">const</span> button = <span class="hljs-title class_">React</span>.<span class="hljs-title function_">createElement</span>(<span class="hljs-string">&#x27;button&#x27;</span>, { <span class="hljs-attr">disabled</span>: <span class="hljs-literal">true</span> }, <span class="hljs-string">&#x27;+1&#x27;</span>)
 root.<span class="hljs-title function_">render</span>(button)
 </code></pre>
-<ul>
-<li><code>createRoot</code> indique à React où afficher le contenu. On crée cette racine une fois.</li>
-<li><code>createElement</code> décrit la balise, ses propriétés et son texte.</li>
-<li><code>render</code> demande à React d’afficher le bouton.</li>
-</ul>
+<p><strong>Résultat attendu</strong> — Un bouton « +1 » désactivé remplace le titre.</p>
+<p><code>createElement</code> reçoit trois informations. <code>'button'</code> choisit la balise, <code>{ disabled: true }</code> la désactive et <code>'+1'</code> donne son texte. Dans le titre, <code>null</code> indiquait qu’il n’y avait aucune propriété à préciser.</p>
 <p>Avec <code>disabled: false</code>, le bouton devient actif. Il lui manque encore une action au clic.</p>
 <p><a href="https://fr.react.dev/reference/react-dom/client/createRoot">Créer une racine</a> · <a href="https://fr.react.dev/reference/react/createElement">Créer un élément</a></p>
 </div>
 </article>
 <article id="slide-3" class="slide-card" aria-labelledby="titre-2" hidden>
 <p class="question-kicker">React dans index.html<span class="pill">03 / 05</span></p>
-<div class="prose"><h2 id="titre-2">Recalculer l’interface après un clic</h2><p>Un clic doit ajouter un point et afficher le nouveau score. Ici, <code>root</code> désigne la racine créée avec <code>createRoot</code> et <code>h</code> abrège <code>React.createElement</code>.</p>
+<div class="prose"><h2 id="titre-2">Recalculer l’interface après un clic</h2><p>Un clic doit ajouter un point et afficher le nouveau score. Dans le script, conservez les imports et la ligne <code>const root = …</code>. Remplacez le reste du JavaScript par ce code.</p>
 <pre><code class="language-js"><span class="hljs-keyword">const</span> h = <span class="hljs-title class_">React</span>.<span class="hljs-property">createElement</span>
 <span class="hljs-keyword">let</span> count = <span class="hljs-number">0</span>
 <span class="hljs-keyword">function</span> <span class="hljs-title function_">increment</span>(<span class="hljs-params"></span>) {
@@ -90,8 +84,8 @@ root.<span class="hljs-title function_">render</span>(button)
 }
 <span class="hljs-title function_">renderCounter</span>()
 </code></pre>
-<p>Le bouton reçoit <code>increment</code>. Au clic, cette fonction augmente <code>count</code> puis appelle <code>renderCounter()</code>. React reçoit alors la nouvelle description du compteur.</p>
-<p>À 5, <code>count &gt;= 5</code> devient vrai. React désactive le bouton. <code>null</code> signifie que la balise n’a aucune propriété à préciser.</p>
+<p><code>h</code> abrège <code>React.createElement</code>. Au clic, <code>increment</code> augmente <code>count</code> puis appelle <code>renderCounter()</code> pour afficher le nouveau score.</p>
+<p>À 5, <code>count &gt;= 5</code> devient vrai. React désactive le bouton.</p>
 </div>
 </article>
 <article id="slide-4" class="slide-card" aria-labelledby="titre-3" hidden>
@@ -121,7 +115,7 @@ renderCounter()</textarea>
 <div id="root"></div>
 <p id="erreur" role="alert"></p>
 <script>window.addEventListener("error",event=>document.getElementById("erreur").textContent=event.message)</script>
-<script src="exemples/lib/react.js"></script><script src="exemples/lib/react-dom.js"></script>
+<script src="exemples/lib/react19.js"></script>
 <script>
 /* SOURCE */
 </script>

@@ -1,9 +1,7 @@
-# Exercice 16 · Contrôler la longueur d’un prénom
+# Exercice 16 · Inscrire chaque personne une seule fois
 
 Fichier de travail · `exercices/16/Manual.jsx`
 
-Acceptez les prénoms de 2 à 20 caractères, sans compter les espaces au début et à la fin.
+Transformez le formulaire en liste d’inscriptions. Le bouton « Ajouter » ajoute le prénom à la liste et vide le champ. Refusez les prénoms de moins de deux caractères et les doublons.
 
-En cas d’erreur, affichez un message sous le champ et conservez la dernière confirmation. Le message disparaît à la prochaine confirmation valide.
-
-**Essai** — « Ada » est accepté. « A » et un prénom de 21 lettres sont refusés. Un prénom de 20 lettres passe.
+**Essai** — Ajoutez « Sofia », puis essayez « sofia » avec des espaces autour et « A ». Chaque refus doit afficher une erreur sans changer la liste. Ajoutez « Malo ». L’erreur disparaît et la liste contient Sofia et Malo.

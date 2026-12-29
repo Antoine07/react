@@ -2,8 +2,8 @@ import { createRoot } from 'react-dom/client'
 
 const root = createRoot(document.getElementById('root'))
 
-function SearchField() {
-  return <p>Recherches · à créer</p>
+function AddressForm() {
+  return <p>Adresse de livraison · à créer</p>
 }
 
-root.render(<SearchField />)
+root.render(<AddressForm />)

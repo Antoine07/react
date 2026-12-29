@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f7f8f2"><title>Un tableau de bord sécurisé · Le labo React</title>
+<link rel="stylesheet" href="assets/site.css"><link rel="stylesheet" href="assets/slides.css"><link rel="stylesheet" href="assets/labo.css">
+
+<link rel="stylesheet" href="assets/routes.css"><noscript><style>.slide-card[hidden]{display:block!important}.slide-card{margin-bottom:24px}.card-controls,.deck-toolbar,.edit-actions,.editor,.qcm-submit{display:none!important}.print-answer{display:block!important}</style></noscript></head>
+<body class="deck-page"><a class="skip-link" href="#contenu">Aller au contenu</a>
+<header class="site-header"><a class="brand" href="index.html"><span class="brand-icon" aria-hidden="true">r.</span> Le labo React <span class="brand-course">/ CODA</span></a>
+<nav class="header-actions" aria-label="Navigation principale"><a class="back-link" href="index.html#suite">← Le parcours</a><button class="icon-button" id="fullscreen" title="Plein écran (F)" aria-label="Passer en plein écran">⤢</button></nav></header>
+<main class="learning-main" id="contenu">
+<div class="page-heading"><div><p class="eyebrow">Approfondissement facultatif · Accès privés</p><h1>Un tableau de bord sécurisé</h1><p>Protéger les pages avec TanStack Router et contrôler les droits avec l’API.</p></div><span class="chapter-count">9 slides</span></div>
+<div class="deck-toolbar"><div class="mode-switch" role="group" aria-label="Mode d’affichage"><button id="mode-slides" aria-pressed="true">Slides</button><button id="mode-reading" aria-pressed="false">Lecture continue</button></div>
+<div class="toolbar-actions"><button class="text-button" id="print">Imprimer / PDF ↗</button><button class="text-button mobile-only" id="toggle-outline" aria-expanded="false" aria-controls="outline">Sommaire ☰</button></div></div>
+<div class="progress-line"><span id="position" role="status" aria-live="polite">Slide 1 sur 9</span><span id="progress-label"></span></div><progress id="progress" max="9" value="1" aria-label="Progression du chapitre"></progress>
+<div class="learning-layout"><aside class="sidebar" id="outline"><p class="sidebar-title">DANS CE CHAPITRE</p><nav class="slide-list" aria-label="Sommaire des slides">
+<a class="slide-link" href="#1" data-slide-link="1"><small>01</small><span>Qui peut ouvrir le tableau de bord ?</span></a>
+<a class="slide-link" href="#2" data-slide-link="2"><small>02</small><span>Outlet · Garder le menu quand la page change</span></a>
+<a class="slide-link" href="#3" data-slide-link="3"><small>03</small><span>beforeLoad · Contrôler l’entrée dans un espace privé</span></a>
+<a class="slide-link" href="#4" data-slide-link="4"><span>Exercice 39 · Créer un espace privé</span></a>
+<a class="slide-link" href="#5" data-slide-link="5"><small>05</small><span>401 ou 403 · Pourquoi l’accès est-il refusé ?</span></a>
+<a class="slide-link" href="#6" data-slide-link="6"><span>Exercice 40 · Réserver la liste au professeur</span></a>
+<a class="slide-link" href="#7" data-slide-link="7"><small>07</small><span>Comment calculer les statistiques ?</span></a>
+<a class="slide-link" href="#8" data-slide-link="8"><small>08</small><span>Déconnexion · Que deviennent les données ?</span></a>
+<a class="slide-link" href="#9" data-slide-link="9"><span>Exercice 41 · Construire le tableau de bord sécurisé</span></a></nav>
+<p class="keyboard-note"><kbd>←</kbd> <kbd>→</kbd> Naviguer · <kbd>F</kbd> Plein écran</p><a class="source-link" href="projet.html">Projet fil rouge ↗</a><a class="source-link" href="ressources.html">Exemples et ressources ↗</a></aside>
+<div class="content-column"><div id="slides">
+<article id="slide-1" class="slide-card" aria-labelledby="titre-0" >
+<p class="question-kicker">Un tableau de bord sécurisé<span class="pill">01 / 09</span></p>
+<div class="prose"><h2 id="titre-0">Qui peut ouvrir le tableau de bord ?</h2><p>Un professeur copie le lien d’une fiche. Un visiteur ouvre le même lien. Doit-il voir les notes de l’étudiant ?</p>
+<figure class="route-map">
+<figcaption>Une adresse, trois résultats possibles</figcaption>
+<div class="route-url"><b>/dashboard/students/lin</b></div>
+<div class="route-parts"><span>Sans connexion<strong>Se connecter</strong></span><span>Visiteur<strong>Accès refusé</strong></span><span>Professeur<strong>Fiche de Lin</strong></span></div>
+</figure>
+<p><strong>L’authentification</strong> répond à la question « Qui est connecté ? ». <strong>L’autorisation</strong> répond à « Cette personne peut-elle lire cette fiche ? ».</p>
+<p>TanStack Router décide quelle page présenter. L’API vérifie les droits à chaque lecture et à chaque modification des données privées.</p>
+<p><a href="https://tanstack.com/router/latest/docs/framework/react/guide/authenticated-routes">Routes protégées et contrôle côté serveur</a></p>
+</div>
+</article>
+<article id="slide-2" class="slide-card" aria-labelledby="titre-1" hidden>
+<p class="question-kicker">Un tableau de bord sécurisé<span class="pill">02 / 09</span></p>
+<div class="prose"><h2 id="titre-1">Outlet · Garder le menu quand la page change</h2><p>Le menu reste visible pendant que le contenu passe de l’accueil au profil. On place le menu dans le composant parent.</p>
+<pre><code class="language-text">/connexion
+/refus
+/dashboard
+  ├─ /            Accueil
+  ├─ profil       Mon compte
+  └─ students     Étudiants
+       └─ $id     Fiche
+</code></pre>
+<pre><code class="language-jsx"><span class="hljs-keyword">import</span> { <span class="hljs-title class_">Link</span>, <span class="hljs-title class_">Outlet</span> } <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;@tanstack/react-router&#x27;</span>
+
+<span class="hljs-keyword">function</span> <span class="hljs-title function_">DashboardLayout</span>(<span class="hljs-params"></span>) {
+  <span class="hljs-keyword">return</span> <span class="language-xml"><span class="hljs-tag">&lt;&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">nav</span>&gt;</span>
+      <span class="hljs-tag">&lt;<span class="hljs-name">Link</span> <span class="hljs-attr">to</span>=<span class="hljs-string">&quot;/dashboard&quot;</span>&gt;</span>Accueil<span class="hljs-tag">&lt;/<span class="hljs-name">Link</span>&gt;</span>
+      <span class="hljs-tag">&lt;<span class="hljs-name">Link</span> <span class="hljs-attr">to</span>=<span class="hljs-string">&quot;/dashboard/profil&quot;</span>&gt;</span>Profil<span class="hljs-tag">&lt;/<span class="hljs-name">Link</span>&gt;</span>
+    <span class="hljs-tag">&lt;/<span class="hljs-name">nav</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">Outlet</span> /&gt;</span>
+  <span class="hljs-tag">&lt;/&gt;</span></span>
+}
+</code></pre>
+<p><code>Outlet</code> marque l’endroit où React affiche la page enfant. À l’adresse <code>/dashboard/profil</code>, le profil apparaît sous le menu.</p>
+<pre><code class="language-jsx"><span class="hljs-keyword">const</span> profileRoute = <span class="hljs-title function_">createRoute</span>({
+  <span class="hljs-attr">getParentRoute</span>: <span class="hljs-function">() =&gt;</span> dashboardRoute,
+  <span class="hljs-attr">path</span>: <span class="hljs-string">&#x27;profil&#x27;</span>,
+  <span class="hljs-attr">component</span>: <span class="hljs-title class_">Profile</span>
+})
+</code></pre>
+<p>Le chemin <code>profil</code> complète celui du parent. Dans l’arbre, <code>dashboardRoute.addChildren([profileRoute])</code> rattache le profil au tableau de bord.</p>
+<p><strong>Si seul le menu apparaît</strong>, vérifiez la présence de <code>&lt;Outlet /&gt;</code> et le rattachement de la page enfant à son parent.</p>
+</div>
+</article>
+<article id="slide-3" class="slide-card" aria-labelledby="titre-2" hidden>
+<p class="question-kicker">Un tableau de bord sécurisé<span class="pill">03 / 09</span></p>
+<div class="prose"><h2 id="titre-2">beforeLoad · Contrôler l’entrée dans un espace privé</h2><p>Une personne ouvre directement <code>/dashboard/profil</code>. Le routeur vérifie d’abord la session sur la route parente.</p>
+<pre><code class="language-jsx"><span class="hljs-keyword">import</span> { createRoute, redirect } <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;@tanstack/react-router&#x27;</span>
+
+<span class="hljs-keyword">const</span> dashboardRoute = <span class="hljs-title function_">createRoute</span>({
+  <span class="hljs-attr">getParentRoute</span>: <span class="hljs-function">() =&gt;</span> rootRoute,
+  <span class="hljs-attr">path</span>: <span class="hljs-string">&#x27;/dashboard&#x27;</span>,
+  <span class="hljs-attr">beforeLoad</span>: <span class="hljs-title function_">async</span> ({ context }) =&gt; {
+    <span class="hljs-keyword">const</span> user = <span class="hljs-keyword">await</span> context.<span class="hljs-property">auth</span>.<span class="hljs-title function_">currentUser</span>()
+    <span class="hljs-keyword">if</span> (!user) <span class="hljs-keyword">throw</span> <span class="hljs-title function_">redirect</span>({ <span class="hljs-attr">to</span>: <span class="hljs-string">&#x27;/connexion&#x27;</span> })
+    <span class="hljs-keyword">return</span> { user }
+  },
+  <span class="hljs-attr">component</span>: <span class="hljs-title class_">DashboardLayout</span>
+})
+</code></pre>
+<p><code>auth</code> est un service de l’application transmis au routeur avec <code>createRouter({ routeTree, context: { auth } })</code>. Sa fonction <code>currentUser()</code> interroge l’API et renvoie la personne connectée ou <code>null</code> si la session est absente ou expirée.</p>
+<p>La redirection interrompt le chargement des pages enfants. Sinon, elles reçoivent <code>user</code> dans leur contexte. Une panne réseau doit donner un message d’erreur distinct.</p>
+</div>
+</article>
+<article id="slide-4" class="slide-card exercise" aria-labelledby="titre-3" hidden>
+<p class="question-kicker">Application · Facultatif<span class="pill">Diapo 04 / 09</span></p>
+<div class="prose"><h2 id="titre-3">Exercice 39 · Créer un espace privé</h2><p>Créez un tableau de bord avec un menu commun à deux pages, « Accueil » et « Profil ». Le profil affiche le nom du compte connecté. Ajoutez un bouton de déconnexion.</p>
+<p><strong>Essai</strong> — Ouvrez directement <code>/dashboard/profil</code> sans session. Le formulaire doit apparaître. Connectez-vous avec <code>prof</code> et le code fictif <code>atelier</code>. Consultez le profil, déconnectez-vous puis revenez en arrière. Le profil doit rester inaccessible.</p>
+</div>
+</article>
+<article id="slide-5" class="slide-card" aria-labelledby="titre-4" hidden>
+<p class="question-kicker">Un tableau de bord sécurisé<span class="pill">05 / 09</span></p>
+<div class="prose"><h2 id="titre-4">401 ou 403 · Pourquoi l’accès est-il refusé ?</h2><p>Le compte visiteur peut ouvrir son profil. Il ne peut pas lire les scores. La règle sur le rôle concerne donc uniquement la branche des étudiants.</p>
+<pre><code class="language-jsx"><span class="hljs-attr">beforeLoad</span>: <span class="hljs-function">(<span class="hljs-params">{ context }</span>) =&gt;</span> {
+  <span class="hljs-keyword">if</span> (context.<span class="hljs-property">user</span>.<span class="hljs-property">role</span> !== <span class="hljs-string">&#x27;prof&#x27;</span>) {
+    <span class="hljs-keyword">throw</span> <span class="hljs-title function_">redirect</span>({ <span class="hljs-attr">to</span>: <span class="hljs-string">&#x27;/refus&#x27;</span> })
+  }
+}
+</code></pre>
+<p>Masquer le lien « Étudiants » ne suffit pas. Même si la requête arrive directement à l’API, elle doit vérifier la session et le rôle avant de renvoyer les scores.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Réponse de <code>GET /api/eleves</code></th>
+<th>Signification</th>
+<th>Page attendue</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>401</code></td>
+<td>Session absente ou expirée</td>
+<td>Connexion</td>
+</tr>
+<tr>
+<td><code>403</code></td>
+<td>Compte reconnu, droits insuffisants</td>
+<td>Accès refusé</td>
+</tr>
+<tr>
+<td><code>200</code></td>
+<td>Lecture autorisée</td>
+<td>Liste des étudiants</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Erreur fréquente</strong> — Renvoyer le visiteur au formulaire après un <code>403</code>. Se reconnecter avec le même compte ne change pas ses droits.</p>
+<p><a href="https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html">Contrôler les autorisations à chaque requête</a></p>
+</div>
+</article>
+<article id="slide-6" class="slide-card exercise" aria-labelledby="titre-5" hidden>
+<p class="question-kicker">Application · Facultatif<span class="pill">Diapo 06 / 09</span></p>
+<div class="prose"><h2 id="titre-5">Exercice 40 · Réserver la liste au professeur</h2><p>Les comptes <code>prof</code> et <code>visiteur</code> peuvent ouvrir le tableau de bord. Seul <code>prof</code> peut consulter les étudiants à l’adresse <code>/dashboard/students</code>. Les deux comptes utilisent le code fictif <code>atelier</code>.</p>
+<p><strong>Essai</strong> — Avec <code>visiteur</code>, ouvrez le lien « Étudiants ». Affichez « Accès refusé » sans aucun score. Avec <code>prof</code>, affichez la liste fournie par <code>GET /api/eleves</code>. Sans session, toute page privée doit renvoyer à la connexion.</p>
+</div>
+</article>
+<article id="slide-7" class="slide-card" aria-labelledby="titre-6" hidden>
+<p class="question-kicker">Un tableau de bord sécurisé<span class="pill">07 / 09</span></p>
+<div class="prose"><h2 id="titre-6">Comment calculer les statistiques ?</h2><p>Le professeur voit deux étudiants. Ada a validé 2 exercices sur 5 et Lin 1 sur 5. La promotion a donc validé <strong>3 exercices sur 10, soit 30 %</strong>.</p>
+<figure class="route-map">
+<figcaption>Tableau de bord du professeur</figcaption>
+<div class="route-parts"><span>Étudiants<strong>2</strong></span><span>Validations<strong>3 sur 10</strong></span><span>Progression<strong>30 %</strong></span></div>
+<div class="route-line"><b>Ada</b><span>2 sur 5</span></div>
+<div class="route-line"><b>Lin</b><span>1 sur 5</span></div>
+</figure>
+<pre><code class="language-jsx"><span class="hljs-keyword">const</span> total = students.<span class="hljs-title function_">reduce</span>(<span class="hljs-function">(<span class="hljs-params">sum, student</span>) =&gt;</span> sum + student.<span class="hljs-property">completed</span>, <span class="hljs-number">0</span>)
+<span class="hljs-keyword">const</span> capacity = students.<span class="hljs-property">length</span> * <span class="hljs-number">5</span>
+<span class="hljs-keyword">const</span> percent = capacity ? <span class="hljs-title class_">Math</span>.<span class="hljs-title function_">round</span>(<span class="hljs-number">100</span> * total / capacity) : <span class="hljs-number">0</span>
+</code></pre>
+<p>La recherche change les lignes visibles. Les statistiques utilisent toujours la liste complète. Si le groupe est vide, le taux vaut 0 %.</p>
+</div>
+</article>
+<article id="slide-8" class="slide-card" aria-labelledby="titre-7" hidden>
+<p class="question-kicker">Un tableau de bord sécurisé<span class="pill">08 / 09</span></p>
+<div class="prose"><h2 id="titre-7">Déconnexion · Que deviennent les données ?</h2><p>Le professeur se déconnecte. Le visiteur utilise le même navigateur et clique sur « Précédent ». Les scores doivent rester invisibles.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Moment</th>
+<th>Comportement attendu</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Connexion</td>
+<td>L’application garde le jeton en mémoire.</td>
+</tr>
+<tr>
+<td>Lecture</td>
+<td>L’API vérifie le jeton et le rôle. Query conserve la réponse pour cette session.</td>
+</tr>
+<tr>
+<td>Déconnexion</td>
+<td>L’application retire l’accès privé, annule les lectures en cours et efface les données privées.</td>
+</tr>
+<tr>
+<td>Retour en arrière</td>
+<td>Le routeur vérifie à nouveau la session avant d’afficher les pages privées.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Pour des clés commençant par <code>'private'</code>, TanStack Query permet de cibler les lectures concernées.</p>
+<pre><code class="language-js"><span class="hljs-keyword">await</span> queryClient.<span class="hljs-title function_">cancelQueries</span>({ <span class="hljs-attr">queryKey</span>: [<span class="hljs-string">&#x27;private&#x27;</span>] })
+queryClient.<span class="hljs-title function_">removeQueries</span>({ <span class="hljs-attr">queryKey</span>: [<span class="hljs-string">&#x27;private&#x27;</span>] })
+</code></pre>
+<p>Si une requête reçoit <code>401</code> pendant la consultation, appliquez le même nettoyage. Une erreur réseau seule ne prouve pas que la session a expiré.</p>
+<p><strong>Limite de l’exemple</strong> — L’API pédagogique délivre un jeton valable cinq minutes. Le retirer du navigateur termine la session locale. Une copie du jeton reste valable jusqu’à son expiration.</p>
+<p><a href="https://tanstack.com/query/latest/docs/reference/QueryClient">Gestion du cache avec QueryClient</a></p>
+</div>
+</article>
+<article id="slide-9" class="slide-card exercise" aria-labelledby="titre-8" hidden>
+<p class="question-kicker">Synthèse · Facultatif<span class="pill">Diapo 09 / 09</span></p>
+<div class="prose"><h2 id="titre-8">Exercice 41 · Construire le tableau de bord sécurisé</h2><p>Créez un tableau de bord réservé au professeur. Affichez l’effectif, le total des validations et le pourcentage de progression. Chaque étudiant peut valider cinq exercices.</p>
+<p>Ajoutez une recherche et une fiche par étudiant. Chargez les scores avec TanStack Query depuis <code>GET /api/eleves</code>. Une session expirée doit ramener à la connexion. Un visiteur doit voir « Accès refusé ».</p>
+<p><strong>Essai</strong> — Connectez-vous avec <code>prof</code> et le code fictif <code>atelier</code>. Cherchez Lin et ouvrez sa fiche. Les statistiques doivent toujours porter sur toute la promotion. Déconnectez-vous, puis utilisez <code>visiteur</code> avec le même code. Même en revenant en arrière, aucun score ne doit réapparaître.</p>
+</div>
+<div class="chapter-end"><a class="button primary" href="ssr.html">Rendu côté serveur et hydratation →</a></div></article>
+</div><nav class="card-controls" aria-label="Navigation des slides"><button class="button" id="previous" disabled>← Précédente</button><span class="page-number" id="page-number"></span><button class="button primary" id="next">Suivante →</button></nav>
+</div></div></main>
+<footer class="site-footer"><span>Le labo React / CODA</span><a href="index.html#suite">Retour au parcours ↑</a></footer>
+
+<script defer src="assets/slides.js"></script></body></html>

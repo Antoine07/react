@@ -1,35 +1,35 @@
 // Le délai simule la réponse du serveur.
-const groups = {
-  A: { delay: 2200, name: 'Ada' },
-  B: { delay: 350, name: 'Lin' }
+const posts = {
+  port: { delay: 2200, title: 'Le marché du port' },
+  velo: { delay: 350, title: 'Une balade à vélo' }
 }
 
-function Group() {
-  const [group, setGroup] = React.useState(null)
-  const [student, setStudent] = React.useState('')
+function Post() {
+  const [postId, setPostId] = React.useState(null)
+  const [title, setTitle] = React.useState('')
 
   React.useEffect(() => {
-    if (!group) return
-    const { delay, name } = groups[group]
-    const timerId = setTimeout(() => setStudent(name), delay)
+    if (!postId) return
+    const { delay, title } = posts[postId]
+    const timerId = setTimeout(() => setTitle(title), delay)
     return () => clearTimeout(timerId)
-  }, [group])
+  }, [postId])
 
-  function selectGroup(id) {
-    setStudent('')
-    setGroup(id)
+  function selectPost(id) {
+    setTitle('')
+    setPostId(id)
   }
 
   return (
     <main>
       <div>
-        <button disabled={group === 'A'} onClick={() => selectGroup('A')}>Groupe A · lent</button>
-        <button disabled={group === 'B'} onClick={() => selectGroup('B')}>Groupe B · rapide</button>
+        <button disabled={postId === 'port'} onClick={() => selectPost('port')}>Port · lent</button>
+        <button disabled={postId === 'velo'} onClick={() => selectPost('velo')}>Vélo · rapide</button>
       </div>
-      <p>Groupe demandé · <output>{group || 'aucun'}</output></p>
-      <p role="status">{!group ? 'Choisissez un groupe' : student || 'Chargement…'}</p>
+      <p>Article demandé · <output>{postId || 'aucun'}</output></p>
+      <p role="status">{!postId ? 'Choisissez un article' : title || 'Chargement…'}</p>
     </main>
   )
 }
 
-ReactDOM.createRoot(document.getElementById('root')).render(<Group />)
+ReactDOM.createRoot(document.getElementById('root')).render(<Post />)

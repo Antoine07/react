@@ -5,16 +5,18 @@ const md = require('markdown-it')({html:true,highlight:(s,lang)=>hl.getLanguage(
 const esc = md.utils.escapeHtml
 const write = (name,data)=>fs.writeFileSync('../docs/'+name,data)
 // Le document isolé de l’éditeur ne peut pas toujours lire les scripts file://.
-const runtime = Object.fromEntries(['react','react-dom','jsx','react19'].map(name =>
+const runtime = Object.fromEntries(['jsx','react19'].map(name =>
   [name, fs.readFileSync('../docs/exemples/lib/'+name+'.js','utf8')]))
 write('assets/runtime-local.js','window.demoRuntime = '+JSON.stringify(runtime)+';\n')
+write('exemples/posts.json', fs.readFileSync('../sandbox-react/public/exercices/19/posts.json'))
+write('exemples/hydratation.html', require('./hydratation.cjs')())
 const pad = n=>String(n).padStart(2,'0')
 const days = [
-  ['Fondamentaux','Du DOM aux composants','Pourquoi le nombre affiché peut-il être faux après un clic ? Créez un compteur, un panier et une liste de tâches. Réunissez ensuite les scores d’Ada et de Lin.'],
-  ['Interactions','Hooks et formulaires','Filtrez une liste, mettez un chronomètre en pause et vérifiez une inscription.'],
-  ['Routes et accès','Des routes à l’API privée','Ouvrez la fiche de Lin, retrouvez la recherche au retour et vérifiez les droits d’accès.'],
-  ['Architecture','Organiser le tableau de bord','Réutilisez une recherche et regroupez les règles qui font évoluer un panier.'],
-  ['Qualité','Tests et soutenance','Testez la recherche et la validation d’un exercice. Présentez le résultat.']
+  ['Fondamentaux','Du DOM aux composants','Réservez des places, composez un menu et comptez les points de deux équipes. Terminez par le tableau de bord de la promotion.'],
+  ['Interactions','Hooks et formulaires','Manipulez une horloge, convertissez un nombre en binaire et validez une inscription.'],
+  ['Routes et accès','Des routes à l’API privée','Ouvrez un article par son adresse, changez le thème du blog puis contrôlez les accès au tableau de bord.'],
+  ['Architecture','Organiser le tableau de bord','Filtrez deux étagères de livres et regroupez les actions d’un panier.'],
+  ['Qualité','Tests et soutenance','Testez un filtre, corrigez le tri de morceaux et présentez votre projet.']
 ]
 function page(title,body,chapter) {
   const back=chapter?.optional?'index.html#suite':chapter?.day?'index.html#j'+chapter.day:'index.html'
@@ -23,7 +25,7 @@ function page(title,body,chapter) {
 <meta name="theme-color" content="#f7f8f2"><title>${title} · Le labo React</title>
 <link rel="stylesheet" href="assets/site.css"><link rel="stylesheet" href="assets/slides.css"><link rel="stylesheet" href="assets/labo.css">
 ${body.includes('data-diagram=')?'<link rel="stylesheet" href="assets/diagrams.css"><script defer src="assets/diagrams.js"></script>':''}
-<noscript><style>.slide-card[hidden]{display:block!important}.slide-card{margin-bottom:24px}.card-controls,.deck-toolbar,.edit-actions,.editor,.qcm-submit{display:none!important}.print-answer{display:block!important}</style></noscript></head>
+${body.includes('class="route-map"')?'<link rel="stylesheet" href="assets/routes.css">':''}<noscript><style>.slide-card[hidden]{display:block!important}.slide-card{margin-bottom:24px}.card-controls,.deck-toolbar,.edit-actions,.editor,.qcm-submit{display:none!important}.print-answer{display:block!important}</style></noscript></head>
 <body${chapter?' class="deck-page"':''}><a class="skip-link" href="#contenu">Aller au contenu</a>
 <header class="site-header"><a class="brand" href="index.html"><span class="brand-icon" aria-hidden="true">r.</span> Le labo React <span class="brand-course">/ CODA</span></a>
 <nav class="header-actions" aria-label="Navigation principale">${chapter?`<a class="back-link" href="${back}">← Le parcours</a><button class="icon-button" id="fullscreen" title="Plein écran (F)" aria-label="Passer en plein écran">⤢</button>`:`<a class="back-link" href="#j1">Le parcours</a><a class="back-link" href="projet.html">Projet fil rouge</a><a class="back-link" href="ressources.html">Ressources ↗</a>`}</nav></header>
@@ -94,7 +96,10 @@ const chapters=days.flatMap((_,i)=>[
   }),quiz(i+1)])
 const extensions = [
   ['zustand', 'Zustand · Partager un état', 'Garder la sélection à jour dans les cartes et le bandeau.', 'État partagé'],
-  ['tanstack-query', 'TanStack Query · Actualiser les données', 'Afficher les places restantes après une réservation.', 'Données distantes']
+  ['tanstack-query', 'TanStack Query · Actualiser les données', 'Afficher les places restantes après une réservation.', 'Données distantes'],
+  ['tanstack-router', 'TanStack Router · Navigation et filtres', 'Partager une recherche par son adresse et ouvrir la fiche d’un livre.', 'Navigation'],
+  ['dashboard-securise', 'Un tableau de bord sécurisé', 'Protéger les pages avec TanStack Router et contrôler les droits avec l’API.', 'Accès privés'],
+  ['ssr', 'Rendu côté serveur et hydratation', 'Pourquoi le compteur est-il visible avant de réagir aux clics ?', 'SSR']
 ].map(([slug,title,desc,kind])=>({slug,title,desc,kind,optional:true,items:slides(fs.readFileSync(slug+'.md','utf8'))}))
 const other = [['approfondir','Hooks · Pour aller plus loin','Démonstrations facultatives et repères de version. Retournez au guide pour les exercices essentiels.'],['projet','Projet fil rouge','Un tableau de bord pour suivre les exercices de la promotion.'],['ressources','Exemples et ressources','Pour démarrer, réviser ou retrouver les fichiers du projet.']].map(([slug,title,desc])=>({slug,title,desc,kind:'CODA',items:slides(fs.readFileSync(slug+'.md','utf8'))}))
 const exerciseIndex = days.map(([name], dayIndex) => {
@@ -135,18 +140,18 @@ ${i===n-1?`<div class="chapter-end"><a class="button primary" href="${next.slug}
 function card(c){
   const tp=c.kind.startsWith('TP'), quiz=c.kind==='QCM'
   const tasks=c.items.filter(item=>item.practice).map(item=>item.title.split(' · ')[0])
-  const label=tasks.length>1 ? 'Exercices '+tasks[0].slice(-2)+' à '+tasks.at(-1).slice(-2) : tasks[0] || 'QCM J'+c.day
+  const label=tasks.length>1 ? 'Exercices '+tasks[0].slice(-2)+' à '+tasks.at(-1).slice(-2) : tasks[0] || (quiz ? 'QCM J'+c.day : 'Démonstration')
   return `<a href="${c.slug}.html" class="path-card ${tp?'problem-card':quiz?'quiz-card':'course-card'}"><span class="card-top"><span class="step-number">${esc(label)}</span><span class="pill">${c.kind}</span></span><h3>${c.title}</h3><p>${c.desc}</p><span class="card-bottom">${c.items.length} slides <span>${tp?'Passer au TP':quiz?'Se tester':'Ouvrir le cours'} ↗</span></span></a>`
 }
 write('index.html',page('React · 3ᵉ année',`<main class="home" id="contenu"><section class="hero"><div>
 <p class="eyebrow"><span class="status-dot"></span>Développement web / 3ᵉ année</p>
 <h1>Apprendre React.<br>Du compteur<br><span>au dashboard.</span></h1>
-<p class="hero-description">Un clic valide un exercice. Comment garder le compteur, la fiche de l’étudiant et le bilan de la classe à jour&nbsp;?</p>
+<p class="hero-description">Découvrez chaque notion avec un exemple à manipuler. En fin de journée, appliquez-la au tableau de bord de la promotion.</p>
 <div class="actions"><a class="button primary" href="dom.html">Commencer le parcours →</a><a class="button" href="projet.html">Découvrir le projet</a></div>
-<p class="hero-note">5 jours · ${chapters.flatMap(c=>c.items).filter(item=>item.practice).length} activités · 2 approfondissements facultatifs</p>
+<p class="hero-note">5 jours · ${chapters.flatMap(c=>c.items).filter(item=>item.practice).length} activités · ${extensions.length} approfondissements facultatifs</p>
 <aside class="install-card" id="installation" aria-labelledby="installation-title">
 <h2 id="installation-title">Installation</h2>
-<p>Vous disposez d’une <a href="http://localhost:5173/" target="_blank" rel="noopener">sandbox React ↗</a> pour les 36 exercices.</p>
+<p>Vous disposez d’une <a href="http://localhost:5173/" target="_blank" rel="noopener">sandbox React ↗</a> pour les ${activities.size} activités.</p>
 <p>Dans <code>sandbox-react</code>, lancez <code>docker compose up --build</code>.</p>
 </aside></div>
 <div class="hero-illustration hero-demo"><div class="diagram-heading"><span class="mini-label">Le compteur d’Ada</span><span class="pill">Démo interactive</span></div>
@@ -160,7 +165,7 @@ write('index.html',page('React · 3ᵉ année',`<main class="home" id="contenu">
 <p class="catalogue-legend"><span class="legend-dot course-dot"></span>Cours et exercices<span class="legend-dot problem-dot"></span>Projet fil rouge<span class="legend-dot quiz-dot"></span>QCM</p>
 ${days.map(([,heading,goal],i)=>`<section class="home-path-section" id="j${i+1}"><div class="section-heading"><div><p class="eyebrow">Jour ${pad(i+1)}</p><h2>${heading}</h2></div><p>${goal}</p></div>
 <nav class="path-grid" aria-label="Jour ${i+1}">${chapters.filter(c=>c.day===i+1).map(card).join('\n')}</nav></section>`).join('\n')}
-<section class="home-path-section" id="suite"><div class="section-heading"><div><p class="eyebrow">Après le jour 5 · Facultatif</p><h2>Approfondissements</h2></div><p>Choisissez un chapitre selon les besoins du groupe. Les deux sont indépendants et hors évaluation. Pour une séance courte, faites seulement la démonstration.</p></div>
+<section class="home-path-section" id="suite"><div class="section-heading"><div><p class="eyebrow">Après le jour 5 · Facultatif</p><h2>Approfondissements</h2></div><p>Hors évaluation. Pour le tableau de bord sécurisé, commencez par TanStack Query et TanStack Router.</p></div>
 <nav class="path-grid further-grid" aria-label="Approfondissements">${extensions.map(card).join('\n')}</nav></section>
 <aside class="project-banner"><div><p class="eyebrow">Projet fil rouge · 5 jalons</p><h2>Suivre les progrès d’une promotion</h2><p>Retrouvez le cahier des charges, les scénarios de validation et la grille de soutenance.</p></div><div class="project-actions"><a class="button primary" href="projet.html">Ouvrir le projet →</a><a class="source-link" href="ressources.html">Exemples et fichiers de départ ↗</a></div></aside>
 <aside class="home-tip"><span class="tip-mark">i</span><p>Utilisez les flèches du clavier pour avancer ou activez la lecture continue. Retrouvez les exercices par numéro dans les ressources.</p></aside></main>`))

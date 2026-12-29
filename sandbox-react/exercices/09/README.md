@@ -1,9 +1,7 @@
-# Exercice 09 · Effacer un champ et retrouver le curseur
+# Exercice 09 · Placer le curseur dans le premier champ vide
 
 Fichier de travail · `exercices/09/main.jsx`
 
-Créez deux champs de recherche, « Groupe A » et « Groupe B ». Ajoutez un bouton « Effacer » à côté de chacun. Utilisez `useRef` pour gérer le focus.
+Créez un formulaire de livraison avec deux champs, « Rue » et « Ville », et un bouton « Valider ». Utilisez `useRef` pour placer le curseur dans le premier champ vide à la validation.
 
-Un clic vide uniquement le champ concerné. Le curseur doit y revenir immédiatement.
-
-**Essai** — Saisissez « Ada » dans A et « Lin » dans B. Effacez B puis tapez « Léa » sans cliquer ailleurs. A contient toujours « Ada ».
+**Essai** — Validez sans rien remplir. Le curseur arrive dans « Rue ». Renseignez la rue et validez de nouveau. Le curseur passe dans « Ville ». Une fois les deux champs remplis, affichez « Adresse complète ».

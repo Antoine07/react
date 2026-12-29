@@ -1,14 +1,15 @@
-# Exercice 04 · Personnaliser un composant avec les props
+# Exercice 04 · Afficher deux articles avec le même composant
 
 Fichier de travail · `exercices/04/main.jsx`
 
-Créez un composant `Counter` qui reçoit un prénom (`name`), un nombre d’exercices réalisés (`value`) et un objectif (`max`).
+Créez un composant `Post` et utilisez-le deux fois. Chaque article affiche un titre, un auteur et un court texte. Si l’auteur est absent, affichez « Anonyme ».
 
-Utilisez-le deux fois pour afficher ces deux cartes.
+**Résultat attendu**
 
 ```text
-Ada       Lin
-2 / 3     1 / 5
+Le marché du port       Une balade à vélo
+Par Inès                Par Anonyme
+Ouvert le samedi.       Départ à 9 h.
 ```
 
-**Essai** — Donnez la valeur 3 à Ada dans le JSX. Sa carte doit afficher « Terminé ». Celle de Lin doit rester identique.
+**Essai** — Ajoutez un auteur au second article. Seule sa signature change.

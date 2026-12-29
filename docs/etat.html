@@ -8,23 +8,24 @@
 <header class="site-header"><a class="brand" href="index.html"><span class="brand-icon" aria-hidden="true">r.</span> Le labo React <span class="brand-course">/ CODA</span></a>
 <nav class="header-actions" aria-label="Navigation principale"><a class="back-link" href="index.html#j1">← Le parcours</a><button class="icon-button" id="fullscreen" title="Plein écran (F)" aria-label="Passer en plein écran">⤢</button></nav></header>
 <main class="learning-main" id="contenu">
-<div class="page-heading"><div><p class="eyebrow">Jour 1 / Fondamentaux · useState</p><h1>La mémoire du composant</h1><p>Donner à Ada et Lin deux compteurs indépendants.</p></div><span class="chapter-count">8 slides</span></div>
+<div class="page-heading"><div><p class="eyebrow">Jour 1 / Fondamentaux · useState</p><h1>La mémoire du composant</h1><p>Donner à Ada et Lin deux compteurs indépendants.</p></div><span class="chapter-count">9 slides</span></div>
 <div class="deck-toolbar"><div class="mode-switch" role="group" aria-label="Mode d’affichage"><button id="mode-slides" aria-pressed="true">Slides</button><button id="mode-reading" aria-pressed="false">Lecture continue</button></div>
 <div class="toolbar-actions"><button class="text-button" id="print">Imprimer / PDF ↗</button><button class="text-button mobile-only" id="toggle-outline" aria-expanded="false" aria-controls="outline">Sommaire ☰</button></div></div>
-<div class="progress-line"><span id="position" role="status" aria-live="polite">Slide 1 sur 8</span><span id="progress-label"></span></div><progress id="progress" max="8" value="1" aria-label="Progression du chapitre"></progress>
+<div class="progress-line"><span id="position" role="status" aria-live="polite">Slide 1 sur 9</span><span id="progress-label"></span></div><progress id="progress" max="9" value="1" aria-label="Progression du chapitre"></progress>
 <div class="learning-layout"><aside class="sidebar" id="outline"><p class="sidebar-title">DANS CE CHAPITRE</p><nav class="slide-list" aria-label="Sommaire des slides">
 <a class="slide-link" href="#1" data-slide-link="1"><small>01</small><span>useState · Comment garder une valeur après un clic ?</span></a>
 <a class="slide-link" href="#2" data-slide-link="2"><small>02</small><span>Un compteur par étudiant</span></a>
-<a class="slide-link" href="#3" data-slide-link="3"><span>Exercice 05 · Créer deux compteurs indépendants avec useState</span></a>
+<a class="slide-link" href="#3" data-slide-link="3"><span>Exercice 05 · Compter les points de deux équipes</span></a>
 <a class="slide-link" href="#4" data-slide-link="4"><small>04</small><span>Du clic à l’écran</span></a>
 <a class="slide-link" href="#5" data-slide-link="5"><small>05</small><span>Pourquoi deux appels à setCount donnent-ils parfois 1 ?</span></a>
-<a class="slide-link" href="#6" data-slide-link="6"><small>06</small><span>Où écrire le code ?</span></a>
-<a class="slide-link" href="#7" data-slide-link="7"><small>07</small><span>Modifier le score sans perdre le prénom</span></a>
-<a class="slide-link" href="#8" data-slide-link="8"><span>Exercice 06 · Calculer le montant d’un panier</span></a></nav>
+<a class="slide-link" href="#6" data-slide-link="6"><small>06</small><span>Faut-il mémoriser le nombre de places libres ?</span></a>
+<a class="slide-link" href="#7" data-slide-link="7"><small>07</small><span>Modifier une réservation sans perdre son nom</span></a>
+<a class="slide-link" href="#8" data-slide-link="8"><small>08</small><span>map · Un bouton par concert</span></a>
+<a class="slide-link" href="#9" data-slide-link="9"><span>Exercice 06 · Calculer le montant d’un panier</span></a></nav>
 <p class="keyboard-note"><kbd>←</kbd> <kbd>→</kbd> Naviguer · <kbd>F</kbd> Plein écran</p><a class="source-link" href="projet.html">Projet fil rouge ↗</a><a class="source-link" href="ressources.html">Exemples et ressources ↗</a></aside>
 <div class="content-column"><div id="slides">
 <article id="slide-1" class="slide-card" aria-labelledby="titre-0" >
-<p class="question-kicker">La mémoire du composant<span class="pill">01 / 08</span></p>
+<p class="question-kicker">La mémoire du composant<span class="pill">01 / 09</span></p>
 <div class="prose"><h2 id="titre-0">useState · Comment garder une valeur après un clic ?</h2><p>Le bouton « Afficher » révèle un code et devient « Masquer ». Comment savoir quel texte afficher au prochain clic ?</p>
 <div data-lab><iframe title="Afficher ou masquer un code fictif" src="exemples/visibility.html" class="double"></iframe>
 <details><summary>Modifier le code et tester</summary>
@@ -55,7 +56,7 @@ ReactDOM.createRoot(document.getElementById('root')).render(&lt;SecretField /&gt
 <div id="root"></div>
 <p id="erreur" role="alert"></p>
 <script>window.addEventListener("error",event=>document.getElementById("erreur").textContent=event.message)</script>
-<script src="exemples/lib/react.js"></script><script src="exemples/lib/react-dom.js"></script>
+<script src="exemples/lib/react19.js"></script>
 <script type="text/jsx">
 /* SOURCE */
 </script>
@@ -75,7 +76,7 @@ ReactDOM.createRoot(document.getElementById('root')).render(&lt;SecretField /&gt
 </div>
 </article>
 <article id="slide-2" class="slide-card" aria-labelledby="titre-1" hidden>
-<p class="question-kicker">La mémoire du composant<span class="pill">02 / 08</span></p>
+<p class="question-kicker">La mémoire du composant<span class="pill">02 / 09</span></p>
 <div class="prose"><h2 id="titre-1">Un compteur par étudiant</h2><p>Ada gagne un point. Lin doit rester à zéro. Pour cela, chaque <code>Counter</code> garde son propre score.</p>
 <pre><code class="language-jsx"><span class="hljs-keyword">function</span> <span class="hljs-title function_">Counter</span>(<span class="hljs-params">{ name }</span>) {
   <span class="hljs-keyword">const</span> [count, setCount] = <span class="hljs-title class_">React</span>.<span class="hljs-title function_">useState</span>(<span class="hljs-number">0</span>)
@@ -111,7 +112,7 @@ root.render(&lt;&gt;
 <div id="root"></div>
 <p id="erreur" role="alert"></p>
 <script>window.addEventListener("error",event=>document.getElementById("erreur").textContent=event.message)</script>
-<script src="exemples/lib/react.js"></script><script src="exemples/lib/react-dom.js"></script>
+<script src="exemples/lib/react19.js"></script>
 <script type="text/jsx">
 /* SOURCE */
 </script>
@@ -126,14 +127,16 @@ root.render(&lt;&gt;
 </div>
 </article>
 <article id="slide-3" class="slide-card exercise" aria-labelledby="titre-2" hidden>
-<p class="question-kicker">Pratique<span class="pill">Diapo 03 / 08</span></p>
-<div class="prose"><h2 id="titre-2">Exercice 05 · Créer deux compteurs indépendants avec useState</h2><p>Créez deux compteurs avec <code>useState</code>, un pour Ada et un pour Lin. Les deux commencent à zéro.</p>
-<p>Chaque compteur possède ses propres boutons « +1 », « −1 » et « Réinitialiser ». Désactivez « −1 » à 0 et « +1 » à 5.</p>
-<p><strong>Essai</strong> — Donnez deux points à Ada et un à Lin. Réinitialisez Ada. Elle revient à 0 et Lin reste à 1.</p>
+<p class="question-kicker">Pratique<span class="pill">Diapo 03 / 09</span></p>
+<div class="prose"><h2 id="titre-2">Exercice 05 · Compter les points de deux équipes</h2><p>Créez deux compteurs indépendants avec <code>useState</code>. Chaque équipe démarre à zéro et possède trois boutons.</p>
+<pre><code class="language-text">Bleus   0   [ +1 ] [ +2 ] [ Remise à zéro ]
+Verts   0   [ +1 ] [ +2 ] [ Remise à zéro ]
+</code></pre>
+<p><strong>Essai</strong> — Ajoutez 2 puis 1 aux Bleus et 1 aux Verts. Remettez les Bleus à zéro. Le score doit être de 0 à 1.</p>
 </div>
 </article>
 <article id="slide-4" class="slide-card" aria-labelledby="titre-3" hidden>
-<p class="question-kicker">La mémoire du composant<span class="pill">04 / 08</span></p>
+<p class="question-kicker">La mémoire du composant<span class="pill">04 / 09</span></p>
 <div class="prose"><h2 id="titre-3">Du clic à l’écran</h2><p>Ada a 2 points. Elle clique sur « +1 ». À quel moment le 3 apparaît-il ?</p>
 <figure class="dg" data-diagram="render"><figcaption>À quel moment voit-on le 3 ?</figcaption><div class="dg-flow"><div class="dg-node event"><b>1 · Clic</b><span>+1 pour Ada</span></div><svg class="dg-link" width="32" height="22" aria-hidden="true" viewBox="0 0 32 22"><path d="M3 11H28M21 4L28 11L21 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="dg-node state"><b>2 · État</b><span>Score · <strong data-out="score">2</strong></span></div><svg class="dg-link" width="32" height="22" aria-hidden="true" viewBox="0 0 32 22"><path d="M3 11H28M21 4L28 11L21 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="dg-node component"><b>3 · Rendu</b><span>Vue · <strong data-out="view">2</strong></span></div><svg class="dg-link" width="32" height="22" aria-hidden="true" viewBox="0 0 32 22"><path d="M3 11H28M21 4L28 11L21 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="dg-node dom"><b>4 · Commit</b><span>DOM · <strong data-out="dom">2</strong></span></div><svg class="dg-link" width="32" height="22" aria-hidden="true" viewBox="0 0 32 22"><path d="M3 11H28M21 4L28 11L21 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="dg-node dom"><b>5 · Écran</b><span>Affiché · <strong data-out="screen">2</strong></span></div></div><div class="dg-controls"><button type="button" data-do="step">Étape suivante</button></div><div class="dg-status" role="status">Avant le clic, le DOM contient 2 et l’écran affiche 2. Avancez étape par étape.</div></figure>
 <ol>
@@ -146,7 +149,7 @@ root.render(&lt;&gt;
 </div>
 </article>
 <article id="slide-5" class="slide-card" aria-labelledby="titre-4" hidden>
-<p class="question-kicker">La mémoire du composant<span class="pill">05 / 08</span></p>
+<p class="question-kicker">La mémoire du composant<span class="pill">05 / 09</span></p>
 <div class="prose"><h2 id="titre-4">Pourquoi deux appels à setCount donnent-ils parfois 1 ?</h2><p>Le compteur part de 0. Pendant le clic, <code>count</code> garde la valeur du rendu en cours.</p>
 <pre><code class="language-js"><span class="hljs-keyword">function</span> <span class="hljs-title function_">replaceTwice</span>(<span class="hljs-params"></span>) {
   <span class="hljs-title function_">setCount</span>(count + <span class="hljs-number">1</span>)
@@ -187,8 +190,8 @@ root.render(&lt;&gt;
 </div>
 </article>
 <article id="slide-6" class="slide-card" aria-labelledby="titre-5" hidden>
-<p class="question-kicker">La mémoire du composant<span class="pill">06 / 08</span></p>
-<div class="prose"><h2 id="titre-5">Où écrire le code ?</h2><p>Ada a validé 2 exercices sur 5. Il lui en reste 3. Faut-il garder les deux nombres en mémoire ?</p>
+<p class="question-kicker">La mémoire du composant<span class="pill">06 / 09</span></p>
+<div class="prose"><h2 id="titre-5">Faut-il mémoriser le nombre de places libres ?</h2><p>Sur cinq places, deux sont réservées. Il en reste trois. Faut-il garder les deux nombres en mémoire ?</p>
 <pre><code class="language-jsx"><span class="hljs-keyword">const</span> [count, setCount] = <span class="hljs-title class_">React</span>.<span class="hljs-title function_">useState</span>(<span class="hljs-number">2</span>)
 <span class="hljs-keyword">const</span> remaining = <span class="hljs-number">5</span> - count
 </code></pre>
@@ -206,49 +209,111 @@ root.render(&lt;&gt;
 <td>Dans le calcul du rendu</td>
 </tr>
 <tr>
-<td>Envoyer un bilan quand on clique</td>
+<td>Envoyer une réservation au clic</td>
 <td>Dans la fonction du bouton</td>
 </tr>
 <tr>
 <td>Garder le titre de l’onglet à jour</td>
-<td>Dans un effet qui suit le score</td>
+<td>Dans un effet qui suit les réservations</td>
 </tr>
 </tbody>
 </table></div>
-<p>React peut recalculer la page plusieurs fois. Envoyer un bilan pendant le rendu risquerait donc de l’envoyer plusieurs fois.</p>
+<p>React peut recalculer la page plusieurs fois. Envoyer une réservation pendant le rendu risquerait donc de l’envoyer plusieurs fois.</p>
 <p><a href="https://fr.react.dev/learn/you-might-not-need-an-effect">Quand utiliser un effet ?</a></p>
 </div>
 </article>
 <article id="slide-7" class="slide-card" aria-labelledby="titre-6" hidden>
-<p class="question-kicker">La mémoire du composant<span class="pill">07 / 08</span></p>
-<div class="prose"><h2 id="titre-6">Modifier le score sans perdre le prénom</h2><p>La fiche contient <code>{ id: 'ada', name: 'Ada', completed: 2 }</code>. Après un clic, seul le score doit changer.</p>
-<pre><code class="language-jsx"><span class="hljs-keyword">function</span> <span class="hljs-title function_">StudentCard</span>(<span class="hljs-params"></span>) {
-  <span class="hljs-keyword">const</span> [student, setStudent] = <span class="hljs-title class_">React</span>.<span class="hljs-title function_">useState</span>({
-    <span class="hljs-attr">id</span>: <span class="hljs-string">&#x27;ada&#x27;</span>, <span class="hljs-attr">name</span>: <span class="hljs-string">&#x27;Ada&#x27;</span>, <span class="hljs-attr">completed</span>: <span class="hljs-number">2</span>
-  })
-  <span class="hljs-keyword">function</span> <span class="hljs-title function_">validateExercise</span>(<span class="hljs-params"></span>) {
-    <span class="hljs-title function_">setStudent</span>(<span class="hljs-function"><span class="hljs-params">previous</span> =&gt;</span> ({
-      ...previous,
-      <span class="hljs-attr">completed</span>: previous.<span class="hljs-property">completed</span> + <span class="hljs-number">1</span>
-    }))
+<p class="question-kicker">La mémoire du composant<span class="pill">07 / 09</span></p>
+<div class="prose"><h2 id="titre-6">Modifier une réservation sans perdre son nom</h2><p>Il reste deux places pour le concert de jazz. Quand une personne réserve, il doit rester une place et le nom du concert doit toujours apparaître.</p>
+<pre><code class="language-jsx"><span class="hljs-keyword">function</span> <span class="hljs-title function_">Concert</span>(<span class="hljs-params"></span>) {
+  <span class="hljs-keyword">const</span> [show, setShow] = <span class="hljs-title class_">React</span>.<span class="hljs-title function_">useState</span>({ <span class="hljs-attr">title</span>: <span class="hljs-string">&#x27;Jazz&#x27;</span>, <span class="hljs-attr">seats</span>: <span class="hljs-number">2</span> })
+
+  <span class="hljs-keyword">function</span> <span class="hljs-title function_">book</span>(<span class="hljs-params"></span>) {
+    <span class="hljs-title function_">setShow</span>({ ...show, <span class="hljs-attr">seats</span>: show.<span class="hljs-property">seats</span> - <span class="hljs-number">1</span> })
   }
+
   <span class="hljs-keyword">return</span> <span class="language-xml"><span class="hljs-tag">&lt;<span class="hljs-name">section</span>&gt;</span>
-    <span class="hljs-tag">&lt;<span class="hljs-name">strong</span>&gt;</span>{student.name}<span class="hljs-tag">&lt;/<span class="hljs-name">strong</span>&gt;</span>
-    <span class="hljs-tag">&lt;<span class="hljs-name">output</span>&gt;</span>{student.completed}<span class="hljs-tag">&lt;/<span class="hljs-name">output</span>&gt;</span>
-    <span class="hljs-tag">&lt;<span class="hljs-name">button</span> <span class="hljs-attr">disabled</span>=<span class="hljs-string">{student.completed</span> &gt;</span>= 5} onClick={validateExercise}&gt;+1<span class="hljs-tag">&lt;/<span class="hljs-name">button</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">strong</span>&gt;</span>{show.title}<span class="hljs-tag">&lt;/<span class="hljs-name">strong</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">output</span>&gt;</span>{show.seats}<span class="hljs-tag">&lt;/<span class="hljs-name">output</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">button</span> <span class="hljs-attr">disabled</span>=<span class="hljs-string">{show.seats</span> === <span class="hljs-string">0}</span> <span class="hljs-attr">onClick</span>=<span class="hljs-string">{book}</span>&gt;</span>Réserver<span class="hljs-tag">&lt;/<span class="hljs-name">button</span>&gt;</span>
   <span class="hljs-tag">&lt;/<span class="hljs-name">section</span>&gt;</span></span>
 }
 
-<span class="hljs-title class_">ReactDOM</span>.<span class="hljs-title function_">createRoot</span>(<span class="hljs-variable language_">document</span>.<span class="hljs-title function_">getElementById</span>(<span class="hljs-string">&#x27;root&#x27;</span>)).<span class="hljs-title function_">render</span>(<span class="language-xml"><span class="hljs-tag">&lt;<span class="hljs-name">StudentCard</span> /&gt;</span></span>)
+<span class="hljs-title class_">ReactDOM</span>.<span class="hljs-title function_">createRoot</span>(<span class="hljs-variable language_">document</span>.<span class="hljs-title function_">getElementById</span>(<span class="hljs-string">&#x27;root&#x27;</span>)).<span class="hljs-title function_">render</span>(<span class="language-xml"><span class="hljs-tag">&lt;<span class="hljs-name">Concert</span> /&gt;</span></span>)
 </code></pre>
-<p><code>...previous</code> copie les propriétés de la fiche. La ligne suivante remplace le score par 3. On obtient <strong>Ada 3</strong>.</p>
-<p>Sans la copie, le nouvel objet contiendrait uniquement <code>completed</code>. Le prénom disparaîtrait de la page.</p>
+<p><code>...show</code> copie les propriétés du concert. <code>seats</code> remplace ensuite le nombre de places. Après le clic, on lit <strong>Jazz 1</strong>.</p>
+<p><strong>Erreur fréquente</strong> — Avec <code>setShow({ seats: show.seats - 1 })</code>, le nouveau concert ne contient plus de titre. Le mot « Jazz » disparaît.</p>
 <p><a href="https://fr.react.dev/learn/updating-objects-in-state">Mettre à jour un objet</a></p>
 </div>
 </article>
-<article id="slide-8" class="slide-card exercise" aria-labelledby="titre-7" hidden>
-<p class="question-kicker">Application<span class="pill">Diapo 08 / 08</span></p>
-<div class="prose"><h2 id="titre-7">Exercice 06 · Calculer le montant d’un panier</h2><p>Créez un panier contenant un clavier à 50 €, une souris à 25 € et un écran à 200 €.</p>
+<article id="slide-8" class="slide-card" aria-labelledby="titre-7" hidden>
+<p class="question-kicker">La mémoire du composant<span class="pill">08 / 09</span></p>
+<div class="prose"><h2 id="titre-7">map · Un bouton par concert</h2><p>Réservez la dernière place pour le concert de rock. Le bouton affiche « Complet ». Les deux places de jazz restent disponibles.</p>
+<div data-lab><iframe title="Réserver une place de concert" src="exemples/tickets.html" class="double"></iframe>
+<details><summary>Modifier le code et tester</summary>
+<textarea class="editor" aria-label="Code de la démonstration" rows="17" spellcheck="false">function TicketOffice() {
+  const [shows, setShows] = React.useState([
+    { id: 'jazz', title: 'Jazz', seats: 2 },
+    { id: 'rock', title: 'Rock', seats: 1 }
+  ])
+
+  function book(id) {
+    setShows(shows.map(show =&gt;
+      show.id === id ? { ...show, seats: show.seats - 1 } : show
+    ))
+  }
+
+  return &lt;main&gt;
+    {shows.map(show =&gt;
+      &lt;section key={show.id}&gt;
+        &lt;strong&gt;{show.title}&lt;/strong&gt;
+        &lt;output&gt;{show.seats}&lt;/output&gt;
+        &lt;button disabled={show.seats === 0} onClick={() =&gt; book(show.id)}&gt;
+          {show.seats === 0 ? 'Complet' : 'Réserver'}
+        &lt;/button&gt;
+      &lt;/section&gt;
+    )}
+  &lt;/main&gt;
+}
+
+ReactDOM.createRoot(document.getElementById('root')).render(&lt;TicketOffice /&gt;)</textarea>
+<div class="edit-actions"><button class="button primary" data-run>Exécuter →</button><button class="button" data-reset>Réinitialiser</button></div>
+</details><template>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Réserver une place de concert</title><style>body{font:1rem system-ui;color:#203b36;background:#f7f8f2;display:grid;place-content:center;min-height:94vh;margin:0}section{display:flex;align-items:center;justify-content:center;gap:clamp(8px,4vw,25px);padding:10px}output{font-size:2rem;font-weight:650;min-width:1ch}button{background:#275c47;color:white;border:0;border-radius:12px;padding:12px 20px;font:inherit;cursor:pointer}button:disabled{opacity:.45}#erreur{color:#943623;max-width:80vw;overflow-wrap:anywhere}main{width:min(92vw,26rem);padding:10px 0}main div{display:flex;gap:.5rem;margin-top:8px}input{min-width:0;flex:1;font:inherit;border:1px solid #718478;border-radius:10px;padding:8px}main button{padding:10px}ul{padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin:6px 0;min-height:32px}li{padding:6px 10px;background:#e2f299;border-radius:10px}main p{margin:10px 0 0}main output{font-size:1.15rem}main{display:grid;gap:12px;width:min(90vw,24rem)}main p,main ul{margin:0}main section{justify-content:space-between;padding:0;gap:6px}main section button{min-width:9rem}main label{cursor:pointer;align-self:center}main output{background:#e2f299;padding:3px 8px;border-radius:8px}main input:focus{outline:3px solid #275c47;outline-offset:1px}#erreur:empty{display:none}</style>
+
+<div id="root"></div>
+<p id="erreur" role="alert"></p>
+<script>window.addEventListener("error",event=>document.getElementById("erreur").textContent=event.message)</script>
+<script src="exemples/lib/react19.js"></script>
+<script type="text/jsx">
+/* SOURCE */
+</script>
+<script src="exemples/lib/jsx.js"></script>
+</template>
+<a class="source" href="exemples/tickets.html" target="_blank" rel="noopener">Ouvrir l’exemple seul ↗</a></div>
+<p><code>map</code> crée un nouveau tableau en transformant chaque élément. Pour <strong>afficher</strong> les concerts, on transforme chaque concert en une ligne de JSX.</p>
+<pre><code class="language-jsx">&lt;ul&gt;
+  {shows.<span class="hljs-title function_">map</span>(<span class="hljs-function"><span class="hljs-params">show</span> =&gt;</span>
+    <span class="language-xml"><span class="hljs-tag">&lt;<span class="hljs-name">li</span> <span class="hljs-attr">key</span>=<span class="hljs-string">{show.id}</span>&gt;</span>{show.title} · {show.seats}<span class="hljs-tag">&lt;/<span class="hljs-name">li</span>&gt;</span></span>
+  )}
+&lt;/ul&gt;
+</code></pre>
+<p><code>key</code> permet à React de reconnaître chaque ligne, même quand les concerts changent d’ordre.</p>
+<p>Pour <strong>réserver</strong>, on transforme un seul concert et on conserve les autres.</p>
+<pre><code class="language-jsx"><span class="hljs-keyword">function</span> <span class="hljs-title function_">book</span>(<span class="hljs-params">id</span>) {
+  <span class="hljs-title function_">setShows</span>(shows.<span class="hljs-title function_">map</span>(<span class="hljs-function"><span class="hljs-params">show</span> =&gt;</span>
+    show.<span class="hljs-property">id</span> === id ? { ...show, <span class="hljs-attr">seats</span>: show.<span class="hljs-property">seats</span> - <span class="hljs-number">1</span> } : show
+  ))
+}
+</code></pre>
+<p><strong>Erreur fréquente</strong> — Sans le test <code>show.id === id</code>, une réservation retire une place à chaque concert.</p>
+<p><a href="https://fr.react.dev/learn/rendering-lists">Afficher des listes</a></p>
+</div>
+</article>
+<article id="slide-9" class="slide-card exercise" aria-labelledby="titre-8" hidden>
+<p class="question-kicker">Application<span class="pill">Diapo 09 / 09</span></p>
+<div class="prose"><h2 id="titre-8">Exercice 06 · Calculer le montant d’un panier</h2><p>Créez un panier contenant un clavier à 50 €, une souris à 25 € et un écran à 200 €.</p>
 <p>Les quantités commencent à zéro. Permettez de les augmenter, de les diminuer sans passer sous zéro et de vider le panier. Affichez le total après chaque modification.</p>
 <p><strong>Essai</strong> — Un clavier et deux souris coûtent 100 €. Vider le panier ramène toutes les quantités et le total à zéro.</p>
 <p><strong>Bonus</strong> — Appliquez 10 % de réduction au-delà de 300 €. À 300 € exactement, le prix reste inchangé.</p>

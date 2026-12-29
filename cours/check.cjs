@@ -39,6 +39,72 @@ async function runExample(path, lab, verify, transform = code => code) {
 
 const pauseForRender = () => new Promise(resolve => setTimeout(resolve, 35))
 
+const reactVersion = require('./ateliers/package.json').dependencies.react
+for (const project of ['./ateliers', './departs/depart', '../sandbox-react']) {
+  const { react, 'react-dom': reactDOM } = require(project + '/package.json').dependencies
+  assert.equal(react, reactVersion, project)
+  assert.equal(reactDOM, reactVersion, project)
+}
+
+function checkReactDev(preview) {
+  assert.equal(preview.React.version, reactVersion)
+  assert.equal(preview.ReactDOM.version, reactVersion)
+  assert(Object.isFrozen(preview.React.createElement('p').props), 'React doit être en mode développement')
+}
+
+async function checkHydration(frame) {
+  const doc = frame.contentDocument
+  const root = doc.getElementById('root')
+  const increment = root.querySelector('button')
+  const score = root.querySelector('output')
+  assert.equal(score.textContent, '0')
+  increment.click()
+  await pauseForRender()
+  assert.equal(score.textContent, '0')
+  doc.getElementById('start').click()
+  await pauseForRender()
+  assert.equal(root.querySelector('button'), increment)
+  assert.equal(root.querySelector('output'), score)
+  assert.equal(score.textContent, '0')
+  increment.click()
+  await pauseForRender()
+  assert.equal(score.textContent, '1')
+}
+
+async function checkReactHtml(page) {
+  const block = id => page.querySelector('#slide-' + id + ' .prose > pre code').textContent.trim()
+  const html = block(1)
+  assert(!html.includes('text/babel'))
+  assert(html.includes('https://esm.sh/react@' + reactVersion + '?dev'))
+  assert(html.includes('https://esm.sh/react-dom@' + reactVersion + '/client?dev'))
+  const local = page.querySelector('#slide-1 details pre code').textContent.trim()
+  const starter = html.replace(/<script type="module">[\s\S]*?<\/script>/, local)
+  const path = resolve(docs, 'exemples/index.html')
+  for (const step of [1, 2, 3]) {
+    const source = step === 1 ? starter : starter.replace(/root\.render\(.*\)/, block(step))
+    const preview = await load(path, source)
+    try {
+      checkReactDev(preview)
+      const root = preview.document.getElementById('root')
+      if (step === 1) {
+        assert.equal(root.querySelector('h1').textContent, 'Bonjour React !')
+        continue
+      }
+      const button = root.querySelector('button')
+      assert.equal(button.textContent, '+1')
+      assert.equal(button.disabled, step === 2)
+      if (step === 3) {
+        for (let count = 0; count <= 5; count++) {
+          assert.equal(root.querySelector('output').textContent, String(count))
+          assert.equal(button.disabled, count === 5)
+          button.click()
+          await pauseForRender()
+        }
+      }
+    } finally { preview.close() }
+  }
+}
+
 async function checkVisibility(w) {
   const doc = w.document
   for (const type of ['password', 'text', 'password']) {
@@ -75,7 +141,7 @@ async function checkCart(w, limited = false) {
   }
 }
 
-async function checkGroups(w, broken = false) {
+async function checkArticles(w, broken = false) {
   const doc = w.document
   const [a,b] = doc.querySelectorAll('button')
   const pending = new Map()
@@ -89,11 +155,11 @@ async function checkGroups(w, broken = false) {
   assert.equal(pending.has(2200), broken)
   pending.get(350)()
   await pauseForRender()
-  assert.equal(doc.querySelector('[role=status]').textContent,'Lin')
+  assert.equal(doc.querySelector('[role=status]').textContent,'Une balade à vélo')
   if (broken) pending.get(2200)()
   await pauseForRender()
-  assert.equal(doc.querySelector('output').textContent,'B')
-  assert.equal(doc.querySelector('[role=status]').textContent, broken ? 'Ada' : 'Lin')
+  assert.equal(doc.querySelector('output').textContent,'velo')
+  assert.equal(doc.querySelector('[role=status]').textContent, broken ? 'Le marché du port' : 'Une balade à vélo')
 }
 
 async function checkSearch(w, full = true) {
@@ -101,7 +167,7 @@ async function checkSearch(w, full = true) {
   const field = doc.querySelector('input')
   const setValue = Object.getOwnPropertyDescriptor(w.HTMLInputElement.prototype, 'value').set
   const waitForRender = () => new Promise(resolve => setTimeout(resolve, 25))
-  for (const [query, expected] of [[' LIN ', ['Lin']], ['xyz', []], ['', ['Ada','Lin']]]) {
+  for (const [query, expected] of [[' N ', ['Lyon','Nantes','Nice']], [' NI ', ['Nice']], ['xyz', []], ['', ['Lyon','Nantes','Nice']]]) {
     if (query) {
       setValue.call(field, query)
       field.dispatchEvent(new w.Event('input', { bubbles: true }))
@@ -111,8 +177,9 @@ async function checkSearch(w, full = true) {
     }
     await waitForRender()
     assert.deepEqual([...doc.querySelectorAll('li')].map(li=>li.textContent.split(' · ')[0]),expected)
-    assert.equal(doc.querySelector('output').textContent,'2')
-    if (full) assert.equal(doc.title, expected.length+' résultat(s)')
+    assert.equal(doc.querySelector('[role=status]').textContent,
+      expected.length ? expected.length + (expected.length === 1 ? ' résultat' : ' résultats') : 'Aucun résultat')
+    if (full) assert.equal(doc.title, expected.length + (expected.length === 1 ? ' résultat' : ' résultats'))
   }
 }
 async function checkStudentPanel(w, bothKept = false) {
@@ -242,7 +309,7 @@ async function checkStateExamples(path, page) {
         .replace('onClick={() => setCount(previousCount => previousCount + 1)}', 'onClick={' + name + '}'),
       index + 1
     ]),
-    [card, 3], [card.replace('...previous,', ''), 3]
+    [card, 1], [card.replace('...show,', ''), 1]
   ]) {
     editor.value = source
     lab.querySelector('[data-run]').click()
@@ -251,7 +318,7 @@ async function checkStateExamples(path, page) {
       preview.document.querySelector('button').click()
       await new Promise(resolve => setTimeout(resolve, 25))
       assert.equal(Number(preview.document.querySelector('output').textContent), expected)
-      if (expected === 3) assert.equal(preview.document.querySelector('strong').textContent, source === card ? 'Ada' : '')
+      if (source.includes('function Concert')) assert.equal(preview.document.querySelector('strong').textContent, source === card ? 'Jazz' : '')
     } finally {
       preview.close()
     }
@@ -304,7 +371,7 @@ async function checkGuideDemo(w, slide, broken = false) {
     await type(0, 'Ada')
     assert.deepEqual(names(), ['Ada · 2 / 5'])
   } else if (slide === 8) {
-    assert.equal(w.React.version, '19.2.8')
+    checkReactDev(w)
     await type(0, 'Ada')
     for (const result of ['Inscription confirmée pour Ada.', 'Saisissez un nom.']) {
       await click(0)
@@ -472,31 +539,69 @@ async function checkEffectEditor(path, lab) {
   assert.equal(editor.value, original)
   await checkConnections(frame.contentWindow, [1, 1, 2])
 }
-async function checkSharedCounter(path, page) {
-  const source = privateExample('04')
-  if (!source) return
-  page.querySelector('[data-lab] textarea').value = source
-
-  page.querySelector('[data-run]').click()
-  const demo = await load(path, page.querySelector('iframe').srcdoc)
-  try {
-    const [ada, lin] = demo.document.querySelectorAll('button')
-    const scores = () => [...demo.document.querySelectorAll('output')].map(el => el.textContent)
-    const click = async button => {
-      button.click()
-      await new Promise(resolve => setTimeout(resolve, 10))
-    }
-    assert.deepEqual(scores(), ['0 / 3', '0 / 5'])
-    for (let i = 0; i < 3; i++) await click(ada)
-    assert.deepEqual(scores(), ['3 / 3', '3 / 5'])
-    assert(ada.disabled && !lin.disabled)
-    await click(lin)
-    assert.deepEqual(scores(), ['4 / 3', '4 / 5'])
-    assert(ada.disabled && !lin.disabled)
-  } finally {
-    demo.close()
+async function checkMenu(path, page) {
+  const menu = page.querySelector('#slide-4 [data-lab]')
+  for (const free of [false, true]) {
+    await runExample(path, menu, w => {
+      const dishes = [...w.document.querySelectorAll('article')]
+      assert.deepEqual(dishes.map(dish => dish.querySelector('strong').textContent),
+        ['Risotto · 12 €', free ? 'Soupe · 0 €' : 'Soupe · 8 €'])
+      assert.equal(dishes[1].querySelector('p').textContent, 'Courge et noisettes')
+    }, code => free ? code.replace('name="Soupe"', 'name="Soupe" price={0}') : code)
   }
 }
+
+async function checkTickets(w) {
+  const buttons = [...w.document.querySelectorAll('button')]
+  const seats = () => [...w.document.querySelectorAll('output')].map(el => el.textContent)
+  assert.deepEqual(seats(), ['2','1'])
+  buttons[1].click()
+  await pauseForRender()
+  assert.deepEqual(seats(), ['2','0'])
+  assert(buttons[1].disabled)
+  assert.equal(buttons[1].textContent, 'Complet')
+  buttons[0].click()
+  await pauseForRender()
+  assert.deepEqual(seats(), ['1','0'])
+}
+
+async function checkClock(w) {
+  const button = w.document.querySelector('button')
+  assert(w.document.querySelector('output'))
+  button.click()
+  await pauseForRender()
+  assert(!w.document.querySelector('output'))
+  const timers = new Set()
+  w.setInterval = (fn, delay) => {
+    assert.equal(delay, 1000)
+    timers.add(fn)
+    return fn
+  }
+  w.clearInterval = fn => timers.delete(fn)
+  button.click()
+  await pauseForRender()
+  assert.equal(timers.size, 1)
+  assert(w.document.querySelector('output').textContent)
+  button.click()
+  await pauseForRender()
+  assert.equal(timers.size, 0)
+}
+
+async function checkDistance(w) {
+  const field = w.document.querySelector('input')
+  const result = () => w.document.querySelector('output').textContent.trim()
+  assert.equal(result(), '200 cm')
+  for (const value of ['3', '0']) {
+    Object.getOwnPropertyDescriptor(w.HTMLInputElement.prototype, 'value').set.call(field, value)
+    field.dispatchEvent(new w.Event('input', { bubbles: true }))
+    await pauseForRender()
+    assert.equal(result(), Number(value) * 100 + ' cm')
+  }
+  w.document.querySelector('button').click()
+  await pauseForRender()
+  assert.equal(result(), 'cm')
+}
+
 function checkDiagram(figure) {
   const name = figure.dataset.diagram
   const get = selector => figure.querySelector(selector)
@@ -591,13 +696,14 @@ async function verify() {
       diagrams.add(figure.dataset.diagram)
     }
     if(file==='index.html'){
-      assert.equal(all('.path-card').length,30)
+      assert.equal(all('.path-card').length,33)
       assert.equal(all('#installation').length,1)
       assert.equal($('#installation h2').textContent,'Installation')
       assert.equal(all('a[href*="localhost:5173"]').length,1)
       assert($('#installation a[href="http://localhost:5173/"]'))
       assert.match($('#installation').textContent,/docker compose up --build/)
-      assert.deepEqual(all('#suite .path-card').map(a=>a.getAttribute('href')), ['zustand.html','tanstack-query.html'])
+      assert.deepEqual(all('#suite .path-card').map(a=>a.getAttribute('href')), ['zustand.html','tanstack-query.html','tanstack-router.html','dashboard-securise.html','ssr.html'])
+      assert.equal($('#suite a[href="ssr.html"] .step-number').textContent, 'Démonstration')
       for(let i=0;i<6;i++) $('[data-plus]').click()
       assert.equal($('output').textContent,'5')
       $('.reset').click()
@@ -626,6 +732,34 @@ async function verify() {
         assert.equal(slide.querySelector('.prose > p').textContent, firstLine, title)
 
         exercises.set(file+'#'+number, title)
+      }
+      if (file === 'react-html.html') await checkReactHtml(w.document)
+      if (file === 'vite.html') {
+        assert.doesNotMatch($('.content-column').textContent, /hydrateRoot|hydratation/i)
+        assert(slides.at(-1).classList.contains('exercise'))
+      }
+      if (file === 'tanstack-query.html') assert($('.chapter-end a[href="tanstack-router.html"]'))
+      if (['tanstack-router.html', 'dashboard-securise.html'].includes(file)) {
+        const next = file === 'tanstack-router.html' ? 'dashboard-securise.html' : 'ssr.html'
+        assert.equal($('.chapter-end a').getAttribute('href'), next)
+        assert.equal(all('.prose iframe, .prose button, .prose input, .prose textarea, [data-lab], [data-diagram]').length, 0)
+        assert.equal(all('.prose figure.route-map').length, 2)
+        assert($('link[href="assets/routes.css"]'))
+      }
+      if (file === 'ssr.html') {
+        assert.match($('#slide-1').textContent, /rendu côté serveur/i)
+        await checkHydration($('#slide-2 iframe'))
+      }
+      if (file === 'jsx.html') {
+        const html = $('#slide-2 .prose > pre code').textContent
+        assert(html.includes('react@' + reactVersion + '/jsx-runtime?dev'))
+        assert(html.includes('react-dom@' + reactVersion + '/client?dev'))
+        const local = $('#slide-2 details pre code').textContent
+        const preview = await load(resolve(docs, 'exemples/index.html'), local)
+        try {
+          checkReactDev(preview)
+          assert.equal(preview.document.querySelector('#root output').textContent, '2 sur 5')
+        } finally { preview.close() }
       }
       if(file==='ressources.html'){
         for(const link of all('#exercices a')){
@@ -678,12 +812,15 @@ async function verify() {
           await runExample(path, $('#slide-3 iframe[src="exemples/profile.html"]').closest('[data-lab]'), checkProfile)
           await checkGuideExamples(path, w.document, [[5,4]])
           await checkPractice(w.document, path)
+          await runExample(path, $('iframe[src="exemples/clock.html"]').closest('[data-lab]'), checkClock)
           await checkHookOrder(path, $('#slide-3'))
+        } else if (file === 'formulaires.html') {
+          await checkDistance(doc)
         } else if (file === 'hooks.html') {
           await checkSearch(doc)
         } else if (file === 'api.html') {
-          await checkGroups(doc)
-          await runExample(path, primary, w => checkGroups(w, true),
+          await checkArticles(doc)
+          await runExample(path, primary, w => checkArticles(w, true),
             code => code.replace('return () => clearTimeout(timerId)', ''))
         } else if (file === 'patterns.html') {
           await checkCart(doc)
@@ -706,8 +843,9 @@ async function verify() {
         if (file === 'etat.html') {
           await runExample(path, $('#slide-1 [data-lab]'), checkVisibility)
           await checkStateExamples(path, w.document)
+          await runExample(path, $('#slide-8 [data-lab]'), checkTickets)
         }
-        if (file === 'composants.html') await checkSharedCounter(path, w.document)
+        if (file === 'composants.html') await checkMenu(path, w.document)
       }
     }
     w.close()
@@ -715,6 +853,7 @@ async function verify() {
   for(let i=1;i<=5;i++){
     const w=await load(resolve(docs,'exemples/0'+i+'.html'))
     const doc=w.document
+    if (i > 1) checkReactDev(w)
     for(let n=0;n<6;n++){
       doc.querySelector('button').click()
       await new Promise(ok=>setTimeout(ok,10))
@@ -736,7 +875,11 @@ async function verify() {
     assert(!fs.existsSync(resolve(docs, 'exemples', name)), name)
   }
   assert(!fs.existsSync(resolve(__dirname,'ateliers/src/Solution.jsx')))
-  assert.equal(index.size,36)
+  for (const name of fs.readdirSync(resolve(docs, 'exemples')).filter(name => name.endsWith('.html'))) {
+    const source = fs.readFileSync(resolve(docs, 'exemples', name), 'utf8')
+    assert.doesNotMatch(source, /class\s+\w+\s+extends\s+(?:React\.)?(?:Pure)?Component\b/, name)
+  }
+  assert.equal(index.size,41)
   assert.deepEqual(index,exercises)
   if(errors.length)throw errors[0]
   assert.equal(diagrams.size,13)

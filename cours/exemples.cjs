@@ -1,5 +1,4 @@
 const fs = require('node:fs')
-const runtime = '<script src="lib/react.js"></script>\n<script src="lib/react-dom.js"></script>'
 const extraDemos = {
   9: ['progress', 'Validations et exercices restants'],
   10: ['fields', 'Deux champs de recherche'],
@@ -12,9 +11,13 @@ const extraDemos = {
   17: ['hook-order', 'Ordre des appels à useState dans Counter'],
   18: ['visibility', 'Afficher ou masquer un code fictif'],
   19: ['profile', 'Modifier un prénom et un âge indépendamment'],
-  20: ['groups', 'Ignorer la réponse du groupe précédent'],
+  20: ['groups', 'Retrouver le dernier article demandé'],
   21: ['cart', 'Gérer un panier avec useReducer'],
-  22: ['basic-search', 'Filtrer les résultats avec useState']
+  22: ['basic-search', 'Filtrer les résultats avec useState'],
+  23: ['menu', 'Deux plats sur une carte'],
+  24: ['tickets', 'Réserver une place de concert'],
+  25: ['clock', 'Afficher ou masquer une horloge'],
+  26: ['distance', 'Convertir des mètres en centimètres']
 }
 const scripts = [
 `let count = 0
@@ -110,7 +113,7 @@ function demoTitle(i) {
   if (extraDemos[i]) return extraDemos[i][1]
   if (i === 8) return 'Compteur de reconnexions'
   if (i === 7) return 'Conserver ou perdre la saisie de deux champs'
-  return i === 6 ? 'Recherche dans la promotion' : 'Compteur · Étape ' + i
+  return i === 6 ? 'Recherche de villes' : 'Compteur · Étape ' + i
 }
 // L’éditeur isolé bloque les envois natifs. Transmettre uniquement l’événement
 // local à React, sans autoriser l’envoi de formulaires depuis le bac à sable.
@@ -136,7 +139,7 @@ function page(i, code, embed=false) {
 ${body}
 <p id="erreur" role="alert"></p>
 <script>window.addEventListener("error",event=>document.getElementById("erreur").textContent=event.message)</script>
-${i === 12 ? '<script src="'+(embed?'exemples/':'')+'lib/react19.js"></script>' : i > 1 ? (embed ? '<script src="exemples/lib/react.js"></script><script src="exemples/lib/react-dom.js"></script>' : runtime) : ''}
+${i > 1 ? '<script src="'+(embed?'exemples/':'')+'lib/react19.js"></script>' : ''}
 ${i === 12 && embed ? previewSubmit : ''}<script${jsx?' type="text/jsx"':''}>
 ${code}${i===17 ? '\n' + fs.readFileSync(__dirname + '/hook-preview.jsx', 'utf8') : ''}
 </script>

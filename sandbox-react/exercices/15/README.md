@@ -1,10 +1,16 @@
-# Exercice 15 · Annuler la modification d’un prénom
+# Exercice 15 · Convertir un nombre décimal en binaire
 
 Fichier de travail · `exercices/15/Controlled.jsx`
 
-Créez un formulaire avec un champ « Prénom », un aperçu de la saisie et deux boutons.
+Créez un champ « Décimal » et affichez sa valeur en binaire à chaque frappe. Acceptez les entiers de 0 à 255. Si la saisie est invalide, remplacez le résultat par « Nombre invalide ».
 
-- « Confirmer » mémorise le prénom saisi.
-- « Annuler » rétablit le dernier prénom confirmé, ou un champ vide si rien n’a été confirmé.
+**Résultat attendu**
 
-**Essai** — Confirmez « Ada », tapez « Lin » puis annulez. Le champ et l’aperçu affichent de nouveau « Ada ».
+```text
+Décimal    [ 12 ]
+Binaire      1100
+```
+
+**Essai** — Tapez 0, puis 256. Vous devez lire 0 puis « Nombre invalide ». Effacez le champ pour effacer le résultat.
+
+**Bonus** — Rendez le champ « Binaire » modifiable. En tapant 101, on doit lire 5 dans « Décimal ».

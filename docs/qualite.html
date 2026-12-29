@@ -14,9 +14,9 @@
 <div class="progress-line"><span id="position" role="status" aria-live="polite">Slide 1 sur 4</span><span id="progress-label"></span></div><progress id="progress" max="4" value="1" aria-label="Progression du chapitre"></progress>
 <div class="learning-layout"><aside class="sidebar" id="outline"><p class="sidebar-title">DANS CE CHAPITRE</p><nav class="slide-list" aria-label="Sommaire des slides">
 <a class="slide-link" href="#1" data-slide-link="1"><small>01</small><span>Pourquoi la note d’Ada passe-t-elle chez Lin ?</span></a>
-<a class="slide-link" href="#2" data-slide-link="2"><small>02</small><span>Vérifier le parcours complet au clavier</span></a>
-<a class="slide-link" href="#3" data-slide-link="3"><small>03</small><span>Vérifier que le projet fonctionne après une nouvelle installation</span></a>
-<a class="slide-link" href="#4" data-slide-link="4"><span>Exercice 33 · Conserver une note après un tri</span></a></nav>
+<a class="slide-link" href="#2" data-slide-link="2"><span>Exercice 33 · Garder les annotations après un tri</span></a>
+<a class="slide-link" href="#3" data-slide-link="3"><small>03</small><span>Vérifier le parcours complet au clavier</span></a>
+<a class="slide-link" href="#4" data-slide-link="4"><small>04</small><span>Vérifier que le projet fonctionne après une nouvelle installation</span></a></nav>
 <p class="keyboard-note"><kbd>←</kbd> <kbd>→</kbd> Naviguer · <kbd>F</kbd> Plein écran</p><a class="source-link" href="projet.html">Projet fil rouge ↗</a><a class="source-link" href="ressources.html">Exemples et ressources ↗</a></aside>
 <div class="content-column"><div id="slides">
 <article id="slide-1" class="slide-card" aria-labelledby="titre-0" >
@@ -57,7 +57,7 @@ ReactDOM.createRoot(document.getElementById('root')).render(&lt;App /&gt;)</text
 <div id="root"></div>
 <p id="erreur" role="alert"></p>
 <script>window.addEventListener("error",event=>document.getElementById("erreur").textContent=event.message)</script>
-<script src="exemples/lib/react.js"></script><script src="exemples/lib/react-dom.js"></script>
+<script src="exemples/lib/react19.js"></script>
 <script type="text/jsx">
 /* SOURCE */
 </script>
@@ -71,9 +71,15 @@ ReactDOM.createRoot(document.getElementById('root')).render(&lt;App /&gt;)</text
 <p><a href="https://fr.react.dev/learn/preserving-and-resetting-state">Comment React conserve l’état d’une carte</a></p>
 </div>
 </article>
-<article id="slide-2" class="slide-card" aria-labelledby="titre-1" hidden>
-<p class="question-kicker">Préparer la livraison<span class="pill">02 / 04</span></p>
-<div class="prose"><h2 id="titre-1">Vérifier le parcours complet au clavier</h2><p>Parcourez la page avec Tab et Maj + Tab. Validez le formulaire avec Entrée. Pouvez-vous retrouver le bouton actif à chaque étape ?</p>
+<article id="slide-2" class="slide-card exercise" aria-labelledby="titre-1" hidden>
+<p class="question-kicker">Débogage<span class="pill">Diapo 02 / 04</span></p>
+<div class="prose"><h2 id="titre-1">Exercice 33 · Garder les annotations après un tri</h2><p>Dans une liste de morceaux, l’annotation saisie pour un titre passe à l’autre quand on inverse l’ordre. Corrigez ce défaut. Calculez aussi la durée totale sans la stocker dans un état séparé.</p>
+<p><strong>Essai</strong> — Écrivez « À répéter » pour Brume. Inversez la liste deux fois. Après chaque clic, le texte doit rester avec Brume, le champ de Rivage rester vide et la durée totale afficher 7 minutes.</p>
+</div>
+</article>
+<article id="slide-3" class="slide-card" aria-labelledby="titre-2" hidden>
+<p class="question-kicker">Préparer la livraison<span class="pill">03 / 04</span></p>
+<div class="prose"><h2 id="titre-2">Vérifier le parcours complet au clavier</h2><p>Parcourez la page avec Tab et Maj + Tab. Validez le formulaire avec Entrée. Pouvez-vous retrouver le bouton actif à chaque étape ?</p>
 <ul>
 <li>Un champ porte un label explicite et un message d’erreur lisible.</li>
 <li>Un lien change de page. Un bouton déclenche une action.</li>
@@ -83,9 +89,9 @@ ReactDOM.createRoot(document.getElementById('root')).render(&lt;App /&gt;)</text
 <p>Testez aussi une fenêtre étroite et un zoom de 200 %. Un test jsdom ne garantit pas que le texte reste visible.</p>
 </div>
 </article>
-<article id="slide-3" class="slide-card" aria-labelledby="titre-2" hidden>
-<p class="question-kicker">Préparer la livraison<span class="pill">03 / 04</span></p>
-<div class="prose"><h2 id="titre-2">Vérifier que le projet fonctionne après une nouvelle installation</h2><p>Conservez <code>package.json</code>, <code>package-lock.json</code>, les sources et les consignes. Vérifiez sur une copie de travail propre avec la version de Node indiquée dans votre README.</p>
+<article id="slide-4" class="slide-card" aria-labelledby="titre-3" hidden>
+<p class="question-kicker">Préparer la livraison<span class="pill">04 / 04</span></p>
+<div class="prose"><h2 id="titre-3">Vérifier que le projet fonctionne après une nouvelle installation</h2><p>Conservez <code>package.json</code>, <code>package-lock.json</code>, les sources et les consignes. Vérifiez sur une copie de travail propre avec la version de Node indiquée dans votre README.</p>
 <pre><code class="language-bash">npm ci
 npm <span class="hljs-built_in">test</span>
 npm run build
@@ -93,12 +99,6 @@ npm run preview
 </code></pre>
 <p><code>npm ci</code> réinstalle les versions du verrouillage et remplace les dépendances existantes. La compilation détecte par exemple un import introuvable. La prévisualisation sert les fichiers construits. Vérifiez les scripts existants avant d’ajouter des commandes comme <code>npm run lint</code>.</p>
 <p>Le plugin Vite du cours sert l’API pendant la prévisualisation locale. Une publication de <code>dist</code> seul ne fournira pas les routes du serveur.</p>
-</div>
-</article>
-<article id="slide-4" class="slide-card exercise" aria-labelledby="titre-3" hidden>
-<p class="question-kicker">Débogage<span class="pill">Diapo 04 / 04</span></p>
-<div class="prose"><h2 id="titre-3">Exercice 33 · Conserver une note après un tri</h2><p>Quand on inverse les cartes, la note d’Ada apparaît chez Lin. Corrigez ce défaut et simplifiez le calcul du total pour éviter de le stocker séparément.</p>
-<p><strong>Essai</strong> — Écrivez « À revoir » pour Ada. Inversez les cartes deux fois. La note doit suivre Ada, le champ de Lin rester vide et le total rester à 2.</p>
 </div>
 <div class="chapter-end"><a class="button primary" href="soutenance.html">Démonstration et soutenance →</a></div></article>
 </div><nav class="card-controls" aria-label="Navigation des slides"><button class="button" id="previous" disabled>← Précédente</button><span class="page-number" id="page-number"></span><button class="button primary" id="next">Suivante →</button></nav>

@@ -8,21 +8,21 @@
 <header class="site-header"><a class="brand" href="index.html"><span class="brand-icon" aria-hidden="true">r.</span> Le labo React <span class="brand-course">/ CODA</span></a>
 <nav class="header-actions" aria-label="Navigation principale"><a class="back-link" href="index.html#j1">← Le parcours</a><button class="icon-button" id="fullscreen" title="Plein écran (F)" aria-label="Passer en plein écran">⤢</button></nav></header>
 <main class="learning-main" id="contenu">
-<div class="page-heading"><div><p class="eyebrow">Jour 1 / Fondamentaux · Composition</p><h1>Composants et props</h1><p>Utiliser deux fois la même carte avec des prénoms différents.</p></div><span class="chapter-count">5 slides</span></div>
+<div class="page-heading"><div><p class="eyebrow">Jour 1 / Fondamentaux · Composition</p><h1>Composants et props</h1><p>Réutiliser un composant pour afficher les plats d’un menu.</p></div><span class="chapter-count">5 slides</span></div>
 <div class="deck-toolbar"><div class="mode-switch" role="group" aria-label="Mode d’affichage"><button id="mode-slides" aria-pressed="true">Slides</button><button id="mode-reading" aria-pressed="false">Lecture continue</button></div>
 <div class="toolbar-actions"><button class="text-button" id="print">Imprimer / PDF ↗</button><button class="text-button mobile-only" id="toggle-outline" aria-expanded="false" aria-controls="outline">Sommaire ☰</button></div></div>
 <div class="progress-line"><span id="position" role="status" aria-live="polite">Slide 1 sur 5</span><span id="progress-label"></span></div><progress id="progress" max="5" value="1" aria-label="Progression du chapitre"></progress>
 <div class="learning-layout"><aside class="sidebar" id="outline"><p class="sidebar-title">DANS CE CHAPITRE</p><nav class="slide-list" aria-label="Sommaire des slides">
-<a class="slide-link" href="#1" data-slide-link="1"><small>01</small><span>Composants et props · Une carte, deux prénoms</span></a>
+<a class="slide-link" href="#1" data-slide-link="1"><small>01</small><span>Composants et props · Une fonction, deux messages</span></a>
 <a class="slide-link" href="#2" data-slide-link="2"><small>02</small><span>Une fonction peut-elle être une prop ?</span></a>
 <a class="slide-link" href="#3" data-slide-link="3"><small>03</small><span>Pourquoi un clic modifie-t-il les deux compteurs ?</span></a>
-<a class="slide-link" href="#4" data-slide-link="4"><small>04</small><span>children · Choisir le contenu d’une carte</span></a>
-<a class="slide-link" href="#5" data-slide-link="5"><span>Exercice 04 · Personnaliser un composant avec les props</span></a></nav>
+<a class="slide-link" href="#4" data-slide-link="4"><small>04</small><span>children · Un menu, deux plats</span></a>
+<a class="slide-link" href="#5" data-slide-link="5"><span>Exercice 04 · Afficher deux articles avec le même composant</span></a></nav>
 <p class="keyboard-note"><kbd>←</kbd> <kbd>→</kbd> Naviguer · <kbd>F</kbd> Plein écran</p><a class="source-link" href="projet.html">Projet fil rouge ↗</a><a class="source-link" href="ressources.html">Exemples et ressources ↗</a></aside>
 <div class="content-column"><div id="slides">
 <article id="slide-1" class="slide-card" aria-labelledby="titre-0" >
 <p class="question-kicker">Composants et props<span class="pill">01 / 05</span></p>
-<div class="prose"><h2 id="titre-0">Composants et props · Une carte, deux prénoms</h2><p>Un <strong>composant</strong> est une fonction qui décrit une partie de la page. Une <strong>prop</strong> est une information que le parent lui donne.</p>
+<div class="prose"><h2 id="titre-0">Composants et props · Une fonction, deux messages</h2><p>Pour créer un <strong>composant React</strong>, écrivez une fonction qui renvoie du JSX. Son nom commence par une majuscule. Une <strong>prop</strong> est une information que le parent lui transmet.</p>
 <pre><code class="language-jsx"><span class="hljs-keyword">function</span> <span class="hljs-title function_">Welcome</span>(<span class="hljs-params">{ name }</span>) {
   <span class="hljs-keyword">return</span> <span class="language-xml"><span class="hljs-tag">&lt;<span class="hljs-name">h2</span>&gt;</span>Bonjour {name}<span class="hljs-tag">&lt;/<span class="hljs-name">h2</span>&gt;</span></span>
 }
@@ -35,8 +35,9 @@
 }
 </code></pre>
 <p>Les balises <code>&lt;&gt;</code> et <code>&lt;/&gt;</code> regroupent les deux titres sans ajouter de balise HTML. <code>App</code> affiche <strong>Bonjour Ada</strong> puis <strong>Bonjour Lin</strong>. Le même composant <code>Welcome</code> reçoit deux valeurs différentes pour <code>name</code>.</p>
+<p>Avec <code>root.render(&lt;App /&gt;)</code>, React appelle <code>App</code>, puis <code>Welcome</code> pour chaque prénom.</p>
 <h3>Que voit le navigateur ?</h3>
-<p>Ici, <code>App</code> affiche deux composants <code>Counter</code>. Chaque compteur produit une section HTML dans le DOM.</p>
+<p>Avec deux compteurs, le principe reste le même. <code>App</code> affiche deux composants <code>Counter</code>. Chaque compteur produit une section HTML dans le DOM.</p>
 <figure class="dg" data-diagram="trees"><figcaption>Où retrouve-t-on les deux cartes ?</figcaption><div class="dg-row"><div class="dg-column"><span class="dg-label">Composants React</span><div class="dg-tree"><div class="dg-node component"><b>App</b></div><div class="dg-fork"><div><div class="dg-node component"><b>Counter · Ada</b><span>2 / 5</span></div></div><div><div class="dg-node component"><b>Counter · Lin</b><span>0 / 5</span></div></div></div></div></div><div class="dg-column"><span class="dg-label">Éléments du DOM</span><div class="dg-tree"><div class="dg-node dom"><b>div#root</b></div><div class="dg-fork"><div><div class="dg-node dom"><b>&lt;section&gt;</b></div><ul class="dg-leaves"><li>strong <b>Ada</b></li><li>output <b>2</b></li><li>button <b>+1</b></li></ul></div><div><div class="dg-node dom"><b>&lt;section&gt;</b></div><ul class="dg-leaves"><li>strong <b>Lin</b></li><li>output <b>0</b></li><li>button <b>+1</b></li></ul></div></div></div></div></div><div class="dg-controls"><button type="button" data-do="ada">Repérer Ada</button><button type="button" data-do="lin">Repérer Lin</button></div><div class="dg-status" role="status">Ici, App affiche deux Counter. Chaque Counter produit une section dans la page.</div></figure>
 <p><a href="https://fr.react.dev/learn/passing-props-to-a-component">Passer des props à un composant</a></p>
 </div>
@@ -95,7 +96,7 @@ renderCounter()</textarea>
 <div id="root"></div>
 <p id="erreur" role="alert"></p>
 <script>window.addEventListener("error",event=>document.getElementById("erreur").textContent=event.message)</script>
-<script src="exemples/lib/react.js"></script><script src="exemples/lib/react-dom.js"></script>
+<script src="exemples/lib/react19.js"></script>
 <script type="text/jsx">
 /* SOURCE */
 </script>
@@ -112,31 +113,65 @@ renderCounter()</textarea>
 </article>
 <article id="slide-4" class="slide-card" aria-labelledby="titre-3" hidden>
 <p class="question-kicker">Composants et props<span class="pill">04 / 05</span></p>
-<div class="prose"><h2 id="titre-3">children · Choisir le contenu d’une carte</h2><p>On veut garder le même cadre et changer ce qu’il contient. React transmet le contenu placé entre <code>&lt;Card&gt;</code> et <code>&lt;/Card&gt;</code> dans la prop <code>children</code>.</p>
-<pre><code class="language-jsx"><span class="hljs-keyword">function</span> <span class="hljs-title function_">Card</span>(<span class="hljs-params">{ title, children }</span>) {
+<div class="prose"><h2 id="titre-3">children · Un menu, deux plats</h2><p>Chaque plat a un nom, un prix et une description. Le restaurant facture 8 € quand le menu ne précise aucun prix.</p>
+<div data-lab><iframe title="Deux plats sur une carte" src="exemples/menu.html" class="double"></iframe>
+<details><summary>Modifier le code et tester</summary>
+<textarea class="editor" aria-label="Code de la démonstration" rows="15" spellcheck="false">function Dish({ name, price = 8, children }) {
+  return &lt;article&gt;
+    &lt;strong&gt;{name} · {price} €&lt;/strong&gt;
+    &lt;p&gt;{children}&lt;/p&gt;
+  &lt;/article&gt;
+}
+
+function Menu() {
+  return &lt;main&gt;
+    &lt;Dish name=&quot;Risotto&quot; price={12}&gt;Riz et champignons&lt;/Dish&gt;
+    &lt;Dish name=&quot;Soupe&quot;&gt;Courge et noisettes&lt;/Dish&gt;
+  &lt;/main&gt;
+}
+
+ReactDOM.createRoot(document.getElementById('root')).render(&lt;Menu /&gt;)</textarea>
+<div class="edit-actions"><button class="button primary" data-run>Exécuter →</button><button class="button" data-reset>Réinitialiser</button></div>
+</details><template>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deux plats sur une carte</title><style>body{font:1rem system-ui;color:#203b36;background:#f7f8f2;display:grid;place-content:center;min-height:94vh;margin:0}section{display:flex;align-items:center;justify-content:center;gap:clamp(8px,4vw,25px);padding:10px}output{font-size:2rem;font-weight:650;min-width:1ch}button{background:#275c47;color:white;border:0;border-radius:12px;padding:12px 20px;font:inherit;cursor:pointer}button:disabled{opacity:.45}#erreur{color:#943623;max-width:80vw;overflow-wrap:anywhere}main{width:min(92vw,26rem);padding:10px 0}main div{display:flex;gap:.5rem;margin-top:8px}input{min-width:0;flex:1;font:inherit;border:1px solid #718478;border-radius:10px;padding:8px}main button{padding:10px}ul{padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin:6px 0;min-height:32px}li{padding:6px 10px;background:#e2f299;border-radius:10px}main p{margin:10px 0 0}main output{font-size:1.15rem}main{display:grid;gap:12px;width:min(90vw,24rem)}main p,main ul{margin:0}main section{justify-content:space-between;padding:0;gap:6px}main section button{min-width:9rem}main label{cursor:pointer;align-self:center}main output{background:#e2f299;padding:3px 8px;border-radius:8px}main input:focus{outline:3px solid #275c47;outline-offset:1px}#erreur:empty{display:none}</style>
+
+<div id="root"></div>
+<p id="erreur" role="alert"></p>
+<script>window.addEventListener("error",event=>document.getElementById("erreur").textContent=event.message)</script>
+<script src="exemples/lib/react19.js"></script>
+<script type="text/jsx">
+/* SOURCE */
+</script>
+<script src="exemples/lib/jsx.js"></script>
+</template>
+<a class="source" href="exemples/menu.html" target="_blank" rel="noopener">Ouvrir l’exemple seul ↗</a></div>
+<pre><code class="language-jsx"><span class="hljs-keyword">function</span> <span class="hljs-title function_">Dish</span>(<span class="hljs-params">{ name, price = <span class="hljs-number">8</span>, children }</span>) {
   <span class="hljs-keyword">return</span> <span class="language-xml"><span class="hljs-tag">&lt;<span class="hljs-name">article</span>&gt;</span>
-    <span class="hljs-tag">&lt;<span class="hljs-name">h2</span>&gt;</span>{title}<span class="hljs-tag">&lt;/<span class="hljs-name">h2</span>&gt;</span>
-    {children}
+    <span class="hljs-tag">&lt;<span class="hljs-name">strong</span>&gt;</span>{name} · {price} €<span class="hljs-tag">&lt;/<span class="hljs-name">strong</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">p</span>&gt;</span>{children}<span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span>
   <span class="hljs-tag">&lt;/<span class="hljs-name">article</span>&gt;</span></span>
 }
 
-<span class="hljs-keyword">const</span> view = (
-  <span class="language-xml"><span class="hljs-tag">&lt;<span class="hljs-name">Card</span> <span class="hljs-attr">title</span>=<span class="hljs-string">&quot;Atelier React&quot;</span>&gt;</span>
-    <span class="hljs-tag">&lt;<span class="hljs-name">p</span>&gt;</span>Ada a validé 2 exercices.<span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span>
-  <span class="hljs-tag">&lt;/<span class="hljs-name">Card</span>&gt;</span></span>
-)
+<span class="hljs-keyword">const</span> soup = <span class="language-xml"><span class="hljs-tag">&lt;<span class="hljs-name">Dish</span> <span class="hljs-attr">name</span>=<span class="hljs-string">&quot;Soupe&quot;</span>&gt;</span>Courge et noisettes<span class="hljs-tag">&lt;/<span class="hljs-name">Dish</span>&gt;</span></span>
 </code></pre>
-<p>La carte affiche <strong>Atelier React</strong> puis le paragraphe. En remplaçant le paragraphe par un compteur, on garde le titre et le cadre.</p>
+<ul>
+<li><code>name</code> reçoit « Soupe ».</li>
+<li><code>price</code> vaut 8 car le prix est absent.</li>
+<li><code>children</code> reçoit « Courge et noisettes », le contenu entre les deux balises.</li>
+</ul>
+<p><strong>Essayez</strong> — Ajoutez <code>price={0}</code> à la balise <code>&lt;Dish name=&quot;Soupe&quot;&gt;</code>. Elle coûte maintenant 0 €. La valeur par défaut s’applique quand la prop manque ou vaut <code>undefined</code>.</p>
 </div>
 </article>
 <article id="slide-5" class="slide-card exercise" aria-labelledby="titre-4" hidden>
 <p class="question-kicker">Pratique<span class="pill">Diapo 05 / 05</span></p>
-<div class="prose"><h2 id="titre-4">Exercice 04 · Personnaliser un composant avec les props</h2><p>Créez un composant <code>Counter</code> qui reçoit un prénom (<code>name</code>), un nombre d’exercices réalisés (<code>value</code>) et un objectif (<code>max</code>).</p>
-<p>Utilisez-le deux fois pour afficher ces deux cartes.</p>
-<pre><code class="language-text">Ada       Lin
-2 / 3     1 / 5
+<div class="prose"><h2 id="titre-4">Exercice 04 · Afficher deux articles avec le même composant</h2><p>Créez un composant <code>Post</code> et utilisez-le deux fois. Chaque article affiche un titre, un auteur et un court texte. Si l’auteur est absent, affichez « Anonyme ».</p>
+<p><strong>Résultat attendu</strong></p>
+<pre><code class="language-text">Le marché du port       Une balade à vélo
+Par Inès                Par Anonyme
+Ouvert le samedi.       Départ à 9 h.
 </code></pre>
-<p><strong>Essai</strong> — Donnez la valeur 3 à Ada dans le JSX. Sa carte doit afficher « Terminé ». Celle de Lin doit rester identique.</p>
+<p><strong>Essai</strong> — Ajoutez un auteur au second article. Seule sa signature change.</p>
 </div>
 <div class="chapter-end"><a class="button primary" href="etat.html">La mémoire du composant →</a></div></article>
 </div><nav class="card-controls" aria-label="Navigation des slides"><button class="button" id="previous" disabled>← Précédente</button><span class="page-number" id="page-number"></span><button class="button primary" id="next">Suivante →</button></nav>

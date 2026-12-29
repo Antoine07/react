@@ -1,9 +1,7 @@
-# Exercice 21 · Partager un thème avec useContext
+# Exercice 21 · Changer le thème d’un blog
 
 Fichier de travail · `exercices/21/main.jsx`
 
-Ajoutez un bouton pour passer du thème clair au thème sombre. Les deux cartes doivent changer de thème ensemble grâce à un contexte React.
+Ajoutez un bouton « Clair / Sombre » au blog. Les deux articles doivent changer de couleur de fond et de texte ensemble. Partagez le thème avec `useContext`.
 
-Conservez les scores et le mode d’affichage des exercices.
-
-**Essai** — Validez une fois pour Ada, changez de thème puis cliquez sur « Voir le reste ». Ada affiche 4 et Lin 5. Repassez au thème clair. Les nombres restent identiques.
+**Essai** — Ajoutez le premier article aux favoris. Passez au thème sombre, puis revenez au thème clair. Seul le premier article reste dans les favoris.

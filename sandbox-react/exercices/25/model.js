@@ -1,3 +1,3 @@
-export function filterStudents(students, query) {
-  return query ? [] : students
+export function filterBooks(books, query) {
+  return query ? [] : books
 }

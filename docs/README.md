@@ -2,7 +2,7 @@
 
 Ouvrir [index.html](index.html) dans un navigateur. Les supports, les QCM et les cinq compteurs utilisent des fichiers locaux. Le dossier peut être diffusé tel quel sur un hébergement statique. Conserver les sous-dossiers assets et exemples.
 
-Chaque carte ouvre un chapitre. Utiliser les flèches du clavier, le sommaire ou la lecture continue. La touche F active le plein écran si le navigateur le permet. Les exercices comprennent les consignes et les scénarios de vérification. Le score de chaque QCM compte le premier essai et disparaît au rechargement.
+Tous les composants sont définis par des fonctions. Chaque carte ouvre un chapitre. Utiliser les flèches du clavier, le sommaire ou la lecture continue. La touche F active le plein écran si le navigateur le permet. Les exercices comprennent les consignes et les scénarios de vérification. Le score de chaque QCM compte le premier essai et disparaît au rechargement.
 
 Les [schémas interactifs](ressources.html#1) illustrent les notions avant les manipulations. Les commandes changent uniquement le schéma affiché. Les exemples de code en dessous se testent séparément.
 
@@ -26,13 +26,13 @@ Commencez par une prédiction individuelle, puis faites manipuler l’exemple en
 
 | Jour | Question à poser | Vérification |
 |---|---|---|
-| 1 | Que reçoit chaque carte ? | Dans [l’exercice 04](composants.html#5), changez le score d’Ada. Dans [les compteurs](etat.html#2), observez ensuite à qui appartient chaque état. |
+| 1 | Que se passe-t-il quand une prop manque ? | Retirez un prix dans [le menu](composants.html#4). Dans [l’exercice 04](composants.html#5), ajoutez une signature au second article. |
 | 2 | Que doit arrêter React quand on met le chronomètre en pause ? | Modifier le [chronomètre](guide-hooks.html#6) puis vérifier que le [compte à rebours](guide-hooks.html#7) reprend sans accélérer. |
-| 3 | Quel nom doit rester si A répond après B ? | Reproduire le décalage [entre les deux groupes](api.html#4) et expliquer le rôle du nettoyage. |
+| 3 | Quel titre reste visible si le premier article arrive en dernier ? | Reproduire le décalage [entre les deux articles](api.html#4) et expliquer le rôle du nettoyage. |
 | 4 | Après deux ajouts et un retrait, quelles données faut-il garder ? | Dans [le panier](patterns.html#4), calculer le total puis [modifier une quantité](patterns.html#5) en préservant les autres articles. |
 | 5 | Comment prouver qu’une sixième validation est impossible dans l’interface ? | Comparer les tests [à quatre et à cinq validations](tests.html#6). |
 
-Les [36 activités](ressources.html#exercices) se font indépendamment. Laissez le groupe chercher avant de proposer un indice. Les cinq QCM permettent de repérer les notions à reprendre.
+Les [41 activités](ressources.html#exercices) se font indépendamment. Laissez le groupe chercher avant de proposer un indice. Les cinq QCM permettent de repérer les notions à reprendre.
 
 ## Utiliser le support et la sandbox
 
@@ -42,9 +42,12 @@ Les corrigés des exercices sont conservés à part. Seule la sandbox étudiante
 
 ## Approfondissements facultatifs après la soutenance
 
-Ces deux chapitres sont indépendants et hors barème. L’exercice 29 du jour 4 peut servir d’introduction au cache juste avant le second chapitre.
+Les cinq chapitres sont hors barème. L’exercice 29 du jour 4 peut servir d’introduction au cache avant TanStack Query.
 
 - Pour découvrir un outil, choisissez une démonstration et demandez une prédiction avant chaque clic.
 - Si le groupe sait déjà placer un état dans un parent, ouvrez [Zustand](zustand.html) et faites l’exercice 35 sur les favoris.
 - Si le groupe distingue lecture et écriture asynchrones, ouvrez [TanStack Query](tanstack-query.html) et faites l’exercice 36 sur les groupes.
 - Pour combiner les deux outils, terminez par le [défi de synthèse](tanstack-query.html#6).
+- [TanStack Router](tanstack-router.html) aborde les adresses partageables, puis la lecture d’un catalogue avec Query.
+- [Le tableau de bord sécurisé](dashboard-securise.html) reprend les rôles du jour 3 et introduit les routes parentes protégées. Les exercices 39 à 41 fournissent le formulaire de connexion.
+- Pour introduire le [rendu côté serveur](ssr.html), comparez le HTML reçu par le navigateur, puis testez le [compteur avant et après hydratation](ssr.html#2).

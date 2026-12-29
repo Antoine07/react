@@ -14,10 +14,10 @@
 <div class="progress-line"><span id="position" role="status" aria-live="polite">Slide 1 sur 5</span><span id="progress-label"></span></div><progress id="progress" max="5" value="1" aria-label="Progression du chapitre"></progress>
 <div class="learning-layout"><aside class="sidebar" id="outline"><p class="sidebar-title">DANS CE CHAPITRE</p><nav class="slide-list" aria-label="Sommaire des slides">
 <a class="slide-link" href="#1" data-slide-link="1"><small>01</small><span>JSX · Afficher une valeur</span></a>
-<a class="slide-link" href="#2" data-slide-link="2"><small>02</small><span>Comment le navigateur lit-il le JSX ?</span></a>
+<a class="slide-link" href="#2" data-slide-link="2"><small>02</small><span>Démarrer avec JSX dans index.html</span></a>
 <a class="slide-link" href="#3" data-slide-link="3"><small>03</small><span>onClick · Attendre le clic</span></a>
 <a class="slide-link" href="#4" data-slide-link="4"><small>04</small><span>Afficher le score ou le nombre restant</span></a>
-<a class="slide-link" href="#5" data-slide-link="5"><span>Exercice 03 · Afficher le nombre d’exercices restants en JSX</span></a></nav>
+<a class="slide-link" href="#5" data-slide-link="5"><span>Exercice 03 · Réserver des places de cinéma en JSX</span></a></nav>
 <p class="keyboard-note"><kbd>←</kbd> <kbd>→</kbd> Naviguer · <kbd>F</kbd> Plein écran</p><a class="source-link" href="projet.html">Projet fil rouge ↗</a><a class="source-link" href="ressources.html">Exemples et ressources ↗</a></aside>
 <div class="content-column"><div id="slides">
 <article id="slide-1" class="slide-card" aria-labelledby="titre-0" >
@@ -33,14 +33,50 @@
 </article>
 <article id="slide-2" class="slide-card" aria-labelledby="titre-1" hidden>
 <p class="question-kicker">Introduction au JSX<span class="pill">02 / 05</span></p>
-<div class="prose"><h2 id="titre-1">Comment le navigateur lit-il le JSX ?</h2><p>Un outil transforme les balises JSX en JavaScript. Dans les premières démos, ces deux écritures donnent le même résultat.</p>
-<pre><code class="language-jsx">&lt;output className=<span class="hljs-string">&quot;total&quot;</span>&gt;{count + <span class="hljs-number">1</span>}&lt;/output&gt;
+<div class="prose"><h2 id="titre-1">Démarrer avec JSX dans index.html</h2><p>Le navigateur ne lit pas directement le JSX. Dans ce fichier, <strong>Babel</strong> transforme les balises en JavaScript. Ouvrez-le avec une connexion Internet.</p>
+<pre><code class="language-html"><span class="hljs-meta">&lt;!doctype <span class="hljs-keyword">html</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">html</span> <span class="hljs-attr">lang</span>=<span class="hljs-string">&quot;fr&quot;</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">head</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">meta</span> <span class="hljs-attr">charset</span>=<span class="hljs-string">&quot;utf-8&quot;</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">title</span>&gt;</span>Premiers pas avec JSX<span class="hljs-tag">&lt;/<span class="hljs-name">title</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">script</span> <span class="hljs-attr">type</span>=<span class="hljs-string">&quot;importmap&quot;</span>&gt;</span><span class="language-javascript">
+    {
+      <span class="hljs-string">&quot;imports&quot;</span>: {
+        <span class="hljs-string">&quot;react/jsx-runtime&quot;</span>: <span class="hljs-string">&quot;https://esm.sh/react@19.3.1/jsx-runtime?dev&quot;</span>
+      }
+    }
+  </span><span class="hljs-tag">&lt;/<span class="hljs-name">script</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">script</span> <span class="hljs-attr">src</span>=<span class="hljs-string">&quot;https://cdn.jsdelivr.net/npm/@babel/standalone@8.1.9/babel.min.js&quot;</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">script</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">head</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">body</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;root&quot;</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+
+  <span class="hljs-tag">&lt;<span class="hljs-name">script</span> <span class="hljs-attr">type</span>=<span class="hljs-string">&quot;text/babel&quot;</span> <span class="hljs-attr">data-type</span>=<span class="hljs-string">&quot;module&quot;</span> <span class="hljs-attr">data-presets</span>=<span class="hljs-string">&quot;react&quot;</span>&gt;</span><span class="language-javascript">
+    <span class="hljs-keyword">import</span> <span class="hljs-title class_">React</span> <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;https://esm.sh/react@19.3.1?dev&#x27;</span>
+    <span class="hljs-keyword">import</span> * <span class="hljs-keyword">as</span> <span class="hljs-title class_">ReactDOM</span> <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;https://esm.sh/react-dom@19.3.1/client?dev&#x27;</span>
+
+    <span class="hljs-keyword">const</span> count = <span class="hljs-number">2</span>
+    <span class="hljs-keyword">const</span> root = <span class="hljs-title class_">ReactDOM</span>.<span class="hljs-title function_">createRoot</span>(<span class="hljs-variable language_">document</span>.<span class="hljs-title function_">getElementById</span>(<span class="hljs-string">&#x27;root&#x27;</span>))
+    root.<span class="hljs-title function_">render</span>(<span class="language-xml"><span class="hljs-tag">&lt;<span class="hljs-name">output</span>&gt;</span>{count} sur 5<span class="hljs-tag">&lt;/<span class="hljs-name">output</span>&gt;</span></span>)
+  </span><span class="hljs-tag">&lt;/<span class="hljs-name">script</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">body</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">html</span>&gt;</span>
 </code></pre>
-<pre><code class="language-js"><span class="hljs-title class_">React</span>.<span class="hljs-title function_">createElement</span>(<span class="hljs-string">&#x27;output&#x27;</span>, { <span class="hljs-attr">className</span>: <span class="hljs-string">&#x27;total&#x27;</span> }, count + <span class="hljs-number">1</span>)
+<p><strong>Résultat attendu</strong> — La page affiche « 2 sur 5 ». Remplacez <code>{count}</code> par <code>{count + 1}</code>. La page affiche « 3 sur 5 » et la variable reste à 2.</p>
+<p>Le JSX <code>&lt;output&gt;{count} sur 5&lt;/output&gt;</code> donne le même résultat que <code>React.createElement('output', null, count, ' sur 5')</code>.</p>
+<p><code>importmap</code> indique au navigateur où trouver le module utilisé par Babel. Avec Vite, la transformation du JSX est déjà configurée.</p>
+<details><summary>Travailler hors connexion</summary>
+<p>Dans <a href="exemples/compteurs.zip">l’archive des exemples</a>, le fichier <code>03.html</code> utilise les bibliothèques locales du dossier <code>lib</code>. Voici son principe.</p>
+<pre><code class="language-html"><span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;root&quot;</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">script</span> <span class="hljs-attr">src</span>=<span class="hljs-string">&quot;lib/react19.js&quot;</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">script</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">script</span> <span class="hljs-attr">type</span>=<span class="hljs-string">&quot;text/jsx&quot;</span>&gt;</span><span class="language-javascript">
+  <span class="hljs-keyword">const</span> count = <span class="hljs-number">2</span>
+  <span class="hljs-keyword">const</span> root = <span class="hljs-title class_">ReactDOM</span>.<span class="hljs-title function_">createRoot</span>(<span class="hljs-variable language_">document</span>.<span class="hljs-title function_">getElementById</span>(<span class="hljs-string">&#x27;root&#x27;</span>))
+  root.<span class="hljs-title function_">render</span>(<span class="language-xml"><span class="hljs-tag">&lt;<span class="hljs-name">output</span>&gt;</span>{count} sur 5<span class="hljs-tag">&lt;/<span class="hljs-name">output</span>&gt;</span></span>)
+</span><span class="hljs-tag">&lt;/<span class="hljs-name">script</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">script</span> <span class="hljs-attr">src</span>=<span class="hljs-string">&quot;lib/jsx.js&quot;</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">script</span>&gt;</span>
 </code></pre>
-<p>Si <code>count</code> vaut 2, le compteur affiche <strong>3</strong>. Le calcul <code>count + 1</code> laisse la variable à 2.</p>
-<p>Dans un projet Vite, l’outil se charge de cette transformation.</p>
-</div>
+</details></div>
 </article>
 <article id="slide-3" class="slide-card" aria-labelledby="titre-2" hidden>
 <p class="question-kicker">Introduction au JSX<span class="pill">03 / 05</span></p>
@@ -83,7 +119,7 @@ renderCounter()</textarea>
 <div id="root"></div>
 <p id="erreur" role="alert"></p>
 <script>window.addEventListener("error",event=>document.getElementById("erreur").textContent=event.message)</script>
-<script src="exemples/lib/react.js"></script><script src="exemples/lib/react-dom.js"></script>
+<script src="exemples/lib/react19.js"></script>
 <script type="text/jsx">
 /* SOURCE */
 </script>
@@ -95,13 +131,13 @@ renderCounter()</textarea>
 </article>
 <article id="slide-5" class="slide-card exercise" aria-labelledby="titre-4" hidden>
 <p class="question-kicker">Pratique<span class="pill">Diapo 05 / 05</span></p>
-<div class="prose"><h2 id="titre-4">Exercice 03 · Afficher le nombre d’exercices restants en JSX</h2><p>Créez une page en JSX pour suivre cinq exercices. Au départ, aucun exercice n’est validé. Chaque clic sur « Valider un exercice » augmente le nombre réalisé et diminue le nombre restant.</p>
+<div class="prose"><h2 id="titre-4">Exercice 03 · Réserver des places de cinéma en JSX</h2><p>Une séance de cinéma dispose de cinq places. Créez un bouton « Réserver » qui réserve une place par clic. Affichez les deux nombres en JSX.</p>
 <p><strong>Résultat attendu</strong> après deux clics</p>
-<pre><code class="language-text">Exercices réalisés : 2
-Exercices restants : 3
-[ Valider un exercice ]
+<pre><code class="language-text">Places réservées    2
+Places disponibles  3
+[ Réserver ]
 </code></pre>
-<p>À zéro exercice restant, désactivez le bouton.</p>
+<p>À la cinquième réservation, le bouton affiche « Complet » et se désactive.</p>
 </div>
 <div class="chapter-end"><a class="button primary" href="composants.html">Composants et props →</a></div></article>
 </div><nav class="card-controls" aria-label="Navigation des slides"><button class="button" id="previous" disabled>← Précédente</button><span class="page-number" id="page-number"></span><button class="button primary" id="next">Suivante →</button></nav>

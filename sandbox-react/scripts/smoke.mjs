@@ -5,8 +5,13 @@ const root = new URL(process.env.SANDBOX_URL || 'http://127.0.0.1:5173/')
 const activities = JSON.parse(readFileSync('src/activities.json', 'utf8'))
 const urls = new Set([
   '/',
-  '/exercices/19/eleves/inconnu',
+  '/exercices/19/articles/inconnu',
   '/exercices/20/eleves/lin',
+  '/exercices/37/books/dune',
+  '/exercices/38/books?genre=roman',
+  '/exercices/39/dashboard/profil',
+  '/exercices/40/dashboard/students',
+  '/exercices/41/dashboard/students/lin',
   ...activities.map((item) => item.url).filter(Boolean),
 ])
 for (const path of [
@@ -26,6 +31,9 @@ for (const path of [
   '/corrections/inscription/',
   '/corrections/35/',
   '/corrections/36/',
+  '/correction/sandbox-react/41/App.jsx',
+  '/exercices/39/dashboard/src/App.jsx?raw',
+  '/exercices/41/correction/App.jsx',
   '/exports/sandbox-react-formateur.zip',
 ]) {
   const response = await fetch(new URL(path, root), { headers: { accept: 'text/html' } })
@@ -48,6 +56,25 @@ for (const path of urls) {
     assert.match(result.headers.get('content-type'), /javascript/, url.pathname)
   }
 }
+const articles = await fetch(new URL('/exercices/19/posts.json', root))
+assert.equal(articles.status, 200, 'Fichier du blog inaccessible')
+assert.match(articles.headers.get('content-type'), /application\/json/)
+const posts = await articles.json()
+assert.ok(
+  posts.some((post) => post.id === 'port' && post.title && post.body),
+  'Article absent',
+)
+
+for (const [suffix, count] of [
+  ['', 5],
+  ['?genre=roman', 2],
+  ['?genre=technique', 3],
+]) {
+  const response = await fetch(new URL('/api/books' + suffix, root))
+  assert.equal(response.status, 200)
+  assert.equal((await response.json()).length, count)
+}
+assert.equal((await fetch(new URL('/api/session', root))).status, 401)
 const list = (token) =>
   fetch(new URL('/api/eleves', root), {
     headers: token ? { Authorization: 'Bearer ' + token } : {},
@@ -64,6 +91,14 @@ for (const [username, status] of [
   })
   assert.equal(response.status, 200)
   const { token } = await response.json()
+  const session = await fetch(new URL('/api/session', root), {
+    headers: { Authorization: 'Bearer ' + token },
+  })
+  assert.equal(session.status, 200)
+  assert.deepEqual(await session.json(), { username, role: username })
   assert.equal((await list(token)).status, status)
 }
-console.log(urls.size + ' pages accessibles. API vérifiée pour les trois niveaux d’accès.')
+console.log(
+  urls.size +
+    ' pages accessibles. Article du blog chargé. API vérifiée pour les trois niveaux d’accès.',
+)

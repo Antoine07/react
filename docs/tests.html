@@ -15,7 +15,7 @@
 <div class="learning-layout"><aside class="sidebar" id="outline"><p class="sidebar-title">DANS CE CHAPITRE</p><nav class="slide-list" aria-label="Sommaire des slides">
 <a class="slide-link" href="#1" data-slide-link="1"><small>01</small><span>Choisir le comportement à vérifier</span></a>
 <a class="slide-link" href="#2" data-slide-link="2"><small>02</small><span>Préparer Vitest et le navigateur simulé</span></a>
-<a class="slide-link" href="#3" data-slide-link="3"><small>03</small><span>Tester la recherche sans afficher la page</span></a>
+<a class="slide-link" href="#3" data-slide-link="3"><small>03</small><span>Tester une règle de prix sans afficher la page</span></a>
 <a class="slide-link" href="#4" data-slide-link="4"><span>Exercice 31 · Tester une adresse e-mail invalide</span></a>
 <a class="slide-link" href="#5" data-slide-link="5"><small>05</small><span>Un clic appelle-t-il la fonction du parent ?</span></a>
 <a class="slide-link" href="#6" data-slide-link="6"><span>Exercice 32 · Tester la limite de cinq validations</span></a>
@@ -38,7 +38,7 @@
 <tbody>
 <tr>
 <td>Unitaire</td>
-<td>Le filtre retrouve-t-il Lin ?</td>
+<td>Le filtre exclut-il le livre à 20 € ?</td>
 <td>Vitest</td>
 </tr>
 <tr>
@@ -73,18 +73,24 @@ npm pkg <span class="hljs-built_in">set</span> scripts.test=<span class="hljs-st
 </article>
 <article id="slide-3" class="slide-card" aria-labelledby="titre-2" hidden>
 <p class="question-kicker">Tester les règles et l’interface<span class="pill">03 / 08</span></p>
-<div class="prose"><h2 id="titre-2">Tester la recherche sans afficher la page</h2><p>La recherche « LIN » entourée d’espaces doit trouver Lin et laisser la liste de départ intacte.</p>
+<div class="prose"><h2 id="titre-2">Tester une règle de prix sans afficher la page</h2><p>Une librairie affiche les livres à moins de 20 €. Dune coûte 12 €, Fondation coûte exactement 20 €. Seul Dune doit apparaître.</p>
 <pre><code class="language-js"><span class="hljs-keyword">import</span> { expect, test } <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;vitest&#x27;</span>
-<span class="hljs-keyword">import</span> { filterStudents } <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;./features/students/model.js&#x27;</span>
 
-<span class="hljs-title function_">test</span>(<span class="hljs-string">&#x27;la recherche accepte les espaces et la casse&#x27;</span>, <span class="hljs-function">() =&gt;</span> {
-  <span class="hljs-keyword">const</span> students = [{ <span class="hljs-attr">name</span>: <span class="hljs-string">&#x27;Ada&#x27;</span> }, { <span class="hljs-attr">name</span>: <span class="hljs-string">&#x27;Lin&#x27;</span> }]
-  <span class="hljs-keyword">const</span> result = <span class="hljs-title function_">filterStudents</span>(students, <span class="hljs-string">&#x27; LIN &#x27;</span>)
-  <span class="hljs-title function_">expect</span>(result).<span class="hljs-title function_">toEqual</span>([{ <span class="hljs-attr">name</span>: <span class="hljs-string">&#x27;Lin&#x27;</span> }])
-  <span class="hljs-title function_">expect</span>(students).<span class="hljs-title function_">toHaveLength</span>(<span class="hljs-number">2</span>)
+<span class="hljs-keyword">function</span> <span class="hljs-title function_">belowPrice</span>(<span class="hljs-params">books, limit</span>) {
+  <span class="hljs-keyword">return</span> books.<span class="hljs-title function_">filter</span>(<span class="hljs-function"><span class="hljs-params">book</span> =&gt;</span> book.<span class="hljs-property">price</span> &lt; limit)
+}
+
+<span class="hljs-title function_">test</span>(<span class="hljs-string">&#x27;le prix limite est exclu&#x27;</span>, <span class="hljs-function">() =&gt;</span> {
+  <span class="hljs-keyword">const</span> dune = { <span class="hljs-attr">title</span>: <span class="hljs-string">&#x27;Dune&#x27;</span>, <span class="hljs-attr">price</span>: <span class="hljs-number">12</span> }
+  <span class="hljs-keyword">const</span> foundation = { <span class="hljs-attr">title</span>: <span class="hljs-string">&#x27;Fondation&#x27;</span>, <span class="hljs-attr">price</span>: <span class="hljs-number">20</span> }
+  <span class="hljs-keyword">const</span> books = [dune, foundation]
+
+  <span class="hljs-title function_">expect</span>(<span class="hljs-title function_">belowPrice</span>(books, <span class="hljs-number">20</span>)).<span class="hljs-title function_">toEqual</span>([dune])
+  <span class="hljs-title function_">expect</span>(books).<span class="hljs-title function_">toHaveLength</span>(<span class="hljs-number">2</span>)
 })
 </code></pre>
-<p>La première vérification attend un seul résultat, Lin. La seconde vérifie que la liste initiale compte toujours deux personnes. Si on retire <code>trim()</code>, les espaces empêchent de retrouver Lin et le test échoue.</p>
+<p><code>expect</code> reçoit le résultat à vérifier. <code>toEqual</code> compare son contenu à la liste attendue. La seconde vérification confirme que la liste de départ contient encore deux livres.</p>
+<p><strong>Essayez</strong> — Remplacez <code>&lt;</code> par <code>&lt;=</code>. Le test échoue car le résultat contient maintenant Fondation.</p>
 </div>
 </article>
 <article id="slide-4" class="slide-card exercise" aria-labelledby="titre-3" hidden>

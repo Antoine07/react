@@ -16,7 +16,7 @@ def pack(name, files):
         for path, content in files.items():
             z.writestr(path, content)
 
-pack('compteurs', {str(p.relative_to(out)):p.read_bytes() for p in [*out.glob('0*.html'), *(p for p in (out/'lib').glob('*') if p.name != 'react19.js')]})
+pack('compteurs', {str(p.relative_to(out)):p.read_bytes() for p in [*out.glob('0*.html'), *(out/'lib'/name for name in ('react19.js', 'jsx.js', 'LICENCES.txt'))]})
 # Les fichiers de départ sont autonomes. Aucun accès aux corrigés du formateur.
 for name in ('depart', 'api'):
     folder = root / 'departs' / name

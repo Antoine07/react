@@ -14,7 +14,7 @@
 
 ## 04
 1. Quelles informations varient entre les deux cartes ?
-2. Un appel JSX transmet un nombre entre accolades. Chaque appel peut fournir un objectif différent.
+2. Que doit afficher le composant quand la prop de l’auteur est absente ?
 
 ## 05
 1. Que doit mémoriser chaque carte ?
@@ -34,7 +34,7 @@
 
 ## 09
 1. Quelle différence y a-t-il entre le texte saisi et le champ dans la page ?
-2. Une référence par champ permet de retrouver le bon élément pour lui donner le focus.
+2. Dans quel ordre faut-il vérifier les deux champs ?
 
 ## 10
 1. Dans quels cas le navigateur doit-il encore compter les secondes ?
@@ -57,12 +57,12 @@
 2. Après avoir effacé la recherche, quel élément reçoit les frappes du clavier ?
 
 ## 15
-1. La saisie et la dernière confirmation peuvent-elles être différentes ?
-2. Le bouton d’annulation doit-il soumettre le formulaire ?
+1. Une saisie vide et le nombre zéro donnent-ils le même résultat ?
+2. Dans quelle base faut-il écrire la valeur saisie ?
 
 ## 16
 1. Sur quelle version du texte faut-il mesurer la longueur ?
-2. À quel moment est-il possible de remplacer la dernière confirmation ?
+2. Comment comparer les prénoms sans changer leur affichage ?
 
 ## 17
 1. Le nombre 18 et le texte « 18 » ont-ils le même type ?
@@ -73,15 +73,15 @@
 2. Un champ numérique peut fournir du texte. Vérifiez la valeur transmise au schéma.
 
 ## 19
-1. Une liste provisoirement vide prouve-t-elle qu’Ada est absente ?
-2. Dans quel état de la requête peut-on enfin chercher une fiche ?
+1. Un article peut-il être déclaré absent pendant le chargement ?
+2. Dans quel état de la requête peut-on enfin chercher un article ?
 
 ## 20
 1. Quel composant disparaît à l’ouverture d’une fiche ?
 2. Où le texte peut-il rester en mémoire pendant la navigation ?
 
 ## 21
-1. Quelles informations concernent toute la classe ?
+1. Le thème et le statut de favori ont-ils la même portée ?
 2. Comment donner la même préférence aux deux cartes sans la recopier dans chacune ?
 
 ## 22
@@ -129,8 +129,8 @@
 2. Que pouvez-vous mesurer sur la fonction fournie au composant ?
 
 ## 33
-1. Qu’est-ce qui reste identique quand une personne change de position ?
-2. Le total peut-il se déduire des scores du rendu actuel ?
+1. Qu’est-ce qui reste identique quand un morceau change de position ?
+2. Le total peut-il se déduire des durées des morceaux ?
 
 ## 34
 1. Quel défaut chaque manipulation permet-elle de repérer ?
@@ -143,3 +143,23 @@
 ## 36
 1. Comment le cache distingue-t-il deux groupes ?
 2. Quelle information la mutation reçoit-elle au moment de la validation ?
+
+## 37
+1. Quelle partie de l’adresse change en ouvrant un livre ?
+2. Quelles valeurs doit-on retrouver après rechargement ?
+
+## 38
+1. Que doit lire le composant quand le genre ne figure pas dans le catalogue ?
+2. Comment le cache distingue-t-il les listes de genres différents ?
+
+## 39
+1. Quel parent est commun à toutes les pages privées ?
+2. Que doit vérifier le routeur avant de charger le profil ?
+
+## 40
+1. Un visiteur peut-il consulter sa propre identité ?
+2. Quel contrôle reste indispensable quand la liste est demandée directement à l’API ?
+
+## 41
+1. Quelles données restent identiques après une recherche ?
+2. Quelles lectures faut-il interrompre quand le professeur quitte l’application ?

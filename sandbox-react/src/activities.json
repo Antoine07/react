@@ -41,7 +41,7 @@
   },
   {
     "day": 1,
-    "chapter": "etat.html#8",
+    "chapter": "etat.html#9",
     "id": "06",
     "topic": "Panier et état",
     "url": "/exercices/06/",
@@ -149,7 +149,7 @@
     "chapter": "api.html#6",
     "id": "19",
     "topic": "Chargement",
-    "url": "/exercices/19/eleves/ada",
+    "url": "/exercices/19/articles/port",
     "level": "Débogage"
   },
   {
@@ -259,7 +259,7 @@
   },
   {
     "day": 5,
-    "chapter": "qualite.html#4",
+    "chapter": "qualite.html#2",
     "id": "33",
     "topic": "Clés de liste",
     "url": "/exercices/33/",
@@ -289,6 +289,51 @@
     "topic": "TanStack Query",
     "url": "/exercices/36/",
     "level": "Application",
+    "optional": true
+  },
+  {
+    "day": null,
+    "chapter": "tanstack-router.html#6",
+    "id": "37",
+    "topic": "TanStack Router",
+    "url": "/exercices/37/books",
+    "level": "Application",
+    "optional": true
+  },
+  {
+    "day": null,
+    "chapter": "tanstack-router.html#8",
+    "id": "38",
+    "topic": "Router, Query et Zod",
+    "url": "/exercices/38/books",
+    "level": "Synthèse",
+    "optional": true
+  },
+  {
+    "day": null,
+    "chapter": "dashboard-securise.html#4",
+    "id": "39",
+    "topic": "Routes privées",
+    "url": "/exercices/39/connexion",
+    "level": "Application",
+    "optional": true
+  },
+  {
+    "day": null,
+    "chapter": "dashboard-securise.html#6",
+    "id": "40",
+    "topic": "Droits d’accès",
+    "url": "/exercices/40/connexion",
+    "level": "Application",
+    "optional": true
+  },
+  {
+    "day": null,
+    "chapter": "dashboard-securise.html#9",
+    "id": "41",
+    "topic": "Synthèse TanStack",
+    "url": "/exercices/41/connexion",
+    "level": "Synthèse",
     "optional": true
   }
 ]

@@ -1,7 +1,7 @@
-# Exercice 26 · Afficher deux recherches indépendantes
+# Exercice 26 · Filtrer deux étagères indépendamment
 
 Fichier de travail · `exercices/26/App.jsx`
 
-Créez deux groupes A et B contenant chacun Ada et Lin. Chaque groupe possède son propre champ de recherche. Utilisez le Hook `useSearch` fourni. Il recherche le début du prénom et distingue majuscules et minuscules.
+Affichez deux étagères, « À lire » et « À offrir ». Chacune propose les livres Dune et Fondation et son propre champ de recherche. Utilisez `useSearch`, qui filtre les titres par leurs premières lettres et distingue les majuscules.
 
-**Essai** — Tapez « Lin » dans A et « Ada » dans B. Effacez A. Les deux étudiants réapparaissent dans A et seule Ada reste dans B.
+**Essai** — Tapez « Du » dans « À lire » et « Fo » dans « À offrir ». Effacez la première recherche. Les deux livres réapparaissent dans « À lire » et seul Fondation reste dans « À offrir ».
