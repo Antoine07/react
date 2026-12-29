@@ -1,5 +1,5 @@
 // API pédagogique pour le serveur local Vite. Données fictives en mémoire.
-import { books } from './books.js'
+import { books } from '../src/books.js'
 import { randomBytes } from 'node:crypto'
 import { SignJWT, jwtVerify } from 'jose'
 

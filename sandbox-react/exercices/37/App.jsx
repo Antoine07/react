@@ -1,5 +1,5 @@
 import { createRootRoute, createRoute } from '@tanstack/react-router'
-import { books } from '../../api/books.js'
+import { books } from '../../src/books.js'
 
 function Catalog() {
   return (

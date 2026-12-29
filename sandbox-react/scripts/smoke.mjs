@@ -56,6 +56,15 @@ for (const path of urls) {
     assert.match(result.headers.get('content-type'), /javascript/, url.pathname)
   }
 }
+// En développement, le catalogue local du 37 doit rester accessible sans jeton.
+const source = await fetch(new URL('/exercices/37/App.jsx', root))
+if (source.headers.get('content-type')?.includes('javascript')) {
+  const match = (await source.text()).match(/from ["']([^"']+books\.js(?:\?[^"']*)?)["']/)
+  assert.ok(match, 'Import du catalogue local absent')
+  const module = await fetch(new URL(match[1], source.url))
+  assert.equal(module.status, 200, 'Le catalogue local du 37 doit être public')
+  assert.match(module.headers.get('content-type'), /javascript/)
+}
 const articles = await fetch(new URL('/exercices/19/posts.json', root))
 assert.equal(articles.status, 200, 'Fichier du blog inaccessible')
 assert.match(articles.headers.get('content-type'), /application\/json/)
