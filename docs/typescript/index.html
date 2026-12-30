@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TypeScript appliqué à React · Le labo TypeScript</title>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/slides.css">
+<link rel="stylesheet" href="../assets/labo.css">
+<link rel="stylesheet" href="../assets/routes.css">
+<link rel="stylesheet" href="typescript.css">
+
+<noscript><style>.slide-card[hidden]{display:block}.deck-toolbar,.card-controls,.qcm-submit{display:none}.print-answer{display:block!important}</style></noscript>
+</head><body><a class="skip-link" href="#contenu">Aller au contenu</a>
+<header class="site-header"><a class="brand" href="index.html"><span class="brand-icon" aria-hidden="true">ts.</span> Le labo TypeScript <span class="brand-course">/ CODA</span></a>
+<nav class="header-actions" aria-label="Navigation principale"><a class="back-link" href="#exercices">Exercices</a><a class="back-link" href="../index.html">Cours React ↗</a></nav></header>
+<main class="home" id="contenu">
+<section class="hero"><div>
+<p class="eyebrow"><span class="status-dot"></span>Après React / 3ᵉ année</p>
+<h1>TypeScript<br><span>avec React.</span></h1>
+<p class="hero-description">Repérez une erreur dans une addition, typez vos composants et migrez le tableau de bord JWT.</p>
+<div class="actions"><a class="button primary" href="01.html">Commencer →</a><a class="button" href="10.html">Projet JWT</a></div>
+<p class="hero-note">10 chapitres · 6 approfondissements · 1 QCM</p>
+<aside class="install-card" id="installation"><h2>Installation</h2>
+<p><a href="sandbox-typescript.zip" download>Télécharger la sandbox TypeScript</a>. Dans le dossier décompressé <code>sandbox-typescript</code>, lancez <code>docker compose up --build</code>.</p>
+<p><a href="http://localhost:5180/" target="_blank" rel="noopener">Ouvrir les exercices ↗</a> · Pour vérifier les types, lancez <code>docker compose exec sandbox npm run typecheck</code> dans un autre terminal.</p></aside></div>
+<figure class="hero-illustration ts-example"><figcaption class="diagram-heading"><span class="mini-label">Le piège du champ texte</span><span class="pill">01 / Types</span></figcaption>
+<div class="flow-step"><div><small>Valeur du champ</small><strong>Le texte « 20 »</strong></div><code>string</code></div>
+<div class="flow-connector">↓</div>
+<div class="flow-step treatment"><div><small>JavaScript assemble</small><strong>10 + "20"</strong></div><code>"1020"</code></div>
+<div class="flow-connector">↓</div>
+<div class="flow-step"><div><small>Après conversion</small><strong>10 + Number("20")</strong></div><code>30</code></div>
+<p class="diagram-caption">Comment signaler le problème avant d’exécuter le code ?</p></figure></section>
+<nav class="path-tabs" aria-label="Parcours"><a href="#part01">Les bases</a><a href="#part02">React</a><a href="#part03">Les données</a><a href="#part04">Projet et bilan</a><a href="#part05">Approfondissements</a><a href="#exercices">Exercices ↗</a></nav>
+<section class="home-path-section" id="part01"><div class="section-heading"><div><p class="eyebrow">Partie 01</p><h2>Découvrir TypeScript</h2></div><p>Partir d’une addition inattendue et apprendre à décrire des données.</p></div><nav class="path-grid" aria-label="Découvrir TypeScript"><a class="path-card course-card" href="01.html">
+<span class="card-top"><span class="step-number">Exercice 01</span><span class="pill">TypeScript</span></span>
+<h3>Pourquoi TypeScript ?</h3><p>Comprendre pourquoi une addition peut produire « 1020 » et repérer le problème avant d’ouvrir la page.</p><span class="card-bottom">5 slides <span>Ouvrir ↗</span></span></a>
+<a class="path-card course-card" href="02.html">
+<span class="card-top"><span class="step-number">Exercice 02</span><span class="pill">TypeScript</span></span>
+<h3>Données et fonctions</h3><p>Préciser ce qu’une fonction reçoit, ce qu’elle renvoie et les cas où une valeur manque.</p><span class="card-bottom">5 slides <span>Ouvrir ↗</span></span></a>
+<a class="path-card course-card" href="03.html">
+<span class="card-top"><span class="step-number">Exercice 03</span><span class="pill">TypeScript</span></span>
+<h3>Décrire un objet</h3><p>Donner une forme commune aux données d’une promotion et gérer les propriétés facultatives.</p><span class="card-bottom">4 slides <span>Ouvrir ↗</span></span></a>
+<a class="path-card course-card" href="04.html">
+<span class="card-top"><span class="step-number">Exercice 04</span><span class="pill">TypeScript</span></span>
+<h3>Unions et narrowing</h3><p>Autoriser plusieurs formes de données et reconnaître celle que l’on peut utiliser.</p><span class="card-bottom">5 slides <span>Ouvrir ↗</span></span></a></nav></section><section class="home-path-section" id="part02"><div class="section-heading"><div><p class="eyebrow">Partie 02</p><h2>TypeScript dans React</h2></div><p>Typer les composants, les Hooks et les événements d’un formulaire.</p></div><nav class="path-grid" aria-label="TypeScript dans React"><a class="path-card course-card" href="05.html">
+<span class="card-top"><span class="step-number">Exercice 05</span><span class="pill">React</span></span>
+<h3>Du JSX au TSX</h3><p>Typer les props d’un composant et transmettre un clic à son parent.</p><span class="card-bottom">4 slides <span>Ouvrir ↗</span></span></a>
+<a class="path-card course-card" href="06.html">
+<span class="card-top"><span class="step-number">Exercice 06</span><span class="pill">React</span></span>
+<h3>Typer les Hooks</h3><p>Distinguer les types que React peut déduire de ceux que vous devez préciser.</p><span class="card-bottom">5 slides <span>Ouvrir ↗</span></span></a>
+<a class="path-card course-card" href="07.html">
+<span class="card-top"><span class="step-number">Exercice 07</span><span class="pill">React</span></span>
+<h3>Formulaires et événements</h3><p>Lire un champ et expliquer une erreur de saisie avant d’envoyer le formulaire.</p><span class="card-bottom">4 slides <span>Ouvrir ↗</span></span></a></nav></section><section class="home-path-section" id="part03"><div class="section-heading"><div><p class="eyebrow">Partie 03</p><h2>Génériques et API</h2></div><p>Conserver les types et vérifier les données reçues avant de les afficher.</p></div><nav class="path-grid" aria-label="Génériques et API"><a class="path-card course-card" href="08.html">
+<span class="card-top"><span class="step-number">Exercice 08</span><span class="pill">TypeScript</span></span>
+<h3>Comprendre les génériques</h3><p>Écrire une seule fonction qui conserve le type des éléments reçus.</p><span class="card-bottom">4 slides <span>Ouvrir ↗</span></span></a>
+<a class="path-card course-card" href="09.html">
+<span class="card-top"><span class="step-number">Exercice 09</span><span class="pill">TypeScript</span></span>
+<h3>Lire et vérifier une API</h3><p>Distinguer une panne HTTP d’une réponse JSON inutilisable.</p><span class="card-bottom">4 slides <span>Ouvrir ↗</span></span></a></nav></section><section class="home-path-section" id="part04"><div class="section-heading"><div><p class="eyebrow">Partie 04</p><h2>Projet JWT et bilan</h2></div><p>Migrer une application existante, tester le profil privé et vérifier ses acquis.</p></div><nav class="path-grid" aria-label="Projet JWT et bilan"><a class="path-card problem-card" href="10.html">
+<span class="card-top"><span class="step-number">Exercice 10</span><span class="pill">Projet</span></span>
+<h3>Migrer le tableau de bord JWT</h3><p>Passer un client React de JavaScript à TypeScript en conservant la connexion et le renouvellement.</p><span class="card-bottom">7 slides <span>Ouvrir ↗</span></span></a>
+<a class="path-card quiz-card" href="qcm.html">
+<span class="card-top"><span class="step-number">Bilan</span><span class="pill">QCM</span></span>
+<h3>Bilan TypeScript</h3><p>Douze questions sur les types, les composants et les données de l’API.</p><span class="card-bottom">13 slides <span>Ouvrir ↗</span></span></a></nav></section><section class="home-path-section" id="part05"><div class="section-heading"><div><p class="eyebrow">Partie 05</p><h2>Approfondissements</h2></div><p>Six chapitres facultatifs à choisir selon les besoins du groupe.</p></div><nav class="path-grid" aria-label="Approfondissements"><a class="path-card course-card" href="11.html">
+<span class="card-top"><span class="step-number">Exercice 11</span><span class="pill">Facultatif</span></span>
+<h3>Les types utilitaires</h3><p>Dériver les données d’une fiche publique ou d’un formulaire depuis un seul modèle.</p><span class="card-bottom">3 slides <span>Ouvrir ↗</span></span></a>
+<a class="path-card course-card" href="12.html">
+<span class="card-top"><span class="step-number">Exercice 12</span><span class="pill">Facultatif</span></span>
+<h3>Composants génériques</h3><p>Conserver le type de l’objet sélectionné dans une interface réutilisable.</p><span class="card-bottom">3 slides <span>Ouvrir ↗</span></span></a>
+<a class="path-card course-card" href="13.html">
+<span class="card-top"><span class="step-number">Exercice 13</span><span class="pill">Facultatif</span></span>
+<h3>useReducer et les actions</h3><p>Relier chaque action aux seules données dont elle a besoin.</p><span class="card-bottom">3 slides <span>Ouvrir ↗</span></span></a>
+<a class="path-card course-card" href="14.html">
+<span class="card-top"><span class="step-number">Exercice 14</span><span class="pill">Facultatif</span></span>
+<h3>Zustand et TypeScript</h3><p>Partager une préférence entre deux composants sans perdre le type des actions.</p><span class="card-bottom">3 slides <span>Ouvrir ↗</span></span></a>
+<a class="path-card course-card" href="15.html">
+<span class="card-top"><span class="step-number">Exercice 15</span><span class="pill">Facultatif</span></span>
+<h3>TanStack Query et TypeScript</h3><p>Déduire le type des données d’une requête et représenter l’attente.</p><span class="card-bottom">3 slides <span>Ouvrir ↗</span></span></a>
+<a class="path-card course-card" href="16.html">
+<span class="card-top"><span class="step-number">Exercice 16</span><span class="pill">Facultatif</span></span>
+<h3>Une route Express en TypeScript</h3><p>Vérifier les paramètres d’une requête et préciser le contenu d’une réponse.</p><span class="card-bottom">3 slides <span>Ouvrir ↗</span></span></a></nav></section>
+<section class="home-path-section" id="exercices"><div class="section-heading"><h2>Les exercices</h2></div><nav class="ts-tasks" aria-label="Énoncés"><a href="01.html#5">Exercice 01 · Calculer le total d’une commande</a><a href="02.html#5">Exercice 02 · Annoncer le résultat d’un étudiant</a><a href="03.html#4">Exercice 03 · Retrouver un étudiant</a><a href="04.html#5">Exercice 04 · Annoncer l’état d’une requête</a><a href="05.html#4">Exercice 05 · Ouvrir une fiche</a><a href="06.html#5">Exercice 06 · Effacer une sélection</a><a href="07.html#4">Exercice 07 · Valider une inscription</a><a href="08.html#4">Exercice 08 · Chercher par identifiant</a><a href="09.html#4">Exercice 09 · Vérifier la liste de la promotion</a><a href="10.html#7">Exercice 10 · Protéger la page du profil</a><a href="11.html#3">Exercice 11 · Préparer une fiche publique</a><a href="12.html#3">Exercice 12 · Réutiliser une liste</a><a href="13.html#3">Exercice 13 · Modifier un panier</a><a href="14.html#3">Exercice 14 · Partager des favoris</a><a href="15.html#3">Exercice 15 · Mettre une liste en cache</a><a href="16.html#3">Exercice 16 · Servir une fiche avec Express</a></nav></section></main>
+<footer class="site-footer"><span>Le labo TypeScript / CODA</span><a href="../index.html">Retour au cours React ↑</a></footer>
+</body></html>

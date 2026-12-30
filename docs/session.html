@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#f7f8f2"><title>Protéger les routes · Le labo React</title>
+<meta name="theme-color" content="#f7f8f2"><title>Projet · Gérer une session en mémoire · Le labo React</title>
 <link rel="stylesheet" href="assets/site.css"><link rel="stylesheet" href="assets/slides.css"><link rel="stylesheet" href="assets/labo.css">
 
 <noscript><style>.slide-card[hidden]{display:block!important}.slide-card{margin-bottom:24px}.card-controls,.deck-toolbar,.edit-actions,.editor,.qcm-submit{display:none!important}.print-answer{display:block!important}</style></noscript></head>
@@ -8,7 +8,7 @@
 <header class="site-header"><a class="brand" href="index.html"><span class="brand-icon" aria-hidden="true">r.</span> Le labo React <span class="brand-course">/ CODA</span></a>
 <nav class="header-actions" aria-label="Navigation principale"><a class="back-link" href="index.html#j3">← Le parcours</a><button class="icon-button" id="fullscreen" title="Plein écran (F)" aria-label="Passer en plein écran">⤢</button></nav></header>
 <main class="learning-main" id="contenu">
-<div class="page-heading"><div><p class="eyebrow">Jour 3 / Routes et accès · React Router</p><h1>Protéger les routes</h1><p>Afficher le formulaire ou le tableau de bord selon la session.</p></div><span class="chapter-count">5 slides</span></div>
+<div class="page-heading"><div><p class="eyebrow">Jour 3 / Routes et accès · React Router</p><h1>Projet · Gérer une session en mémoire</h1><p>Afficher le formulaire ou le tableau de bord selon la session.</p></div><span class="chapter-count">5 slides</span></div>
 <div class="deck-toolbar"><div class="mode-switch" role="group" aria-label="Mode d’affichage"><button id="mode-slides" aria-pressed="true">Slides</button><button id="mode-reading" aria-pressed="false">Lecture continue</button></div>
 <div class="toolbar-actions"><button class="text-button" id="print">Imprimer / PDF ↗</button><button class="text-button mobile-only" id="toggle-outline" aria-expanded="false" aria-controls="outline">Sommaire ☰</button></div></div>
 <div class="progress-line"><span id="position" role="status" aria-live="polite">Slide 1 sur 5</span><span id="progress-label"></span></div><progress id="progress" max="5" value="1" aria-label="Progression du chapitre"></progress>
@@ -21,7 +21,7 @@
 <p class="keyboard-note"><kbd>←</kbd> <kbd>→</kbd> Naviguer · <kbd>F</kbd> Plein écran</p><a class="source-link" href="projet.html">Projet fil rouge ↗</a><a class="source-link" href="ressources.html">Exemples et ressources ↗</a></aside>
 <div class="content-column"><div id="slides">
 <article id="slide-1" class="slide-card" aria-labelledby="titre-0" >
-<p class="question-kicker">Protéger les routes<span class="pill">01 / 05</span></p>
+<p class="question-kicker">Projet · Gérer une session en mémoire<span class="pill">01 / 05</span></p>
 <div class="prose"><h2 id="titre-0">Comment passer du formulaire au tableau de bord ?</h2><p><code>App</code> garde le jeton de connexion dans son état. Quand le serveur accepte la connexion, <code>setToken</code> enregistre le jeton et React recalcule la page.</p>
 <pre><code class="language-jsx"><span class="hljs-keyword">if</span> (!token) <span class="hljs-keyword">return</span> <span class="language-xml"><span class="hljs-tag">&lt;<span class="hljs-name">LoginForm</span> <span class="hljs-attr">onLogin</span>=<span class="hljs-string">{setToken}</span> /&gt;</span></span>
 <span class="hljs-keyword">return</span> <span class="language-xml"><span class="hljs-tag">&lt;<span class="hljs-name">Dashboard</span> <span class="hljs-attr">token</span>=<span class="hljs-string">{token}</span> /&gt;</span></span>
@@ -56,7 +56,7 @@
 </div>
 </article>
 <article id="slide-2" class="slide-card" aria-labelledby="titre-1" hidden>
-<p class="question-kicker">Protéger les routes<span class="pill">02 / 05</span></p>
+<p class="question-kicker">Projet · Gérer une session en mémoire<span class="pill">02 / 05</span></p>
 <div class="prose"><h2 id="titre-1">Pourquoi désactiver le bouton de connexion ?</h2><p>La réponse peut prendre quelques secondes. Pendant l’attente, on évite un deuxième envoi.</p>
 <pre><code class="language-jsx">&lt;button type=<span class="hljs-string">&quot;submit&quot;</span> disabled={pending}&gt;
   {pending ? <span class="hljs-string">&#x27;Connexion…&#x27;</span> : <span class="hljs-string">&#x27;Se connecter&#x27;</span>}
@@ -90,7 +90,7 @@
 </details></div>
 </article>
 <article id="slide-3" class="slide-card" aria-labelledby="titre-2" hidden>
-<p class="question-kicker">Protéger les routes<span class="pill">03 / 05</span></p>
+<p class="question-kicker">Projet · Gérer une session en mémoire<span class="pill">03 / 05</span></p>
 <div class="prose"><h2 id="titre-2">Envoyer le jeton lors de la lecture des étudiants</h2><p>Pour lire la liste privée, le navigateur joint le jeton à la requête envoyée à l’API de l’application. Le serveur peut alors vérifier qui demande la liste.</p>
 <pre><code class="language-js"><span class="hljs-keyword">async</span> <span class="hljs-keyword">function</span> <span class="hljs-title function_">fetchStudents</span>(<span class="hljs-params">token, signal</span>) {
   <span class="hljs-keyword">const</span> response = <span class="hljs-keyword">await</span> <span class="hljs-title function_">fetch</span>(<span class="hljs-string">&#x27;/api/eleves&#x27;</span>, {
@@ -110,7 +110,7 @@
 </div>
 </article>
 <article id="slide-4" class="slide-card" aria-labelledby="titre-3" hidden>
-<p class="question-kicker">Protéger les routes<span class="pill">04 / 05</span></p>
+<p class="question-kicker">Projet · Gérer une session en mémoire<span class="pill">04 / 05</span></p>
 <div class="prose"><h2 id="titre-3">Distinguer une session expirée d’une panne réseau</h2><p>Une connexion coupée ne permet pas de savoir si le jeton est encore valable. La réaction dépend du résultat de la requête.</p>
 <div class="table-wrap"><table>
 <thead>

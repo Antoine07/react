@@ -1,8 +1,8 @@
 {
   "private": true,
   "scripts": {
-    "build": "npm --prefix ateliers run build && node react19.cjs && node build.cjs && python3 archives.py",
-    "test": "node check.cjs"
+    "build": "npm --prefix ateliers run build && node react19.cjs && node build.cjs && python3 archives.py && python3 typescript/pack.py",
+    "test": "node check.cjs && node typescript/check.cjs"
   },
   "devDependencies": {"markdown-it": "14.1.1", "highlight.js": "11.11.1", "jsdom": "26.1.0"}
 }

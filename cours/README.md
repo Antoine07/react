@@ -6,6 +6,10 @@ Les exemples 18 à 22 couvrent le code masqué (`visibility.jsx`), les deux éta
 
 Le chapitre facultatif [Rendu côté serveur et hydratation](../docs/ssr.html) suit le tableau de bord sécurisé. La [deuxième fiche](../docs/ssr.html#2) compare `createRoot` et `hydrateRoot`. `hydratation.cjs` utilise `renderToString` au moment de la génération. Le bouton « Activer React » appelle `hydrateRoot` dans le navigateur avec le même composant. Le fichier fonctionne hors ligne avec `lib/react19.js`.
 
+## Jour 3 · Navigation et JWT
+
+Le parcours de navigation et d’authentification du jour 3 utilise cinq projets autonomes dans `departs/`. Après le mini-blog et les deux premiers projets JWT, `jwt-refresh-minimal` introduit le renouvellement avec le proxy Vite. Le complément `jwt-docker-cors` reprend cette application sur deux origines. `python3 supports.py` en génère les archives à partir des seuls fichiers de démonstration. La compilation complète les prépare aussi. Les énoncés 21A à 21E partagent la numérotation des dossiers de travail. Le projet Bearer des activités 22 à 24 reste indépendant.
+
 ## Schémas interactifs
 
 Placez un marqueur `@schema props` sur sa propre ligne entre deux lignes vides. Les 13 figures sont définies dans `diagrams.cjs`. Leur mise en page et les interactions sont dans `../docs/assets/diagrams.css` et `../docs/assets/diagrams.js`. Elles simulent les étapes de l’exemple en local. Les démonstrations React du cours permettent ensuite de tester le code lui-même.
@@ -38,3 +42,7 @@ Les tests du site utilisent jsdom. Les tests publics fonctionnent sans le matér
 Les titres des exercices et ateliers suivent une numérotation commune sur les cinq jours, par exemple `Exercice 04 · Afficher deux articles avec le même composant`. Le générateur utilise ces titres pour les cartes et le [sommaire des exercices](../docs/ressources.html#exercices). Le numéro de diapositive reste propre à chaque chapitre.
 
 Les sources `zustand.md`, `tanstack-query.md`, `tanstack-router.md`, `dashboard-securise.md` et `ssr.md` alimentent la section facultative après J5. Les quatre premiers chapitres comprennent les exercices 35 à 41. Les deux chapitres sur le routage utilisent des schémas statiques, mis en forme par `docs/assets/routes.css`. Les exercices utilisent des routes déclarées dans le code JavaScript sans générateur de fichiers. Le dernier contient une démonstration. Les démonstrations `choice` et `booking` et les points de départ `favorites` et `groups` se trouvent dans `ateliers/src`. Pour vérifier leur comportement, lancez également `npm --prefix ateliers test`.
+
+## Après les cinq jours de React
+
+[TypeScript appliqué à React](typescript/README.md) · Journée autonome avec dix chapitres, un QCM et six approfondissements. La sandbox TypeScript est indépendante de la sandbox React.

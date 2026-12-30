@@ -84,6 +84,26 @@
 1. Le thème et le statut de favori ont-ils la même portée ?
 2. Comment donner la même préférence aux deux cartes sans la recopier dans chacune ?
 
+## 21A
+1. Qu’est-ce qui reste visible entre deux pages ?
+2. La destination est-elle connue avant le clic sur « Surprise » ?
+
+## 21B
+1. Quelle fonction peut vérifier le jeton avant la lecture du profil ?
+2. Quelle identité le serveur peut-il utiliser après cette vérification ?
+
+## 21C
+1. Où contrôler l’accès si le visiteur ouvre directement une adresse ?
+2. Quelle information la route peut-elle transmettre à la page ?
+
+## 21D
+1. À quel statut la première lecture doit-elle déclencher un renouvellement ?
+2. Que se passerait-il si la deuxième lecture rappelait la fonction de départ ?
+
+## 21E
+1. Sur quel port la page du navigateur a-t-elle été chargée ?
+2. Quels éléments de l’adresse changent quand on passe de `/api/private` à `/api/me` ?
+
 ## 22
 1. Une connexion réussie donne-t-elle accès à toutes les données ?
 2. Pour chaque requête, vérifiez d’abord l’identité, puis les droits.

@@ -1,0 +1,13 @@
+FROM node:24-bookworm-slim
+WORKDIR /app
+
+# Installer les dépendances à partir du lockfile.
+COPY package.json package-lock.json ./
+RUN npm ci --omit=dev
+
+COPY server.js ./
+USER node
+
+# Express écoute sur 3001 à l'intérieur du réseau Docker.
+EXPOSE 3001
+CMD ["node", "server.js"]

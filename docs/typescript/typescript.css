@@ -1,0 +1,9 @@
+.brand-icon{font-size:1.04rem}
+.ts-example{margin:0;min-width:0}
+.ts-example code{font:600 1.12rem ui-monospace,monospace}
+.route-map span,.install-card code,.hero h1{overflow-wrap:anywhere}
+.route-map span{min-width:0}
+.ts-tasks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:.6rem 1.4rem}
+.ts-tasks a{padding:.75rem 0;border-bottom:1px solid #d5e0d8;color:#204b43;font-weight:600}
+.ts-tasks a:hover{text-decoration:underline}
+@media(max-width:600px){.site-header{gap:.4rem;flex-wrap:wrap}.brand{font-size:.96rem}.ts-example .flow-step strong{font-size:1rem}.ts-example code{font-size:.92rem}}

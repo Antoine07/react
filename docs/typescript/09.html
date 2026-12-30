@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lire et vérifier une API · Le labo TypeScript</title>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/slides.css">
+<link rel="stylesheet" href="../assets/labo.css">
+<link rel="stylesheet" href="../assets/routes.css">
+<link rel="stylesheet" href="typescript.css">
+<script defer src="../assets/slides.js"></script>
+<noscript><style>.slide-card[hidden]{display:block}.deck-toolbar,.card-controls,.qcm-submit{display:none}.print-answer{display:block!important}</style></noscript>
+</head><body class="deck-page"><a class="skip-link" href="#contenu">Aller au contenu</a>
+<header class="site-header"><a class="brand" href="index.html"><span class="brand-icon" aria-hidden="true">ts.</span> Le labo TypeScript <span class="brand-course">/ CODA</span></a>
+<nav class="header-actions" aria-label="Navigation principale"><a class="back-link" href="index.html#part03">← Le parcours</a><button class="icon-button" id="fullscreen" title="Plein écran (F)" aria-label="Passer en plein écran">⤢</button></nav></header>
+<main class="learning-main" id="contenu">
+<div class="page-heading"><div><p class="eyebrow">Chapitre 09 / Génériques et API</p><h1>Lire et vérifier une API</h1><p>Distinguer une panne HTTP d’une réponse JSON inutilisable.</p></div><span class="chapter-count">4 slides</span></div>
+<div class="deck-toolbar"><div class="mode-switch" role="group" aria-label="Mode d’affichage"><button id="mode-slides" aria-pressed="true">Slides</button><button id="mode-reading" aria-pressed="false">Lecture continue</button></div>
+<div class="toolbar-actions"><button class="text-button" id="print">Imprimer / PDF ↗</button><button class="text-button mobile-only" id="toggle-outline" aria-expanded="false" aria-controls="outline">Sommaire ☰</button></div></div>
+<div class="progress-line"><span id="position" role="status" aria-live="polite">Slide 1 sur 4</span><span id="progress-label"></span></div><progress id="progress" max="4" value="1" aria-label="Progression du chapitre"></progress>
+<div class="learning-layout"><aside class="sidebar" id="outline"><p class="sidebar-title">DANS CE CHAPITRE</p><nav class="slide-list" aria-label="Sommaire des slides">
+<a class="slide-link" href="#1" data-slide-link="1"><small>01</small><span>Que promet une fonction async ?</span></a>
+<a class="slide-link" href="#2" data-slide-link="2"><small>02</small><span>Vérifier les données à l’arrivée</span></a>
+<a class="slide-link" href="#3" data-slide-link="3"><small>03</small><span>Quel message afficher ?</span></a>
+<a class="slide-link" href="#4" data-slide-link="4"><span>Exercice 09 · Vérifier la liste de la promotion</span></a></nav>
+<p class="keyboard-note"><kbd>←</kbd> <kbd>→</kbd> Naviguer · <kbd>F</kbd> Plein écran</p><a class="source-link" href="10.html">Projet JWT ↗</a><a class="source-link" href="index.html#exercices">Tous les exercices ↗</a></aside>
+<div class="content-column"><div id="slides">
+<article id="slide-1" class="slide-card" aria-labelledby="titre-0" >
+<p class="question-kicker">Lire et vérifier une API<span class="pill">01 / 04</span></p>
+<div class="prose"><h2 id="titre-0">Que promet une fonction async ?</h2><pre><code class="language-ts"><span class="hljs-keyword">type</span> <span class="hljs-title class_">Book</span> = { <span class="hljs-attr">title</span>: <span class="hljs-built_in">string</span> }
+
+<span class="hljs-keyword">async</span> <span class="hljs-keyword">function</span> <span class="hljs-title function_">getBooks</span>(<span class="hljs-params"></span>): <span class="hljs-title class_">Promise</span>&lt;<span class="hljs-title class_">Book</span>[]&gt; {
+  <span class="hljs-keyword">const</span> response = <span class="hljs-keyword">await</span> <span class="hljs-title function_">fetch</span>(<span class="hljs-string">&#x27;/api/books&#x27;</span>)
+  <span class="hljs-keyword">if</span> (!response.<span class="hljs-property">ok</span>) <span class="hljs-keyword">throw</span> <span class="hljs-keyword">new</span> <span class="hljs-title class_">Error</span>(<span class="hljs-string">&#x27;Lecture impossible&#x27;</span>)
+  <span class="hljs-keyword">return</span> response.<span class="hljs-title function_">json</span>()
+}
+</code></pre>
+<p><code>Promise&lt;Book[]&gt;</code> annonce qu’en cas de succès, <code>await getBooks()</code> fournira une liste de livres. Mais que se passe-t-il si le serveur renvoie <code>[{ &quot;title&quot;: 42 }]</code> ?</p>
+<p><strong>Le défaut de cet exemple</strong> — L’annotation ne contrôle aucune propriété de la réponse. Le code pourrait appeler <code>toUpperCase()</code> sur un nombre.</p>
+</div>
+</article>
+<article id="slide-2" class="slide-card" aria-labelledby="titre-1" hidden>
+<p class="question-kicker">Lire et vérifier une API<span class="pill">02 / 04</span></p>
+<div class="prose"><h2 id="titre-1">Vérifier les données à l’arrivée</h2><figure class="route-map"><figcaption>De l’API à React</figcaption><div class="route-flow"><span>Réponse JSON<strong>unknown</strong></span><i aria-hidden="true">→</i><span>Schéma Zod<strong>Vérifie chaque livre</strong></span><i aria-hidden="true">→</i><span>Composant<strong>Book[] ou erreur</strong></span></div></figure>
+<pre><code class="language-ts"><span class="hljs-keyword">import</span> { z } <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;zod&#x27;</span>
+
+<span class="hljs-keyword">const</span> <span class="hljs-title class_">BookSchema</span> = z.<span class="hljs-title function_">object</span>({ <span class="hljs-attr">title</span>: z.<span class="hljs-title function_">string</span>().<span class="hljs-title function_">min</span>(<span class="hljs-number">1</span>) })
+<span class="hljs-keyword">type</span> <span class="hljs-title class_">Book</span> = z.<span class="hljs-property">infer</span>&lt;<span class="hljs-keyword">typeof</span> <span class="hljs-title class_">BookSchema</span>&gt;
+
+<span class="hljs-keyword">async</span> <span class="hljs-keyword">function</span> <span class="hljs-title function_">getBooks</span>(<span class="hljs-params"></span>): <span class="hljs-title class_">Promise</span>&lt;<span class="hljs-title class_">Book</span>[]&gt; {
+  <span class="hljs-keyword">const</span> response = <span class="hljs-keyword">await</span> <span class="hljs-title function_">fetch</span>(<span class="hljs-string">&#x27;/api/books&#x27;</span>)
+  <span class="hljs-keyword">if</span> (!response.<span class="hljs-property">ok</span>) <span class="hljs-keyword">throw</span> <span class="hljs-keyword">new</span> <span class="hljs-title class_">Error</span>(<span class="hljs-string">&#x27;Erreur HTTP &#x27;</span> + response.<span class="hljs-property">status</span>)
+  <span class="hljs-keyword">const</span> <span class="hljs-attr">raw</span>: <span class="hljs-built_in">unknown</span> = <span class="hljs-keyword">await</span> response.<span class="hljs-title function_">json</span>()
+  <span class="hljs-keyword">return</span> z.<span class="hljs-title function_">array</span>(<span class="hljs-title class_">BookSchema</span>).<span class="hljs-title function_">parse</span>(raw)
+}
+</code></pre>
+<p><code>z.infer</code> déduit le type depuis le schéma. <code>parse</code> interrompt la lecture en lançant une erreur si la forme reçue est incorrecte. <code>safeParse</code> permet de traiter le résultat dans une condition.</p>
+</div>
+</article>
+<article id="slide-3" class="slide-card" aria-labelledby="titre-2" hidden>
+<p class="question-kicker">Lire et vérifier une API<span class="pill">03 / 04</span></p>
+<div class="prose"><h2 id="titre-2">Quel message afficher ?</h2><div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Situation</th>
+<th>Détection</th>
+<th>Message possible</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Réseau indisponible</td>
+<td><code>fetch</code> échoue</td>
+<td>Serveur inaccessible</td>
+</tr>
+<tr>
+<td>Réponse HTTP 503</td>
+<td><code>response.ok</code> vaut <code>false</code></td>
+<td>Service indisponible</td>
+</tr>
+<tr>
+<td>JSON incorrect</td>
+<td><code>response.json()</code> échoue</td>
+<td>Réponse illisible</td>
+</tr>
+<tr>
+<td>Propriété manquante</td>
+<td>Le schéma refuse la valeur</td>
+<td>Données invalides</td>
+</tr>
+<tr>
+<td>Liste vide valide</td>
+<td><code>books.length === 0</code></td>
+<td>Aucun livre</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Erreur à éviter</strong> — <code>raw as Book[]</code> demande au vérificateur de vous faire confiance. Le JSON reste inchangé. Pour des données extérieures, gardez la vérification à l’exécution.</p>
+</div>
+</article>
+<article id="slide-4" class="slide-card exercise" aria-labelledby="titre-3" hidden>
+<p class="question-kicker">Application<span class="pill">Diapo 04 / 04</span></p>
+<div class="prose"><h2 id="titre-3">Exercice 09 · Vérifier la liste de la promotion</h2><p>Chargez /api/students et affichez les noms. Chaque étudiant doit posséder un identifiant numérique, un nom non vide et un e-mail valide. Vérifiez la réponse avec Zod.</p>
+<p><strong>Essai</strong> — Testez aussi ?mode=invalid, ?mode=empty et ?mode=error. Distinguez les données invalides, une liste vide et un échec HTTP.</p>
+</div>
+<div class="chapter-end"><a class="button primary" href="10.html">Migrer le tableau de bord JWT →</a></div></article>
+</div><nav class="card-controls" aria-label="Navigation des slides"><button class="button" id="previous" disabled>← Précédente</button><span class="page-number" id="page-number"></span><button class="button primary" id="next">Suivante →</button></nav>
+</div></div></main>
+<footer class="site-footer"><span>Le labo TypeScript / CODA</span><a href="index.html#part03">Retour au parcours ↑</a></footer>
+</body></html>

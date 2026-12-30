@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Typer les Hooks · Le labo TypeScript</title>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/slides.css">
+<link rel="stylesheet" href="../assets/labo.css">
+<link rel="stylesheet" href="../assets/routes.css">
+<link rel="stylesheet" href="typescript.css">
+<script defer src="../assets/slides.js"></script>
+<noscript><style>.slide-card[hidden]{display:block}.deck-toolbar,.card-controls,.qcm-submit{display:none}.print-answer{display:block!important}</style></noscript>
+</head><body class="deck-page"><a class="skip-link" href="#contenu">Aller au contenu</a>
+<header class="site-header"><a class="brand" href="index.html"><span class="brand-icon" aria-hidden="true">ts.</span> Le labo TypeScript <span class="brand-course">/ CODA</span></a>
+<nav class="header-actions" aria-label="Navigation principale"><a class="back-link" href="index.html#part02">← Le parcours</a><button class="icon-button" id="fullscreen" title="Plein écran (F)" aria-label="Passer en plein écran">⤢</button></nav></header>
+<main class="learning-main" id="contenu">
+<div class="page-heading"><div><p class="eyebrow">Chapitre 06 / TypeScript dans React</p><h1>Typer les Hooks</h1><p>Distinguer les types que React peut déduire de ceux que vous devez préciser.</p></div><span class="chapter-count">5 slides</span></div>
+<div class="deck-toolbar"><div class="mode-switch" role="group" aria-label="Mode d’affichage"><button id="mode-slides" aria-pressed="true">Slides</button><button id="mode-reading" aria-pressed="false">Lecture continue</button></div>
+<div class="toolbar-actions"><button class="text-button" id="print">Imprimer / PDF ↗</button><button class="text-button mobile-only" id="toggle-outline" aria-expanded="false" aria-controls="outline">Sommaire ☰</button></div></div>
+<div class="progress-line"><span id="position" role="status" aria-live="polite">Slide 1 sur 5</span><span id="progress-label"></span></div><progress id="progress" max="5" value="1" aria-label="Progression du chapitre"></progress>
+<div class="learning-layout"><aside class="sidebar" id="outline"><p class="sidebar-title">DANS CE CHAPITRE</p><nav class="slide-list" aria-label="Sommaire des slides">
+<a class="slide-link" href="#1" data-slide-link="1"><small>01</small><span>Quel type pour la première valeur ?</span></a>
+<a class="slide-link" href="#2" data-slide-link="2"><small>02</small><span>Quand la référence est-elle disponible ?</span></a>
+<a class="slide-link" href="#3" data-slide-link="3"><small>03</small><span>Un calcul ou un effet ?</span></a>
+<a class="slide-link" href="#4" data-slide-link="4"><small>04</small><span>Partager une préférence</span></a>
+<a class="slide-link" href="#5" data-slide-link="5"><span>Exercice 06 · Effacer une sélection</span></a></nav>
+<p class="keyboard-note"><kbd>←</kbd> <kbd>→</kbd> Naviguer · <kbd>F</kbd> Plein écran</p><a class="source-link" href="10.html">Projet JWT ↗</a><a class="source-link" href="index.html#exercices">Tous les exercices ↗</a></aside>
+<div class="content-column"><div id="slides">
+<article id="slide-1" class="slide-card" aria-labelledby="titre-0" >
+<p class="question-kicker">Typer les Hooks<span class="pill">01 / 05</span></p>
+<div class="prose"><h2 id="titre-0">Quel type pour la première valeur ?</h2><p>Dans les extraits suivants, les Hooks sont importés depuis <code>react</code> et appelés au premier niveau d’un composant. Le type <code>Book</code> décrit un objet avec une propriété <code>title: string</code>.</p>
+<pre><code class="language-tsx"><span class="hljs-keyword">const</span> [count, setCount] = <span class="hljs-title function_">useState</span>(<span class="hljs-number">0</span>)
+<span class="hljs-keyword">const</span> [book, setBook] = useState&lt;<span class="hljs-title class_">Book</span> | <span class="hljs-literal">null</span>&gt;(<span class="hljs-literal">null</span>)
+<span class="hljs-keyword">const</span> [titles, setTitles] = useState&lt;<span class="hljs-built_in">string</span>[]&gt;([])
+</code></pre>
+<p>Avec <code>0</code>, TypeScript déduit un nombre. Avec <code>null</code>, il ignore qu’un livre arrivera ensuite. Les chevrons précisent les valeurs que le state pourra recevoir.</p>
+<pre><code class="language-tsx"><span class="hljs-keyword">return</span> <span class="language-xml"><span class="hljs-tag">&lt;<span class="hljs-name">p</span>&gt;</span>{book ? book.title : &#x27;Aucun livre choisi&#x27;}<span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span></span>
+</code></pre>
+<p>Un tableau initialement vide peut aussi nécessiter une indication sur ses futurs éléments.</p>
+</div>
+</article>
+<article id="slide-2" class="slide-card" aria-labelledby="titre-1" hidden>
+<p class="question-kicker">Typer les Hooks<span class="pill">02 / 05</span></p>
+<div class="prose"><h2 id="titre-1">Quand la référence est-elle disponible ?</h2><pre><code class="language-tsx"><span class="hljs-keyword">import</span> { useRef } <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;react&#x27;</span>
+
+<span class="hljs-keyword">function</span> <span class="hljs-title function_">Search</span>(<span class="hljs-params"></span>) {
+  <span class="hljs-keyword">const</span> input = useRef&lt;<span class="hljs-title class_">HTMLInputElement</span>&gt;(<span class="hljs-literal">null</span>)
+  <span class="hljs-keyword">return</span> <span class="language-xml"><span class="hljs-tag">&lt;&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">input</span> <span class="hljs-attr">ref</span>=<span class="hljs-string">{input}</span> <span class="hljs-attr">aria-label</span>=<span class="hljs-string">&quot;Recherche&quot;</span> /&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">button</span> <span class="hljs-attr">onClick</span>=<span class="hljs-string">{()</span> =&gt;</span> input.current?.focus()}&gt;
+      Chercher
+    <span class="hljs-tag">&lt;/<span class="hljs-name">button</span>&gt;</span>
+  <span class="hljs-tag">&lt;/&gt;</span></span>
+}
+</code></pre>
+<p>Avant le montage du champ, <code>current</code> vaut <code>null</code>. Le <code>?.</code> appelle <code>focus</code> seulement si le champ existe. Le type <code>HTMLInputElement</code> donne accès aux propriétés d’un champ HTML.</p>
+</div>
+</article>
+<article id="slide-3" class="slide-card" aria-labelledby="titre-2" hidden>
+<p class="question-kicker">Typer les Hooks<span class="pill">03 / 05</span></p>
+<div class="prose"><h2 id="titre-2">Un calcul ou un effet ?</h2><pre><code class="language-tsx"><span class="hljs-keyword">const</span> visible = <span class="hljs-title function_">useMemo</span>(
+  <span class="hljs-function">() =&gt;</span> books.<span class="hljs-title function_">filter</span>(<span class="hljs-function"><span class="hljs-params">book</span> =&gt;</span> book.<span class="hljs-property">title</span>.<span class="hljs-title function_">includes</span>(query)),
+  [books, query]
+)
+
+<span class="hljs-title function_">useEffect</span>(<span class="hljs-function">() =&gt;</span> {
+  <span class="hljs-keyword">const</span> id = <span class="hljs-variable language_">window</span>.<span class="hljs-built_in">setInterval</span>(<span class="hljs-function">() =&gt;</span> <span class="hljs-title function_">setPage</span>(<span class="hljs-function"><span class="hljs-params">p</span> =&gt;</span> p + <span class="hljs-number">1</span>), <span class="hljs-number">5000</span>)
+  <span class="hljs-keyword">return</span> <span class="hljs-function">() =&gt;</span> <span class="hljs-variable language_">window</span>.<span class="hljs-built_in">clearInterval</span>(id)
+}, [])
+</code></pre>
+<p>Pour une liste <code>Book[]</code>, <code>visible</code> est aussi un <code>Book[]</code>. Le filtre peut être écrit directement si le calcul est peu coûteux.</p>
+<p>L’effet installe un minuteur. La fonction renvoyée le supprime. <strong>Erreur fréquente</strong> — Une fonction <code>async</code> renvoie une promesse. Placez le traitement asynchrone dans l’effet au lieu de déclarer l’effet lui-même <code>async</code>.</p>
+</div>
+</article>
+<article id="slide-4" class="slide-card" aria-labelledby="titre-3" hidden>
+<p class="question-kicker">Typer les Hooks<span class="pill">04 / 05</span></p>
+<div class="prose"><h2 id="titre-3">Partager une préférence</h2><pre><code class="language-tsx"><span class="hljs-keyword">import</span> { createContext, useContext } <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;react&#x27;</span>
+
+<span class="hljs-keyword">type</span> <span class="hljs-title class_">Theme</span> = <span class="hljs-string">&#x27;light&#x27;</span> | <span class="hljs-string">&#x27;dark&#x27;</span>
+<span class="hljs-keyword">const</span> <span class="hljs-title class_">ThemeContext</span> = createContext&lt;<span class="hljs-title class_">Theme</span>&gt;(<span class="hljs-string">&#x27;light&#x27;</span>)
+
+<span class="hljs-keyword">function</span> <span class="hljs-title function_">Toolbar</span>(<span class="hljs-params"></span>) {
+  <span class="hljs-keyword">const</span> theme = <span class="hljs-title function_">useContext</span>(<span class="hljs-title class_">ThemeContext</span>)
+  <span class="hljs-keyword">return</span> <span class="language-xml"><span class="hljs-tag">&lt;<span class="hljs-name">nav</span> <span class="hljs-attr">data-theme</span>=<span class="hljs-string">{theme}</span>&gt;</span>Bibliothèque<span class="hljs-tag">&lt;/<span class="hljs-name">nav</span>&gt;</span></span>
+}
+</code></pre>
+<p>En l’absence de fournisseur, <code>Toolbar</code> utilise <code>light</code>. Si le contexte représente une session absente au départ, déclarez <code>Session | null</code> et vérifiez sa présence.</p>
+<p>Quand plusieurs actions modifient le même état, <code>useReducer</code> permet de nommer ces actions. <a href="13.html">Voir le panier et ses actions</a>.</p>
+</div>
+</article>
+<article id="slide-5" class="slide-card exercise" aria-labelledby="titre-4" hidden>
+<p class="question-kicker">Application<span class="pill">Diapo 05 / 05</span></p>
+<div class="prose"><h2 id="titre-4">Exercice 06 · Effacer une sélection</h2><p>Créez un sélecteur d’étudiants. Affichez le nom choisi et un bouton « Effacer » qui vide la sélection et redonne le focus au sélecteur.</p>
+<p><strong>Essai</strong> — Au départ et après effacement, affichez « Aucun étudiant ». Le bouton doit alors être désactivé.</p>
+</div>
+<div class="chapter-end"><a class="button primary" href="07.html">Formulaires et événements →</a></div></article>
+</div><nav class="card-controls" aria-label="Navigation des slides"><button class="button" id="previous" disabled>← Précédente</button><span class="page-number" id="page-number"></span><button class="button primary" id="next">Suivante →</button></nav>
+</div></div></main>
+<footer class="site-footer"><span>Le labo TypeScript / CODA</span><a href="index.html#part02">Retour au parcours ↑</a></footer>
+</body></html>

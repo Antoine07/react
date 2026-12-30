@@ -3,10 +3,15 @@ import { resolve } from 'node:path'
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import { api } from './api/api.js'
+import { createLessonApi } from './api/lesson.js'
+import { addRoutes } from './exercices/21B/server.js'
 
 const routes = [
   'exercices/19',
   'exercices/20',
+  'exercices/21A',
+  'exercices/21C',
+  'exercices/21D',
   'exercices/23',
   'exercices/24',
   'exercices/37',
@@ -16,7 +21,7 @@ const routes = [
   'exercices/41',
 ]
 const folders = readdirSync('exercices')
-  .filter((name) => /^\d{2}$/.test(name))
+  .filter((name) => /^\d{2}[A-E]?$/.test(name))
   .map((name) => 'exercices/' + name)
 
 const input = ['index.html', ...folders.map((name) => name + '/index.html')]
@@ -26,9 +31,9 @@ const input = ['index.html', ...folders.map((name) => name + '/index.html')]
 function setup(server) {
   server.middlewares.use((request, response, next) => {
     const path = request.url.split('?')[0]
-    // Seules les pages de travail 39 à 41 utilisent ce segment de route.
+    // Seules les pages de travail 21C, 21D et 39 à 41 utilisent ce segment de route.
     const exercisePage =
-      /^\/exercices\/(39|40|41)\/dashboard(?:\/profil|\/students(?:\/[a-zA-Z0-9_-]+)?)?\/?$/.test(
+      /^\/exercices\/(21C|21D|39|40|41)\/dashboard(?:\/profil|\/students(?:\/[a-zA-Z0-9_-]+)?)?\/?$/.test(
         path,
       )
     if (
@@ -43,6 +48,9 @@ function setup(server) {
     }
     next()
   })
+  server.middlewares.use('/exercices/21B', createLessonApi('/exercices/21B', addRoutes))
+  server.middlewares.use('/exercices/21C', createLessonApi('/exercices/21C', undefined, true))
+  server.middlewares.use('/exercices/21D', createLessonApi('/exercices/21D', undefined, true, true))
   server.middlewares.use(api)
   server.middlewares.use((request, response, next) => {
     const path = request.url.split('?')[0]

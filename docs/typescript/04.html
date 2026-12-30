@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unions et narrowing · Le labo TypeScript</title>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/slides.css">
+<link rel="stylesheet" href="../assets/labo.css">
+<link rel="stylesheet" href="../assets/routes.css">
+<link rel="stylesheet" href="typescript.css">
+<script defer src="../assets/slides.js"></script>
+<noscript><style>.slide-card[hidden]{display:block}.deck-toolbar,.card-controls,.qcm-submit{display:none}.print-answer{display:block!important}</style></noscript>
+</head><body class="deck-page"><a class="skip-link" href="#contenu">Aller au contenu</a>
+<header class="site-header"><a class="brand" href="index.html"><span class="brand-icon" aria-hidden="true">ts.</span> Le labo TypeScript <span class="brand-course">/ CODA</span></a>
+<nav class="header-actions" aria-label="Navigation principale"><a class="back-link" href="index.html#part01">← Le parcours</a><button class="icon-button" id="fullscreen" title="Plein écran (F)" aria-label="Passer en plein écran">⤢</button></nav></header>
+<main class="learning-main" id="contenu">
+<div class="page-heading"><div><p class="eyebrow">Chapitre 04 / Découvrir TypeScript</p><h1>Unions et narrowing</h1><p>Autoriser plusieurs formes de données et reconnaître celle que l’on peut utiliser.</p></div><span class="chapter-count">5 slides</span></div>
+<div class="deck-toolbar"><div class="mode-switch" role="group" aria-label="Mode d’affichage"><button id="mode-slides" aria-pressed="true">Slides</button><button id="mode-reading" aria-pressed="false">Lecture continue</button></div>
+<div class="toolbar-actions"><button class="text-button" id="print">Imprimer / PDF ↗</button><button class="text-button mobile-only" id="toggle-outline" aria-expanded="false" aria-controls="outline">Sommaire ☰</button></div></div>
+<div class="progress-line"><span id="position" role="status" aria-live="polite">Slide 1 sur 5</span><span id="progress-label"></span></div><progress id="progress" max="5" value="1" aria-label="Progression du chapitre"></progress>
+<div class="learning-layout"><aside class="sidebar" id="outline"><p class="sidebar-title">DANS CE CHAPITRE</p><nav class="slide-list" aria-label="Sommaire des slides">
+<a class="slide-link" href="#1" data-slide-link="1"><small>01</small><span>Limiter les valeurs autorisées</span></a>
+<a class="slide-link" href="#2" data-slide-link="2"><small>02</small><span>Comment préciser le type dans une branche ?</span></a>
+<a class="slide-link" href="#3" data-slide-link="3"><small>03</small><span>Une seule situation à la fois</span></a>
+<a class="slide-link" href="#4" data-slide-link="4"><small>04</small><span>Lire seulement les données disponibles</span></a>
+<a class="slide-link" href="#5" data-slide-link="5"><span>Exercice 04 · Annoncer l’état d’une requête</span></a></nav>
+<p class="keyboard-note"><kbd>←</kbd> <kbd>→</kbd> Naviguer · <kbd>F</kbd> Plein écran</p><a class="source-link" href="10.html">Projet JWT ↗</a><a class="source-link" href="index.html#exercices">Tous les exercices ↗</a></aside>
+<div class="content-column"><div id="slides">
+<article id="slide-1" class="slide-card" aria-labelledby="titre-0" >
+<p class="question-kicker">Unions et narrowing<span class="pill">01 / 05</span></p>
+<div class="prose"><h2 id="titre-0">Limiter les valeurs autorisées</h2><pre><code class="language-ts"><span class="hljs-keyword">type</span> <span class="hljs-title class_">Role</span> = <span class="hljs-string">&#x27;admin&#x27;</span> | <span class="hljs-string">&#x27;teacher&#x27;</span> | <span class="hljs-string">&#x27;student&#x27;</span>
+
+<span class="hljs-keyword">function</span> <span class="hljs-title function_">canEdit</span>(<span class="hljs-params"><span class="hljs-attr">role</span>: <span class="hljs-title class_">Role</span></span>) {
+  <span class="hljs-keyword">return</span> role === <span class="hljs-string">&#x27;admin&#x27;</span> || role === <span class="hljs-string">&#x27;teacher&#x27;</span>
+}
+
+<span class="hljs-title function_">canEdit</span>(<span class="hljs-string">&#x27;teacher&#x27;</span>) <span class="hljs-comment">// true</span>
+<span class="hljs-title function_">canEdit</span>(<span class="hljs-string">&#x27;visitor&#x27;</span>) <span class="hljs-comment">// Erreur de type</span>
+</code></pre>
+<p><code>|</code> se lit « ou ». Chaque chaîne écrite entre guillemets représente une valeur précise, appelée <strong>type littéral</strong>. Le contrôle porte sur les appels connus de TypeScript.</p>
+</div>
+</article>
+<article id="slide-2" class="slide-card" aria-labelledby="titre-1" hidden>
+<p class="question-kicker">Unions et narrowing<span class="pill">02 / 05</span></p>
+<div class="prose"><h2 id="titre-1">Comment préciser le type dans une branche ?</h2><pre><code class="language-ts"><span class="hljs-keyword">type</span> <span class="hljs-title class_">Contact</span> = { <span class="hljs-attr">email</span>: <span class="hljs-built_in">string</span> } | { <span class="hljs-attr">phone</span>: <span class="hljs-built_in">string</span> }
+
+<span class="hljs-keyword">function</span> <span class="hljs-title function_">destination</span>(<span class="hljs-params"><span class="hljs-attr">contact</span>: <span class="hljs-title class_">Contact</span></span>) {
+  <span class="hljs-keyword">if</span> (<span class="hljs-string">&#x27;email&#x27;</span> <span class="hljs-keyword">in</span> contact) <span class="hljs-keyword">return</span> contact.<span class="hljs-property">email</span>
+  <span class="hljs-keyword">return</span> contact.<span class="hljs-property">phone</span>
+}
+</code></pre>
+<p>Le test <code>in</code> vérifie la présence d’une propriété. Dans la première branche, le type possible se réduit à la forme avec <code>email</code>. C’est le <strong>narrowing</strong>. Le test <code>typeof value === 'string'</code> joue le même rôle pour une valeur primitive.</p>
+</div>
+</article>
+<article id="slide-3" class="slide-card" aria-labelledby="titre-2" hidden>
+<p class="question-kicker">Unions et narrowing<span class="pill">03 / 05</span></p>
+<div class="prose"><h2 id="titre-2">Une seule situation à la fois</h2><p>Avec deux indicateurs <code>isLoading</code> et <code>hasError</code>, les deux peuvent être vrais simultanément. Quel écran choisir ?</p>
+<pre><code class="language-ts"><span class="hljs-keyword">type</span> <span class="hljs-title class_">Session</span> =
+  | { <span class="hljs-attr">status</span>: <span class="hljs-string">&#x27;loading&#x27;</span> }
+  | { <span class="hljs-attr">status</span>: <span class="hljs-string">&#x27;anonymous&#x27;</span> }
+  | { <span class="hljs-attr">status</span>: <span class="hljs-string">&#x27;authenticated&#x27;</span>; <span class="hljs-attr">email</span>: <span class="hljs-built_in">string</span> }
+</code></pre>
+<figure class="route-map"><figcaption>Trois états possibles pour la session</figcaption><div class="route-parts"><span>loading<strong>Vérification…</strong></span><span>anonymous<strong>Se connecter</strong></span><span>authenticated<strong>Afficher l’e-mail</strong></span></div></figure>
+<p>Chaque variante possède une propriété <code>status</code> qui l’identifie. Cette <strong>union discriminée</strong> réserve <code>email</code> à la session connectée.</p>
+</div>
+</article>
+<article id="slide-4" class="slide-card" aria-labelledby="titre-3" hidden>
+<p class="question-kicker">Unions et narrowing<span class="pill">04 / 05</span></p>
+<div class="prose"><h2 id="titre-3">Lire seulement les données disponibles</h2><pre><code class="language-ts"><span class="hljs-keyword">function</span> <span class="hljs-title function_">greeting</span>(<span class="hljs-params"><span class="hljs-attr">session</span>: <span class="hljs-title class_">Session</span></span>) {
+  <span class="hljs-keyword">if</span> (session.<span class="hljs-property">status</span> === <span class="hljs-string">&#x27;loading&#x27;</span>) <span class="hljs-keyword">return</span> <span class="hljs-string">&#x27;Vérification…&#x27;</span>
+  <span class="hljs-keyword">if</span> (session.<span class="hljs-property">status</span> === <span class="hljs-string">&#x27;anonymous&#x27;</span>) <span class="hljs-keyword">return</span> <span class="hljs-string">&#x27;Se connecter&#x27;</span>
+  <span class="hljs-keyword">return</span> <span class="hljs-string">&#x27;Bienvenue &#x27;</span> + session.<span class="hljs-property">email</span>
+}
+</code></pre>
+<p>Les deux premiers retours écartent les cas sans identité. Sur la dernière ligne, TypeScript sait que l’e-mail existe.</p>
+<p><strong>Erreur à éviter</strong> — Lire <code>session.email</code> avant les tests laisserait de côté les visiteurs anonymes. Une assertion forcée cacherait le problème.</p>
+<p><a href="https://www.typescriptlang.org/docs/handbook/2/narrowing.html">Réduire un type avec des conditions</a></p>
+</div>
+</article>
+<article id="slide-5" class="slide-card exercise" aria-labelledby="titre-4" hidden>
+<p class="question-kicker">Application<span class="pill">Diapo 05 / 05</span></p>
+<div class="prose"><h2 id="titre-4">Exercice 04 · Annoncer l’état d’une requête</h2><p>Modélisez trois situations exclusives avec une union discriminée. Une requête en cours affiche « Chargement… », une réussite indique le nombre de résultats et une erreur affiche son message.</p>
+<p><strong>Essai</strong> — Testez les trois cas, y compris une réussite sans résultat. Une réussite sans liste doit être refusée par TypeScript.</p>
+</div>
+<div class="chapter-end"><a class="button primary" href="05.html">Du JSX au TSX →</a></div></article>
+</div><nav class="card-controls" aria-label="Navigation des slides"><button class="button" id="previous" disabled>← Précédente</button><span class="page-number" id="page-number"></span><button class="button primary" id="next">Suivante →</button></nav>
+</div></div></main>
+<footer class="site-footer"><span>Le labo TypeScript / CODA</span><a href="index.html#part01">Retour au parcours ↑</a></footer>
+</body></html>

@@ -14,7 +14,7 @@ const pad = n=>String(n).padStart(2,'0')
 const days = [
   ['Fondamentaux','Du DOM aux composants','Réservez des places, composez un menu et comptez les points de deux équipes. Terminez par le tableau de bord de la promotion.'],
   ['Interactions','Hooks et formulaires','Manipulez une horloge, convertissez un nombre en binaire et validez une inscription.'],
-  ['Routes et accès','Des routes à l’API privée','Ouvrez un article par son adresse, changez le thème du blog puis contrôlez les accès au tableau de bord.'],
+  ['Routes et accès','Des routes à l’API privée','Créez un mini-blog avec TanStack Router. Protégez le tableau de bord, renouvelez le JWT et vérifiez les droits d’accès.'],
   ['Architecture','Organiser le tableau de bord','Filtrez deux étagères de livres et regroupez les actions d’un panier.'],
   ['Qualité','Tests et soutenance','Testez un filtre, corrigez le tri de morceaux et présentez votre projet.']
 ]
@@ -63,7 +63,7 @@ function exerciseSlide(id) {
 function slides(src) {
   return src.trim().split(/^## /m).slice(1).map(block=>{
     const [title,...lines]=block.trim().split('\n')
-    const ref = title.match(/^@exercice (\d{2})$/)
+    const ref = title.match(/^@exercice (\d{2}[A-E]?)$/)
     if (ref && !lines.length) return exerciseSlide(ref[1])
     if (/^(@exercice|Exercice |Atelier )/.test(title) || /^:: /m.test(block)) {
       throw new Error('Utiliser uniquement le marqueur de fiche · ' + title)
@@ -72,8 +72,8 @@ function slides(src) {
   })
 }
 
-function quiz(day) {
-  const [intro,...rows]=fs.readFileSync('qcm'+day+'.md','utf8').trim().split(/^\? /m)
+function quizItems(source) {
+  const [intro,...rows]=source.trim().split(/^\? /m)
   const items=slides(intro)
   for(const [idx,row] of rows.entries()){
     const [title,choices,why]=row.trim().split('\n')
@@ -86,7 +86,11 @@ ${opts.map((a,i)=>`<label class="qcm-choice"><input type="radio" name="q${idx}" 
 </div><button class="qcm-submit" data-qcm-submit>Valider ma réponse</button><p class="qcm-feedback" role="status" hidden></p>
 <p hidden class="print-answer">Réponse ${'ABCD'[right]}. ${esc(why)}</p></div></div>`})
   }
-  return {day,slug:'qcm-'+day,title:'Bilan du jour '+day,kind:'QCM',desc:'Fiche de révision et '+rows.length+' questions corrigées sur '+['le rendu et l’état','les Hooks et la validation','la navigation, le réseau et la session','les choix d’architecture','les tests et la qualité'][day-1]+'.',items}
+  return items
+}
+function quiz(day) {
+  const items = quizItems(fs.readFileSync('qcm'+day+'.md','utf8'))
+  return {day,slug:'qcm-'+day,title:'Bilan du jour '+day,kind:'QCM',desc:'Fiche de révision et '+(items.length-1)+' questions corrigées sur '+['le rendu et l’état','les Hooks et la validation','la navigation, le réseau et la session','les choix d’architecture','les tests et la qualité'][day-1]+'.',items}
 }
 const chapters=days.flatMap((_,i)=>[
   ...fs.readFileSync('j'+(i+1)+'.md','utf8').split(/^# /m).slice(1).map(ch=>{
@@ -121,26 +125,30 @@ for(const [idx,c] of decks.entries()){
   const n=items.length, next=slug==='qcm-5'?other.find(d=>d.slug==='projet'):slug==='approfondir'?{slug:'guide-hooks',title:'Retour aux quatre Hooks'}:decks[idx+1]||{slug:'index',title:'Le parcours'}
   if(!n||!desc)throw new Error(slug)
   const label=c.optional?'Approfondissement facultatif · '+kind:day?'Jour '+day+' / '+days[day-1][0]+' · '+kind:'React / 3ᵉ année'
-  write(slug+'.html',page(title,`<main class="learning-main" id="contenu">
+  write(slug+'.html',page(title,deckBody(c,next,label),c))
+}
+function deckBody({title, desc, items, ts}, next, label) {
+  const n = items.length
+  return `<main class="learning-main" id="contenu">
 <div class="page-heading"><div><p class="eyebrow">${label}</p><h1>${title}</h1><p>${desc}</p></div><span class="chapter-count">${n} slides</span></div>
 <div class="deck-toolbar"><div class="mode-switch" role="group" aria-label="Mode d’affichage"><button id="mode-slides" aria-pressed="true">Slides</button><button id="mode-reading" aria-pressed="false">Lecture continue</button></div>
 <div class="toolbar-actions"><button class="text-button" id="print">Imprimer / PDF ↗</button><button class="text-button mobile-only" id="toggle-outline" aria-expanded="false" aria-controls="outline">Sommaire ☰</button></div></div>
 <div class="progress-line"><span id="position" role="status" aria-live="polite">Slide 1 sur ${n}</span><span id="progress-label"></span></div><progress id="progress" max="${n}" value="1" aria-label="Progression du chapitre"></progress>
 <div class="learning-layout"><aside class="sidebar" id="outline"><p class="sidebar-title">DANS CE CHAPITRE</p><nav class="slide-list" aria-label="Sommaire des slides">
 ${items.map((s,i)=>`<a class="slide-link" href="#${i+1}" data-slide-link="${i+1}">${s.practice ? '' : '<small>'+pad(i+1)+'</small>'}<span>${esc(s.title)}</span></a>`).join('\n')}</nav>
-<p class="keyboard-note"><kbd>←</kbd> <kbd>→</kbd> Naviguer · <kbd>F</kbd> Plein écran</p><a class="source-link" href="projet.html">Projet fil rouge ↗</a><a class="source-link" href="ressources.html">Exemples et ressources ↗</a></aside>
+<p class="keyboard-note"><kbd>←</kbd> <kbd>→</kbd> Naviguer · <kbd>F</kbd> Plein écran</p>${ts ? '<a class="source-link" href="10.html">Projet JWT ↗</a><a class="source-link" href="index.html#exercices">Tous les exercices ↗</a>' : '<a class="source-link" href="projet.html">Projet fil rouge ↗</a><a class="source-link" href="ressources.html">Exemples et ressources ↗</a>'}</aside>
 <div class="content-column"><div id="slides">
 ${items.map((s,i)=>`<article id="slide-${i+1}" class="slide-card${s.practice?' exercise':''}" aria-labelledby="titre-${i}" ${i?'hidden':''}>
 <p class="question-kicker">${s.practice?esc(s.level):title}<span class="pill">${s.practice ? 'Diapo ' : ''}${pad(i+1)} / ${pad(n)}</span></p>
 <div class="prose"><h2 id="titre-${i}">${esc(s.title)}</h2>${s.html}</div>
 ${i===n-1?`<div class="chapter-end"><a class="button primary" href="${next.slug}.html">${next.title} →</a></div>`:''}</article>`).join('\n')}
 </div><nav class="card-controls" aria-label="Navigation des slides"><button class="button" id="previous" disabled>← Précédente</button><span class="page-number" id="page-number"></span><button class="button primary" id="next">Suivante →</button></nav>
-</div></div></main>`,c))
+</div></div></main>`
 }
 function card(c){
   const tp=c.kind.startsWith('TP'), quiz=c.kind==='QCM'
   const tasks=c.items.filter(item=>item.practice).map(item=>item.title.split(' · ')[0])
-  const label=tasks.length>1 ? 'Exercices '+tasks[0].slice(-2)+' à '+tasks.at(-1).slice(-2) : tasks[0] || (quiz ? 'QCM J'+c.day : 'Démonstration')
+  const label=tasks.length>1 ? 'Exercices '+tasks[0].split(' ').at(-1)+' à '+tasks.at(-1).split(' ').at(-1) : tasks[0] || (quiz ? 'QCM J'+c.day : 'Démonstration')
   return `<a href="${c.slug}.html" class="path-card ${tp?'problem-card':quiz?'quiz-card':'course-card'}"><span class="card-top"><span class="step-number">${esc(label)}</span><span class="pill">${c.kind}</span></span><h3>${c.title}</h3><p>${c.desc}</p><span class="card-bottom">${c.items.length} slides <span>${tp?'Passer au TP':quiz?'Se tester':'Ouvrir le cours'} ↗</span></span></a>`
 }
 write('index.html',page('React · 3ᵉ année',`<main class="home" id="contenu"><section class="hero"><div>
@@ -168,5 +176,8 @@ ${days.map(([,heading,goal],i)=>`<section class="home-path-section" id="j${i+1}"
 <section class="home-path-section" id="suite"><div class="section-heading"><div><p class="eyebrow">Après le jour 5 · Facultatif</p><h2>Approfondissements</h2></div><p>Hors évaluation. Pour le tableau de bord sécurisé, commencez par TanStack Query et TanStack Router.</p></div>
 <nav class="path-grid further-grid" aria-label="Approfondissements">${extensions.map(card).join('\n')}</nav></section>
 <aside class="project-banner"><div><p class="eyebrow">Projet fil rouge · 5 jalons</p><h2>Suivre les progrès d’une promotion</h2><p>Retrouvez le cahier des charges, les scénarios de validation et la grille de soutenance.</p></div><div class="project-actions"><a class="button primary" href="projet.html">Ouvrir le projet →</a><a class="source-link" href="ressources.html">Exemples et fichiers de départ ↗</a></div></aside>
+<aside class="project-banner"><div><p class="eyebrow">Après les cinq jours de React · Support autonome</p><h2>TypeScript appliqué à React</h2><p>Découvrez le typage puis migrez le tableau de bord JWT.</p></div><a class="button primary" href="typescript/index.html">Ouvrir TypeScript →</a></aside>
 <aside class="home-tip"><span class="tip-mark">i</span><p>Utilisez les flèches du clavier pour avancer ou activez la lecture continue. Retrouvez les exercices par numéro dans les ressources.</p></aside></main>`))
 console.log(decks.length, 'chapitres,',decks.reduce((a,c)=>a+c.items.length,0),'slides')
+
+require('./typescript/build.cjs')({ render, esc, deckBody, quizItems })

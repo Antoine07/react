@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Formulaires et événements · Le labo TypeScript</title>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/slides.css">
+<link rel="stylesheet" href="../assets/labo.css">
+<link rel="stylesheet" href="../assets/routes.css">
+<link rel="stylesheet" href="typescript.css">
+<script defer src="../assets/slides.js"></script>
+<noscript><style>.slide-card[hidden]{display:block}.deck-toolbar,.card-controls,.qcm-submit{display:none}.print-answer{display:block!important}</style></noscript>
+</head><body class="deck-page"><a class="skip-link" href="#contenu">Aller au contenu</a>
+<header class="site-header"><a class="brand" href="index.html"><span class="brand-icon" aria-hidden="true">ts.</span> Le labo TypeScript <span class="brand-course">/ CODA</span></a>
+<nav class="header-actions" aria-label="Navigation principale"><a class="back-link" href="index.html#part02">← Le parcours</a><button class="icon-button" id="fullscreen" title="Plein écran (F)" aria-label="Passer en plein écran">⤢</button></nav></header>
+<main class="learning-main" id="contenu">
+<div class="page-heading"><div><p class="eyebrow">Chapitre 07 / TypeScript dans React</p><h1>Formulaires et événements</h1><p>Lire un champ et expliquer une erreur de saisie avant d’envoyer le formulaire.</p></div><span class="chapter-count">4 slides</span></div>
+<div class="deck-toolbar"><div class="mode-switch" role="group" aria-label="Mode d’affichage"><button id="mode-slides" aria-pressed="true">Slides</button><button id="mode-reading" aria-pressed="false">Lecture continue</button></div>
+<div class="toolbar-actions"><button class="text-button" id="print">Imprimer / PDF ↗</button><button class="text-button mobile-only" id="toggle-outline" aria-expanded="false" aria-controls="outline">Sommaire ☰</button></div></div>
+<div class="progress-line"><span id="position" role="status" aria-live="polite">Slide 1 sur 4</span><span id="progress-label"></span></div><progress id="progress" max="4" value="1" aria-label="Progression du chapitre"></progress>
+<div class="learning-layout"><aside class="sidebar" id="outline"><p class="sidebar-title">DANS CE CHAPITRE</p><nav class="slide-list" aria-label="Sommaire des slides">
+<a class="slide-link" href="#1" data-slide-link="1"><small>01</small><span>Quel élément a changé ?</span></a>
+<a class="slide-link" href="#2" data-slide-link="2"><small>02</small><span>Soumettre un formulaire</span></a>
+<a class="slide-link" href="#3" data-slide-link="3"><small>03</small><span>Une chaîne peut être vide</span></a>
+<a class="slide-link" href="#4" data-slide-link="4"><span>Exercice 07 · Valider une inscription</span></a></nav>
+<p class="keyboard-note"><kbd>←</kbd> <kbd>→</kbd> Naviguer · <kbd>F</kbd> Plein écran</p><a class="source-link" href="10.html">Projet JWT ↗</a><a class="source-link" href="index.html#exercices">Tous les exercices ↗</a></aside>
+<div class="content-column"><div id="slides">
+<article id="slide-1" class="slide-card" aria-labelledby="titre-0" >
+<p class="question-kicker">Formulaires et événements<span class="pill">01 / 04</span></p>
+<div class="prose"><h2 id="titre-0">Quel élément a changé ?</h2><pre><code class="language-tsx"><span class="hljs-keyword">import</span> { useState, <span class="hljs-keyword">type</span> <span class="hljs-title class_">ChangeEvent</span> } <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;react&#x27;</span>
+
+<span class="hljs-keyword">function</span> <span class="hljs-title function_">CityField</span>(<span class="hljs-params"></span>) {
+  <span class="hljs-keyword">const</span> [city, setCity] = <span class="hljs-title function_">useState</span>(<span class="hljs-string">&#x27;&#x27;</span>)
+
+  <span class="hljs-keyword">function</span> <span class="hljs-title function_">updateCity</span>(<span class="hljs-params"><span class="hljs-attr">event</span>: <span class="hljs-title class_">ChangeEvent</span>&lt;<span class="hljs-title class_">HTMLInputElement</span>&gt;</span>) {
+    <span class="hljs-title function_">setCity</span>(event.<span class="hljs-property">currentTarget</span>.<span class="hljs-property">value</span>)
+  }
+
+  <span class="hljs-keyword">return</span> <span class="language-xml"><span class="hljs-tag">&lt;<span class="hljs-name">input</span> <span class="hljs-attr">value</span>=<span class="hljs-string">{city}</span> <span class="hljs-attr">onChange</span>=<span class="hljs-string">{updateCity}</span> /&gt;</span></span>
+}
+</code></pre>
+<p><code>currentTarget</code> désigne le champ qui porte le gestionnaire. Pour <code>onChange={event =&gt; setCity(event.currentTarget.value)}</code>, TypeScript déduit le type de <code>event</code> directement dans le JSX.</p>
+</div>
+</article>
+<article id="slide-2" class="slide-card" aria-labelledby="titre-1" hidden>
+<p class="question-kicker">Formulaires et événements<span class="pill">02 / 04</span></p>
+<div class="prose"><h2 id="titre-1">Soumettre un formulaire</h2><pre><code class="language-tsx"><span class="hljs-keyword">import</span> <span class="hljs-keyword">type</span> { <span class="hljs-title class_">FormEvent</span> } <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;react&#x27;</span>
+
+<span class="hljs-keyword">function</span> <span class="hljs-title function_">save</span>(<span class="hljs-params"><span class="hljs-attr">event</span>: <span class="hljs-title class_">FormEvent</span>&lt;<span class="hljs-title class_">HTMLFormElement</span>&gt;</span>) {
+  event.<span class="hljs-title function_">preventDefault</span>()
+  <span class="hljs-keyword">const</span> data = <span class="hljs-keyword">new</span> <span class="hljs-title class_">FormData</span>(event.<span class="hljs-property">currentTarget</span>)
+  <span class="hljs-keyword">const</span> city = data.<span class="hljs-title function_">get</span>(<span class="hljs-string">&#x27;city&#x27;</span>)
+  <span class="hljs-keyword">if</span> (<span class="hljs-keyword">typeof</span> city === <span class="hljs-string">&#x27;string&#x27;</span>) <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(city.<span class="hljs-title function_">trim</span>())
+}
+
+&lt;form onSubmit={save}&gt;
+  <span class="language-xml"><span class="hljs-tag">&lt;<span class="hljs-name">input</span> <span class="hljs-attr">name</span>=<span class="hljs-string">&quot;city&quot;</span> /&gt;</span></span>
+  <span class="language-xml"><span class="hljs-tag">&lt;<span class="hljs-name">button</span>&gt;</span>Enregistrer<span class="hljs-tag">&lt;/<span class="hljs-name">button</span>&gt;</span></span>
+&lt;/form&gt;
+</code></pre>
+<p>La clé de lecture vient de <code>name</code>. <code>get</code> peut fournir une chaîne, un fichier ou <code>null</code>. Le test écarte les cas où <code>trim</code> échouerait.</p>
+</div>
+</article>
+<article id="slide-3" class="slide-card" aria-labelledby="titre-2" hidden>
+<p class="question-kicker">Formulaires et événements<span class="pill">03 / 04</span></p>
+<div class="prose"><h2 id="titre-2">Une chaîne peut être vide</h2><p>TypeScript autorise <code>''</code> comme valeur de type <code>string</code>. Pour vérifier le contenu réellement saisi, décrivez la règle avec Zod.</p>
+<pre><code class="language-ts"><span class="hljs-keyword">import</span> { z } <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;zod&#x27;</span>
+
+<span class="hljs-keyword">const</span> <span class="hljs-title class_">CitySchema</span> = z.<span class="hljs-title function_">object</span>({
+  <span class="hljs-attr">city</span>: z.<span class="hljs-title function_">string</span>().<span class="hljs-title function_">trim</span>().<span class="hljs-title function_">min</span>(<span class="hljs-number">2</span>, <span class="hljs-string">&#x27;Indiquez une ville&#x27;</span>)
+})
+
+<span class="hljs-keyword">const</span> result = <span class="hljs-title class_">CitySchema</span>.<span class="hljs-title function_">safeParse</span>({ <span class="hljs-attr">city</span>: <span class="hljs-string">&#x27; &#x27;</span> })
+<span class="hljs-keyword">if</span> (!result.<span class="hljs-property">success</span>) {
+  <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(result.<span class="hljs-property">error</span>.<span class="hljs-property">issues</span>[<span class="hljs-number">0</span>]?.<span class="hljs-property">message</span>)
+} <span class="hljs-keyword">else</span> {
+  <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(result.<span class="hljs-property">data</span>.<span class="hljs-property">city</span>)
+}
+</code></pre>
+<p><code>safeParse</code> renvoie soit des données validées, soit des erreurs. Pour une adresse, Zod 4 propose <code>z.email()</code>. Pour un nombre minimum de caractères, utilisez <code>z.string().min(8)</code>.</p>
+<p><a href="https://zod.dev/basics">Comprendre la validation avec Zod</a></p>
+</div>
+</article>
+<article id="slide-4" class="slide-card exercise" aria-labelledby="titre-3" hidden>
+<p class="question-kicker">Application<span class="pill">Diapo 04 / 04</span></p>
+<div class="prose"><h2 id="titre-3">Exercice 07 · Valider une inscription</h2><p>Créez un formulaire avec un nom non vide, une adresse e-mail valide et un mot de passe de huit caractères au minimum. Validez la saisie avec Zod.</p>
+<p><strong>Essai</strong> — Un formulaire invalide affiche une erreur utile. Une saisie valide affiche le nom et l’e-mail, sans le mot de passe.</p>
+</div>
+<div class="chapter-end"><a class="button primary" href="08.html">Comprendre les génériques →</a></div></article>
+</div><nav class="card-controls" aria-label="Navigation des slides"><button class="button" id="previous" disabled>← Précédente</button><span class="page-number" id="page-number"></span><button class="button primary" id="next">Suivante →</button></nav>
+</div></div></main>
+<footer class="site-footer"><span>Le labo TypeScript / CODA</span><a href="index.html#part02">Retour au parcours ↑</a></footer>
+</body></html>

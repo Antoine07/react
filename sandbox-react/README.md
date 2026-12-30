@@ -1,4 +1,4 @@
-# Sandbox React · 5 jours, 34 activités et 7 exercices facultatifs
+# Sandbox React · 5 jours, 39 activités et 7 exercices facultatifs
 
 Le dossier `sandbox-react` contient tout le nécessaire pour travailler indépendamment du support de cours. La sandbox est réservée aux exercices. Les consignes sont en français. Le code utilise des noms de variables et de fonctions en anglais.
 
@@ -48,11 +48,19 @@ Chaque application dispose de ses propres routes sous `/exercices/NN`. Par exemp
 
 Le contexte du routeur expose `auth.currentUser()` (compte ou `null`), `auth.request('/api/eleves')` (réponse HTTP avec le jeton envoyé dans la requête), `auth.logout()` (oubli local du jeton) et `queryClient`. Le formulaire ouvre `/dashboard` après connexion. Seul un onglet ouvert avec « Ouvrir seul » affiche l’adresse complète de l’exercice.
 
+## Mini-blog et JWT · 21A à 21E
+
+Pour observer une adresse, ouvrez la fiche seule. Chaque exercice possède sa propre racine. Par exemple, la page `/profile` de 21C se trouve sous `/exercices/21C/profile`. Le routeur tient déjà compte de ce préfixe.
+
+Les applications 21B, 21C et 21D ont chacune leur API Express sous `/exercices/21B/api`, `/exercices/21C/api` et `/exercices/21D/api`. Dans les fichiers des exercices, utilisez les chemins `/api/…`. Les fonctions fournies ajoutent le préfixe. Les cookies sont séparés. Utilisez `demo@example.com` et le code fictif `Demo123456!`. Après une modification côté serveur, reconnectez-vous si la clé a changé.
+
+En 21D, le JWT expire après 30 secondes. Le serveur conserve la session de renouvellement en mémoire pendant sept jours au maximum. L’exercice 21E se traite sur papier ou dans `reponses.md`. Les ports 8080 et 8081 concernent le projet Docker autonome.
+
 ## API pédagogique
 
 Le service Vite héberge aussi `/api`. Les comptes fictifs `prof` et `visiteur` utilisent le code `atelier`. Seul `prof` peut consulter et modifier les progressions. Le jeton expire au bout de cinq minutes. Un rechargement complet de l’application demande de se reconnecter.
 
-Les exercices 23, 24 et 39 à 41 utilisent la même API. Les validations de l’API restent en mémoire jusqu’au redémarrage du serveur. Pour retrouver Ada à 2 et Lin à 0, lancez `docker compose restart sandbox` et rechargez la page. Les coches de progression du parcours restent enregistrées.
+Les exercices 23, 24 et 39 à 41 utilisent une API distincte avec un jeton Bearer. Les validations de l’API restent en mémoire jusqu’au redémarrage du serveur. Pour retrouver Ada à 2 et Lin à 0, lancez `docker compose restart sandbox` et rechargez la page. Les coches de progression du parcours restent enregistrées.
 
 Les exercices 19 et 30 lisent chacun leur fichier JSON dans `public/exercices/`. Restaurez le contenu initial après les essais de données invalides.
 
@@ -82,7 +90,7 @@ Depuis le dossier contenant `compose.yaml`, avec le service démarré, lancez un
 
 ## Outils inclus
 
-React 19, React DOM, Vite, React Router, TanStack Router, Zod, React Hook Form et ses résolveurs, Zustand, TanStack Query, jose, Markdown-it, Vitest, Testing Library, jsdom, ESLint, Prettier et fflate. Les versions sont fixées dans `package.json` et `package-lock.json`.
+React 19, React DOM, Vite, React Router, TanStack Router et ses Devtools, Express, cookie-parser, Zod, React Hook Form et ses résolveurs, Zustand, TanStack Query, jose, Markdown-it, Vitest, Testing Library, jsdom, ESLint, Prettier et fflate. Les versions sont fixées dans `package.json` et `package-lock.json`.
 
 ## Distribution
 

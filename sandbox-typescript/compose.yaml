@@ -1,0 +1,18 @@
+services:
+  sandbox:
+    build: .
+    init: true
+    ports:
+      - "127.0.0.1:5180:5180"
+    volumes:
+      - .:/workspace
+      - dependencies:/workspace/node_modules
+    environment:
+      WATCH_POLL: "true"
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:5180/').then(r=>process.exit(r.ok?0:1))"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+volumes:
+  dependencies:

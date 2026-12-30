@@ -1,0 +1,114 @@
+[
+  {
+    "id": "01",
+    "title": "Calculer le total d’une commande",
+    "task": "Corrigez la fonction total pour qu’elle accepte un prix et une quantité numériques. Un appel avec une quantité écrite en lettres doit être refusé par TypeScript.",
+    "test": "Trois articles à 12,50 € coûtent 37,50 €. Une quantité nulle donne zéro.",
+    "file": "main.ts"
+  },
+  {
+    "id": "02",
+    "title": "Annoncer le résultat d’un étudiant",
+    "task": "Écrivez une fonction qui reçoit une liste de notes sur 20. Affichez la moyenne et la mention « Admis » à partir de 10, « Non admis » en dessous.",
+    "test": "Avec 8 et 12, la moyenne vaut 10. Sans note, affichez « En attente ».",
+    "file": "main.ts"
+  },
+  {
+    "id": "03",
+    "title": "Retrouver un étudiant",
+    "task": "Décrivez le type Student avec un identifiant numérique en lecture seule, un nom, un e-mail et une photo facultative. Créez une promotion et retrouvez une fiche par identifiant.",
+    "test": "Cherchez Lin avec son identifiant, puis cherchez un identifiant absent. Affichez « Étudiant inconnu » dans le second cas.",
+    "file": "main.ts"
+  },
+  {
+    "id": "04",
+    "title": "Annoncer l’état d’une requête",
+    "task": "Modélisez trois situations exclusives avec une union discriminée. Une requête en cours affiche « Chargement… », une réussite indique le nombre de résultats et une erreur affiche son message.",
+    "test": "Testez les trois cas, y compris une réussite sans résultat. Une réussite sans liste doit être refusée par TypeScript.",
+    "file": "main.ts"
+  },
+  {
+    "id": "05",
+    "title": "Ouvrir une fiche",
+    "task": "Affichez les noms des étudiants sous forme de boutons. Créez un composant avec des props typées qui transmet au parent l’identifiant choisi. La fiche affiche le nom et l’e-mail.",
+    "test": "Cliquez sur Ada puis sur Lin. Seule la dernière fiche choisie reste visible.",
+    "file": "App.tsx"
+  },
+  {
+    "id": "06",
+    "title": "Effacer une sélection",
+    "task": "Créez un sélecteur d’étudiants. Affichez le nom choisi et un bouton « Effacer » qui vide la sélection et redonne le focus au sélecteur.",
+    "test": "Au départ et après effacement, affichez « Aucun étudiant ». Le bouton doit alors être désactivé.",
+    "file": "App.tsx"
+  },
+  {
+    "id": "07",
+    "title": "Valider une inscription",
+    "task": "Créez un formulaire avec un nom non vide, une adresse e-mail valide et un mot de passe de huit caractères au minimum. Validez la saisie avec Zod.",
+    "test": "Un formulaire invalide affiche une erreur utile. Une saisie valide affiche le nom et l’e-mail, sans le mot de passe.",
+    "file": "App.tsx"
+  },
+  {
+    "id": "08",
+    "title": "Chercher par identifiant",
+    "task": "Créez une fonction générique findById pour des objets ayant un identifiant numérique. Le résultat doit conserver les propriétés de l’objet trouvé ou valoir undefined.",
+    "test": "Retrouvez le titre d’un livre puis le nom d’une ville avec la même fonction. Testez aussi un identifiant absent.",
+    "file": "main.ts"
+  },
+  {
+    "id": "09",
+    "title": "Vérifier la liste de la promotion",
+    "task": "Chargez /api/students et affichez les noms. Chaque étudiant doit posséder un identifiant numérique, un nom non vide et un e-mail valide. Vérifiez la réponse avec Zod.",
+    "test": "Testez aussi ?mode=invalid, ?mode=empty et ?mode=error. Distinguez les données invalides, une liste vide et un échec HTTP.",
+    "file": "App.tsx"
+  },
+  {
+    "id": "10",
+    "title": "Protéger la page du profil",
+    "task": "Migrez le client HTTP et les composants du tableau de bord vers TypeScript strict. Ajoutez au menu une page privée /profile qui affiche l’e-mail vérifié avec Zod. Conservez le renouvellement automatique du JWT.",
+    "test": "Avec demo@example.com et Demo123456!, ouvrez le profil, attendez plus de 30 secondes et rechargez la page. L’e-mail reste visible. Après déconnexion, l’adresse directe renvoie au formulaire. Une panne affiche une erreur distincte.",
+    "file": "main.jsx · client.js"
+  },
+  {
+    "id": "11",
+    "title": "Préparer une fiche publique",
+    "task": "À partir du type Account, déduisez un type de fiche publique avec le nom et l’identifiant et un type permettant de modifier uniquement le nom ou la ville.",
+    "test": "Créez une fiche publique sans e-mail. Une tentative de modification de l’identifiant doit être refusée.",
+    "file": "main.ts"
+  },
+  {
+    "id": "12",
+    "title": "Réutiliser une liste",
+    "task": "Créez un composant générique de liste cliquable. Le parent fournit le libellé et reçoit l’objet choisi. Utilisez la liste pour des livres et pour des villes.",
+    "test": "Un clic sur un livre affiche son titre. Un clic sur une ville affiche son code postal. Conservez les types propres à chaque liste.",
+    "file": "App.tsx"
+  },
+  {
+    "id": "13",
+    "title": "Modifier un panier",
+    "task": "Gérez la quantité d’un article avec useReducer. Autorisez trois actions typées pour ajouter, retirer et vider. Vérifiez avec never que chaque action est traitée.",
+    "test": "Ajoutez deux unités puis retirez-en une. Videz le panier. La quantité ne doit jamais devenir négative.",
+    "file": "App.tsx"
+  },
+  {
+    "id": "14",
+    "title": "Partager des favoris",
+    "task": "Avec Zustand, créez un store typé pour ajouter ou retirer des livres favoris. Affichez le nombre de favoris dans un composant distinct.",
+    "test": "Cliquez deux fois sur le même livre. Le compteur doit passer de zéro à un puis revenir à zéro.",
+    "file": "App.tsx"
+  },
+  {
+    "id": "15",
+    "title": "Mettre une liste en cache",
+    "task": "Avec TanStack Query, affichez les noms renvoyés par /api/students. Validez les données reçues et distinguez le chargement, l’erreur et le succès. Ajoutez un bouton « Actualiser ».",
+    "test": "Relancez la lecture puis essayez /api/students?mode=error. Un message doit indiquer que la lecture a échoué.",
+    "file": "App.tsx"
+  },
+  {
+    "id": "16",
+    "title": "Servir une fiche avec Express",
+    "task": "Complétez la route GET /api/members/:id en TypeScript. Elle doit renvoyer la fiche d’un étudiant identifié par un entier positif. Décrivez le type des paramètres et des réponses.",
+    "test": "Testez les identifiants 1, abc et 99. Les statuts attendus sont respectivement 200, 400 et 404.",
+    "file": "route.ts"
+  }
+]

@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Données et fonctions · Le labo TypeScript</title>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/slides.css">
+<link rel="stylesheet" href="../assets/labo.css">
+<link rel="stylesheet" href="../assets/routes.css">
+<link rel="stylesheet" href="typescript.css">
+<script defer src="../assets/slides.js"></script>
+<noscript><style>.slide-card[hidden]{display:block}.deck-toolbar,.card-controls,.qcm-submit{display:none}.print-answer{display:block!important}</style></noscript>
+</head><body class="deck-page"><a class="skip-link" href="#contenu">Aller au contenu</a>
+<header class="site-header"><a class="brand" href="index.html"><span class="brand-icon" aria-hidden="true">ts.</span> Le labo TypeScript <span class="brand-course">/ CODA</span></a>
+<nav class="header-actions" aria-label="Navigation principale"><a class="back-link" href="index.html#part01">← Le parcours</a><button class="icon-button" id="fullscreen" title="Plein écran (F)" aria-label="Passer en plein écran">⤢</button></nav></header>
+<main class="learning-main" id="contenu">
+<div class="page-heading"><div><p class="eyebrow">Chapitre 02 / Découvrir TypeScript</p><h1>Données et fonctions</h1><p>Préciser ce qu’une fonction reçoit, ce qu’elle renvoie et les cas où une valeur manque.</p></div><span class="chapter-count">5 slides</span></div>
+<div class="deck-toolbar"><div class="mode-switch" role="group" aria-label="Mode d’affichage"><button id="mode-slides" aria-pressed="true">Slides</button><button id="mode-reading" aria-pressed="false">Lecture continue</button></div>
+<div class="toolbar-actions"><button class="text-button" id="print">Imprimer / PDF ↗</button><button class="text-button mobile-only" id="toggle-outline" aria-expanded="false" aria-controls="outline">Sommaire ☰</button></div></div>
+<div class="progress-line"><span id="position" role="status" aria-live="polite">Slide 1 sur 5</span><span id="progress-label"></span></div><progress id="progress" max="5" value="1" aria-label="Progression du chapitre"></progress>
+<div class="learning-layout"><aside class="sidebar" id="outline"><p class="sidebar-title">DANS CE CHAPITRE</p><nav class="slide-list" aria-label="Sommaire des slides">
+<a class="slide-link" href="#1" data-slide-link="1"><small>01</small><span>Une valeur, une liste ou une paire ?</span></a>
+<a class="slide-link" href="#2" data-slide-link="2"><small>02</small><span>Quand un argument est facultatif</span></a>
+<a class="slide-link" href="#3" data-slide-link="3"><small>03</small><span>Et s’il manque une valeur ?</span></a>
+<a class="slide-link" href="#4" data-slide-link="4"><small>04</small><span>Que faire d’une donnée inconnue ?</span></a>
+<a class="slide-link" href="#5" data-slide-link="5"><span>Exercice 02 · Annoncer le résultat d’un étudiant</span></a></nav>
+<p class="keyboard-note"><kbd>←</kbd> <kbd>→</kbd> Naviguer · <kbd>F</kbd> Plein écran</p><a class="source-link" href="10.html">Projet JWT ↗</a><a class="source-link" href="index.html#exercices">Tous les exercices ↗</a></aside>
+<div class="content-column"><div id="slides">
+<article id="slide-1" class="slide-card" aria-labelledby="titre-0" >
+<p class="question-kicker">Données et fonctions<span class="pill">01 / 05</span></p>
+<div class="prose"><h2 id="titre-0">Une valeur, une liste ou une paire ?</h2><pre><code class="language-ts"><span class="hljs-keyword">const</span> title = <span class="hljs-string">&#x27;Balade à vélo&#x27;</span>   <span class="hljs-comment">// string</span>
+<span class="hljs-keyword">const</span> price = <span class="hljs-number">12</span>                <span class="hljs-comment">// number</span>
+<span class="hljs-keyword">const</span> available = <span class="hljs-literal">true</span>          <span class="hljs-comment">// boolean</span>
+<span class="hljs-keyword">const</span> <span class="hljs-attr">prices</span>: <span class="hljs-built_in">number</span>[] = [<span class="hljs-number">12</span>, <span class="hljs-number">8</span>, <span class="hljs-number">15</span>]
+<span class="hljs-keyword">const</span> <span class="hljs-attr">ticket</span>: [<span class="hljs-built_in">string</span>, <span class="hljs-built_in">number</span>] = [<span class="hljs-string">&#x27;Adulte&#x27;</span>, <span class="hljs-number">12</span>]
+</code></pre>
+<p>Dans un tableau <code>number[]</code>, chaque élément est un nombre. Dans le <strong>tuple</strong> <code>[string, number]</code>, la position a un sens. Le libellé vient en premier, le prix en second.</p>
+</div>
+</article>
+<article id="slide-2" class="slide-card" aria-labelledby="titre-1" hidden>
+<p class="question-kicker">Données et fonctions<span class="pill">02 / 05</span></p>
+<div class="prose"><h2 id="titre-1">Quand un argument est facultatif</h2><pre><code class="language-ts"><span class="hljs-keyword">function</span> <span class="hljs-title function_">label</span>(<span class="hljs-params"><span class="hljs-attr">name</span>: <span class="hljs-built_in">string</span>, count = <span class="hljs-number">1</span>, <span class="hljs-attr">room</span>?: <span class="hljs-built_in">string</span></span>): <span class="hljs-built_in">string</span> {
+  <span class="hljs-keyword">const</span> text = name + <span class="hljs-string">&#x27; × &#x27;</span> + count
+  <span class="hljs-keyword">return</span> room ? text + <span class="hljs-string">&#x27; · &#x27;</span> + room : text
+}
+
+<span class="hljs-title function_">label</span>(<span class="hljs-string">&#x27;Adulte&#x27;</span>)            <span class="hljs-comment">// Adulte × 1</span>
+<span class="hljs-title function_">label</span>(<span class="hljs-string">&#x27;Enfant&#x27;</span>, <span class="hljs-number">2</span>, <span class="hljs-string">&#x27;A&#x27;</span>)    <span class="hljs-comment">// Enfant × 2 · A</span>
+</code></pre>
+<p>La valeur par défaut <code>1</code> permet de déduire <code>number</code>. Le <code>?</code> autorise l’absence de <code>room</code>. La fonction reçoit alors <code>undefined</code> pour ce paramètre.</p>
+<p>Une fonction qui affiche ce libellé sans fournir de résultat utile à son appelant peut avoir le type de retour <code>void</code>.</p>
+</div>
+</article>
+<article id="slide-3" class="slide-card" aria-labelledby="titre-2" hidden>
+<p class="question-kicker">Données et fonctions<span class="pill">03 / 05</span></p>
+<div class="prose"><h2 id="titre-2">Et s’il manque une valeur ?</h2><pre><code class="language-ts"><span class="hljs-keyword">const</span> prices = [<span class="hljs-number">12</span>, <span class="hljs-number">8</span>]
+<span class="hljs-keyword">const</span> free = prices.<span class="hljs-title function_">find</span>(<span class="hljs-function"><span class="hljs-params">price</span> =&gt;</span> price === <span class="hljs-number">0</span>)
+<span class="hljs-keyword">const</span> <span class="hljs-attr">selected</span>: <span class="hljs-built_in">number</span> | <span class="hljs-literal">null</span> = <span class="hljs-literal">null</span>
+</code></pre>
+<p><code>find</code> renvoie <code>undefined</code> quand aucun élément ne convient. Ici, <code>null</code> exprime un choix explicite de l’application, aucune place sélectionnée.</p>
+<pre><code class="language-ts"><span class="hljs-keyword">function</span> <span class="hljs-title function_">formatPrice</span>(<span class="hljs-params"><span class="hljs-attr">price</span>: <span class="hljs-built_in">number</span> | <span class="hljs-literal">undefined</span></span>): <span class="hljs-built_in">string</span> {
+  <span class="hljs-keyword">if</span> (price === <span class="hljs-literal">undefined</span>) <span class="hljs-keyword">return</span> <span class="hljs-string">&#x27;Tarif inconnu&#x27;</span>
+  <span class="hljs-keyword">return</span> price.<span class="hljs-title function_">toFixed</span>(<span class="hljs-number">2</span>) + <span class="hljs-string">&#x27; €&#x27;</span>
+}
+</code></pre>
+<p><strong>Erreur à éviter</strong> — <code>if (!price)</code> traiterait aussi le tarif gratuit <code>0</code> comme une valeur manquante.</p>
+</div>
+</article>
+<article id="slide-4" class="slide-card" aria-labelledby="titre-3" hidden>
+<p class="question-kicker">Données et fonctions<span class="pill">04 / 05</span></p>
+<div class="prose"><h2 id="titre-3">Que faire d’une donnée inconnue ?</h2><pre><code class="language-ts"><span class="hljs-keyword">function</span> <span class="hljs-title function_">normalize</span>(<span class="hljs-params"><span class="hljs-attr">value</span>: <span class="hljs-built_in">unknown</span></span>): <span class="hljs-built_in">string</span> {
+  <span class="hljs-keyword">if</span> (<span class="hljs-keyword">typeof</span> value !== <span class="hljs-string">&#x27;string&#x27;</span>) <span class="hljs-keyword">return</span> <span class="hljs-string">&#x27;Sans titre&#x27;</span>
+  <span class="hljs-keyword">return</span> value.<span class="hljs-title function_">trim</span>()
+}
+</code></pre>
+<p>Avec <code>any</code>, le vérificateur laisserait passer <code>value.trim()</code> même pour un nombre. <code>unknown</code> oblige à examiner la valeur avant de l’utiliser. Après le test, TypeScript sait que <code>value</code> est une chaîne.</p>
+<p><strong>Essai</strong> — <code>normalize(42)</code> renvoie « Sans titre ». <code>normalize('  Ada  ')</code> renvoie « Ada ».</p>
+</div>
+</article>
+<article id="slide-5" class="slide-card exercise" aria-labelledby="titre-4" hidden>
+<p class="question-kicker">Application<span class="pill">Diapo 05 / 05</span></p>
+<div class="prose"><h2 id="titre-4">Exercice 02 · Annoncer le résultat d’un étudiant</h2><p>Écrivez une fonction qui reçoit une liste de notes sur 20. Affichez la moyenne et la mention « Admis » à partir de 10, « Non admis » en dessous.</p>
+<p><strong>Essai</strong> — Avec 8 et 12, la moyenne vaut 10. Sans note, affichez « En attente ».</p>
+</div>
+<div class="chapter-end"><a class="button primary" href="03.html">Décrire un objet →</a></div></article>
+</div><nav class="card-controls" aria-label="Navigation des slides"><button class="button" id="previous" disabled>← Précédente</button><span class="page-number" id="page-number"></span><button class="button primary" id="next">Suivante →</button></nav>
+</div></div></main>
+<footer class="site-footer"><span>Le labo TypeScript / CODA</span><a href="index.html#part01">Retour au parcours ↑</a></footer>
+</body></html>

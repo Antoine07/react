@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Décrire un objet · Le labo TypeScript</title>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/slides.css">
+<link rel="stylesheet" href="../assets/labo.css">
+<link rel="stylesheet" href="../assets/routes.css">
+<link rel="stylesheet" href="typescript.css">
+<script defer src="../assets/slides.js"></script>
+<noscript><style>.slide-card[hidden]{display:block}.deck-toolbar,.card-controls,.qcm-submit{display:none}.print-answer{display:block!important}</style></noscript>
+</head><body class="deck-page"><a class="skip-link" href="#contenu">Aller au contenu</a>
+<header class="site-header"><a class="brand" href="index.html"><span class="brand-icon" aria-hidden="true">ts.</span> Le labo TypeScript <span class="brand-course">/ CODA</span></a>
+<nav class="header-actions" aria-label="Navigation principale"><a class="back-link" href="index.html#part01">← Le parcours</a><button class="icon-button" id="fullscreen" title="Plein écran (F)" aria-label="Passer en plein écran">⤢</button></nav></header>
+<main class="learning-main" id="contenu">
+<div class="page-heading"><div><p class="eyebrow">Chapitre 03 / Découvrir TypeScript</p><h1>Décrire un objet</h1><p>Donner une forme commune aux données d’une promotion et gérer les propriétés facultatives.</p></div><span class="chapter-count">4 slides</span></div>
+<div class="deck-toolbar"><div class="mode-switch" role="group" aria-label="Mode d’affichage"><button id="mode-slides" aria-pressed="true">Slides</button><button id="mode-reading" aria-pressed="false">Lecture continue</button></div>
+<div class="toolbar-actions"><button class="text-button" id="print">Imprimer / PDF ↗</button><button class="text-button mobile-only" id="toggle-outline" aria-expanded="false" aria-controls="outline">Sommaire ☰</button></div></div>
+<div class="progress-line"><span id="position" role="status" aria-live="polite">Slide 1 sur 4</span><span id="progress-label"></span></div><progress id="progress" max="4" value="1" aria-label="Progression du chapitre"></progress>
+<div class="learning-layout"><aside class="sidebar" id="outline"><p class="sidebar-title">DANS CE CHAPITRE</p><nav class="slide-list" aria-label="Sommaire des slides">
+<a class="slide-link" href="#1" data-slide-link="1"><small>01</small><span>Que contient une fiche ?</span></a>
+<a class="slide-link" href="#2" data-slide-link="2"><small>02</small><span>Choisir type ou interface</span></a>
+<a class="slide-link" href="#3" data-slide-link="3"><small>03</small><span>Deux objets peuvent convenir à la même fonction</span></a>
+<a class="slide-link" href="#4" data-slide-link="4"><span>Exercice 03 · Retrouver un étudiant</span></a></nav>
+<p class="keyboard-note"><kbd>←</kbd> <kbd>→</kbd> Naviguer · <kbd>F</kbd> Plein écran</p><a class="source-link" href="10.html">Projet JWT ↗</a><a class="source-link" href="index.html#exercices">Tous les exercices ↗</a></aside>
+<div class="content-column"><div id="slides">
+<article id="slide-1" class="slide-card" aria-labelledby="titre-0" >
+<p class="question-kicker">Décrire un objet<span class="pill">01 / 04</span></p>
+<div class="prose"><h2 id="titre-0">Que contient une fiche ?</h2><p>Un type décrit les propriétés attendues. La fiche de Lin reste valide même si elle ne contient aucune photo.</p>
+<pre><code class="language-ts"><span class="hljs-keyword">type</span> <span class="hljs-title class_">Member</span> = {
+  <span class="hljs-keyword">readonly</span> <span class="hljs-attr">id</span>: <span class="hljs-built_in">number</span>
+  <span class="hljs-attr">name</span>: <span class="hljs-built_in">string</span>
+  <span class="hljs-attr">avatar</span>?: <span class="hljs-built_in">string</span>
+}
+
+<span class="hljs-keyword">const</span> <span class="hljs-attr">lin</span>: <span class="hljs-title class_">Member</span> = { <span class="hljs-attr">id</span>: <span class="hljs-number">8</span>, <span class="hljs-attr">name</span>: <span class="hljs-string">&#x27;Lin&#x27;</span> }
+<span class="hljs-keyword">const</span> <span class="hljs-attr">members</span>: <span class="hljs-title class_">Member</span>[] = [lin]
+<span class="hljs-keyword">const</span> picture = lin.<span class="hljs-property">avatar</span> ?? <span class="hljs-string">&#x27;default.png&#x27;</span>
+</code></pre>
+<p><code>readonly</code> empêche de réaffecter <code>lin.id</code> dans ce code TypeScript. Il ne fige pas l’objet à l’exécution. <code>??</code> fournit une valeur de remplacement si la photo manque.</p>
+</div>
+</article>
+<article id="slide-2" class="slide-card" aria-labelledby="titre-1" hidden>
+<p class="question-kicker">Décrire un objet<span class="pill">02 / 04</span></p>
+<div class="prose"><h2 id="titre-1">Choisir type ou interface</h2><pre><code class="language-ts"><span class="hljs-keyword">interface</span> <span class="hljs-title class_">Contact</span> {
+  <span class="hljs-attr">email</span>: <span class="hljs-built_in">string</span>
+}
+
+<span class="hljs-keyword">interface</span> <span class="hljs-title class_">Teacher</span> <span class="hljs-keyword">extends</span> <span class="hljs-title class_">Contact</span> {
+  <span class="hljs-attr">subject</span>: <span class="hljs-built_in">string</span>
+}
+
+<span class="hljs-keyword">type</span> <span class="hljs-title class_">CourseName</span> = <span class="hljs-string">&#x27;React&#x27;</span> | <span class="hljs-string">&#x27;TypeScript&#x27;</span>
+<span class="hljs-keyword">type</span> <span class="hljs-title class_">Enrollment</span> = <span class="hljs-title class_">Member</span> &amp; <span class="hljs-title class_">Contact</span>
+</code></pre>
+<p><code>interface</code> décrit ici un objet et <code>extends</code> ajoute des propriétés. <code>type</code> donne un nom à une forme d’objet ou à une combinaison de types. L’intersection <code>Member &amp; Contact</code> exige les propriétés des deux objets.</p>
+</div>
+</article>
+<article id="slide-3" class="slide-card" aria-labelledby="titre-2" hidden>
+<p class="question-kicker">Décrire un objet<span class="pill">03 / 04</span></p>
+<div class="prose"><h2 id="titre-2">Deux objets peuvent convenir à la même fonction</h2><pre><code class="language-ts"><span class="hljs-keyword">function</span> <span class="hljs-title function_">displayName</span>(<span class="hljs-params"><span class="hljs-attr">person</span>: { name: <span class="hljs-built_in">string</span> }</span>) {
+  <span class="hljs-keyword">return</span> person.<span class="hljs-property">name</span>.<span class="hljs-title function_">toUpperCase</span>()
+}
+
+<span class="hljs-keyword">const</span> speaker = { <span class="hljs-attr">id</span>: <span class="hljs-number">4</span>, <span class="hljs-attr">name</span>: <span class="hljs-string">&#x27;Ada&#x27;</span>, <span class="hljs-attr">city</span>: <span class="hljs-string">&#x27;Lyon&#x27;</span> }
+<span class="hljs-title function_">displayName</span>(speaker) <span class="hljs-comment">// ADA</span>
+</code></pre>
+<p>La fonction a seulement besoin de <code>name</code>. La variable <code>speaker</code> possède cette propriété avec le bon type. On appelle cela le <strong>typage structurel</strong>.</p>
+<p><strong>Erreur à éviter</strong> — Un objet écrit directement dans l’appel peut déclencher une vérification supplémentaire des propriétés inconnues. Vérifiez d’abord l’orthographe des clés.</p>
+</div>
+</article>
+<article id="slide-4" class="slide-card exercise" aria-labelledby="titre-3" hidden>
+<p class="question-kicker">Application<span class="pill">Diapo 04 / 04</span></p>
+<div class="prose"><h2 id="titre-3">Exercice 03 · Retrouver un étudiant</h2><p>Décrivez le type Student avec un identifiant numérique en lecture seule, un nom, un e-mail et une photo facultative. Créez une promotion et retrouvez une fiche par identifiant.</p>
+<p><strong>Essai</strong> — Cherchez Lin avec son identifiant, puis cherchez un identifiant absent. Affichez « Étudiant inconnu » dans le second cas.</p>
+</div>
+<div class="chapter-end"><a class="button primary" href="04.html">Unions et narrowing →</a></div></article>
+</div><nav class="card-controls" aria-label="Navigation des slides"><button class="button" id="previous" disabled>← Précédente</button><span class="page-number" id="page-number"></span><button class="button primary" id="next">Suivante →</button></nav>
+</div></div></main>
+<footer class="site-footer"><span>Le labo TypeScript / CODA</span><a href="index.html#part01">Retour au parcours ↑</a></footer>
+</body></html>

@@ -1,0 +1,13 @@
+body { margin: auto; max-width: 46rem; padding: 2rem 5%; color: #183f36; background: #f7f8f2; font: 1.05rem/1.6 system-ui }
+header, nav, article, form { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem }
+header, article { justify-content: space-between }
+header { border-bottom: 1px solid #bbcfc1; padding-bottom: 1.25rem }
+main { margin: 3rem 0 }
+a { color: #215d49; text-underline-offset: .3em }
+nav a[aria-current] { font-weight: bold }
+h1 { font-size: clamp(2rem, 5vw, 3rem); line-height: 1.12; letter-spacing: -.045em }
+article, form { padding: 1rem; background: white; border: 1px solid #d5dfd6; border-radius: 1rem; margin-top: 1rem }
+input, button { font: inherit; padding: .5rem .85rem; border-radius: .55rem; border: 1px solid #617f73 }
+input { width: 10rem; max-width: 90% }
+button { color: white; background: #215d49; cursor: pointer }
+span { font-size: .9rem }

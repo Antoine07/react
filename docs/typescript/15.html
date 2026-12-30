@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TanStack Query et TypeScript · Le labo TypeScript</title>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/slides.css">
+<link rel="stylesheet" href="../assets/labo.css">
+<link rel="stylesheet" href="../assets/routes.css">
+<link rel="stylesheet" href="typescript.css">
+<script defer src="../assets/slides.js"></script>
+<noscript><style>.slide-card[hidden]{display:block}.deck-toolbar,.card-controls,.qcm-submit{display:none}.print-answer{display:block!important}</style></noscript>
+</head><body class="deck-page"><a class="skip-link" href="#contenu">Aller au contenu</a>
+<header class="site-header"><a class="brand" href="index.html"><span class="brand-icon" aria-hidden="true">ts.</span> Le labo TypeScript <span class="brand-course">/ CODA</span></a>
+<nav class="header-actions" aria-label="Navigation principale"><a class="back-link" href="index.html#part05">← Le parcours</a><button class="icon-button" id="fullscreen" title="Plein écran (F)" aria-label="Passer en plein écran">⤢</button></nav></header>
+<main class="learning-main" id="contenu">
+<div class="page-heading"><div><p class="eyebrow">Facultatif 15 / Approfondissements</p><h1>TanStack Query et TypeScript</h1><p>Déduire le type des données d’une requête et représenter l’attente.</p></div><span class="chapter-count">3 slides</span></div>
+<div class="deck-toolbar"><div class="mode-switch" role="group" aria-label="Mode d’affichage"><button id="mode-slides" aria-pressed="true">Slides</button><button id="mode-reading" aria-pressed="false">Lecture continue</button></div>
+<div class="toolbar-actions"><button class="text-button" id="print">Imprimer / PDF ↗</button><button class="text-button mobile-only" id="toggle-outline" aria-expanded="false" aria-controls="outline">Sommaire ☰</button></div></div>
+<div class="progress-line"><span id="position" role="status" aria-live="polite">Slide 1 sur 3</span><span id="progress-label"></span></div><progress id="progress" max="3" value="1" aria-label="Progression du chapitre"></progress>
+<div class="learning-layout"><aside class="sidebar" id="outline"><p class="sidebar-title">DANS CE CHAPITRE</p><nav class="slide-list" aria-label="Sommaire des slides">
+<a class="slide-link" href="#1" data-slide-link="1"><small>01</small><span>Où déclarer le type des données ?</span></a>
+<a class="slide-link" href="#2" data-slide-link="2"><small>02</small><span>Quand peut-on lire data ?</span></a>
+<a class="slide-link" href="#3" data-slide-link="3"><span>Exercice 15 · Mettre une liste en cache</span></a></nav>
+<p class="keyboard-note"><kbd>←</kbd> <kbd>→</kbd> Naviguer · <kbd>F</kbd> Plein écran</p><a class="source-link" href="10.html">Projet JWT ↗</a><a class="source-link" href="index.html#exercices">Tous les exercices ↗</a></aside>
+<div class="content-column"><div id="slides">
+<article id="slide-1" class="slide-card" aria-labelledby="titre-0" >
+<p class="question-kicker">TanStack Query et TypeScript<span class="pill">01 / 03</span></p>
+<div class="prose"><h2 id="titre-0">Où déclarer le type des données ?</h2><pre><code class="language-ts"><span class="hljs-keyword">import</span> { z } <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;zod&#x27;</span>
+
+<span class="hljs-keyword">const</span> <span class="hljs-title class_">Names</span> = z.<span class="hljs-title function_">array</span>(z.<span class="hljs-title function_">string</span>())
+
+<span class="hljs-keyword">async</span> <span class="hljs-keyword">function</span> <span class="hljs-title function_">getNames</span>(<span class="hljs-params"></span>): <span class="hljs-title class_">Promise</span>&lt;<span class="hljs-built_in">string</span>[]&gt; {
+  <span class="hljs-keyword">const</span> response = <span class="hljs-keyword">await</span> <span class="hljs-title function_">fetch</span>(<span class="hljs-string">&#x27;/api/names&#x27;</span>)
+  <span class="hljs-keyword">if</span> (!response.<span class="hljs-property">ok</span>) <span class="hljs-keyword">throw</span> <span class="hljs-keyword">new</span> <span class="hljs-title class_">Error</span>(<span class="hljs-string">&#x27;Lecture impossible&#x27;</span>)
+  <span class="hljs-keyword">return</span> <span class="hljs-title class_">Names</span>.<span class="hljs-title function_">parse</span>(<span class="hljs-keyword">await</span> response.<span class="hljs-title function_">json</span>())
+}
+</code></pre>
+<p>Une fonction qui vérifie sa réponse donne une base fiable à <code>useQuery</code>. La clé de requête identifie les données mises en cache. Si un filtre modifie le résultat, incluez-le dans cette clé.</p>
+</div>
+</article>
+<article id="slide-2" class="slide-card" aria-labelledby="titre-1" hidden>
+<p class="question-kicker">TanStack Query et TypeScript<span class="pill">02 / 03</span></p>
+<div class="prose"><h2 id="titre-1">Quand peut-on lire data ?</h2><pre><code class="language-tsx"><span class="hljs-keyword">function</span> <span class="hljs-title function_">NamesList</span>(<span class="hljs-params"></span>) {
+  <span class="hljs-keyword">const</span> query = <span class="hljs-title function_">useQuery</span>({ <span class="hljs-attr">queryKey</span>: [<span class="hljs-string">&#x27;names&#x27;</span>], <span class="hljs-attr">queryFn</span>: getNames })
+  <span class="hljs-keyword">if</span> (query.<span class="hljs-property">isPending</span>) <span class="hljs-keyword">return</span> <span class="language-xml"><span class="hljs-tag">&lt;<span class="hljs-name">p</span>&gt;</span>Chargement…<span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span></span>
+  <span class="hljs-keyword">if</span> (query.<span class="hljs-property">isError</span>) <span class="hljs-keyword">return</span> <span class="language-xml"><span class="hljs-tag">&lt;<span class="hljs-name">p</span>&gt;</span>{query.error.message}<span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span></span>
+  <span class="hljs-keyword">return</span> <span class="language-xml"><span class="hljs-tag">&lt;<span class="hljs-name">p</span>&gt;</span>{query.data.join(&#x27;, &#x27;)}<span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span></span>
+}
+</code></pre>
+<p>Après ces deux retours, <code>query.data</code> est un tableau de chaînes. Le composant doit être placé sous un <code>QueryClientProvider</code> qui reçoit un client stable.</p>
+<pre><code class="language-tsx"><span class="hljs-keyword">const</span> client = <span class="hljs-keyword">new</span> <span class="hljs-title class_">QueryClient</span>()
+<span class="hljs-keyword">const</span> page = <span class="language-xml"><span class="hljs-tag">&lt;<span class="hljs-name">QueryClientProvider</span> <span class="hljs-attr">client</span>=<span class="hljs-string">{client}</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">NamesList</span> /&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">QueryClientProvider</span>&gt;</span></span>
+</code></pre>
+<p><a href="https://tanstack.com/query/latest/docs/framework/react/typescript">TypeScript avec TanStack Query</a></p>
+</div>
+</article>
+<article id="slide-3" class="slide-card exercise" aria-labelledby="titre-2" hidden>
+<p class="question-kicker">Facultatif<span class="pill">Diapo 03 / 03</span></p>
+<div class="prose"><h2 id="titre-2">Exercice 15 · Mettre une liste en cache</h2><p>Avec TanStack Query, affichez les noms renvoyés par /api/students. Validez les données reçues et distinguez le chargement, l’erreur et le succès. Ajoutez un bouton « Actualiser ».</p>
+<p><strong>Essai</strong> — Relancez la lecture puis essayez /api/students?mode=error. Un message doit indiquer que la lecture a échoué.</p>
+</div>
+<div class="chapter-end"><a class="button primary" href="16.html">Une route Express en TypeScript →</a></div></article>
+</div><nav class="card-controls" aria-label="Navigation des slides"><button class="button" id="previous" disabled>← Précédente</button><span class="page-number" id="page-number"></span><button class="button primary" id="next">Suivante →</button></nav>
+</div></div></main>
+<footer class="site-footer"><span>Le labo TypeScript / CODA</span><a href="index.html#part05">Retour au parcours ↑</a></footer>
+</body></html>

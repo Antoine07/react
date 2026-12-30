@@ -9,7 +9,7 @@ export function readBrief(activity, source) {
     .replaceAll('\r\n', '\n')
     .trim()
     .split(/\n{2,}/)
-  const match = header.match(/^# (Exercice|Atelier) (\d{2}) · (.+)$/)
+  const match = header.match(/^# (Exercice|Atelier) (\d{2}[A-E]?) · (.+)$/)
   if (!match || match[2] !== id) fail('Titre ou numéro incorrect')
   if (!paths) fail('Fichiers manquants')
   const files = [...paths.matchAll(/`([^`]+)`/g)].map((entry) => entry[1])

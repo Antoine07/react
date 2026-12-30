@@ -170,7 +170,47 @@
   },
   {
     "day": 3,
-    "chapter": "jwt.html#6",
+    "chapter": "intro-tanstack-router.html#7",
+    "id": "21A",
+    "topic": "TanStack Router",
+    "url": "/exercices/21A/",
+    "level": "Pratique"
+  },
+  {
+    "day": 3,
+    "chapter": "jwt.html#7",
+    "id": "21B",
+    "topic": "JWT et Express",
+    "url": "/exercices/21B/",
+    "level": "Pratique"
+  },
+  {
+    "day": 3,
+    "chapter": "jwt-tanstack-router.html#7",
+    "id": "21C",
+    "topic": "JWT et TanStack Router",
+    "url": "/exercices/21C/",
+    "level": "Pratique"
+  },
+  {
+    "day": 3,
+    "chapter": "jwt-refresh.html#7",
+    "id": "21D",
+    "topic": "Refresh token",
+    "url": "/exercices/21D/",
+    "level": "Pratique"
+  },
+  {
+    "day": 3,
+    "chapter": "jwt-cors.html#6",
+    "id": "21E",
+    "topic": "CORS et cookies",
+    "url": null,
+    "level": "Analyse"
+  },
+  {
+    "day": 3,
+    "chapter": "jeton-bearer.html#6",
     "id": "22",
     "topic": "HTTP",
     "url": null,

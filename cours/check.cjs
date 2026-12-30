@@ -696,7 +696,7 @@ async function verify() {
       diagrams.add(figure.dataset.diagram)
     }
     if(file==='index.html'){
-      assert.equal(all('.path-card').length,33)
+      assert.equal(all('.path-card').length,38)
       assert.equal(all('#installation').length,1)
       assert.equal($('#installation h2').textContent,'Installation')
       assert.equal(all('a[href*="localhost:5173"]').length,1)
@@ -710,7 +710,8 @@ async function verify() {
       assert.equal($('output').textContent,'0')
     } else {
       assert.equal(all('a[href*="localhost:5173"], .work-files').length,0,file)
-      assert.doesNotMatch(w.document.body.textContent,/sandbox|docker compose|Ouvrir la fiche \d+/i,file)
+      assert.doesNotMatch(w.document.body.textContent,/sandbox|Ouvrir la fiche \d+/i,file)
+      if (file !== 'jwt-cors.html') assert.doesNotMatch(w.document.body.textContent,/docker compose/i,file)
       const slides = all('article.slide-card')
       total+=slides.length
       for(const slide of all('article.exercise')){
@@ -719,7 +720,7 @@ async function verify() {
         const number = slide.id.slice('slide-'.length)
         const title = slide.querySelector('h2').textContent
         assert.equal($(`[data-slide-link="${number}"]`).textContent, title)
-        const id = title.match(/\d+/)[0]
+        const id = title.match(/\d{2}[A-E]?/)[0]
 
         const activity = activities.find(row => row.id === id)
         assert(activity, title)
@@ -737,6 +738,16 @@ async function verify() {
       if (file === 'vite.html') {
         assert.doesNotMatch($('.content-column').textContent, /hydrateRoot|hydratation/i)
         assert(slides.at(-1).classList.contains('exercise'))
+      }
+      const sequence = ['intro-tanstack-router.html', 'jwt.html', 'jwt-tanstack-router.html', 'jwt-refresh.html', 'jwt-cors.html', 'jeton-bearer.html']
+      if (sequence.slice(0, -1).includes(file)) {
+        const step = sequence.indexOf(file)
+        assert.equal($('.chapter-end a').getAttribute('href'), sequence[step + 1])
+        assert.equal(all('.prose iframe, .prose button, .prose textarea, [data-lab], [data-diagram]').length, 0)
+        assert.equal(all('.prose figure.route-map').length, 1)
+        assert.equal(all('.prose a[href$=".zip"]').length, 1)
+        assert.equal(slides.length, file === 'jwt-cors.html' ? 6 : 7)
+        assert.equal(slides.at(-1).querySelector('h2').textContent.split(' ')[1], ['21A','21B','21C','21D','21E'][step])
       }
       if (file === 'tanstack-query.html') assert($('.chapter-end a[href="tanstack-router.html"]'))
       if (['tanstack-router.html', 'dashboard-securise.html'].includes(file)) {
@@ -763,7 +774,7 @@ async function verify() {
       }
       if(file==='ressources.html'){
         for(const link of all('#exercices a')){
-          const expected = String(index.size+1).padStart(2,'0')
+          const expected = activities[index.size].id
           assert.match(link.textContent,new RegExp('^(Exercice|Atelier) '+expected+' · '))
           index.set(link.getAttribute('href'), link.textContent)
         }
@@ -879,7 +890,7 @@ async function verify() {
     const source = fs.readFileSync(resolve(docs, 'exemples', name), 'utf8')
     assert.doesNotMatch(source, /class\s+\w+\s+extends\s+(?:React\.)?(?:Pure)?Component\b/, name)
   }
-  assert.equal(index.size,41)
+  assert.equal(index.size,46)
   assert.deepEqual(index,exercises)
   if(errors.length)throw errors[0]
   assert.equal(diagrams.size,13)

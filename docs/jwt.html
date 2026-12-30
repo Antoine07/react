@@ -1,145 +1,198 @@
 <!doctype html>
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#f7f8f2"><title>Comprendre une session JWT · Le labo React</title>
+<meta name="theme-color" content="#f7f8f2"><title>2 · Comprendre le JWT · Le labo React</title>
 <link rel="stylesheet" href="assets/site.css"><link rel="stylesheet" href="assets/slides.css"><link rel="stylesheet" href="assets/labo.css">
 
-<noscript><style>.slide-card[hidden]{display:block!important}.slide-card{margin-bottom:24px}.card-controls,.deck-toolbar,.edit-actions,.editor,.qcm-submit{display:none!important}.print-answer{display:block!important}</style></noscript></head>
+<link rel="stylesheet" href="assets/routes.css"><noscript><style>.slide-card[hidden]{display:block!important}.slide-card{margin-bottom:24px}.card-controls,.deck-toolbar,.edit-actions,.editor,.qcm-submit{display:none!important}.print-answer{display:block!important}</style></noscript></head>
 <body class="deck-page"><a class="skip-link" href="#contenu">Aller au contenu</a>
 <header class="site-header"><a class="brand" href="index.html"><span class="brand-icon" aria-hidden="true">r.</span> Le labo React <span class="brand-course">/ CODA</span></a>
 <nav class="header-actions" aria-label="Navigation principale"><a class="back-link" href="index.html#j3">← Le parcours</a><button class="icon-button" id="fullscreen" title="Plein écran (F)" aria-label="Passer en plein écran">⤢</button></nav></header>
 <main class="learning-main" id="contenu">
-<div class="page-heading"><div><p class="eyebrow">Jour 3 / Routes et accès · Authentification</p><h1>Comprendre une session JWT</h1><p>Suivre une connexion et expliquer les vérifications faites par le serveur.</p></div><span class="chapter-count">6 slides</span></div>
+<div class="page-heading"><div><p class="eyebrow">Jour 3 / Routes et accès · React et Express</p><h1>2 · Comprendre le JWT</h1><p>Observer comment le serveur autorise la lecture d’une ressource privée.</p></div><span class="chapter-count">7 slides</span></div>
 <div class="deck-toolbar"><div class="mode-switch" role="group" aria-label="Mode d’affichage"><button id="mode-slides" aria-pressed="true">Slides</button><button id="mode-reading" aria-pressed="false">Lecture continue</button></div>
 <div class="toolbar-actions"><button class="text-button" id="print">Imprimer / PDF ↗</button><button class="text-button mobile-only" id="toggle-outline" aria-expanded="false" aria-controls="outline">Sommaire ☰</button></div></div>
-<div class="progress-line"><span id="position" role="status" aria-live="polite">Slide 1 sur 6</span><span id="progress-label"></span></div><progress id="progress" max="6" value="1" aria-label="Progression du chapitre"></progress>
+<div class="progress-line"><span id="position" role="status" aria-live="polite">Slide 1 sur 7</span><span id="progress-label"></span></div><progress id="progress" max="7" value="1" aria-label="Progression du chapitre"></progress>
 <div class="learning-layout"><aside class="sidebar" id="outline"><p class="sidebar-title">DANS CE CHAPITRE</p><nav class="slide-list" aria-label="Sommaire des slides">
-<a class="slide-link" href="#1" data-slide-link="1"><small>01</small><span>Pourquoi le serveur doit-il contrôler les accès ?</span></a>
-<a class="slide-link" href="#2" data-slide-link="2"><small>02</small><span>Installer le service local</span></a>
-<a class="slide-link" href="#3" data-slide-link="3"><small>03</small><span>Lire la réponse du serveur pour chaque requête</span></a>
-<a class="slide-link" href="#4" data-slide-link="4"><small>04</small><span>JWT · Pourquoi vérifier la signature ?</span></a>
-<a class="slide-link" href="#5" data-slide-link="5"><small>05</small><span>Lire la vérification côté serveur</span></a>
-<a class="slide-link" href="#6" data-slide-link="6"><span>Exercice 22 · Distinguer une erreur de connexion d’un accès refusé</span></a></nav>
+<a class="slide-link" href="#1" data-slide-link="1"><small>01</small><span>Pourquoi le bouton « Privé » reçoit-il une erreur ?</span></a>
+<a class="slide-link" href="#2" data-slide-link="2"><small>02</small><span>Connexion · Qui fait quoi ?</span></a>
+<a class="slide-link" href="#3" data-slide-link="3"><small>03</small><span>Que contient le jeton ?</span></a>
+<a class="slide-link" href="#4" data-slide-link="4"><small>04</small><span>Cookie HttpOnly · Où est passé le JWT ?</span></a>
+<a class="slide-link" href="#5" data-slide-link="5"><small>05</small><span>requireAuth · Qui autorise la lecture ?</span></a>
+<a class="slide-link" href="#6" data-slide-link="6"><small>06</small><span>Déconnexion · Que devient le cookie ?</span></a>
+<a class="slide-link" href="#7" data-slide-link="7"><span>Exercice 21B · Créer une ressource privée</span></a></nav>
 <p class="keyboard-note"><kbd>←</kbd> <kbd>→</kbd> Naviguer · <kbd>F</kbd> Plein écran</p><a class="source-link" href="projet.html">Projet fil rouge ↗</a><a class="source-link" href="ressources.html">Exemples et ressources ↗</a></aside>
 <div class="content-column"><div id="slides">
 <article id="slide-1" class="slide-card" aria-labelledby="titre-0" >
-<p class="question-kicker">Comprendre une session JWT<span class="pill">01 / 06</span></p>
-<div class="prose"><h2 id="titre-0">Pourquoi le serveur doit-il contrôler les accès ?</h2><p>Masquer un bouton ne protège pas les données. Un visiteur peut demander directement une adresse. Le serveur doit vérifier son identité et ses droits pour chaque opération privée.</p>
-<ul>
-<li><strong>Authentification</strong> — Le service vérifie une identité. Le compte « visiteur » peut réussir cette étape.</li>
-<li><strong>Autorisation</strong> — Pour chaque action, le service décide si cette identité y a droit. Seul « prof » peut consulter ou modifier la classe.</li>
-<li><strong>Interface</strong> — React montre le formulaire, la liste ou le refus reçu.</li>
-</ul>
-<p><strong>Exemple</strong> — Même si un visiteur saisit directement l’adresse de la liste, le serveur doit refuser de la lui transmettre.</p>
-</div>
-</article>
-<article id="slide-2" class="slide-card" aria-labelledby="titre-1" hidden>
-<p class="question-kicker">Comprendre une session JWT<span class="pill">02 / 06</span></p>
-<div class="prose"><h2 id="titre-1">Installer le service local</h2><p><strong>Pour un projet Vite indépendant</strong>, arrêtez Vite, sauvegardez votre configuration et décompressez <a href="exemples/api.zip">l’API du TP</a> à la racine. Elle fournit <code>api.js</code> et <code>vite.config.js</code>.</p>
-<pre><code class="language-bash">npm install jose@5.10.0
-npm run dev
-</code></pre>
-<p>Dans ce projet indépendant, retirez la copie publique <code>public/eleves.json</code>. Vérifiez que l’ancienne adresse ne renvoie plus les données, même si le serveur répond avec une page HTML.</p>
-<p>Les comptes fictifs <code>prof</code> et <code>visiteur</code> utilisent le code <code>atelier</code>. Utilisez exclusivement ce serveur local et ces données fictives. Les comptes sont partagés pour la démonstration.</p>
-</div>
-</article>
-<article id="slide-3" class="slide-card" aria-labelledby="titre-2" hidden>
-<p class="question-kicker">Comprendre une session JWT<span class="pill">03 / 06</span></p>
-<div class="prose"><h2 id="titre-2">Lire la réponse du serveur pour chaque requête</h2><div class="table-wrap"><table>
-<thead>
-<tr>
-<th>Requête</th>
-<th>Résultat dans le TP</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>POST /api/login</code> avec <code>username</code> et <code>code</code></td>
-<td><code>200</code> avec <code>{ token }</code> ou <code>401</code></td>
-</tr>
-<tr>
-<td><code>GET /api/eleves</code> sans session valide</td>
-<td><code>401</code></td>
-</tr>
-<tr>
-<td>Même lecture avec le compte visiteur</td>
-<td><code>403</code></td>
-</tr>
-<tr>
-<td>Même lecture avec le compte prof</td>
-<td><code>200</code> avec le tableau</td>
-</tr>
-<tr>
-<td><code>POST /api/eleves/ada/validation</code> avec prof</td>
-<td><code>200</code> avec la fiche actualisée</td>
-</tr>
-</tbody>
-</table></div>
-<p>Le client envoie le jeton dans le champ HTTP <code>Authorization</code> sous la forme <code>Bearer &lt;jeton&gt;</code>. Quiconque le détient peut l’utiliser tant qu’il est accepté. Ne le placez ni dans l’URL, ni dans les journaux, ni dans une capture de soutenance. Hors de cet atelier local, utilisez HTTPS.</p>
-</div>
-</article>
-<article id="slide-4" class="slide-card" aria-labelledby="titre-3" hidden>
-<p class="question-kicker">Comprendre une session JWT<span class="pill">04 / 06</span></p>
-<div class="prose"><h2 id="titre-3">JWT · Pourquoi vérifier la signature ?</h2><p>Après la connexion, le serveur envoie un <strong>jeton</strong>. L’application le joint ensuite à ses requêtes privées. Ici, le jeton est un JWT signé.</p>
-<p>Le contenu du jeton est lisible. Avant de se fier au rôle annoncé, le serveur vérifie la signature et les conditions de validité du jeton.</p>
+<p class="question-kicker">2 · Comprendre le JWT<span class="pill">01 / 07</span></p>
+<div class="prose"><h2 id="titre-0">Pourquoi le bouton « Privé » reçoit-il une erreur ?</h2><p>Une page contient deux boutons. « Public » affiche un message pour tout le monde. « Privé » doit saluer la personne connectée.</p>
 <div class="table-wrap"><table>
 <thead>
 <tr>
-<th>Champ</th>
-<th>Question du serveur</th>
+<th>Action</th>
+<th>Réponse du serveur</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><code>sub</code></td>
-<td>De quel compte s’agit-il ?</td>
+<td>Lire <code>/api/public</code></td>
+<td><code>200</code> · Bonjour à tous</td>
 </tr>
 <tr>
-<td><code>iss</code>, <code>aud</code></td>
-<td>Qui a émis ce jeton et pour quel service ?</td>
+<td>Lire <code>/api/private</code> avant connexion</td>
+<td><code>401</code> · Connexion nécessaire</td>
 </tr>
 <tr>
-<td><code>exp</code></td>
-<td>Est-il encore dans sa période de validité ?</td>
+<td>Se connecter avec le compte de démonstration</td>
+<td><code>200</code> · Connexion réussie</td>
 </tr>
 <tr>
-<td><code>role</code></td>
-<td>Quel droit accorder dans cette application ?</td>
+<td>Relire <code>/api/private</code></td>
+<td><code>200</code> · Bonjour demo@example.com, vous êtes connecté</td>
 </tr>
 </tbody>
 </table></div>
-<p>Un rôle affiché dans le navigateur ne suffit donc jamais à autoriser une opération. Ne placez aucun secret dans le contenu du jeton. <a href="https://www.rfc-editor.org/rfc/rfc8725.html">Bonnes pratiques JWT, RFC 8725</a></p>
+<p>Le bouton envoie la même demande avant et après connexion. Ce qui change, c’est le cookie que le navigateur joint à la seconde demande.</p>
+<p><a href="exemples/jwt-minimal.zip">Télécharger JWT minimal</a> · Dans le dossier décompressé, lancez <code>npm ci</code> puis <code>npm run dev</code>. Ouvrez <code>http://localhost:5174</code>. Utilisez le compte fictif <code>demo@example.com</code> et le mot de passe <code>Demo123456!</code>.</p>
+</div>
+</article>
+<article id="slide-2" class="slide-card" aria-labelledby="titre-1" hidden>
+<p class="question-kicker">2 · Comprendre le JWT<span class="pill">02 / 07</span></p>
+<div class="prose"><h2 id="titre-1">Connexion · Qui fait quoi ?</h2><p>Un <strong>JWT</strong> est un jeton qui contient des informations. Ici, Express le signe après avoir reconnu les identifiants. Le navigateur le conserve dans un cookie.</p>
+<figure class="route-map">
+<figcaption>La connexion</figcaption>
+<div class="route-flow"><span>React<strong>Envoie l’e-mail et le mot de passe</strong></span><i aria-hidden="true">→</i><span>Express<strong>Vérifie puis signe le JWT</strong></span><i aria-hidden="true">→</i><span>Navigateur<strong>Conserve le cookie</strong></span></div>
+</figure>
+<p>Dans le formulaire, <code>email</code> et <code>password</code> contiennent la saisie.</p>
+<pre><code class="language-js"><span class="hljs-keyword">const</span> response = <span class="hljs-keyword">await</span> <span class="hljs-title function_">fetch</span>(<span class="hljs-string">&#x27;/api/login&#x27;</span>, {
+  <span class="hljs-attr">method</span>: <span class="hljs-string">&#x27;POST&#x27;</span>,
+  <span class="hljs-attr">headers</span>: { <span class="hljs-string">&#x27;Content-Type&#x27;</span>: <span class="hljs-string">&#x27;application/json&#x27;</span> },
+  <span class="hljs-attr">body</span>: <span class="hljs-title class_">JSON</span>.<span class="hljs-title function_">stringify</span>({ email, password })
+})
+</code></pre>
+<p>Le navigateur contacte Vite sur le port 5174. Vite transmet les appels <code>/api</code> à Express sur le port 3001. Ce relais s’appelle un <strong>proxy</strong>. Pour le navigateur, la page et l’API partagent la même origine.</p>
+<p><strong>Si la connexion échoue</strong>, le serveur renvoie <code>401</code>. Le formulaire doit afficher l’erreur.</p>
+</div>
+</article>
+<article id="slide-3" class="slide-card" aria-labelledby="titre-2" hidden>
+<p class="question-kicker">2 · Comprendre le JWT<span class="pill">03 / 07</span></p>
+<div class="prose"><h2 id="titre-2">Que contient le jeton ?</h2><p>Après avoir vérifié les identifiants, Express crée un jeton avec la bibliothèque <code>jose</code>.</p>
+<pre><code class="language-js"><span class="hljs-keyword">const</span> token = <span class="hljs-keyword">await</span> <span class="hljs-keyword">new</span> <span class="hljs-title class_">SignJWT</span>({})
+  .<span class="hljs-title function_">setProtectedHeader</span>({ <span class="hljs-attr">alg</span>: <span class="hljs-string">&#x27;HS256&#x27;</span> })
+  .<span class="hljs-title function_">setSubject</span>(email)
+  .<span class="hljs-title function_">setExpirationTime</span>(<span class="hljs-string">&#x27;15m&#x27;</span>)
+  .<span class="hljs-title function_">sign</span>(secret)
+</code></pre>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Partie du JWT signé</th>
+<th>Rôle dans cet exemple</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>En-tête</td>
+<td><code>alg</code> indique l’algorithme de signature.</td>
+</tr>
+<tr>
+<td>Contenu</td>
+<td><code>sub</code> identifie la personne et <code>exp</code> indique la date d’expiration.</td>
+</tr>
+<tr>
+<td>Signature</td>
+<td>Le serveur vérifie que le contenu a été signé avec la clé attendue et qu’il est intact.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Erreur fréquente</strong> — Un JWT signé reste lisible. Le mot de passe n’a rien à faire dans son contenu. La clé <code>secret</code> reste sur le serveur.</p>
+<p>Dans la démonstration, Express génère une nouvelle clé à chaque démarrage. Après un redémarrage, il faut donc se reconnecter.</p>
+<p><a href="https://www.rfc-editor.org/rfc/rfc7519.html">Structure d’un JWT</a> · <a href="https://www.rfc-editor.org/rfc/rfc8725.html">Vérifications recommandées</a></p>
+</div>
+</article>
+<article id="slide-4" class="slide-card" aria-labelledby="titre-3" hidden>
+<p class="question-kicker">2 · Comprendre le JWT<span class="pill">04 / 07</span></p>
+<div class="prose"><h2 id="titre-3">Cookie HttpOnly · Où est passé le JWT ?</h2><p>Le serveur place le jeton dans le cookie <code>token</code>. Le code React reçoit un message de confirmation.</p>
+<pre><code class="language-js">res.<span class="hljs-title function_">cookie</span>(<span class="hljs-string">&#x27;token&#x27;</span>, token, {
+  <span class="hljs-attr">httpOnly</span>: <span class="hljs-literal">true</span>,
+  <span class="hljs-attr">sameSite</span>: <span class="hljs-string">&#x27;strict&#x27;</span>,
+  <span class="hljs-attr">path</span>: <span class="hljs-string">&#x27;/&#x27;</span>,
+  <span class="hljs-attr">maxAge</span>: <span class="hljs-number">15</span> * <span class="hljs-number">60</span> * <span class="hljs-number">1000</span>
+})
+res.<span class="hljs-title function_">json</span>({ <span class="hljs-attr">message</span>: <span class="hljs-string">&#x27;Connexion réussie&#x27;</span> })
+</code></pre>
+<p><code>HttpOnly</code> empêche le JavaScript de la page de lire le cookie. Le navigateur le joint aux requêtes qui remplissent ses conditions d’envoi. Pour demander la ressource privée, une ligne suffit.</p>
+<pre><code class="language-js"><span class="hljs-keyword">const</span> response = <span class="hljs-keyword">await</span> <span class="hljs-title function_">fetch</span>(<span class="hljs-string">&#x27;/api/private&#x27;</span>)
+</code></pre>
+<p>La durée du cookie est exprimée en millisecondes. Ici, elle correspond aux quinze minutes du jeton.</p>
+<p><strong>Cadre de la démonstration</strong> — Les comptes sont fictifs. L’API vérifie aussi l’origine des requêtes POST. Une application déployée utilise HTTPS et des cookies <code>Secure</code>.</p>
+<p><a href="https://developer.mozilla.org/fr/docs/Web/HTTP/Reference/Headers/Set-Cookie">Cookie et attribut HttpOnly</a></p>
 </div>
 </article>
 <article id="slide-5" class="slide-card" aria-labelledby="titre-4" hidden>
-<p class="question-kicker">Comprendre une session JWT<span class="pill">05 / 06</span></p>
-<div class="prose"><h2 id="titre-4">Lire la vérification côté serveur</h2><p>Dans <code>api.js</code>, repérez les deux contrôles exécutés par Node. Le premier vérifie le jeton, le second vérifie le rôle. La clé aléatoire du serveur reste dans le code serveur.</p>
-<pre><code class="language-js"><span class="hljs-keyword">let</span> session
-<span class="hljs-keyword">try</span> {
-  <span class="hljs-keyword">const</span> { payload } = <span class="hljs-keyword">await</span> <span class="hljs-title function_">jwtVerify</span>(token, secret, {
-    <span class="hljs-attr">algorithms</span>: [<span class="hljs-string">&#x27;HS256&#x27;</span>], issuer, audience, <span class="hljs-attr">requiredClaims</span>: [<span class="hljs-string">&#x27;exp&#x27;</span>, <span class="hljs-string">&#x27;sub&#x27;</span>]
-  })
-  session = payload
-} <span class="hljs-keyword">catch</span> {
-  <span class="hljs-keyword">return</span> <span class="hljs-title function_">send</span>(<span class="hljs-number">401</span>, {})
+<p class="question-kicker">2 · Comprendre le JWT<span class="pill">05 / 07</span></p>
+<div class="prose"><h2 id="titre-4">requireAuth · Qui autorise la lecture ?</h2><p>Un <strong>middleware</strong> est une fonction qu’Express exécute avant de passer à la suite. Ici, <code>requireAuth</code> contrôle le jeton avant de transmettre la demande à la route privée.</p>
+<pre><code class="language-js"><span class="hljs-keyword">async</span> <span class="hljs-keyword">function</span> <span class="hljs-title function_">requireAuth</span>(<span class="hljs-params">req, res, next</span>) {
+  <span class="hljs-keyword">try</span> {
+    <span class="hljs-keyword">const</span> { payload } = <span class="hljs-keyword">await</span> <span class="hljs-title function_">jwtVerify</span>(req.<span class="hljs-property">cookies</span>.<span class="hljs-property">token</span>, secret, {
+      <span class="hljs-attr">algorithms</span>: [<span class="hljs-string">&#x27;HS256&#x27;</span>],
+      <span class="hljs-attr">requiredClaims</span>: [<span class="hljs-string">&#x27;sub&#x27;</span>, <span class="hljs-string">&#x27;exp&#x27;</span>]
+    })
+    req.<span class="hljs-property">user</span> = payload.<span class="hljs-property">sub</span>
+    <span class="hljs-title function_">next</span>()
+  } <span class="hljs-keyword">catch</span> {
+    res.<span class="hljs-title function_">status</span>(<span class="hljs-number">401</span>).<span class="hljs-title function_">json</span>({ <span class="hljs-attr">message</span>: <span class="hljs-string">&#x27;Connexion nécessaire&#x27;</span> })
+  }
 }
-<span class="hljs-keyword">if</span> (session.<span class="hljs-property">role</span> !== <span class="hljs-string">&#x27;prof&#x27;</span>) <span class="hljs-keyword">return</span> <span class="hljs-title function_">send</span>(<span class="hljs-number">403</span>, {})
 </code></pre>
-<p>La bibliothèque <code>jose</code> vérifie l’intégrité et les contraintes de validité configurées. Le bloc appelant traduit un jeton absent ou invalide en 401. Le rôle n’est consulté qu’après vérification. Pour des groupes multiples, contrôlez aussi l’appartenance de chaque ressource au groupe autorisé.</p>
-<p><a href="https://cheatsheetseries.owasp.org/cheatsheets/REST_Security_Cheat_Sheet.html">Recommandations OWASP sur les API REST</a></p>
+<pre><code class="language-js">app.<span class="hljs-title function_">get</span>(<span class="hljs-string">&#x27;/api/private&#x27;</span>, requireAuth, <span class="hljs-function">(<span class="hljs-params">req, res</span>) =&gt;</span> {
+  res.<span class="hljs-title function_">set</span>(<span class="hljs-string">&#x27;Cache-Control&#x27;</span>, <span class="hljs-string">&#x27;no-store&#x27;</span>)
+  res.<span class="hljs-title function_">json</span>({ <span class="hljs-attr">message</span>: <span class="hljs-string">&#x27;Bonjour &#x27;</span> + req.<span class="hljs-property">user</span> + <span class="hljs-string">&#x27;, vous êtes connecté&#x27;</span> })
+})
+</code></pre>
+<p><code>cookie-parser</code> renseigne <code>req.cookies</code>. Si le jeton est valide, <code>next()</code> passe la main à la route. Si le jeton manque, a expiré ou est invalide, le serveur répond <code>401</code>.</p>
 </div>
 </article>
-<article id="slide-6" class="slide-card exercise" aria-labelledby="titre-5" hidden>
-<p class="question-kicker">Analyse<span class="pill">Diapo 06 / 06</span></p>
-<div class="prose"><h2 id="titre-5">Exercice 22 · Distinguer une erreur de connexion d’un accès refusé</h2><p>Les comptes <code>prof</code> et <code>visiteur</code> utilisent le code fictif <code>atelier</code>. Seul <code>prof</code> peut lire la liste. Un jeton expire après cinq minutes.</p>
-<p>Pour chaque requête, indiquez le statut attendu parmi 200, 401 et 403, puis le message ou l’action à proposer.</p>
-<ul>
-<li><code>prof</code> essaie de se connecter avec un mauvais code.</li>
-<li><code>visiteur</code> se connecte avec le bon code.</li>
-<li>Ce visiteur demande aussitôt la liste.</li>
-<li>Un professeur demande la liste six minutes après sa connexion, avec le même jeton.</li>
-</ul>
+<article id="slide-6" class="slide-card" aria-labelledby="titre-5" hidden>
+<p class="question-kicker">2 · Comprendre le JWT<span class="pill">06 / 07</span></p>
+<div class="prose"><h2 id="titre-5">Déconnexion · Que devient le cookie ?</h2><p>Le bouton envoie <code>POST /api/logout</code>. Express demande au navigateur de supprimer le cookie avec les mêmes options de chemin.</p>
+<pre><code class="language-js">app.<span class="hljs-title function_">post</span>(<span class="hljs-string">&#x27;/api/logout&#x27;</span>, <span class="hljs-function">(<span class="hljs-params">req, res</span>) =&gt;</span> {
+  res.<span class="hljs-title function_">clearCookie</span>(<span class="hljs-string">&#x27;token&#x27;</span>, cookieOptions)
+  res.<span class="hljs-title function_">json</span>({ <span class="hljs-attr">message</span>: <span class="hljs-string">&#x27;Déconnexion réussie&#x27;</span> })
+})
+</code></pre>
+<p><code>cookieOptions</code> regroupe ici <code>httpOnly: true</code>, <code>sameSite: 'strict'</code> et <code>path: '/'</code>.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Action</th>
+<th>Lecture privée suivante</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Actualiser pendant la session</td>
+<td><code>200</code> tant que le jeton reste valide</td>
+</tr>
+<tr>
+<td>Se déconnecter</td>
+<td><code>401</code> car le navigateur n’envoie plus le cookie</td>
+</tr>
+<tr>
+<td>Attendre l’expiration</td>
+<td><code>401</code> puis nouvelle connexion</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Limite de cet exemple</strong> — Une copie du jeton reste utilisable jusqu’à son expiration si le serveur accepte encore sa signature. Supprimer le cookie termine la session dans ce navigateur.</p>
 </div>
-<div class="chapter-end"><a class="button primary" href="session.html">Protéger les routes →</a></div></article>
+</article>
+<article id="slide-7" class="slide-card exercise" aria-labelledby="titre-6" hidden>
+<p class="question-kicker">Pratique<span class="pill">Diapo 07 / 07</span></p>
+<div class="prose"><h2 id="titre-6">Exercice 21B · Créer une ressource privée</h2><p>Ajoutez une route <code>GET /api/profile</code> qui renvoie le prénom et l’e-mail du compte connecté. Ajoutez un bouton « Mon profil » pour demander et afficher ces deux informations.</p>
+<p>Le compte fictif de Camille utilise <code>demo@example.com</code> et <code>Demo123456!</code>.</p>
+<p><strong>Essai</strong> — Demandez le profil avant la connexion, après la connexion puis après la déconnexion. Les statuts attendus sont <code>401</code>, <code>200</code> et <code>401</code>. Le prénom et l’e-mail ne doivent apparaître dans la réponse que lors du deuxième essai.</p>
+</div>
+<div class="chapter-end"><a class="button primary" href="jwt-tanstack-router.html">3 · JWT et TanStack Router →</a></div></article>
 </div><nav class="card-controls" aria-label="Navigation des slides"><button class="button" id="previous" disabled>← Précédente</button><span class="page-number" id="page-number"></span><button class="button primary" id="next">Suivante →</button></nav>
 </div></div></main>
 <footer class="site-footer"><span>Le labo React / CODA</span><a href="index.html#j3">Retour au parcours ↑</a></footer>

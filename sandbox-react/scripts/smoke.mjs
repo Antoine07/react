@@ -7,6 +7,10 @@ const urls = new Set([
   '/',
   '/exercices/19/articles/inconnu',
   '/exercices/20/eleves/lin',
+  '/exercices/21A/articles/lisbonne',
+  '/exercices/21C/profile',
+  '/exercices/21C/dashboard',
+  '/exercices/21D/dashboard',
   '/exercices/37/books/dune',
   '/exercices/38/books?genre=roman',
   '/exercices/39/dashboard/profil',
@@ -111,3 +115,61 @@ console.log(
   urls.size +
     ' pages accessibles. Article du blog chargé. API vérifiée pour les trois niveaux d’accès.',
 )
+
+// Ces deux exercices utilisent un cookie propre à chaque application.
+for (const id of ['21B', '21C']) {
+  const api = new URL('/exercices/' + id + '/api/', root)
+  const email = 'demo@example.com'
+  const headers = { 'Content-Type': 'application/json', Origin: root.origin }
+  const resource = new URL(id === '21C' ? 'me' : 'private', api)
+  assert.equal((await fetch(resource)).status, 401, id)
+  const login = await fetch(new URL('login', api), {
+    method: 'POST',
+    headers,
+    body: JSON.stringify({ email, password: 'Demo123456!' }),
+  })
+  assert.equal(login.status, 200, id)
+  const cookie = login.headers.get('set-cookie')
+  assert.match(cookie, /HttpOnly/i)
+  assert.match(cookie, /SameSite=Strict/i)
+  const session = { Cookie: cookie.split(';')[0] }
+  const response = await fetch(resource, { headers: session })
+  assert.equal(response.status, 200, id)
+  assert.equal(response.headers.get('cache-control'), 'no-store')
+  if (id === '21C') assert.deepEqual(await response.json(), { email })
+  const logout = await fetch(new URL('logout', api), {
+    method: 'POST',
+    headers: { ...session, Origin: root.origin },
+  })
+  assert.equal(logout.status, 200, id)
+  assert.match(logout.headers.get('set-cookie'), /^lesson21[BC]=;/)
+}
+console.log('21B et 21C · Accès privé, connexion et suppression du cookie vérifiés.')
+
+// Le renouvellement fonctionne même lorsque le cookie d’accès a expiré.
+const api = new URL('/exercices/21D/api/', root)
+const post = (path, cookie = '', body) =>
+  fetch(new URL(path, api), {
+    method: 'POST',
+    headers: { Origin: root.origin, Cookie: cookie, 'Content-Type': 'application/json' },
+    body: JSON.stringify(body ?? {}),
+  })
+assert.equal((await post('refresh')).status, 401)
+const login = await post('login', '', { email: 'demo@example.com', password: 'Demo123456!' })
+assert.equal(login.status, 200)
+const cookies = login.headers.getSetCookie()
+assert.equal(cookies.length, 2)
+for (const cookie of cookies) assert.match(cookie, /HttpOnly/i)
+const refreshCookie = cookies.find((cookie) => cookie.startsWith('lesson21D_refresh=')).split(';')[0]
+const readMe = (cookie) => fetch(new URL('me', api), { headers: { Cookie: cookie } })
+assert.equal((await readMe(refreshCookie)).status, 401)
+const renewal = await post('refresh', refreshCookie)
+assert.equal(renewal.status, 200)
+const access = renewal.headers.get('set-cookie')
+assert.match(access, /Max-Age=30;/i)
+assert.equal((await readMe(access.split(';')[0])).status, 200)
+const logout = await post('logout', refreshCookie)
+assert.equal(logout.status, 200)
+assert.equal(logout.headers.getSetCookie().length, 2)
+assert.equal((await post('refresh', refreshCookie)).status, 401)
+console.log('21D · Renouvellement du JWT puis révocation de la session vérifiés.')

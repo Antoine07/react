@@ -1,0 +1,27 @@
+# Deux services, sur le même réseau Docker créé automatiquement.
+services:
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile.api
+    environment:
+      # Le navigateur envoie cette origine dans l'en-tête Origin.
+      FRONTEND_ORIGIN: "http://localhost:8080"
+      # Express doit être joignable par Nginx dans son propre conteneur.
+      API_HOST: "0.0.0.0"
+      COOKIE_SECURE: "false" # HTTP local uniquement.
+    # Aucun ports: ici. Le port 3001 n'est pas publié sur l'hôte.
+
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile.web
+      args:
+        # L'URL utilisée dans le JavaScript exécuté par le navigateur.
+        VITE_API_URL: "http://localhost:8081"
+    ports:
+      # 127.0.0.1 pour ne pas exposer l'exercice au réseau local.
+      - "127.0.0.1:8080:8080" # React
+      - "127.0.0.1:8081:8081" # Reverse proxy vers Express
+    depends_on:
+      - api

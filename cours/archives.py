@@ -1,6 +1,9 @@
 """Prépare les fichiers de départ téléchargeables après la génération HTML."""
 from pathlib import Path
 from zipfile import ZipFile, ZIP_DEFLATED
+from supports import build_supports
+
+build_supports()
 
 root = Path(__file__).resolve().parent
 out = root.parent / 'docs' / 'exemples'

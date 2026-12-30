@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Migrer le tableau de bord JWT · Le labo TypeScript</title>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/slides.css">
+<link rel="stylesheet" href="../assets/labo.css">
+<link rel="stylesheet" href="../assets/routes.css">
+<link rel="stylesheet" href="typescript.css">
+<script defer src="../assets/slides.js"></script>
+<noscript><style>.slide-card[hidden]{display:block}.deck-toolbar,.card-controls,.qcm-submit{display:none}.print-answer{display:block!important}</style></noscript>
+</head><body class="deck-page"><a class="skip-link" href="#contenu">Aller au contenu</a>
+<header class="site-header"><a class="brand" href="index.html"><span class="brand-icon" aria-hidden="true">ts.</span> Le labo TypeScript <span class="brand-course">/ CODA</span></a>
+<nav class="header-actions" aria-label="Navigation principale"><a class="back-link" href="index.html#part04">← Le parcours</a><button class="icon-button" id="fullscreen" title="Plein écran (F)" aria-label="Passer en plein écran">⤢</button></nav></header>
+<main class="learning-main" id="contenu">
+<div class="page-heading"><div><p class="eyebrow">Chapitre 10 / Projet JWT et bilan</p><h1>Migrer le tableau de bord JWT</h1><p>Passer un client React de JavaScript à TypeScript en conservant la connexion et le renouvellement.</p></div><span class="chapter-count">7 slides</span></div>
+<div class="deck-toolbar"><div class="mode-switch" role="group" aria-label="Mode d’affichage"><button id="mode-slides" aria-pressed="true">Slides</button><button id="mode-reading" aria-pressed="false">Lecture continue</button></div>
+<div class="toolbar-actions"><button class="text-button" id="print">Imprimer / PDF ↗</button><button class="text-button mobile-only" id="toggle-outline" aria-expanded="false" aria-controls="outline">Sommaire ☰</button></div></div>
+<div class="progress-line"><span id="position" role="status" aria-live="polite">Slide 1 sur 7</span><span id="progress-label"></span></div><progress id="progress" max="7" value="1" aria-label="Progression du chapitre"></progress>
+<div class="learning-layout"><aside class="sidebar" id="outline"><p class="sidebar-title">DANS CE CHAPITRE</p><nav class="slide-list" aria-label="Sommaire des slides">
+<a class="slide-link" href="#1" data-slide-link="1"><small>01</small><span>D’où part-on ?</span></a>
+<a class="slide-link" href="#2" data-slide-link="2"><small>02</small><span>Quelles données traversent la frontière ?</span></a>
+<a class="slide-link" href="#3" data-slide-link="3"><small>03</small><span>Quel type donner au client HTTP ?</span></a>
+<a class="slide-link" href="#4" data-slide-link="4"><small>04</small><span>Passer l’identité à la page</span></a>
+<a class="slide-link" href="#5" data-slide-link="5"><small>05</small><span>Vérifier les destinations des liens</span></a>
+<a class="slide-link" href="#6" data-slide-link="6"><small>06</small><span>Quels états faut-il représenter ?</span></a>
+<a class="slide-link" href="#7" data-slide-link="7"><span>Exercice 10 · Protéger la page du profil</span></a></nav>
+<p class="keyboard-note"><kbd>←</kbd> <kbd>→</kbd> Naviguer · <kbd>F</kbd> Plein écran</p><a class="source-link" href="10.html">Projet JWT ↗</a><a class="source-link" href="index.html#exercices">Tous les exercices ↗</a></aside>
+<div class="content-column"><div id="slides">
+<article id="slide-1" class="slide-card" aria-labelledby="titre-0" >
+<p class="question-kicker">Migrer le tableau de bord JWT<span class="pill">01 / 07</span></p>
+<div class="prose"><h2 id="titre-0">D’où part-on ?</h2><p>Une application en JavaScript affiche un accueil, un formulaire et un tableau de bord privé. Elle fonctionne déjà. Commencez par observer l’accès direct à <code>/dashboard</code> avant et après connexion.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Fichier</th>
+<th>Responsabilité</th>
+<th>Migration</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>client.js</code></td>
+<td>Lecture et renouvellement</td>
+<td><code>client.ts</code></td>
+</tr>
+<tr>
+<td><code>main.jsx</code></td>
+<td>Composants et routes</td>
+<td><code>main.tsx</code></td>
+</tr>
+<tr>
+<td><code>server.js</code></td>
+<td>Cookies et droits d’accès</td>
+<td>Reste en JavaScript</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>allowJs</code> permet de migrer un fichier à la fois. Après chaque renommage, adaptez les imports et le script de la page HTML. Vérifiez le comportement et les types séparément.</p>
+<p><a href="../jwt-refresh.html">Revoir le mécanisme de renouvellement</a></p>
+</div>
+</article>
+<article id="slide-2" class="slide-card" aria-labelledby="titre-1" hidden>
+<p class="question-kicker">Migrer le tableau de bord JWT<span class="pill">02 / 07</span></p>
+<div class="prose"><h2 id="titre-1">Quelles données traversent la frontière ?</h2><pre><code class="language-ts"><span class="hljs-keyword">import</span> { z } <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;zod&#x27;</span>
+
+<span class="hljs-keyword">type</span> <span class="hljs-title class_">Credentials</span> = { <span class="hljs-attr">email</span>: <span class="hljs-built_in">string</span>; <span class="hljs-attr">password</span>: <span class="hljs-built_in">string</span> }
+<span class="hljs-keyword">const</span> <span class="hljs-title class_">IdentitySchema</span> = z.<span class="hljs-title function_">object</span>({ <span class="hljs-attr">email</span>: z.<span class="hljs-title function_">email</span>() })
+<span class="hljs-keyword">type</span> <span class="hljs-title class_">Identity</span> = z.<span class="hljs-property">infer</span>&lt;<span class="hljs-keyword">typeof</span> <span class="hljs-title class_">IdentitySchema</span>&gt;
+
+<span class="hljs-keyword">async</span> <span class="hljs-keyword">function</span> <span class="hljs-title function_">readIdentity</span>(<span class="hljs-params"><span class="hljs-attr">response</span>: <span class="hljs-title class_">Response</span></span>): <span class="hljs-title class_">Promise</span>&lt;<span class="hljs-title class_">Identity</span>&gt; {
+  <span class="hljs-keyword">const</span> <span class="hljs-attr">raw</span>: <span class="hljs-built_in">unknown</span> = <span class="hljs-keyword">await</span> response.<span class="hljs-title function_">json</span>()
+  <span class="hljs-keyword">return</span> <span class="hljs-title class_">IdentitySchema</span>.<span class="hljs-title function_">parse</span>(raw)
+}
+</code></pre>
+<p>Les identifiants sont envoyés par le formulaire. L’API renvoie l’identité vérifiée via <code>GET /api/me</code>. Le navigateur gère les deux cookies <code>HttpOnly</code>. Le composant manipule l’e-mail.</p>
+</div>
+</article>
+<article id="slide-3" class="slide-card" aria-labelledby="titre-2" hidden>
+<p class="question-kicker">Migrer le tableau de bord JWT<span class="pill">03 / 07</span></p>
+<div class="prose"><h2 id="titre-2">Quel type donner au client HTTP ?</h2><pre><code class="language-ts"><span class="hljs-keyword">type</span> <span class="hljs-title class_">PrivatePath</span> = <span class="hljs-string">&#x27;/api/me&#x27;</span> | <span class="hljs-string">&#x27;/api/private&#x27;</span>
+
+<span class="hljs-keyword">async</span> <span class="hljs-keyword">function</span> <span class="hljs-title function_">requestWithRefresh</span>(<span class="hljs-params"><span class="hljs-attr">path</span>: <span class="hljs-title class_">PrivatePath</span></span>): <span class="hljs-title class_">Promise</span>&lt;<span class="hljs-title class_">Response</span>&gt; {
+  <span class="hljs-keyword">const</span> response = <span class="hljs-keyword">await</span> <span class="hljs-title function_">fetch</span>(path)
+  <span class="hljs-keyword">if</span> (response.<span class="hljs-property">status</span> !== <span class="hljs-number">401</span>) <span class="hljs-keyword">return</span> response
+
+  <span class="hljs-keyword">const</span> renewal = <span class="hljs-keyword">await</span> <span class="hljs-title function_">fetch</span>(<span class="hljs-string">&#x27;/api/refresh&#x27;</span>, { <span class="hljs-attr">method</span>: <span class="hljs-string">&#x27;POST&#x27;</span> })
+  <span class="hljs-keyword">if</span> (renewal.<span class="hljs-property">status</span> === <span class="hljs-number">401</span>) <span class="hljs-keyword">return</span> response
+  <span class="hljs-keyword">if</span> (!renewal.<span class="hljs-property">ok</span>) <span class="hljs-keyword">throw</span> <span class="hljs-keyword">new</span> <span class="hljs-title class_">Error</span>(<span class="hljs-string">&#x27;Renouvellement impossible&#x27;</span>)
+  <span class="hljs-keyword">return</span> <span class="hljs-title function_">fetch</span>(path)
+}
+</code></pre>
+<p>La fonction ne reçoit que les deux chemins de lecture privée. Elle rejoue une lecture au maximum. Le résultat reste une <code>Response</code>, car l’appelant doit encore vérifier le statut et les données de sa propre route.</p>
+</div>
+</article>
+<article id="slide-4" class="slide-card" aria-labelledby="titre-3" hidden>
+<p class="question-kicker">Migrer le tableau de bord JWT<span class="pill">04 / 07</span></p>
+<div class="prose"><h2 id="titre-3">Passer l’identité à la page</h2><pre><code class="language-tsx"><span class="hljs-keyword">async</span> <span class="hljs-keyword">function</span> <span class="hljs-title function_">requireSession</span>(<span class="hljs-params"></span>) {
+  <span class="hljs-keyword">const</span> response = <span class="hljs-keyword">await</span> <span class="hljs-title function_">requestWithRefresh</span>(<span class="hljs-string">&#x27;/api/me&#x27;</span>)
+  <span class="hljs-keyword">if</span> (response.<span class="hljs-property">status</span> === <span class="hljs-number">401</span>) {
+    <span class="hljs-keyword">throw</span> <span class="hljs-title function_">redirect</span>({ <span class="hljs-attr">to</span>: <span class="hljs-string">&#x27;/login&#x27;</span>, <span class="hljs-attr">replace</span>: <span class="hljs-literal">true</span> })
+  }
+  <span class="hljs-keyword">if</span> (!response.<span class="hljs-property">ok</span>) <span class="hljs-keyword">throw</span> <span class="hljs-keyword">new</span> <span class="hljs-title class_">Error</span>(<span class="hljs-string">&#x27;Vérification impossible&#x27;</span>)
+  <span class="hljs-keyword">return</span> <span class="hljs-title function_">readIdentity</span>(response)
+}
+</code></pre>
+<p>Déclarez cette fonction comme <code>beforeLoad</code> sur la route protégée. <code>dashboardRoute.useRouteContext()</code> permet alors de lire l’e-mail typé. Une panne ou une identité invalide doit afficher une erreur distincte du formulaire de connexion.</p>
+</div>
+</article>
+<article id="slide-5" class="slide-card" aria-labelledby="titre-4" hidden>
+<p class="question-kicker">Migrer le tableau de bord JWT<span class="pill">05 / 07</span></p>
+<div class="prose"><h2 id="titre-4">Vérifier les destinations des liens</h2><p>Une fois le routeur créé, enregistrez son type pour que TanStack Router connaisse les routes de l’application.</p>
+<pre><code class="language-tsx"><span class="hljs-keyword">const</span> router = <span class="hljs-title function_">createRouter</span>({ routeTree })
+
+<span class="hljs-keyword">declare</span> <span class="hljs-variable language_">module</span> <span class="hljs-string">&#x27;@tanstack/react-router&#x27;</span> {
+  <span class="hljs-keyword">interface</span> <span class="hljs-title class_">Register</span> {
+    <span class="hljs-attr">router</span>: <span class="hljs-keyword">typeof</span> router
+  }
+}
+</code></pre>
+<p>Les composants <code>Link</code> et les appels à <code>navigate</code> peuvent ainsi signaler une faute comme <code>/dashbord</code>. Pour une route dynamique <code>/students/$id</code>, l’identifiant se lit avec <code>studentRoute.useParams()</code>. Le paramètre vient de l’URL, vérifiez-le avant de le convertir en nombre.</p>
+<p><a href="https://tanstack.com/router/latest/docs/framework/react/guide/type-safety">Typage du routeur TanStack</a></p>
+</div>
+</article>
+<article id="slide-6" class="slide-card" aria-labelledby="titre-5" hidden>
+<p class="question-kicker">Migrer le tableau de bord JWT<span class="pill">06 / 07</span></p>
+<div class="prose"><h2 id="titre-5">Quels états faut-il représenter ?</h2><pre><code class="language-ts"><span class="hljs-keyword">type</span> <span class="hljs-title class_">AuthState</span> =
+  | { <span class="hljs-attr">status</span>: <span class="hljs-string">&#x27;loading&#x27;</span> }
+  | { <span class="hljs-attr">status</span>: <span class="hljs-string">&#x27;anonymous&#x27;</span> }
+  | { <span class="hljs-attr">status</span>: <span class="hljs-string">&#x27;authenticated&#x27;</span>; <span class="hljs-attr">user</span>: <span class="hljs-title class_">Identity</span> }
+  | { <span class="hljs-attr">status</span>: <span class="hljs-string">&#x27;error&#x27;</span>; <span class="hljs-attr">message</span>: <span class="hljs-built_in">string</span> }
+</code></pre>
+<p>Si un composant gère lui-même la session, cette union empêche de lire un utilisateur absent. Si le routeur gère déjà l’attente, la redirection et les erreurs, évitez de recopier la session dans un deuxième state.</p>
+<p><strong>À vérifier</strong> — Accès direct sans cookie, rechargement après connexion, expiration après 30 secondes, déconnexion et panne de l’API. Un type correct ne garantit pas à lui seul ces comportements.</p>
+</div>
+</article>
+<article id="slide-7" class="slide-card exercise" aria-labelledby="titre-6" hidden>
+<p class="question-kicker">Application<span class="pill">Diapo 07 / 07</span></p>
+<div class="prose"><h2 id="titre-6">Exercice 10 · Protéger la page du profil</h2><p>Migrez le client HTTP et les composants du tableau de bord vers TypeScript strict. Ajoutez au menu une page privée /profile qui affiche l’e-mail vérifié avec Zod. Conservez le renouvellement automatique du JWT.</p>
+<p><strong>Essai</strong> — Avec demo@example.com et Demo123456!, ouvrez le profil, attendez plus de 30 secondes et rechargez la page. L’e-mail reste visible. Après déconnexion, l’adresse directe renvoie au formulaire. Une panne affiche une erreur distincte.</p>
+</div>
+<div class="chapter-end"><a class="button primary" href="qcm.html">Bilan TypeScript →</a></div></article>
+</div><nav class="card-controls" aria-label="Navigation des slides"><button class="button" id="previous" disabled>← Précédente</button><span class="page-number" id="page-number"></span><button class="button primary" id="next">Suivante →</button></nav>
+</div></div></main>
+<footer class="site-footer"><span>Le labo TypeScript / CODA</span><a href="index.html#part04">Retour au parcours ↑</a></footer>
+</body></html>

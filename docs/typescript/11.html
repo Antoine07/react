@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Les types utilitaires · Le labo TypeScript</title>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/slides.css">
+<link rel="stylesheet" href="../assets/labo.css">
+<link rel="stylesheet" href="../assets/routes.css">
+<link rel="stylesheet" href="typescript.css">
+<script defer src="../assets/slides.js"></script>
+<noscript><style>.slide-card[hidden]{display:block}.deck-toolbar,.card-controls,.qcm-submit{display:none}.print-answer{display:block!important}</style></noscript>
+</head><body class="deck-page"><a class="skip-link" href="#contenu">Aller au contenu</a>
+<header class="site-header"><a class="brand" href="index.html"><span class="brand-icon" aria-hidden="true">ts.</span> Le labo TypeScript <span class="brand-course">/ CODA</span></a>
+<nav class="header-actions" aria-label="Navigation principale"><a class="back-link" href="index.html#part05">← Le parcours</a><button class="icon-button" id="fullscreen" title="Plein écran (F)" aria-label="Passer en plein écran">⤢</button></nav></header>
+<main class="learning-main" id="contenu">
+<div class="page-heading"><div><p class="eyebrow">Facultatif 11 / Approfondissements</p><h1>Les types utilitaires</h1><p>Dériver les données d’une fiche publique ou d’un formulaire depuis un seul modèle.</p></div><span class="chapter-count">3 slides</span></div>
+<div class="deck-toolbar"><div class="mode-switch" role="group" aria-label="Mode d’affichage"><button id="mode-slides" aria-pressed="true">Slides</button><button id="mode-reading" aria-pressed="false">Lecture continue</button></div>
+<div class="toolbar-actions"><button class="text-button" id="print">Imprimer / PDF ↗</button><button class="text-button mobile-only" id="toggle-outline" aria-expanded="false" aria-controls="outline">Sommaire ☰</button></div></div>
+<div class="progress-line"><span id="position" role="status" aria-live="polite">Slide 1 sur 3</span><span id="progress-label"></span></div><progress id="progress" max="3" value="1" aria-label="Progression du chapitre"></progress>
+<div class="learning-layout"><aside class="sidebar" id="outline"><p class="sidebar-title">DANS CE CHAPITRE</p><nav class="slide-list" aria-label="Sommaire des slides">
+<a class="slide-link" href="#1" data-slide-link="1"><small>01</small><span>Quel sous-ensemble afficher ?</span></a>
+<a class="slide-link" href="#2" data-slide-link="2"><small>02</small><span>Figer une vue et décrire un dictionnaire</span></a>
+<a class="slide-link" href="#3" data-slide-link="3"><span>Exercice 11 · Préparer une fiche publique</span></a></nav>
+<p class="keyboard-note"><kbd>←</kbd> <kbd>→</kbd> Naviguer · <kbd>F</kbd> Plein écran</p><a class="source-link" href="10.html">Projet JWT ↗</a><a class="source-link" href="index.html#exercices">Tous les exercices ↗</a></aside>
+<div class="content-column"><div id="slides">
+<article id="slide-1" class="slide-card" aria-labelledby="titre-0" >
+<p class="question-kicker">Les types utilitaires<span class="pill">01 / 03</span></p>
+<div class="prose"><h2 id="titre-0">Quel sous-ensemble afficher ?</h2><pre><code class="language-ts"><span class="hljs-keyword">type</span> <span class="hljs-title class_">Product</span> = { <span class="hljs-attr">id</span>: <span class="hljs-built_in">number</span>; <span class="hljs-attr">title</span>: <span class="hljs-built_in">string</span>; <span class="hljs-attr">price</span>: <span class="hljs-built_in">number</span> }
+<span class="hljs-keyword">type</span> <span class="hljs-title class_">Label</span> = <span class="hljs-title class_">Pick</span>&lt;<span class="hljs-title class_">Product</span>, <span class="hljs-string">&#x27;title&#x27;</span> | <span class="hljs-string">&#x27;price&#x27;</span>&gt;
+<span class="hljs-keyword">type</span> <span class="hljs-title class_">Draft</span> = <span class="hljs-title class_">Omit</span>&lt;<span class="hljs-title class_">Product</span>, <span class="hljs-string">&#x27;id&#x27;</span>&gt;
+<span class="hljs-keyword">type</span> <span class="hljs-title class_">Changes</span> = <span class="hljs-title class_">Partial</span>&lt;<span class="hljs-title class_">Draft</span>&gt;
+</code></pre>
+<p><code>Pick</code> garde les propriétés indiquées. <code>Omit</code> les exclut. <code>Partial</code> rend chaque propriété facultative, pratique quand seul le prix change.</p>
+<p><strong>Erreur à éviter</strong> — Affecter un objet complet à une variable de type <code>Label</code> ne supprime pas ses autres propriétés. Construisez explicitement les données que vous envoyez.</p>
+</div>
+</article>
+<article id="slide-2" class="slide-card" aria-labelledby="titre-1" hidden>
+<p class="question-kicker">Les types utilitaires<span class="pill">02 / 03</span></p>
+<div class="prose"><h2 id="titre-1">Figer une vue et décrire un dictionnaire</h2><pre><code class="language-ts"><span class="hljs-keyword">type</span> <span class="hljs-title class_">Snapshot</span> = <span class="hljs-title class_">Readonly</span>&lt;<span class="hljs-title class_">Product</span>&gt;
+<span class="hljs-keyword">type</span> <span class="hljs-title class_">Size</span> = <span class="hljs-string">&#x27;small&#x27;</span> | <span class="hljs-string">&#x27;large&#x27;</span>
+<span class="hljs-keyword">const</span> <span class="hljs-attr">prices</span>: <span class="hljs-title class_">Record</span>&lt;<span class="hljs-title class_">Size</span>, <span class="hljs-built_in">number</span>&gt; = { <span class="hljs-attr">small</span>: <span class="hljs-number">8</span>, <span class="hljs-attr">large</span>: <span class="hljs-number">12</span> }
+
+<span class="hljs-keyword">function</span> <span class="hljs-title function_">summarize</span>(<span class="hljs-params"><span class="hljs-attr">product</span>: <span class="hljs-title class_">Product</span></span>) {
+  <span class="hljs-keyword">return</span> { <span class="hljs-attr">text</span>: product.<span class="hljs-property">title</span>, <span class="hljs-attr">total</span>: product.<span class="hljs-property">price</span> }
+}
+<span class="hljs-keyword">type</span> <span class="hljs-title class_">Summary</span> = <span class="hljs-title class_">ReturnType</span>&lt;<span class="hljs-keyword">typeof</span> summarize&gt;
+</code></pre>
+<p><code>Readonly</code> empêche les réaffectations au premier niveau. <code>Record</code> exige ici un prix pour chaque taille. <code>ReturnType</code> récupère le résultat d’une fonction sans répéter ses propriétés.</p>
+<p><a href="https://www.typescriptlang.org/docs/handbook/utility-types.html">Référence des types utilitaires</a></p>
+</div>
+</article>
+<article id="slide-3" class="slide-card exercise" aria-labelledby="titre-2" hidden>
+<p class="question-kicker">Facultatif<span class="pill">Diapo 03 / 03</span></p>
+<div class="prose"><h2 id="titre-2">Exercice 11 · Préparer une fiche publique</h2><p>À partir du type Account, déduisez un type de fiche publique avec le nom et l’identifiant et un type permettant de modifier uniquement le nom ou la ville.</p>
+<p><strong>Essai</strong> — Créez une fiche publique sans e-mail. Une tentative de modification de l’identifiant doit être refusée.</p>
+</div>
+<div class="chapter-end"><a class="button primary" href="12.html">Composants génériques →</a></div></article>
+</div><nav class="card-controls" aria-label="Navigation des slides"><button class="button" id="previous" disabled>← Précédente</button><span class="page-number" id="page-number"></span><button class="button primary" id="next">Suivante →</button></nav>
+</div></div></main>
+<footer class="site-footer"><span>Le labo TypeScript / CODA</span><a href="index.html#part05">Retour au parcours ↑</a></footer>
+</body></html>

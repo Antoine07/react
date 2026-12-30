@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zustand et TypeScript · Le labo TypeScript</title>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/slides.css">
+<link rel="stylesheet" href="../assets/labo.css">
+<link rel="stylesheet" href="../assets/routes.css">
+<link rel="stylesheet" href="typescript.css">
+<script defer src="../assets/slides.js"></script>
+<noscript><style>.slide-card[hidden]{display:block}.deck-toolbar,.card-controls,.qcm-submit{display:none}.print-answer{display:block!important}</style></noscript>
+</head><body class="deck-page"><a class="skip-link" href="#contenu">Aller au contenu</a>
+<header class="site-header"><a class="brand" href="index.html"><span class="brand-icon" aria-hidden="true">ts.</span> Le labo TypeScript <span class="brand-course">/ CODA</span></a>
+<nav class="header-actions" aria-label="Navigation principale"><a class="back-link" href="index.html#part05">← Le parcours</a><button class="icon-button" id="fullscreen" title="Plein écran (F)" aria-label="Passer en plein écran">⤢</button></nav></header>
+<main class="learning-main" id="contenu">
+<div class="page-heading"><div><p class="eyebrow">Facultatif 14 / Approfondissements</p><h1>Zustand et TypeScript</h1><p>Partager une préférence entre deux composants sans perdre le type des actions.</p></div><span class="chapter-count">3 slides</span></div>
+<div class="deck-toolbar"><div class="mode-switch" role="group" aria-label="Mode d’affichage"><button id="mode-slides" aria-pressed="true">Slides</button><button id="mode-reading" aria-pressed="false">Lecture continue</button></div>
+<div class="toolbar-actions"><button class="text-button" id="print">Imprimer / PDF ↗</button><button class="text-button mobile-only" id="toggle-outline" aria-expanded="false" aria-controls="outline">Sommaire ☰</button></div></div>
+<div class="progress-line"><span id="position" role="status" aria-live="polite">Slide 1 sur 3</span><span id="progress-label"></span></div><progress id="progress" max="3" value="1" aria-label="Progression du chapitre"></progress>
+<div class="learning-layout"><aside class="sidebar" id="outline"><p class="sidebar-title">DANS CE CHAPITRE</p><nav class="slide-list" aria-label="Sommaire des slides">
+<a class="slide-link" href="#1" data-slide-link="1"><small>01</small><span>Décrire les données et les actions</span></a>
+<a class="slide-link" href="#2" data-slide-link="2"><small>02</small><span>Lire seulement ce qui sert</span></a>
+<a class="slide-link" href="#3" data-slide-link="3"><span>Exercice 14 · Partager des favoris</span></a></nav>
+<p class="keyboard-note"><kbd>←</kbd> <kbd>→</kbd> Naviguer · <kbd>F</kbd> Plein écran</p><a class="source-link" href="10.html">Projet JWT ↗</a><a class="source-link" href="index.html#exercices">Tous les exercices ↗</a></aside>
+<div class="content-column"><div id="slides">
+<article id="slide-1" class="slide-card" aria-labelledby="titre-0" >
+<p class="question-kicker">Zustand et TypeScript<span class="pill">01 / 03</span></p>
+<div class="prose"><h2 id="titre-0">Décrire les données et les actions</h2><pre><code class="language-ts"><span class="hljs-keyword">import</span> { create } <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;zustand&#x27;</span>
+
+<span class="hljs-keyword">type</span> <span class="hljs-title class_">Settings</span> = {
+  <span class="hljs-attr">compact</span>: <span class="hljs-built_in">boolean</span>
+  <span class="hljs-attr">toggle</span>: <span class="hljs-function">() =&gt;</span> <span class="hljs-built_in">void</span>
+}
+
+<span class="hljs-keyword">const</span> useSettings = create&lt;<span class="hljs-title class_">Settings</span>&gt;()(<span class="hljs-function"><span class="hljs-params">set</span> =&gt;</span> ({
+  <span class="hljs-attr">compact</span>: <span class="hljs-literal">false</span>,
+  <span class="hljs-attr">toggle</span>: <span class="hljs-function">() =&gt;</span> <span class="hljs-title function_">set</span>(<span class="hljs-function"><span class="hljs-params">state</span> =&gt;</span> ({ <span class="hljs-attr">compact</span>: !state.<span class="hljs-property">compact</span> }))
+}))
+</code></pre>
+<p>Le premier appel fixe le type du store. Le second fournit l’état initial et les actions. <code>set</code> reçoit ici une fonction qui calcule la prochaine valeur depuis la précédente.</p>
+</div>
+</article>
+<article id="slide-2" class="slide-card" aria-labelledby="titre-1" hidden>
+<p class="question-kicker">Zustand et TypeScript<span class="pill">02 / 03</span></p>
+<div class="prose"><h2 id="titre-1">Lire seulement ce qui sert</h2><pre><code class="language-tsx"><span class="hljs-keyword">function</span> <span class="hljs-title function_">LayoutButton</span>(<span class="hljs-params"></span>) {
+  <span class="hljs-keyword">const</span> toggle = <span class="hljs-title function_">useSettings</span>(<span class="hljs-function"><span class="hljs-params">state</span> =&gt;</span> state.<span class="hljs-property">toggle</span>)
+  <span class="hljs-keyword">return</span> <span class="language-xml"><span class="hljs-tag">&lt;<span class="hljs-name">button</span> <span class="hljs-attr">onClick</span>=<span class="hljs-string">{toggle}</span>&gt;</span>Changer de vue<span class="hljs-tag">&lt;/<span class="hljs-name">button</span>&gt;</span></span>
+}
+
+<span class="hljs-keyword">function</span> <span class="hljs-title function_">Summary</span>(<span class="hljs-params"></span>) {
+  <span class="hljs-keyword">const</span> compact = <span class="hljs-title function_">useSettings</span>(<span class="hljs-function"><span class="hljs-params">state</span> =&gt;</span> state.<span class="hljs-property">compact</span>)
+  <span class="hljs-keyword">return</span> <span class="language-xml"><span class="hljs-tag">&lt;<span class="hljs-name">p</span>&gt;</span>{compact ? &#x27;Vue compacte&#x27; : &#x27;Vue détaillée&#x27;}<span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span></span>
+}
+</code></pre>
+<p>Le bouton lit une fonction et le résumé lit un booléen. Chaque sélecteur conserve le type de la propriété choisie.</p>
+<p><a href="https://zustand.docs.pmnd.rs/learn/guides/beginner-typescript">Guide TypeScript de Zustand</a></p>
+</div>
+</article>
+<article id="slide-3" class="slide-card exercise" aria-labelledby="titre-2" hidden>
+<p class="question-kicker">Facultatif<span class="pill">Diapo 03 / 03</span></p>
+<div class="prose"><h2 id="titre-2">Exercice 14 · Partager des favoris</h2><p>Avec Zustand, créez un store typé pour ajouter ou retirer des livres favoris. Affichez le nombre de favoris dans un composant distinct.</p>
+<p><strong>Essai</strong> — Cliquez deux fois sur le même livre. Le compteur doit passer de zéro à un puis revenir à zéro.</p>
+</div>
+<div class="chapter-end"><a class="button primary" href="15.html">TanStack Query et TypeScript →</a></div></article>
+</div><nav class="card-controls" aria-label="Navigation des slides"><button class="button" id="previous" disabled>← Précédente</button><span class="page-number" id="page-number"></span><button class="button primary" id="next">Suivante →</button></nav>
+</div></div></main>
+<footer class="site-footer"><span>Le labo TypeScript / CODA</span><a href="index.html#part05">Retour au parcours ↑</a></footer>
+</body></html>

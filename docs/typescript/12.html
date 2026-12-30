@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Composants génériques · Le labo TypeScript</title>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/slides.css">
+<link rel="stylesheet" href="../assets/labo.css">
+<link rel="stylesheet" href="../assets/routes.css">
+<link rel="stylesheet" href="typescript.css">
+<script defer src="../assets/slides.js"></script>
+<noscript><style>.slide-card[hidden]{display:block}.deck-toolbar,.card-controls,.qcm-submit{display:none}.print-answer{display:block!important}</style></noscript>
+</head><body class="deck-page"><a class="skip-link" href="#contenu">Aller au contenu</a>
+<header class="site-header"><a class="brand" href="index.html"><span class="brand-icon" aria-hidden="true">ts.</span> Le labo TypeScript <span class="brand-course">/ CODA</span></a>
+<nav class="header-actions" aria-label="Navigation principale"><a class="back-link" href="index.html#part05">← Le parcours</a><button class="icon-button" id="fullscreen" title="Plein écran (F)" aria-label="Passer en plein écran">⤢</button></nav></header>
+<main class="learning-main" id="contenu">
+<div class="page-heading"><div><p class="eyebrow">Facultatif 12 / Approfondissements</p><h1>Composants génériques</h1><p>Conserver le type de l’objet sélectionné dans une interface réutilisable.</p></div><span class="chapter-count">3 slides</span></div>
+<div class="deck-toolbar"><div class="mode-switch" role="group" aria-label="Mode d’affichage"><button id="mode-slides" aria-pressed="true">Slides</button><button id="mode-reading" aria-pressed="false">Lecture continue</button></div>
+<div class="toolbar-actions"><button class="text-button" id="print">Imprimer / PDF ↗</button><button class="text-button mobile-only" id="toggle-outline" aria-expanded="false" aria-controls="outline">Sommaire ☰</button></div></div>
+<div class="progress-line"><span id="position" role="status" aria-live="polite">Slide 1 sur 3</span><span id="progress-label"></span></div><progress id="progress" max="3" value="1" aria-label="Progression du chapitre"></progress>
+<div class="learning-layout"><aside class="sidebar" id="outline"><p class="sidebar-title">DANS CE CHAPITRE</p><nav class="slide-list" aria-label="Sommaire des slides">
+<a class="slide-link" href="#1" data-slide-link="1"><small>01</small><span>Un même composant pour plusieurs données</span></a>
+<a class="slide-link" href="#2" data-slide-link="2"><small>02</small><span>Qui choisit T ?</span></a>
+<a class="slide-link" href="#3" data-slide-link="3"><span>Exercice 12 · Réutiliser une liste</span></a></nav>
+<p class="keyboard-note"><kbd>←</kbd> <kbd>→</kbd> Naviguer · <kbd>F</kbd> Plein écran</p><a class="source-link" href="10.html">Projet JWT ↗</a><a class="source-link" href="index.html#exercices">Tous les exercices ↗</a></aside>
+<div class="content-column"><div id="slides">
+<article id="slide-1" class="slide-card" aria-labelledby="titre-0" >
+<p class="question-kicker">Composants génériques<span class="pill">01 / 03</span></p>
+<div class="prose"><h2 id="titre-0">Un même composant pour plusieurs données</h2><pre><code class="language-tsx"><span class="hljs-keyword">type</span> <span class="hljs-title class_">ChoiceProps</span>&lt;T&gt; = {
+  <span class="hljs-attr">item</span>: T
+  <span class="hljs-attr">label</span>: <span class="hljs-function">(<span class="hljs-params"><span class="hljs-attr">item</span>: T</span>) =&gt;</span> <span class="hljs-built_in">string</span>
+  <span class="hljs-attr">onPick</span>: <span class="hljs-function">(<span class="hljs-params"><span class="hljs-attr">item</span>: T</span>) =&gt;</span> <span class="hljs-built_in">void</span>
+}
+
+<span class="hljs-keyword">function</span> <span class="hljs-title class_">Choice</span>&lt;T&gt;({ item, label, onPick }: <span class="hljs-title class_">ChoiceProps</span>&lt;T&gt;) {
+  <span class="hljs-keyword">return</span> <span class="language-xml"><span class="hljs-tag">&lt;<span class="hljs-name">button</span> <span class="hljs-attr">onClick</span>=<span class="hljs-string">{()</span> =&gt;</span> onPick(item)}&gt;{label(item)}<span class="hljs-tag">&lt;/<span class="hljs-name">button</span>&gt;</span></span>
+}
+</code></pre>
+<p>Le composant ignore la structure de <code>item</code>. Le parent fournit une fonction de présentation. Le même <code>T</code> relie la donnée, son libellé et la fonction appelée au clic.</p>
+</div>
+</article>
+<article id="slide-2" class="slide-card" aria-labelledby="titre-1" hidden>
+<p class="question-kicker">Composants génériques<span class="pill">02 / 03</span></p>
+<div class="prose"><h2 id="titre-1">Qui choisit T ?</h2><pre><code class="language-tsx">&lt;<span class="hljs-title class_">Choice</span>
+  item={{ <span class="hljs-attr">title</span>: <span class="hljs-string">&#x27;Dune&#x27;</span>, <span class="hljs-attr">pages</span>: <span class="hljs-number">800</span> }}
+  label={<span class="hljs-function"><span class="hljs-params">book</span> =&gt;</span> book.<span class="hljs-property">title</span>}
+  onPick={<span class="hljs-function"><span class="hljs-params">book</span> =&gt;</span> <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(book.<span class="hljs-property">pages</span>)}
+/&gt;
+</code></pre>
+<p>TypeScript déduit la forme du livre depuis <code>item</code>. Si le parent transmet une ville, les fonctions reçoivent une ville. Pour rendre une liste, prévoyez aussi une clé stable pour chaque élément.</p>
+<p><strong>Piège TSX</strong> — Dans une fonction fléchée générique, écrivez <code>const identity = &lt;T,&gt;(value: T) =&gt; value</code>. La virgule évite la confusion avec une balise JSX.</p>
+</div>
+</article>
+<article id="slide-3" class="slide-card exercise" aria-labelledby="titre-2" hidden>
+<p class="question-kicker">Facultatif<span class="pill">Diapo 03 / 03</span></p>
+<div class="prose"><h2 id="titre-2">Exercice 12 · Réutiliser une liste</h2><p>Créez un composant générique de liste cliquable. Le parent fournit le libellé et reçoit l’objet choisi. Utilisez la liste pour des livres et pour des villes.</p>
+<p><strong>Essai</strong> — Un clic sur un livre affiche son titre. Un clic sur une ville affiche son code postal. Conservez les types propres à chaque liste.</p>
+</div>
+<div class="chapter-end"><a class="button primary" href="13.html">useReducer et les actions →</a></div></article>
+</div><nav class="card-controls" aria-label="Navigation des slides"><button class="button" id="previous" disabled>← Précédente</button><span class="page-number" id="page-number"></span><button class="button primary" id="next">Suivante →</button></nav>
+</div></div></main>
+<footer class="site-footer"><span>Le labo TypeScript / CODA</span><a href="index.html#part05">Retour au parcours ↑</a></footer>
+</body></html>

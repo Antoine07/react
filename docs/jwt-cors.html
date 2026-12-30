@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f7f8f2"><title>Cookies et CORS sur deux ports · Le labo React</title>
+<link rel="stylesheet" href="assets/site.css"><link rel="stylesheet" href="assets/slides.css"><link rel="stylesheet" href="assets/labo.css">
+
+<link rel="stylesheet" href="assets/routes.css"><noscript><style>.slide-card[hidden]{display:block!important}.slide-card{margin-bottom:24px}.card-controls,.deck-toolbar,.edit-actions,.editor,.qcm-submit{display:none!important}.print-answer{display:block!important}</style></noscript></head>
+<body class="deck-page"><a class="skip-link" href="#contenu">Aller au contenu</a>
+<header class="site-header"><a class="brand" href="index.html"><span class="brand-icon" aria-hidden="true">r.</span> Le labo React <span class="brand-course">/ CODA</span></a>
+<nav class="header-actions" aria-label="Navigation principale"><a class="back-link" href="index.html#j3">← Le parcours</a><button class="icon-button" id="fullscreen" title="Plein écran (F)" aria-label="Passer en plein écran">⤢</button></nav></header>
+<main class="learning-main" id="contenu">
+<div class="page-heading"><div><p class="eyebrow">Jour 3 / Routes et accès · Complément JWT</p><h1>Cookies et CORS sur deux ports</h1><p>Comprendre comment une page sur le port 8080 appelle une API sur le port 8081.</p></div><span class="chapter-count">6 slides</span></div>
+<div class="deck-toolbar"><div class="mode-switch" role="group" aria-label="Mode d’affichage"><button id="mode-slides" aria-pressed="true">Slides</button><button id="mode-reading" aria-pressed="false">Lecture continue</button></div>
+<div class="toolbar-actions"><button class="text-button" id="print">Imprimer / PDF ↗</button><button class="text-button mobile-only" id="toggle-outline" aria-expanded="false" aria-controls="outline">Sommaire ☰</button></div></div>
+<div class="progress-line"><span id="position" role="status" aria-live="polite">Slide 1 sur 6</span><span id="progress-label"></span></div><progress id="progress" max="6" value="1" aria-label="Progression du chapitre"></progress>
+<div class="learning-layout"><aside class="sidebar" id="outline"><p class="sidebar-title">DANS CE CHAPITRE</p><nav class="slide-list" aria-label="Sommaire des slides">
+<a class="slide-link" href="#1" data-slide-link="1"><small>01</small><span>Les deux adresses ont-elles la même origine ?</span></a>
+<a class="slide-link" href="#2" data-slide-link="2"><small>02</small><span>Pourquoi ajouter credentials dans fetch ?</span></a>
+<a class="slide-link" href="#3" data-slide-link="3"><small>03</small><span>Quelle origine autoriser dans Express ?</span></a>
+<a class="slide-link" href="#4" data-slide-link="4"><small>04</small><span>Où vont les requêtes avec Docker ?</span></a>
+<a class="slide-link" href="#5" data-slide-link="5"><small>05</small><span>Que regarder dans l’onglet Réseau ?</span></a>
+<a class="slide-link" href="#6" data-slide-link="6"><span>Exercice 21E · Corriger un appel entre deux origines</span></a></nav>
+<p class="keyboard-note"><kbd>←</kbd> <kbd>→</kbd> Naviguer · <kbd>F</kbd> Plein écran</p><a class="source-link" href="projet.html">Projet fil rouge ↗</a><a class="source-link" href="ressources.html">Exemples et ressources ↗</a></aside>
+<div class="content-column"><div id="slides">
+<article id="slide-1" class="slide-card" aria-labelledby="titre-0" >
+<p class="question-kicker">Cookies et CORS sur deux ports<span class="pill">01 / 06</span></p>
+<div class="prose"><h2 id="titre-0">Les deux adresses ont-elles la même origine ?</h2><p>Camille ouvre <code>http://localhost:8080</code>. Le bouton du tableau de bord appelle <code>http://localhost:8081/api/private</code>.</p>
+<p>Une <strong>origine</strong> se compose du protocole, de l’hôte et du port. Il suffit qu’un seul de ces trois éléments change pour obtenir une autre origine.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Élément</th>
+<th>Page React</th>
+<th>API</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Protocole</td>
+<td><code>http</code></td>
+<td><code>http</code></td>
+</tr>
+<tr>
+<td>Hôte</td>
+<td><code>localhost</code></td>
+<td><code>localhost</code></td>
+</tr>
+<tr>
+<td>Port</td>
+<td><strong>8080</strong></td>
+<td><strong>8081</strong></td>
+</tr>
+</tbody>
+</table></div>
+<figure class="route-map">
+<figcaption>Lire l’adresse de la ressource privée</figcaption>
+<div class="route-url"><b>http://localhost:8081</b><span>/api/private</span></div>
+<div class="route-parts"><span>Origine de l’API<strong>http://localhost:8081</strong></span><span>Chemin<strong>/api/private</strong></span></div>
+</figure>
+<p>Les deux ports diffèrent. On a donc <strong>deux origines</strong>. En revanche, changer <code>/api/private</code> en <code>/api/me</code> sur le port 8081 conserve la même origine.</p>
+<p><a href="https://developer.mozilla.org/fr/docs/Web/Security/Same-origin_policy">Comprendre la notion d’origine sur MDN</a></p>
+</div>
+</article>
+<article id="slide-2" class="slide-card" aria-labelledby="titre-1" hidden>
+<p class="question-kicker">Cookies et CORS sur deux ports<span class="pill">02 / 06</span></p>
+<div class="prose"><h2 id="titre-1">Pourquoi ajouter credentials dans fetch ?</h2><p>Avec le proxy Vite, la page appelait <code>/api/private</code> sur sa propre origine. Ici, React appelle directement une autre origine. Par défaut, <code>fetch</code> réserve les cookies aux requêtes de même origine.</p>
+<pre><code class="language-js"><span class="hljs-title function_">fetch</span>(<span class="hljs-string">&#x27;http://localhost:8081/api/private&#x27;</span>, {
+  <span class="hljs-attr">credentials</span>: <span class="hljs-string">&#x27;include&#x27;</span>
+})
+</code></pre>
+<p><code>credentials: 'include'</code> demande au navigateur d’envoyer les cookies autorisés pour cette adresse et de prendre en compte les cookies reçus. Le projet applique cette option dès la connexion, puis lors des lectures, du renouvellement et de la déconnexion.</p>
+<p><strong>Même site, deux origines</strong> — Les deux adresses utilisent <code>http</code> et <code>localhost</code>. Le port distingue les origines, mais ne sépare pas les cookies. Ici, <code>SameSite: 'strict'</code> reste compatible avec cet échange. Le chemin <code>/api</code> limite les requêtes qui reçoivent ces cookies.</p>
+<p><a href="https://developer.mozilla.org/fr/docs/Web/API/Fetch_API/Using_Fetch">Cookies et requêtes fetch sur MDN</a></p>
+</div>
+</article>
+<article id="slide-3" class="slide-card" aria-labelledby="titre-2" hidden>
+<p class="question-kicker">Cookies et CORS sur deux ports<span class="pill">03 / 06</span></p>
+<div class="prose"><h2 id="titre-2">Quelle origine autoriser dans Express ?</h2><p>Le navigateur doit savoir si le code de la page React peut lire la réponse de l’API. <strong>CORS</strong> désigne les règles de partage des réponses entre origines.</p>
+<p>Dans <code>server.js</code>, le middleware <code>cors</code> est placé avant les routes. Il reçoit l’origine de la <strong>page qui demande les données</strong>.</p>
+<pre><code class="language-js"><span class="hljs-keyword">import</span> cors <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;cors&#x27;</span>
+
+app.<span class="hljs-title function_">use</span>(<span class="hljs-title function_">cors</span>({
+  <span class="hljs-attr">origin</span>: <span class="hljs-string">&#x27;http://localhost:8080&#x27;</span>,
+  <span class="hljs-attr">credentials</span>: <span class="hljs-literal">true</span>
+}))
+</code></pre>
+<p>Voici les en-têtes attendus dans la réponse de l’API.</p>
+<pre><code class="language-http"><span class="hljs-attribute">Access-Control-Allow-Origin</span><span class="hljs-punctuation">: </span>http://localhost:8080
+<span class="hljs-attribute">Access-Control-Allow-Credentials</span><span class="hljs-punctuation">: </span>true
+</code></pre>
+<p><strong>Erreur à éviter</strong> — Avec des cookies, <code>*</code> ne convient pas comme origine autorisée. Indiquez l’origine exacte de React, sans chemin.</p>
+<p>CORS règle la lecture de la réponse par le navigateur. Express vérifie toujours le JWT pour chaque lecture privée et contrôle l’en-tête <code>Origin</code> des requêtes <code>POST</code>.</p>
+<p><a href="https://developer.mozilla.org/fr/docs/Web/HTTP/Guides/CORS">Guide CORS sur MDN</a> · <a href="https://expressjs.com/en/resources/middleware/cors.html">Middleware cors pour Express</a></p>
+</div>
+</article>
+<article id="slide-4" class="slide-card" aria-labelledby="titre-3" hidden>
+<p class="question-kicker">Cookies et CORS sur deux ports<span class="pill">04 / 06</span></p>
+<div class="prose"><h2 id="titre-3">Où vont les requêtes avec Docker ?</h2><p><a href="exemples/jwt-docker-cors.zip">Télécharger le projet Docker et CORS</a> · Dans le dossier décompressé, lancez <code>docker compose up --build</code> puis ouvrez <code>http://localhost:8080</code>.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Adresse vue par le navigateur</th>
+<th>Travail de Nginx</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>http://localhost:8080/dashboard</code></td>
+<td>Servir React pour afficher le tableau de bord</td>
+</tr>
+<tr>
+<td><code>http://localhost:8081/api/private</code></td>
+<td>Transmettre la demande à Express sur <code>http://api:3001</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Le nom <code>api</code> appartient au réseau interne de Docker. Le navigateur utilise <code>localhost:8081</code>. Le port 3001 d’Express reste interne.</p>
+<p>Les deux projets utilisent les mêmes noms de cookies sur <code>localhost</code>. Déconnectez-vous du premier ou ouvrez le second dans une fenêtre privée pour éviter de mélanger les sessions.</p>
+<p><strong>Point de vigilance</strong> — Gardez <code>localhost</code> dans les deux adresses. Remplacer un seul hôte par <code>127.0.0.1</code> change l’origine et le site utilisés dans cet exemple.</p>
+</div>
+</article>
+<article id="slide-5" class="slide-card" aria-labelledby="titre-4" hidden>
+<p class="question-kicker">Cookies et CORS sur deux ports<span class="pill">05 / 06</span></p>
+<div class="prose"><h2 id="titre-4">Que regarder dans l’onglet Réseau ?</h2><p>Ouvrez les outils du navigateur avant de vous connecter avec <code>demo@example.com</code> et <code>Demo123456!</code>.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Observation</th>
+<th>Explication</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>OPTIONS /api/login</code> puis <code>POST /api/login</code></td>
+<td>Pour cet envoi JSON, le navigateur vérifie d’abord les autorisations CORS. Il peut mémoriser le résultat de cette vérification.</td>
+</tr>
+<tr>
+<td><code>GET /api/private</code> renvoie <code>401</code> à React</td>
+<td>Le client peut lire la réponse. Il peut tenter de renouveler le JWT.</td>
+</tr>
+<tr>
+<td><code>fetch</code> échoue et la console signale CORS</td>
+<td>Vérifiez l’origine autorisée et les deux options liées aux cookies. Le code React ne peut pas lire le statut de la réponse bloquée.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Essai</strong> — Attendez plus de 30 secondes avant de lire les données privées. Vous devez retrouver la séquence <code>401 → 200 → 200</code> du renouvellement, cette fois sur le port 8081.</p>
+</div>
+</article>
+<article id="slide-6" class="slide-card exercise" aria-labelledby="titre-5" hidden>
+<p class="question-kicker">Analyse<span class="pill">Diapo 06 / 06</span></p>
+<div class="prose"><h2 id="titre-5">Exercice 21E · Corriger un appel entre deux origines</h2><p>La page <code>http://localhost:8080/dashboard</code> doit lire une ressource privée à l’aide d’un cookie. L’appel échoue. Corrigez les deux extraits et indiquez l’origine de chaque serveur ainsi que le chemin demandé.</p>
+<pre><code class="language-js"><span class="hljs-comment">// React</span>
+<span class="hljs-title function_">fetch</span>(<span class="hljs-string">&#x27;http://localhost:8081/api/private&#x27;</span>)
+
+<span class="hljs-comment">// Express</span>
+app.<span class="hljs-title function_">use</span>(<span class="hljs-title function_">cors</span>({ <span class="hljs-attr">origin</span>: <span class="hljs-string">&#x27;http://localhost:8081/api/private&#x27;</span> }))
+</code></pre>
+<p><strong>Critère de réussite</strong> — Expliquez aussi si votre configuration doit changer pour lire <code>http://localhost:8081/api/me</code>.</p>
+</div>
+<div class="chapter-end"><a class="button primary" href="jeton-bearer.html">Projet · Contrôler les droits de la promotion →</a></div></article>
+</div><nav class="card-controls" aria-label="Navigation des slides"><button class="button" id="previous" disabled>← Précédente</button><span class="page-number" id="page-number"></span><button class="button primary" id="next">Suivante →</button></nav>
+</div></div></main>
+<footer class="site-footer"><span>Le labo React / CODA</span><a href="index.html#j3">Retour au parcours ↑</a></footer>
+
+<script defer src="assets/slides.js"></script></body></html>

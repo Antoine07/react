@@ -27,7 +27,21 @@ Les exemples locaux utilisent React et React DOM 19.3.1 en mode développement. 
 - [Compteur prêt pour Vite](exemples/depart.zip) · Départ de l’atelier J1.
 - [Articles du blog](exemples/posts.json) · [Étudiants du tableau de bord](exemples/eleves.json) · Données publiques pour les exemples du jour 3.
 - [Ateliers des jours 2 et 4 et approfondissements](exemples/ateliers.zip) · Dossier séparé. Lancez `npm ci` puis `npm run dev`. [Ouvrir les démonstrations](exemples/ateliers/index.html) · [Licences](exemples/ateliers/licences.md).
-- [API locale à intégrer au jour 3](exemples/api.zip) · [Lire les consignes d’installation](jwt.html#2).
+- [API du projet de la promotion](exemples/api.zip) · [Installer le service avec jeton Bearer](jeton-bearer.html#2).
+
+### Jour 3 · Navigation et authentification
+
+| Chapitre | Projet autonome | Adresse |
+|---|---|---|
+| [1 · Découvrir TanStack Router](intro-tanstack-router.html) | [Mini-blog](exemples/mini-blog.zip) | `localhost:5175` |
+| [2 · Comprendre le JWT](jwt.html) | [JWT minimal](exemples/jwt-minimal.zip) | `localhost:5174` |
+| [3 · JWT et TanStack Router](jwt-tanstack-router.html) | [Tableau de bord minimal](exemples/jwt-tanstack-minimal.zip) | `localhost:5174` |
+| [4 · Renouveler le JWT](jwt-refresh.html) | [Refresh token](exemples/jwt-refresh-minimal.zip) | `localhost:5174` |
+| [Complément · Cookies et CORS](jwt-cors.html) | [Docker et CORS](exemples/jwt-docker-cors.zip) | `localhost:8080` |
+
+Pour les quatre premiers projets, lancez `npm ci` puis `npm run dev` dans le dossier décompressé avec Node 24. Les projets JWT sous Vite partagent les ports 5174 et 3001. Arrêtez le projet en cours avant de lancer le suivant.
+
+Pour le complément CORS, suivez le README de l’archive Docker. React utilise le port 8080 et l’API le port 8081.
 
 [Récapitulatif des 19 Hooks](guide-hooks.html#11) · [Démonstrations complémentaires](approfondir.html) · [Exercices et ateliers par numéro](ressources.html#exercices)
 

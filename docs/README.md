@@ -32,7 +32,17 @@ Commencez par une prédiction individuelle, puis faites manipuler l’exemple en
 | 4 | Après deux ajouts et un retrait, quelles données faut-il garder ? | Dans [le panier](patterns.html#4), calculer le total puis [modifier une quantité](patterns.html#5) en préservant les autres articles. |
 | 5 | Comment prouver qu’une sixième validation est impossible dans l’interface ? | Comparer les tests [à quatre et à cinq validations](tests.html#6). |
 
-Les [41 activités](ressources.html#exercices) se font indépendamment. Laissez le groupe chercher avant de proposer un indice. Les cinq QCM permettent de repérer les notions à reprendre.
+Les [46 activités](ressources.html#exercices) se font indépendamment. Laissez le groupe chercher avant de proposer un indice. Les cinq QCM permettent de repérer les notions à reprendre.
+
+## Jour 3 · Navigation et authentification
+
+1. [Mini-blog et TanStack Router](intro-tanstack-router.html) · Exercice 21A.
+2. [JWT et cookie HttpOnly](jwt.html) · Exercice 21B.
+3. [JWT et navigation privée](jwt-tanstack-router.html) · Exercice 21C.
+4. [Renouveler le JWT](jwt-refresh.html) · Exercice 21D.
+5. [Complément sur les cookies et CORS](jwt-cors.html) · Exercice 21E.
+
+Les cinq [projets commentés](ressources.html#2) se téléchargent séparément. La suite sur les droits de la promotion utilise un autre mécanisme de transport du jeton.
 
 ## Utiliser le support et la sandbox
 
@@ -51,3 +61,7 @@ Les cinq chapitres sont hors barème. L’exercice 29 du jour 4 peut servir d’
 - [TanStack Router](tanstack-router.html) aborde les adresses partageables, puis la lecture d’un catalogue avec Query.
 - [Le tableau de bord sécurisé](dashboard-securise.html) reprend les rôles du jour 3 et introduit les routes parentes protégées. Les exercices 39 à 41 fournissent le formulaire de connexion.
 - Pour introduire le [rendu côté serveur](ssr.html), comparez le HTML reçu par le navigateur, puis testez le [compteur avant et après hydratation](ssr.html#2).
+
+## Après les cinq jours de React
+
+[TypeScript appliqué à React](typescript/index.html) · Journée autonome avec dix chapitres, un QCM et six approfondissements. La sandbox TypeScript est indépendante de la sandbox React.

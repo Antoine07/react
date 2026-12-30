@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Une route Express en TypeScript · Le labo TypeScript</title>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/slides.css">
+<link rel="stylesheet" href="../assets/labo.css">
+<link rel="stylesheet" href="../assets/routes.css">
+<link rel="stylesheet" href="typescript.css">
+<script defer src="../assets/slides.js"></script>
+<noscript><style>.slide-card[hidden]{display:block}.deck-toolbar,.card-controls,.qcm-submit{display:none}.print-answer{display:block!important}</style></noscript>
+</head><body class="deck-page"><a class="skip-link" href="#contenu">Aller au contenu</a>
+<header class="site-header"><a class="brand" href="index.html"><span class="brand-icon" aria-hidden="true">ts.</span> Le labo TypeScript <span class="brand-course">/ CODA</span></a>
+<nav class="header-actions" aria-label="Navigation principale"><a class="back-link" href="index.html#part05">← Le parcours</a><button class="icon-button" id="fullscreen" title="Plein écran (F)" aria-label="Passer en plein écran">⤢</button></nav></header>
+<main class="learning-main" id="contenu">
+<div class="page-heading"><div><p class="eyebrow">Facultatif 16 / Approfondissements</p><h1>Une route Express en TypeScript</h1><p>Vérifier les paramètres d’une requête et préciser le contenu d’une réponse.</p></div><span class="chapter-count">3 slides</span></div>
+<div class="deck-toolbar"><div class="mode-switch" role="group" aria-label="Mode d’affichage"><button id="mode-slides" aria-pressed="true">Slides</button><button id="mode-reading" aria-pressed="false">Lecture continue</button></div>
+<div class="toolbar-actions"><button class="text-button" id="print">Imprimer / PDF ↗</button><button class="text-button mobile-only" id="toggle-outline" aria-expanded="false" aria-controls="outline">Sommaire ☰</button></div></div>
+<div class="progress-line"><span id="position" role="status" aria-live="polite">Slide 1 sur 3</span><span id="progress-label"></span></div><progress id="progress" max="3" value="1" aria-label="Progression du chapitre"></progress>
+<div class="learning-layout"><aside class="sidebar" id="outline"><p class="sidebar-title">DANS CE CHAPITRE</p><nav class="slide-list" aria-label="Sommaire des slides">
+<a class="slide-link" href="#1" data-slide-link="1"><small>01</small><span>Un paramètre d’URL arrive sous forme de texte</span></a>
+<a class="slide-link" href="#2" data-slide-link="2"><small>02</small><span>Comment choisir le statut ?</span></a>
+<a class="slide-link" href="#3" data-slide-link="3"><span>Exercice 16 · Servir une fiche avec Express</span></a></nav>
+<p class="keyboard-note"><kbd>←</kbd> <kbd>→</kbd> Naviguer · <kbd>F</kbd> Plein écran</p><a class="source-link" href="10.html">Projet JWT ↗</a><a class="source-link" href="index.html#exercices">Tous les exercices ↗</a></aside>
+<div class="content-column"><div id="slides">
+<article id="slide-1" class="slide-card" aria-labelledby="titre-0" >
+<p class="question-kicker">Une route Express en TypeScript<span class="pill">01 / 03</span></p>
+<div class="prose"><h2 id="titre-0">Un paramètre d’URL arrive sous forme de texte</h2><pre><code class="language-ts"><span class="hljs-keyword">import</span> <span class="hljs-keyword">type</span> { <span class="hljs-title class_">Request</span>, <span class="hljs-title class_">Response</span> } <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;express&#x27;</span>
+
+<span class="hljs-keyword">type</span> <span class="hljs-title class_">Result</span> = { <span class="hljs-attr">page</span>: <span class="hljs-built_in">number</span> } | { <span class="hljs-attr">message</span>: <span class="hljs-built_in">string</span> }
+
+<span class="hljs-keyword">function</span> <span class="hljs-title function_">readPage</span>(<span class="hljs-params"><span class="hljs-attr">req</span>: <span class="hljs-title class_">Request</span>&lt;{ page: <span class="hljs-built_in">string</span> }&gt;, <span class="hljs-attr">res</span>: <span class="hljs-title class_">Response</span>&lt;<span class="hljs-title class_">Result</span>&gt;</span>) {
+  <span class="hljs-keyword">const</span> page = <span class="hljs-title class_">Number</span>(req.<span class="hljs-property">params</span>.<span class="hljs-property">page</span>)
+  <span class="hljs-keyword">if</span> (!<span class="hljs-title class_">Number</span>.<span class="hljs-title function_">isSafeInteger</span>(page) || page &lt; <span class="hljs-number">1</span>) {
+    res.<span class="hljs-title function_">status</span>(<span class="hljs-number">400</span>).<span class="hljs-title function_">json</span>({ <span class="hljs-attr">message</span>: <span class="hljs-string">&#x27;Page invalide&#x27;</span> })
+    <span class="hljs-keyword">return</span>
+  }
+  res.<span class="hljs-title function_">json</span>({ page })
+}
+</code></pre>
+<p>Dans <code>app.get('/pages/:page', readPage)</code>, Express fournit du texte même pour <code>/pages/3</code>. Le type du paramètre décrit la donnée reçue. Le code vérifie ensuite sa valeur.</p>
+</div>
+</article>
+<article id="slide-2" class="slide-card" aria-labelledby="titre-1" hidden>
+<p class="question-kicker">Une route Express en TypeScript<span class="pill">02 / 03</span></p>
+<div class="prose"><h2 id="titre-1">Comment choisir le statut ?</h2><div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Demande</th>
+<th>Décision</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/pages/abc</code></td>
+<td><code>400</code> car le numéro est illisible</td>
+</tr>
+<tr>
+<td><code>/pages/99</code> si la page manque</td>
+<td><code>404</code> car la ressource est absente</td>
+</tr>
+<tr>
+<td><code>/pages/3</code> si elle existe</td>
+<td><code>200</code> avec les données</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Erreur à éviter</strong> — <code>Number('3.5')</code> produit un nombre, mais la page 3,5 n’existe pas. Définissez les valeurs autorisées avant de chercher une ressource. Déclarer le type du corps de réponse ne valide pas les entrées de l’utilisateur.</p>
+</div>
+</article>
+<article id="slide-3" class="slide-card exercise" aria-labelledby="titre-2" hidden>
+<p class="question-kicker">Facultatif<span class="pill">Diapo 03 / 03</span></p>
+<div class="prose"><h2 id="titre-2">Exercice 16 · Servir une fiche avec Express</h2><p>Complétez la route GET /api/members/:id en TypeScript. Elle doit renvoyer la fiche d’un étudiant identifié par un entier positif. Décrivez le type des paramètres et des réponses.</p>
+<p><strong>Essai</strong> — Testez les identifiants 1, abc et 99. Les statuts attendus sont respectivement 200, 400 et 404.</p>
+</div>
+<div class="chapter-end"><a class="button primary" href="index.html">Retour au parcours →</a></div></article>
+</div><nav class="card-controls" aria-label="Navigation des slides"><button class="button" id="previous" disabled>← Précédente</button><span class="page-number" id="page-number"></span><button class="button primary" id="next">Suivante →</button></nav>
+</div></div></main>
+<footer class="site-footer"><span>Le labo TypeScript / CODA</span><a href="index.html#part05">Retour au parcours ↑</a></footer>
+</body></html>

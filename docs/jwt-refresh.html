@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f7f8f2"><title>4 · Renouveler le JWT · Le labo React</title>
+<link rel="stylesheet" href="assets/site.css"><link rel="stylesheet" href="assets/slides.css"><link rel="stylesheet" href="assets/labo.css">
+
+<link rel="stylesheet" href="assets/routes.css"><noscript><style>.slide-card[hidden]{display:block!important}.slide-card{margin-bottom:24px}.card-controls,.deck-toolbar,.edit-actions,.editor,.qcm-submit{display:none!important}.print-answer{display:block!important}</style></noscript></head>
+<body class="deck-page"><a class="skip-link" href="#contenu">Aller au contenu</a>
+<header class="site-header"><a class="brand" href="index.html"><span class="brand-icon" aria-hidden="true">r.</span> Le labo React <span class="brand-course">/ CODA</span></a>
+<nav class="header-actions" aria-label="Navigation principale"><a class="back-link" href="index.html#j3">← Le parcours</a><button class="icon-button" id="fullscreen" title="Plein écran (F)" aria-label="Passer en plein écran">⤢</button></nav></header>
+<main class="learning-main" id="contenu">
+<div class="page-heading"><div><p class="eyebrow">Jour 3 / Routes et accès · Refresh token</p><h1>4 · Renouveler le JWT</h1><p>Garder le tableau de bord ouvert quand le jeton d’accès expire.</p></div><span class="chapter-count">7 slides</span></div>
+<div class="deck-toolbar"><div class="mode-switch" role="group" aria-label="Mode d’affichage"><button id="mode-slides" aria-pressed="true">Slides</button><button id="mode-reading" aria-pressed="false">Lecture continue</button></div>
+<div class="toolbar-actions"><button class="text-button" id="print">Imprimer / PDF ↗</button><button class="text-button mobile-only" id="toggle-outline" aria-expanded="false" aria-controls="outline">Sommaire ☰</button></div></div>
+<div class="progress-line"><span id="position" role="status" aria-live="polite">Slide 1 sur 7</span><span id="progress-label"></span></div><progress id="progress" max="7" value="1" aria-label="Progression du chapitre"></progress>
+<div class="learning-layout"><aside class="sidebar" id="outline"><p class="sidebar-title">DANS CE CHAPITRE</p><nav class="slide-list" aria-label="Sommaire des slides">
+<a class="slide-link" href="#1" data-slide-link="1"><small>01</small><span>Faut-il se reconnecter à chaque expiration ?</span></a>
+<a class="slide-link" href="#2" data-slide-link="2"><small>02</small><span>Un clic, trois requêtes</span></a>
+<a class="slide-link" href="#3" data-slide-link="3"><small>03</small><span>Où Express retrouve-t-il la session ?</span></a>
+<a class="slide-link" href="#4" data-slide-link="4"><small>04</small><span>Que vérifie POST /api/refresh ?</span></a>
+<a class="slide-link" href="#5" data-slide-link="5"><small>05</small><span>Comment éviter une boucle de requêtes ?</span></a>
+<a class="slide-link" href="#6" data-slide-link="6"><small>06</small><span>Quand revenir au formulaire ?</span></a>
+<a class="slide-link" href="#7" data-slide-link="7"><span>Exercice 21D · Rester connecté après l’expiration du JWT</span></a></nav>
+<p class="keyboard-note"><kbd>←</kbd> <kbd>→</kbd> Naviguer · <kbd>F</kbd> Plein écran</p><a class="source-link" href="projet.html">Projet fil rouge ↗</a><a class="source-link" href="ressources.html">Exemples et ressources ↗</a></aside>
+<div class="content-column"><div id="slides">
+<article id="slide-1" class="slide-card" aria-labelledby="titre-0" >
+<p class="question-kicker">4 · Renouveler le JWT<span class="pill">01 / 07</span></p>
+<div class="prose"><h2 id="titre-0">Faut-il se reconnecter à chaque expiration ?</h2><p>Camille ouvre son tableau de bord. Une minute plus tard, elle clique sur « Lire les données privées ». Son JWT a déjà expiré. Elle veut lire ses données sans retaper son mot de passe.</p>
+<p>À la connexion, Express lui donne <strong>deux jetons</strong>. Le navigateur les conserve dans deux cookies <code>HttpOnly</code>.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Cookie</th>
+<th>À quoi sert-il ?</th>
+<th>Durée dans cet exemple</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>token</code></td>
+<td>Lire les données privées avec un JWT signé</td>
+<td>30 secondes</td>
+</tr>
+<tr>
+<td><code>refresh_token</code></td>
+<td>Demander un nouveau JWT avec un secret aléatoire</td>
+<td>7 jours maximum</td>
+</tr>
+</tbody>
+</table></div>
+<p>La durée de 30 secondes permet d’observer facilement l’expiration. Le jeton de renouvellement s’appelle aussi <strong>refresh token</strong>.</p>
+<p><a href="exemples/jwt-refresh-minimal.zip">Télécharger le projet avec renouvellement</a> · Libérez les ports 5174 et 3001 puis lancez <code>npm ci</code> et <code>npm run dev</code> dans le dossier décompressé. Ouvrez <code>http://localhost:5174</code>.</p>
+</div>
+</article>
+<article id="slide-2" class="slide-card" aria-labelledby="titre-1" hidden>
+<p class="question-kicker">4 · Renouveler le JWT<span class="pill">02 / 07</span></p>
+<div class="prose"><h2 id="titre-1">Un clic, trois requêtes</h2><p>Connectez-vous avec <code>demo@example.com</code> et <code>Demo123456!</code>. Ouvrez l’onglet <strong>Réseau</strong> du navigateur. Attendez plus de 30 secondes sans effectuer de requête, puis cliquez sur « Lire les données privées ».</p>
+<figure class="route-map">
+<figcaption>Ce que le navigateur demande à Express</figcaption>
+<div class="route-flow"><span>GET /api/private<strong>401 · Accès expiré</strong></span><i aria-hidden="true">→</i><span>POST /api/refresh<strong>200 · Nouveau JWT</strong></span><i aria-hidden="true">→</i><span>GET /api/private<strong>200 · Données</strong></span></div>
+</figure>
+<p>Le premier <code>401</code> indique que le serveur n’a pas reçu de JWT valide. Le navigateur possède encore le cookie de renouvellement. Express le vérifie et renvoie un nouveau JWT dans un cookie.</p>
+<p>Le client répète alors la lecture <strong>une seule fois</strong>. Camille voit ses données et reste sur le tableau de bord.</p>
+</div>
+</article>
+<article id="slide-3" class="slide-card" aria-labelledby="titre-2" hidden>
+<p class="question-kicker">4 · Renouveler le JWT<span class="pill">03 / 07</span></p>
+<div class="prose"><h2 id="titre-2">Où Express retrouve-t-il la session ?</h2><p>Après avoir vérifié le mot de passe, Express crée un secret aléatoire. Dans cette démonstration, il associe ce secret à l’e-mail de Camille et à une date d’expiration dans une <code>Map</code>.</p>
+<pre><code class="language-js"><span class="hljs-comment">// Une seule Map pour toutes les connexions au serveur.</span>
+<span class="hljs-keyword">const</span> refreshTokens = <span class="hljs-keyword">new</span> <span class="hljs-title class_">Map</span>()
+
+<span class="hljs-comment">// Dans POST /api/login, après vérification des identifiants.</span>
+<span class="hljs-keyword">const</span> refreshToken = <span class="hljs-title function_">randomBytes</span>(<span class="hljs-number">32</span>).<span class="hljs-title function_">toString</span>(<span class="hljs-string">&#x27;hex&#x27;</span>)
+refreshTokens.<span class="hljs-title function_">set</span>(refreshToken, {
+  email,
+  <span class="hljs-attr">expiresAt</span>: <span class="hljs-title class_">Date</span>.<span class="hljs-title function_">now</span>() + <span class="hljs-variable constant_">REFRESH_MS</span>
+})
+res.<span class="hljs-title function_">cookie</span>(<span class="hljs-string">&#x27;refresh_token&#x27;</span>, refreshToken, {
+  ...cookieOptions, <span class="hljs-attr">maxAge</span>: <span class="hljs-variable constant_">REFRESH_MS</span>
+})
+</code></pre>
+<p>Le navigateur reçoit le secret dans le cookie. Express garde la correspondance avec le compte. Si le serveur redémarre, la <code>Map</code> est vide et Camille doit se reconnecter.</p>
+</div>
+</article>
+<article id="slide-4" class="slide-card" aria-labelledby="titre-3" hidden>
+<p class="question-kicker">4 · Renouveler le JWT<span class="pill">04 / 07</span></p>
+<div class="prose"><h2 id="titre-3">Que vérifie POST /api/refresh ?</h2><p>Le JWT d’accès peut déjà avoir expiré. Cette route vérifie donc le <strong>jeton de renouvellement</strong>. Elle retrouve l’e-mail dans la session enregistrée par Express.</p>
+<pre><code class="language-js">app.<span class="hljs-title function_">post</span>(<span class="hljs-string">&#x27;/api/refresh&#x27;</span>, <span class="hljs-title function_">async</span> (req, res) =&gt; {
+  <span class="hljs-keyword">const</span> key = req.<span class="hljs-property">cookies</span>.<span class="hljs-property">refresh_token</span>
+  <span class="hljs-keyword">const</span> session = refreshTokens.<span class="hljs-title function_">get</span>(key)
+
+  <span class="hljs-keyword">if</span> (!session || session.<span class="hljs-property">expiresAt</span> &lt;= <span class="hljs-title class_">Date</span>.<span class="hljs-title function_">now</span>()) {
+    refreshTokens.<span class="hljs-title function_">delete</span>(key)
+    <span class="hljs-keyword">return</span> res.<span class="hljs-title function_">status</span>(<span class="hljs-number">401</span>).<span class="hljs-title function_">json</span>({ <span class="hljs-attr">message</span>: <span class="hljs-string">&#x27;Veuillez vous reconnecter&#x27;</span> })
+  }
+
+  <span class="hljs-keyword">const</span> token = <span class="hljs-keyword">await</span> <span class="hljs-title function_">createAccessToken</span>(session.<span class="hljs-property">email</span>)
+  res.<span class="hljs-title function_">cookie</span>(<span class="hljs-string">&#x27;token&#x27;</span>, token, { ...cookieOptions, <span class="hljs-attr">maxAge</span>: <span class="hljs-number">30_000</span> })
+  res.<span class="hljs-title function_">json</span>({ <span class="hljs-attr">message</span>: <span class="hljs-string">&#x27;JWT renouvelé&#x27;</span> })
+})
+</code></pre>
+<p>Seul le cookie <code>token</code> est remplacé. La date de fin des sept jours reste inchangée.</p>
+<p><strong>Erreur à éviter</strong> — Si vous placez <code>requireAuth</code> devant cette route, il rejettera la demande dès que le JWT aura expiré. Le renouvellement deviendra impossible au moment où il est utile.</p>
+</div>
+</article>
+<article id="slide-5" class="slide-card" aria-labelledby="titre-4" hidden>
+<p class="question-kicker">4 · Renouveler le JWT<span class="pill">05 / 07</span></p>
+<div class="prose"><h2 id="titre-4">Comment éviter une boucle de requêtes ?</h2><p>Dans <code>src/client.js</code>, une fonction regroupe les trois appels. Cette version simplifiée traite les lectures privées du tableau de bord.</p>
+<pre><code class="language-js"><span class="hljs-keyword">async</span> <span class="hljs-keyword">function</span> <span class="hljs-title function_">requestWithRefresh</span>(<span class="hljs-params">url</span>) {
+  <span class="hljs-keyword">const</span> response = <span class="hljs-keyword">await</span> <span class="hljs-title function_">fetch</span>(url)
+  <span class="hljs-keyword">if</span> (response.<span class="hljs-property">status</span> !== <span class="hljs-number">401</span>) <span class="hljs-keyword">return</span> response
+
+  <span class="hljs-keyword">const</span> refresh = <span class="hljs-keyword">await</span> <span class="hljs-title function_">fetch</span>(<span class="hljs-string">&#x27;/api/refresh&#x27;</span>, { <span class="hljs-attr">method</span>: <span class="hljs-string">&#x27;POST&#x27;</span> })
+  <span class="hljs-keyword">if</span> (refresh.<span class="hljs-property">status</span> === <span class="hljs-number">401</span>) <span class="hljs-keyword">return</span> response
+  <span class="hljs-keyword">if</span> (!refresh.<span class="hljs-property">ok</span>) <span class="hljs-keyword">throw</span> <span class="hljs-keyword">new</span> <span class="hljs-title class_">Error</span>(<span class="hljs-string">&#x27;Renouvellement impossible&#x27;</span>)
+
+  <span class="hljs-keyword">return</span> <span class="hljs-title function_">fetch</span>(url)
+}
+</code></pre>
+<p>Le dernier appel utilise directement <code>fetch</code>. Même si la seconde lecture échoue, elle ne déclenche aucun nouveau renouvellement.</p>
+<p><strong>À éviter</strong> — Un mot de passe incorrect produit lui aussi un <code>401</code>. Le formulaire de connexion utilise <code>fetch</code> directement pour afficher l’erreur.</p>
+</div>
+</article>
+<article id="slide-6" class="slide-card" aria-labelledby="titre-5" hidden>
+<p class="question-kicker">4 · Renouveler le JWT<span class="pill">06 / 07</span></p>
+<div class="prose"><h2 id="titre-5">Quand revenir au formulaire ?</h2><p>TanStack Router vérifie la session en entrant sur la page. Le bouton vérifie l’accès au moment de lire les données. Les deux utilisent la même fonction.</p>
+<pre><code class="language-js"><span class="hljs-comment">// Dans beforeLoad</span>
+<span class="hljs-keyword">const</span> response = <span class="hljs-keyword">await</span> <span class="hljs-title function_">requestWithRefresh</span>(<span class="hljs-string">&#x27;/api/me&#x27;</span>)
+<span class="hljs-keyword">if</span> (response.<span class="hljs-property">status</span> === <span class="hljs-number">401</span>) {
+  <span class="hljs-keyword">throw</span> <span class="hljs-title function_">redirect</span>({ <span class="hljs-attr">to</span>: <span class="hljs-string">&#x27;/login&#x27;</span>, <span class="hljs-attr">replace</span>: <span class="hljs-literal">true</span> })
+}
+<span class="hljs-keyword">if</span> (!response.<span class="hljs-property">ok</span>) <span class="hljs-keyword">throw</span> <span class="hljs-keyword">new</span> <span class="hljs-title class_">Error</span>(<span class="hljs-string">&#x27;Vérification impossible&#x27;</span>)
+</code></pre>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Résultat final</th>
+<th>Comportement attendu</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>200</code></td>
+<td>Afficher les données</td>
+</tr>
+<tr>
+<td><code>401</code> après la tentative</td>
+<td>Demander une nouvelle connexion</td>
+</tr>
+<tr>
+<td><code>403</code> sur une lecture</td>
+<td>Signaler un accès refusé</td>
+</tr>
+<tr>
+<td>Panne réseau ou <code>503</code></td>
+<td>Afficher une erreur et permettre un nouvel essai</td>
+</tr>
+</tbody>
+</table></div>
+<p>À la déconnexion, Express retire la session de la <code>Map</code> et efface les deux cookies. Un JWT déjà copié peut rester valide jusqu’à son expiration.</p>
+<p><strong>Limite de la démonstration</strong> — Le secret de renouvellement reste identique pendant la session. Ce projet local ne couvre ni sa rotation ni les demandes simultanées. <a href="https://www.rfc-editor.org/rfc/rfc9700.html#section-4.14">Approfondir la protection des jetons de renouvellement</a>.</p>
+</div>
+</article>
+<article id="slide-7" class="slide-card exercise" aria-labelledby="titre-6" hidden>
+<p class="question-kicker">Pratique<span class="pill">Diapo 07 / 07</span></p>
+<div class="prose"><h2 id="titre-6">Exercice 21D · Rester connecté après l’expiration du JWT</h2><p>Le tableau de bord perd l’accès aux données après 30 secondes. Faites en sorte que Camille puisse encore lire ses données et actualiser la page sans ressaisir son mot de passe.</p>
+<p>L’API accepte <code>POST /api/refresh</code>. Si le renouvellement est refusé, le formulaire de connexion doit réapparaître. En cas de panne, affichez l’erreur prévue par l’application.</p>
+<p><strong>Essai</strong> — Connectez-vous avec <code>demo@example.com</code> et <code>Demo123456!</code>. Attendez plus de 30 secondes, puis cliquez sur « Lire les données privées ». Vérifiez que la lecture réussit après une seule tentative de renouvellement. Déconnectez-vous et rouvrez le tableau de bord.</p>
+</div>
+<div class="chapter-end"><a class="button primary" href="jwt-cors.html">Cookies et CORS sur deux ports →</a></div></article>
+</div><nav class="card-controls" aria-label="Navigation des slides"><button class="button" id="previous" disabled>← Précédente</button><span class="page-number" id="page-number"></span><button class="button primary" id="next">Suivante →</button></nav>
+</div></div></main>
+<footer class="site-footer"><span>Le labo React / CODA</span><a href="index.html#j3">Retour au parcours ↑</a></footer>
+
+<script defer src="assets/slides.js"></script></body></html>

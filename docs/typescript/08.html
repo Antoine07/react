@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Comprendre les génériques · Le labo TypeScript</title>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/slides.css">
+<link rel="stylesheet" href="../assets/labo.css">
+<link rel="stylesheet" href="../assets/routes.css">
+<link rel="stylesheet" href="typescript.css">
+<script defer src="../assets/slides.js"></script>
+<noscript><style>.slide-card[hidden]{display:block}.deck-toolbar,.card-controls,.qcm-submit{display:none}.print-answer{display:block!important}</style></noscript>
+</head><body class="deck-page"><a class="skip-link" href="#contenu">Aller au contenu</a>
+<header class="site-header"><a class="brand" href="index.html"><span class="brand-icon" aria-hidden="true">ts.</span> Le labo TypeScript <span class="brand-course">/ CODA</span></a>
+<nav class="header-actions" aria-label="Navigation principale"><a class="back-link" href="index.html#part03">← Le parcours</a><button class="icon-button" id="fullscreen" title="Plein écran (F)" aria-label="Passer en plein écran">⤢</button></nav></header>
+<main class="learning-main" id="contenu">
+<div class="page-heading"><div><p class="eyebrow">Chapitre 08 / Génériques et API</p><h1>Comprendre les génériques</h1><p>Écrire une seule fonction qui conserve le type des éléments reçus.</p></div><span class="chapter-count">4 slides</span></div>
+<div class="deck-toolbar"><div class="mode-switch" role="group" aria-label="Mode d’affichage"><button id="mode-slides" aria-pressed="true">Slides</button><button id="mode-reading" aria-pressed="false">Lecture continue</button></div>
+<div class="toolbar-actions"><button class="text-button" id="print">Imprimer / PDF ↗</button><button class="text-button mobile-only" id="toggle-outline" aria-expanded="false" aria-controls="outline">Sommaire ☰</button></div></div>
+<div class="progress-line"><span id="position" role="status" aria-live="polite">Slide 1 sur 4</span><span id="progress-label"></span></div><progress id="progress" max="4" value="1" aria-label="Progression du chapitre"></progress>
+<div class="learning-layout"><aside class="sidebar" id="outline"><p class="sidebar-title">DANS CE CHAPITRE</p><nav class="slide-list" aria-label="Sommaire des slides">
+<a class="slide-link" href="#1" data-slide-link="1"><small>01</small><span>Pourquoi les chevrons ?</span></a>
+<a class="slide-link" href="#2" data-slide-link="2"><small>02</small><span>Limiter les valeurs acceptées</span></a>
+<a class="slide-link" href="#3" data-slide-link="3"><small>03</small><span>Lire une clé existante</span></a>
+<a class="slide-link" href="#4" data-slide-link="4"><span>Exercice 08 · Chercher par identifiant</span></a></nav>
+<p class="keyboard-note"><kbd>←</kbd> <kbd>→</kbd> Naviguer · <kbd>F</kbd> Plein écran</p><a class="source-link" href="10.html">Projet JWT ↗</a><a class="source-link" href="index.html#exercices">Tous les exercices ↗</a></aside>
+<div class="content-column"><div id="slides">
+<article id="slide-1" class="slide-card" aria-labelledby="titre-0" >
+<p class="question-kicker">Comprendre les génériques<span class="pill">01 / 04</span></p>
+<div class="prose"><h2 id="titre-0">Pourquoi les chevrons ?</h2><pre><code class="language-ts"><span class="hljs-keyword">function</span> first&lt;T&gt;(<span class="hljs-attr">items</span>: T[]): T | <span class="hljs-literal">undefined</span> {
+  <span class="hljs-keyword">return</span> items[<span class="hljs-number">0</span>]
+}
+
+<span class="hljs-keyword">const</span> city = <span class="hljs-title function_">first</span>([<span class="hljs-string">&#x27;Lyon&#x27;</span>, <span class="hljs-string">&#x27;Paris&#x27;</span>])
+<span class="hljs-keyword">const</span> score = <span class="hljs-title function_">first</span>([<span class="hljs-number">12</span>, <span class="hljs-number">16</span>])
+</code></pre>
+<p><code>T</code> représente le type d’un élément. Le type est déterminé pour chaque appel. La liste peut être vide, donc <code>undefined</code> fait partie du résultat.</p>
+<figure class="route-map"><figcaption>Une fonction, plusieurs appels</figcaption><div class="route-parts"><span>first(['Lyon'])<strong>string ou undefined</strong></span><span>first([12])<strong>number ou undefined</strong></span><span>first&lt;number&gt;([])<strong>undefined à l’exécution</strong></span></div></figure></div>
+</article>
+<article id="slide-2" class="slide-card" aria-labelledby="titre-1" hidden>
+<p class="question-kicker">Comprendre les génériques<span class="pill">02 / 04</span></p>
+<div class="prose"><h2 id="titre-1">Limiter les valeurs acceptées</h2><pre><code class="language-ts"><span class="hljs-keyword">function</span> initials&lt;T <span class="hljs-keyword">extends</span> { <span class="hljs-attr">name</span>: <span class="hljs-built_in">string</span> }&gt;(<span class="hljs-attr">item</span>: T) {
+  <span class="hljs-keyword">return</span> item.<span class="hljs-property">name</span>.<span class="hljs-title function_">slice</span>(<span class="hljs-number">0</span>, <span class="hljs-number">2</span>).<span class="hljs-title function_">toUpperCase</span>()
+}
+
+<span class="hljs-title function_">initials</span>({ <span class="hljs-attr">name</span>: <span class="hljs-string">&#x27;Ada&#x27;</span>, <span class="hljs-attr">city</span>: <span class="hljs-string">&#x27;Lyon&#x27;</span> }) <span class="hljs-comment">// AD</span>
+</code></pre>
+<p><code>extends</code> impose une forme minimale. Ici, tout objet possédant un nom convient. Si la fonction n’utilise que ce nom et renvoie toujours une chaîne, un simple paramètre <code>{ name: string }</code> suffit aussi.</p>
+</div>
+</article>
+<article id="slide-3" class="slide-card" aria-labelledby="titre-2" hidden>
+<p class="question-kicker">Comprendre les génériques<span class="pill">03 / 04</span></p>
+<div class="prose"><h2 id="titre-2">Lire une clé existante</h2><pre><code class="language-ts"><span class="hljs-keyword">const</span> book = { <span class="hljs-attr">title</span>: <span class="hljs-string">&#x27;Dune&#x27;</span>, <span class="hljs-attr">pages</span>: <span class="hljs-number">800</span> }
+<span class="hljs-keyword">type</span> <span class="hljs-title class_">Book</span> = <span class="hljs-keyword">typeof</span> book
+<span class="hljs-keyword">type</span> <span class="hljs-title class_">Key</span> = keyof <span class="hljs-title class_">Book</span> <span class="hljs-comment">// &#x27;title&#x27; ou &#x27;pages&#x27;</span>
+
+<span class="hljs-keyword">function</span> read&lt;T, K <span class="hljs-keyword">extends</span> keyof T&gt;(<span class="hljs-attr">item</span>: T, <span class="hljs-attr">key</span>: K): T[K] {
+  <span class="hljs-keyword">return</span> item[key]
+}
+
+<span class="hljs-keyword">const</span> pages = <span class="hljs-title function_">read</span>(book, <span class="hljs-string">&#x27;pages&#x27;</span>) <span class="hljs-comment">// number</span>
+</code></pre>
+<p>Dans un type, <code>typeof</code> récupère le type de la variable. <code>keyof</code> en extrait les clés. <code>T[K]</code> correspond au type de la valeur lue. <code>read(book, 'price')</code> est refusé.</p>
+<p><a href="https://www.typescriptlang.org/docs/handbook/2/generics.html">Les génériques en TypeScript</a></p>
+</div>
+</article>
+<article id="slide-4" class="slide-card exercise" aria-labelledby="titre-3" hidden>
+<p class="question-kicker">Application<span class="pill">Diapo 04 / 04</span></p>
+<div class="prose"><h2 id="titre-3">Exercice 08 · Chercher par identifiant</h2><p>Créez une fonction générique findById pour des objets ayant un identifiant numérique. Le résultat doit conserver les propriétés de l’objet trouvé ou valoir undefined.</p>
+<p><strong>Essai</strong> — Retrouvez le titre d’un livre puis le nom d’une ville avec la même fonction. Testez aussi un identifiant absent.</p>
+</div>
+<div class="chapter-end"><a class="button primary" href="09.html">Lire et vérifier une API →</a></div></article>
+</div><nav class="card-controls" aria-label="Navigation des slides"><button class="button" id="previous" disabled>← Précédente</button><span class="page-number" id="page-number"></span><button class="button primary" id="next">Suivante →</button></nav>
+</div></div></main>
+<footer class="site-footer"><span>Le labo TypeScript / CODA</span><a href="index.html#part03">Retour au parcours ↑</a></footer>
+</body></html>

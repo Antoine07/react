@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bilan TypeScript · Le labo TypeScript</title>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/slides.css">
+<link rel="stylesheet" href="../assets/labo.css">
+<link rel="stylesheet" href="../assets/routes.css">
+<link rel="stylesheet" href="typescript.css">
+<script defer src="../assets/slides.js"></script>
+<noscript><style>.slide-card[hidden]{display:block}.deck-toolbar,.card-controls,.qcm-submit{display:none}.print-answer{display:block!important}</style></noscript>
+</head><body class="deck-page"><a class="skip-link" href="#contenu">Aller au contenu</a>
+<header class="site-header"><a class="brand" href="index.html"><span class="brand-icon" aria-hidden="true">ts.</span> Le labo TypeScript <span class="brand-course">/ CODA</span></a>
+<nav class="header-actions" aria-label="Navigation principale"><a class="back-link" href="index.html#part04">← Le parcours</a><button class="icon-button" id="fullscreen" title="Plein écran (F)" aria-label="Passer en plein écran">⤢</button></nav></header>
+<main class="learning-main" id="contenu">
+<div class="page-heading"><div><p class="eyebrow">Bilan / TypeScript</p><h1>Bilan TypeScript</h1><p>Douze questions sur les types, les composants et les données de l’API.</p></div><span class="chapter-count">13 slides</span></div>
+<div class="deck-toolbar"><div class="mode-switch" role="group" aria-label="Mode d’affichage"><button id="mode-slides" aria-pressed="true">Slides</button><button id="mode-reading" aria-pressed="false">Lecture continue</button></div>
+<div class="toolbar-actions"><button class="text-button" id="print">Imprimer / PDF ↗</button><button class="text-button mobile-only" id="toggle-outline" aria-expanded="false" aria-controls="outline">Sommaire ☰</button></div></div>
+<div class="progress-line"><span id="position" role="status" aria-live="polite">Slide 1 sur 13</span><span id="progress-label"></span></div><progress id="progress" max="13" value="1" aria-label="Progression du chapitre"></progress>
+<div class="learning-layout"><aside class="sidebar" id="outline"><p class="sidebar-title">DANS CE CHAPITRE</p><nav class="slide-list" aria-label="Sommaire des slides">
+<a class="slide-link" href="#1" data-slide-link="1"><small>01</small><span>Avant de commencer</span></a>
+<a class="slide-link" href="#2" data-slide-link="2"><small>02</small><span>Après let count = 0, quelle affectation est acceptée ?</span></a>
+<a class="slide-link" href="#3" data-slide-link="3"><small>03</small><span>À quoi sert tsc --noEmit ?</span></a>
+<a class="slide-link" href="#4" data-slide-link="4"><small>04</small><span>Un tarif peut être absent ou égal à zéro. Quel test reconnaît uniquement undefined ?</span></a>
+<a class="slide-link" href="#5" data-slide-link="5"><small>05</small><span>Un avatar facultatif manque. Quelle valeur obtient-on en lisant la propriété ?</span></a>
+<a class="slide-link" href="#6" data-slide-link="6"><small>06</small><span>Comment accéder à une propriété réservée à l’état success ?</span></a>
+<a class="slide-link" href="#7" data-slide-link="7"><small>07</small><span>Quelle prop correspond à un gestionnaire appelé avec un identifiant numérique ?</span></a>
+<a class="slide-link" href="#8" data-slide-link="8"><small>08</small><span>Comment déclarer une sélection initialement vide qui peut ensuite contenir un livre ?</span></a>
+<a class="slide-link" href="#9" data-slide-link="9"><small>09</small><span>Pourquoi vérifier input.current avant de donner le focus ?</span></a>
+<a class="slide-link" href="#10" data-slide-link="10"><small>10</small><span>Quelle relation exprime le T de first&lt;T&gt;(items: T[]) ?</span></a>
+<a class="slide-link" href="#11" data-slide-link="11"><small>11</small><span>Quelle opération vérifie la forme du JSON à l’exécution ?</span></a>
+<a class="slide-link" href="#12" data-slide-link="12"><small>12</small><span>Une réponse HTTP 200 garantit-elle un e-mail valide ?</span></a>
+<a class="slide-link" href="#13" data-slide-link="13"><small>13</small><span>Dans le projet JWT, le renouvellement répond 503. Quelle réaction convient ?</span></a></nav>
+<p class="keyboard-note"><kbd>←</kbd> <kbd>→</kbd> Naviguer · <kbd>F</kbd> Plein écran</p><a class="source-link" href="10.html">Projet JWT ↗</a><a class="source-link" href="index.html#exercices">Tous les exercices ↗</a></aside>
+<div class="content-column"><div id="slides">
+<article id="slide-1" class="slide-card" aria-labelledby="titre-0" >
+<p class="question-kicker">Bilan TypeScript<span class="pill">01 / 13</span></p>
+<div class="prose"><h2 id="titre-0">Avant de commencer</h2><p>Que peut vérifier TypeScript avant l’exécution ? Que doit encore vérifier le programme lorsqu’il reçoit des données ? Gardez ces deux questions en tête. Le score retient le premier choix validé.</p>
+</div>
+</article>
+<article id="slide-2" class="slide-card" aria-labelledby="titre-1" hidden>
+<p class="question-kicker">Bilan TypeScript<span class="pill">02 / 13</span></p>
+<div class="prose"><h2 id="titre-1">Après let count = 0, quelle affectation est acceptée ?</h2><div class="qcm-review"><p class="qcm-intro">Question 1 sur 12 · Seul le premier essai compte.</p>
+<div class="qcm-question" data-qcm-question><div class="qcm-options" role="radiogroup" aria-label="Après let count = 0, quelle affectation est acceptée ?">
+<label class="qcm-choice"><input type="radio" name="q0" data-qcm-answer data-qcm-correct="false" data-qcm-feedback="L’inférence attribue le type number à la variable."><span>A. count = '1'</span></label><label class="qcm-choice"><input type="radio" name="q0" data-qcm-answer data-qcm-correct="false" data-qcm-feedback="L’inférence attribue le type number à la variable."><span>B. count = null</span></label><label class="qcm-choice"><input type="radio" name="q0" data-qcm-answer data-qcm-correct="true" data-qcm-feedback="L’inférence attribue le type number à la variable."><span>C. count = 1</span></label><label class="qcm-choice"><input type="radio" name="q0" data-qcm-answer data-qcm-correct="false" data-qcm-feedback="L’inférence attribue le type number à la variable."><span>D. count = false</span></label>
+</div><button class="qcm-submit" data-qcm-submit>Valider ma réponse</button><p class="qcm-feedback" role="status" hidden></p>
+<p hidden class="print-answer">Réponse C. L’inférence attribue le type number à la variable.</p></div></div></div>
+</article>
+<article id="slide-3" class="slide-card" aria-labelledby="titre-2" hidden>
+<p class="question-kicker">Bilan TypeScript<span class="pill">03 / 13</span></p>
+<div class="prose"><h2 id="titre-2">À quoi sert tsc --noEmit ?</h2><div class="qcm-review"><p class="qcm-intro">Question 2 sur 12 · Seul le premier essai compte.</p>
+<div class="qcm-question" data-qcm-question><div class="qcm-options" role="radiogroup" aria-label="À quoi sert tsc --noEmit ?">
+<label class="qcm-choice"><input type="radio" name="q1" data-qcm-answer data-qcm-correct="false" data-qcm-feedback="Le contrôle des types et la transformation du code sont deux opérations distinctes."><span>A. Démarrer un serveur</span></label><label class="qcm-choice"><input type="radio" name="q1" data-qcm-answer data-qcm-correct="true" data-qcm-feedback="Le contrôle des types et la transformation du code sont deux opérations distinctes."><span>B. Vérifier les types sans générer de JavaScript</span></label><label class="qcm-choice"><input type="radio" name="q1" data-qcm-answer data-qcm-correct="false" data-qcm-feedback="Le contrôle des types et la transformation du code sont deux opérations distinctes."><span>C. Valider les réponses JSON</span></label><label class="qcm-choice"><input type="radio" name="q1" data-qcm-answer data-qcm-correct="false" data-qcm-feedback="Le contrôle des types et la transformation du code sont deux opérations distinctes."><span>D. Lancer le navigateur</span></label>
+</div><button class="qcm-submit" data-qcm-submit>Valider ma réponse</button><p class="qcm-feedback" role="status" hidden></p>
+<p hidden class="print-answer">Réponse B. Le contrôle des types et la transformation du code sont deux opérations distinctes.</p></div></div></div>
+</article>
+<article id="slide-4" class="slide-card" aria-labelledby="titre-3" hidden>
+<p class="question-kicker">Bilan TypeScript<span class="pill">04 / 13</span></p>
+<div class="prose"><h2 id="titre-3">Un tarif peut être absent ou égal à zéro. Quel test reconnaît uniquement undefined ?</h2><div class="qcm-review"><p class="qcm-intro">Question 3 sur 12 · Seul le premier essai compte.</p>
+<div class="qcm-question" data-qcm-question><div class="qcm-options" role="radiogroup" aria-label="Un tarif peut être absent ou égal à zéro. Quel test reconnaît uniquement undefined ?">
+<label class="qcm-choice"><input type="radio" name="q2" data-qcm-answer data-qcm-correct="false" data-qcm-feedback="Zéro est un tarif valide. Une condition fondée sur sa seule valeur de vérité le confondrait avec une absence."><span>A. if (!price)</span></label><label class="qcm-choice"><input type="radio" name="q2" data-qcm-answer data-qcm-correct="false" data-qcm-feedback="Zéro est un tarif valide. Une condition fondée sur sa seule valeur de vérité le confondrait avec une absence."><span>B. if (price === 0)</span></label><label class="qcm-choice"><input type="radio" name="q2" data-qcm-answer data-qcm-correct="false" data-qcm-feedback="Zéro est un tarif valide. Une condition fondée sur sa seule valeur de vérité le confondrait avec une absence."><span>C. if (price)</span></label><label class="qcm-choice"><input type="radio" name="q2" data-qcm-answer data-qcm-correct="true" data-qcm-feedback="Zéro est un tarif valide. Une condition fondée sur sa seule valeur de vérité le confondrait avec une absence."><span>D. if (price === undefined)</span></label>
+</div><button class="qcm-submit" data-qcm-submit>Valider ma réponse</button><p class="qcm-feedback" role="status" hidden></p>
+<p hidden class="print-answer">Réponse D. Zéro est un tarif valide. Une condition fondée sur sa seule valeur de vérité le confondrait avec une absence.</p></div></div></div>
+</article>
+<article id="slide-5" class="slide-card" aria-labelledby="titre-4" hidden>
+<p class="question-kicker">Bilan TypeScript<span class="pill">05 / 13</span></p>
+<div class="prose"><h2 id="titre-4">Un avatar facultatif manque. Quelle valeur obtient-on en lisant la propriété ?</h2><div class="qcm-review"><p class="qcm-intro">Question 4 sur 12 · Seul le premier essai compte.</p>
+<div class="qcm-question" data-qcm-question><div class="qcm-options" role="radiogroup" aria-label="Un avatar facultatif manque. Quelle valeur obtient-on en lisant la propriété ?">
+<label class="qcm-choice"><input type="radio" name="q3" data-qcm-answer data-qcm-correct="true" data-qcm-feedback="Il faut prévoir la valeur de remplacement dans le code."><span>A. undefined</span></label><label class="qcm-choice"><input type="radio" name="q3" data-qcm-answer data-qcm-correct="false" data-qcm-feedback="Il faut prévoir la valeur de remplacement dans le code."><span>B. Une chaîne vide</span></label><label class="qcm-choice"><input type="radio" name="q3" data-qcm-answer data-qcm-correct="false" data-qcm-feedback="Il faut prévoir la valeur de remplacement dans le code."><span>C. null</span></label><label class="qcm-choice"><input type="radio" name="q3" data-qcm-answer data-qcm-correct="false" data-qcm-feedback="Il faut prévoir la valeur de remplacement dans le code."><span>D. Une image par défaut</span></label>
+</div><button class="qcm-submit" data-qcm-submit>Valider ma réponse</button><p class="qcm-feedback" role="status" hidden></p>
+<p hidden class="print-answer">Réponse A. Il faut prévoir la valeur de remplacement dans le code.</p></div></div></div>
+</article>
+<article id="slide-6" class="slide-card" aria-labelledby="titre-5" hidden>
+<p class="question-kicker">Bilan TypeScript<span class="pill">06 / 13</span></p>
+<div class="prose"><h2 id="titre-5">Comment accéder à une propriété réservée à l’état success ?</h2><div class="qcm-review"><p class="qcm-intro">Question 5 sur 12 · Seul le premier essai compte.</p>
+<div class="qcm-question" data-qcm-question><div class="qcm-options" role="radiogroup" aria-label="Comment accéder à une propriété réservée à l’état success ?">
+<label class="qcm-choice"><input type="radio" name="q4" data-qcm-answer data-qcm-correct="false" data-qcm-feedback="La condition réduit l’union aux variantes qui portent cette valeur."><span>A. Forcer any</span></label><label class="qcm-choice"><input type="radio" name="q4" data-qcm-answer data-qcm-correct="true" data-qcm-feedback="La condition réduit l’union aux variantes qui portent cette valeur."><span>B. Vérifier le discriminant status</span></label><label class="qcm-choice"><input type="radio" name="q4" data-qcm-answer data-qcm-correct="false" data-qcm-feedback="La condition réduit l’union aux variantes qui portent cette valeur."><span>C. Convertir le résultat en texte</span></label><label class="qcm-choice"><input type="radio" name="q4" data-qcm-answer data-qcm-correct="false" data-qcm-feedback="La condition réduit l’union aux variantes qui portent cette valeur."><span>D. Masquer le message</span></label>
+</div><button class="qcm-submit" data-qcm-submit>Valider ma réponse</button><p class="qcm-feedback" role="status" hidden></p>
+<p hidden class="print-answer">Réponse B. La condition réduit l’union aux variantes qui portent cette valeur.</p></div></div></div>
+</article>
+<article id="slide-7" class="slide-card" aria-labelledby="titre-6" hidden>
+<p class="question-kicker">Bilan TypeScript<span class="pill">07 / 13</span></p>
+<div class="prose"><h2 id="titre-6">Quelle prop correspond à un gestionnaire appelé avec un identifiant numérique ?</h2><div class="qcm-review"><p class="qcm-intro">Question 6 sur 12 · Seul le premier essai compte.</p>
+<div class="qcm-question" data-qcm-question><div class="qcm-options" role="radiogroup" aria-label="Quelle prop correspond à un gestionnaire appelé avec un identifiant numérique ?">
+<label class="qcm-choice"><input type="radio" name="q5" data-qcm-answer data-qcm-correct="false" data-qcm-feedback="La fonction reçoit un identifiant et son appelant n’attend aucun résultat."><span>A. id: number</span></label><label class="qcm-choice"><input type="radio" name="q5" data-qcm-answer data-qcm-correct="false" data-qcm-feedback="La fonction reçoit un identifiant et son appelant n’attend aucun résultat."><span>B. onPick: string</span></label><label class="qcm-choice"><input type="radio" name="q5" data-qcm-answer data-qcm-correct="true" data-qcm-feedback="La fonction reçoit un identifiant et son appelant n’attend aucun résultat."><span>C. onPick: (id: number) =&gt; void</span></label><label class="qcm-choice"><input type="radio" name="q5" data-qcm-answer data-qcm-correct="false" data-qcm-feedback="La fonction reçoit un identifiant et son appelant n’attend aucun résultat."><span>D. onPick: () =&gt; number</span></label>
+</div><button class="qcm-submit" data-qcm-submit>Valider ma réponse</button><p class="qcm-feedback" role="status" hidden></p>
+<p hidden class="print-answer">Réponse C. La fonction reçoit un identifiant et son appelant n’attend aucun résultat.</p></div></div></div>
+</article>
+<article id="slide-8" class="slide-card" aria-labelledby="titre-7" hidden>
+<p class="question-kicker">Bilan TypeScript<span class="pill">08 / 13</span></p>
+<div class="prose"><h2 id="titre-7">Comment déclarer une sélection initialement vide qui peut ensuite contenir un livre ?</h2><div class="qcm-review"><p class="qcm-intro">Question 7 sur 12 · Seul le premier essai compte.</p>
+<div class="qcm-question" data-qcm-question><div class="qcm-options" role="radiogroup" aria-label="Comment déclarer une sélection initialement vide qui peut ensuite contenir un livre ?">
+<label class="qcm-choice"><input type="radio" name="q6" data-qcm-answer data-qcm-correct="false" data-qcm-feedback="L’état doit accepter les deux situations."><span>A. useState(null)</span></label><label class="qcm-choice"><input type="radio" name="q6" data-qcm-answer data-qcm-correct="false" data-qcm-feedback="L’état doit accepter les deux situations."><span>B. useState(false)</span></label><label class="qcm-choice"><input type="radio" name="q6" data-qcm-answer data-qcm-correct="false" data-qcm-feedback="L’état doit accepter les deux situations."><span>C. useState('')</span></label><label class="qcm-choice"><input type="radio" name="q6" data-qcm-answer data-qcm-correct="true" data-qcm-feedback="L’état doit accepter les deux situations."><span>D. Préciser que le type de l’état accepte Book et null</span></label>
+</div><button class="qcm-submit" data-qcm-submit>Valider ma réponse</button><p class="qcm-feedback" role="status" hidden></p>
+<p hidden class="print-answer">Réponse D. L’état doit accepter les deux situations.</p></div></div></div>
+</article>
+<article id="slide-9" class="slide-card" aria-labelledby="titre-8" hidden>
+<p class="question-kicker">Bilan TypeScript<span class="pill">09 / 13</span></p>
+<div class="prose"><h2 id="titre-8">Pourquoi vérifier input.current avant de donner le focus ?</h2><div class="qcm-review"><p class="qcm-intro">Question 8 sur 12 · Seul le premier essai compte.</p>
+<div class="qcm-question" data-qcm-question><div class="qcm-options" role="radiogroup" aria-label="Pourquoi vérifier input.current avant de donner le focus ?">
+<label class="qcm-choice"><input type="radio" name="q7" data-qcm-answer data-qcm-correct="true" data-qcm-feedback="Une référence DOM peut valoir null avant le montage ou après le retrait du champ."><span>A. Le champ peut être absent du DOM</span></label><label class="qcm-choice"><input type="radio" name="q7" data-qcm-answer data-qcm-correct="false" data-qcm-feedback="Une référence DOM peut valoir null avant le montage ou après le retrait du champ."><span>B. Le champ est toujours un nombre</span></label><label class="qcm-choice"><input type="radio" name="q7" data-qcm-answer data-qcm-correct="false" data-qcm-feedback="Une référence DOM peut valoir null avant le montage ou après le retrait du champ."><span>C. Le focus modifie le type</span></label><label class="qcm-choice"><input type="radio" name="q7" data-qcm-answer data-qcm-correct="false" data-qcm-feedback="Une référence DOM peut valoir null avant le montage ou après le retrait du champ."><span>D. Le navigateur refuse les références</span></label>
+</div><button class="qcm-submit" data-qcm-submit>Valider ma réponse</button><p class="qcm-feedback" role="status" hidden></p>
+<p hidden class="print-answer">Réponse A. Une référence DOM peut valoir null avant le montage ou après le retrait du champ.</p></div></div></div>
+</article>
+<article id="slide-10" class="slide-card" aria-labelledby="titre-9" hidden>
+<p class="question-kicker">Bilan TypeScript<span class="pill">10 / 13</span></p>
+<div class="prose"><h2 id="titre-9">Quelle relation exprime le T de first&lt;T&gt;(items: T[]) ?</h2><div class="qcm-review"><p class="qcm-intro">Question 9 sur 12 · Seul le premier essai compte.</p>
+<div class="qcm-question" data-qcm-question><div class="qcm-options" role="radiogroup" aria-label="Quelle relation exprime le T de first&lt;T&gt;(items: T[]) ?">
+<label class="qcm-choice"><input type="radio" name="q8" data-qcm-answer data-qcm-correct="false" data-qcm-feedback="Le type générique relie les éléments en entrée à la valeur retournée, qui peut aussi manquer."><span>A. Le tableau est toujours rempli</span></label><label class="qcm-choice"><input type="radio" name="q8" data-qcm-answer data-qcm-correct="true" data-qcm-feedback="Le type générique relie les éléments en entrée à la valeur retournée, qui peut aussi manquer."><span>B. Le résultat éventuel a le type d’un élément</span></label><label class="qcm-choice"><input type="radio" name="q8" data-qcm-answer data-qcm-correct="false" data-qcm-feedback="Le type générique relie les éléments en entrée à la valeur retournée, qui peut aussi manquer."><span>C. Tous les éléments sont du texte</span></label><label class="qcm-choice"><input type="radio" name="q8" data-qcm-answer data-qcm-correct="false" data-qcm-feedback="Le type générique relie les éléments en entrée à la valeur retournée, qui peut aussi manquer."><span>D. Le résultat est une promesse</span></label>
+</div><button class="qcm-submit" data-qcm-submit>Valider ma réponse</button><p class="qcm-feedback" role="status" hidden></p>
+<p hidden class="print-answer">Réponse B. Le type générique relie les éléments en entrée à la valeur retournée, qui peut aussi manquer.</p></div></div></div>
+</article>
+<article id="slide-11" class="slide-card" aria-labelledby="titre-10" hidden>
+<p class="question-kicker">Bilan TypeScript<span class="pill">11 / 13</span></p>
+<div class="prose"><h2 id="titre-10">Quelle opération vérifie la forme du JSON à l’exécution ?</h2><div class="qcm-review"><p class="qcm-intro">Question 10 sur 12 · Seul le premier essai compte.</p>
+<div class="qcm-question" data-qcm-question><div class="qcm-options" role="radiogroup" aria-label="Quelle opération vérifie la forme du JSON à l’exécution ?">
+<label class="qcm-choice"><input type="radio" name="q9" data-qcm-answer data-qcm-correct="false" data-qcm-feedback="Le schéma examine les données réelles et renvoie un succès ou des erreurs."><span>A. Écrire une interface</span></label><label class="qcm-choice"><input type="radio" name="q9" data-qcm-answer data-qcm-correct="false" data-qcm-feedback="Le schéma examine les données réelles et renvoie un succès ou des erreurs."><span>B. Ajouter as User</span></label><label class="qcm-choice"><input type="radio" name="q9" data-qcm-answer data-qcm-correct="true" data-qcm-feedback="Le schéma examine les données réelles et renvoie un succès ou des erreurs."><span>C. Appeler le schéma Zod avec safeParse</span></label><label class="qcm-choice"><input type="radio" name="q9" data-qcm-answer data-qcm-correct="false" data-qcm-feedback="Le schéma examine les données réelles et renvoie un succès ou des erreurs."><span>D. Déclarer Promise&lt;User&gt;</span></label>
+</div><button class="qcm-submit" data-qcm-submit>Valider ma réponse</button><p class="qcm-feedback" role="status" hidden></p>
+<p hidden class="print-answer">Réponse C. Le schéma examine les données réelles et renvoie un succès ou des erreurs.</p></div></div></div>
+</article>
+<article id="slide-12" class="slide-card" aria-labelledby="titre-11" hidden>
+<p class="question-kicker">Bilan TypeScript<span class="pill">12 / 13</span></p>
+<div class="prose"><h2 id="titre-11">Une réponse HTTP 200 garantit-elle un e-mail valide ?</h2><div class="qcm-review"><p class="qcm-intro">Question 11 sur 12 · Seul le premier essai compte.</p>
+<div class="qcm-question" data-qcm-question><div class="qcm-options" role="radiogroup" aria-label="Une réponse HTTP 200 garantit-elle un e-mail valide ?">
+<label class="qcm-choice"><input type="radio" name="q10" data-qcm-answer data-qcm-correct="false" data-qcm-feedback="Le statut indique le résultat HTTP. Le schéma décrit les données nécessaires à la page."><span>A. Oui avec TypeScript</span></label><label class="qcm-choice"><input type="radio" name="q10" data-qcm-answer data-qcm-correct="false" data-qcm-feedback="Le statut indique le résultat HTTP. Le schéma décrit les données nécessaires à la page."><span>B. Oui avec fetch</span></label><label class="qcm-choice"><input type="radio" name="q10" data-qcm-answer data-qcm-correct="false" data-qcm-feedback="Le statut indique le résultat HTTP. Le schéma décrit les données nécessaires à la page."><span>C. Oui avec un cookie</span></label><label class="qcm-choice"><input type="radio" name="q10" data-qcm-answer data-qcm-correct="true" data-qcm-feedback="Le statut indique le résultat HTTP. Le schéma décrit les données nécessaires à la page."><span>D. Il faut encore vérifier le contenu</span></label>
+</div><button class="qcm-submit" data-qcm-submit>Valider ma réponse</button><p class="qcm-feedback" role="status" hidden></p>
+<p hidden class="print-answer">Réponse D. Le statut indique le résultat HTTP. Le schéma décrit les données nécessaires à la page.</p></div></div></div>
+</article>
+<article id="slide-13" class="slide-card" aria-labelledby="titre-12" hidden>
+<p class="question-kicker">Bilan TypeScript<span class="pill">13 / 13</span></p>
+<div class="prose"><h2 id="titre-12">Dans le projet JWT, le renouvellement répond 503. Quelle réaction convient ?</h2><div class="qcm-review"><p class="qcm-intro">Question 12 sur 12 · Seul le premier essai compte.</p>
+<div class="qcm-question" data-qcm-question><div class="qcm-options" role="radiogroup" aria-label="Dans le projet JWT, le renouvellement répond 503. Quelle réaction convient ?">
+<label class="qcm-choice"><input type="radio" name="q11" data-qcm-answer data-qcm-correct="false" data-qcm-feedback="Une panne du service ne permet pas de conclure que les identifiants sont invalides."><span>A. Effacer la session et afficher un mot de passe incorrect</span></label><label class="qcm-choice"><input type="radio" name="q11" data-qcm-answer data-qcm-correct="true" data-qcm-feedback="Une panne du service ne permet pas de conclure que les identifiants sont invalides."><span>B. Signaler une indisponibilité du service</span></label><label class="qcm-choice"><input type="radio" name="q11" data-qcm-answer data-qcm-correct="false" data-qcm-feedback="Une panne du service ne permet pas de conclure que les identifiants sont invalides."><span>C. Relancer indéfiniment</span></label><label class="qcm-choice"><input type="radio" name="q11" data-qcm-answer data-qcm-correct="false" data-qcm-feedback="Une panne du service ne permet pas de conclure que les identifiants sont invalides."><span>D. Considérer la personne comme connectée</span></label>
+</div><button class="qcm-submit" data-qcm-submit>Valider ma réponse</button><p class="qcm-feedback" role="status" hidden></p>
+<p hidden class="print-answer">Réponse B. Une panne du service ne permet pas de conclure que les identifiants sont invalides.</p></div></div></div>
+<div class="chapter-end"><a class="button primary" href="index.html">Retour au parcours →</a></div></article>
+</div><nav class="card-controls" aria-label="Navigation des slides"><button class="button" id="previous" disabled>← Précédente</button><span class="page-number" id="page-number"></span><button class="button primary" id="next">Suivante →</button></nav>
+</div></div></main>
+<footer class="site-footer"><span>Le labo TypeScript / CODA</span><a href="index.html#part04">Retour au parcours ↑</a></footer>
+</body></html>
