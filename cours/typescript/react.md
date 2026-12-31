@@ -1,6 +1,8 @@
 # 05 | Du JSX au TSX | Typer les props d’un composant et transmettre un clic à son parent.
 ## Qu’est-ce qui change dans un composant ?
-Dans un projet Vite, `npm create vite@latest my-app -- --template react-ts` crée une application React TypeScript. Le modèle fournit la configuration JSX et les types de React. Le composant reste une fonction.
+`<Badge label="Places" count="3" />` et `<Badge label="Places" count={3} />` affichent tous les deux « Places · 3 ». Pourtant, une seule version transmet un nombre. Comment détecter la différence avant de faire un calcul ?
+
+Dans un fichier `.tsx`, le composant reste une fonction. Décrivons ce qu’il reçoit.
 
 ```tsx
 type BadgeProps = {
@@ -15,11 +17,15 @@ function Badge({ label, count = 0 }: BadgeProps) {
 <Badge label="Places" count={3} />
 ```
 
-`BadgeProps` décrit l’objet reçu par `Badge`. Le fichier porte l’extension `.tsx`.
+`BadgeProps` exige un libellé et autorise l’absence de `count`. Avec `<Badge label="Places" />`, la valeur par défaut s’applique et vous lisez « Places · 0 ».
 
-**Erreur à éviter** — `count="3"` transmet une chaîne. Les accolades de `count={3}` transmettent le nombre.
+TypeScript signale `count="3"` car les guillemets transmettent une chaîne. Les accolades de `count={3}` transmettent le nombre.
+
+Pour créer un nouveau projet avec JSX et TypeScript déjà configurés, utilisez `npm create vite@latest my-app -- --template react-ts`.
 
 ## Une fonction parmi les props
+Le bouton affiche le titre d’un livre. Le parent décide quoi faire au clic. Comment préciser dans les props que `onOpen` doit être une fonction que le bouton peut appeler sans argument ?
+
 @flow Un clic dans une fiche | Parent~Choisit le titre et la fonction | Props~title et onOpen | Enfant~Appelle onOpen au clic
 
 ```tsx
@@ -40,6 +46,8 @@ function Library() {
 `() => void` décrit une fonction sans argument. Pour remonter l’identifiant d’un livre, on pourrait demander `onOpen: (id: number) => void`.
 
 ## Accueillir du contenu avec children
+Le même panneau doit parfois contenir une phrase et parfois un titre en gras. Un type `string` interdirait la seconde utilisation. React fournit un type pour le contenu qu’il sait afficher.
+
 ```tsx
 import type { ReactNode } from 'react'
 
@@ -58,7 +66,9 @@ function Panel({ children }: PanelProps) {
 
 # 06 | Typer les Hooks | Distinguer les types que React peut déduire de ceux que vous devez préciser.
 ## Quel type pour la première valeur ?
-Dans les extraits suivants, les Hooks sont importés depuis `react` et appelés au premier niveau d’un composant. Le type `Book` décrit un objet avec une propriété `title: string`.
+Un compteur démarre à zéro. Un livre sélectionné, lui, commence par être absent. Dans quel cas TypeScript peut-il deviner la prochaine valeur ?
+
+Dans ces extraits, on appelle les Hooks de `react` au début du composant. `Book` désigne un objet avec une propriété `title: string`.
 
 ```tsx
 const [count, setCount] = useState(0)
@@ -66,7 +76,7 @@ const [book, setBook] = useState<Book | null>(null)
 const [titles, setTitles] = useState<string[]>([])
 ```
 
-Avec `0`, TypeScript déduit un nombre. Avec `null`, il ignore qu’un livre arrivera ensuite. Les chevrons précisent les valeurs que le state pourra recevoir.
+Avec `0`, TypeScript déduit `number`. Avec `useState(null)` seul, il refuserait ensuite `setBook({ title: 'Dune' })` en mode strict. `<Book | null>` autorise les deux situations. Il reste à les distinguer à l’affichage.
 
 ```tsx
 return <p>{book ? book.title : 'Aucun livre choisi'}</p>
@@ -75,6 +85,8 @@ return <p>{book ? book.title : 'Aucun livre choisi'}</p>
 Un tableau initialement vide peut aussi nécessiter une indication sur ses futurs éléments.
 
 ## Quand la référence est-elle disponible ?
+Vous voulez remettre le curseur dans le champ en cliquant sur « Chercher ». Au premier rendu, React n’a pas encore placé le champ dans la page. Comment représenter cette absence temporaire ?
+
 ```tsx
 import { useRef } from 'react'
 
@@ -92,6 +104,8 @@ function Search() {
 Avant le montage du champ, `current` vaut `null`. Le `?.` appelle `focus` seulement si le champ existe. Le type `HTMLInputElement` donne accès aux propriétés d’un champ HTML.
 
 ## Un calcul ou un effet ?
+Votre bibliothèque filtre les titres et passe à la page suivante toutes les cinq secondes. Les deux Hooks ci-dessous reçoivent une fonction. Regardez surtout ce que chacune renvoie.
+
 ```tsx
 const visible = useMemo(
   () => books.filter(book => book.title.includes(query)),
@@ -106,9 +120,11 @@ useEffect(() => {
 
 Pour une liste `Book[]`, `visible` est aussi un `Book[]`. Le filtre peut être écrit directement si le calcul est peu coûteux.
 
-L’effet installe un minuteur. La fonction renvoyée le supprime. **Erreur fréquente** — Une fonction `async` renvoie une promesse. Placez le traitement asynchrone dans l’effet au lieu de déclarer l’effet lui-même `async`.
+L’effet installe un minuteur et renvoie la fonction qui l’arrête. Si vous déclarez la fonction de l’effet `async`, elle renvoie une promesse. React attend une fonction de nettoyage ou aucun résultat. Déclarez la fonction asynchrone à l’intérieur de l’effet et appelez-la depuis celui-ci.
 
 ## Partager une préférence
+La barre de navigation peut être claire ou sombre. Avec `createContext('light')`, une faute comme `'drak'` passerait inaperçue. Limitons la préférence aux deux thèmes prévus.
+
 ```tsx
 import { createContext, useContext } from 'react'
 
@@ -127,6 +143,8 @@ Quand plusieurs actions modifient le même état, `useReducer` permet de nommer 
 
 # 07 | Formulaires et événements | Lire un champ et expliquer une erreur de saisie avant d’envoyer le formulaire.
 ## Quel élément a changé ?
+Vous tapez « Lyon ». React appelle `updateCity` à chaque modification. Si vous déplacez cette fonction en dehors du JSX, comment lui indiquer que l’événement vient d’un champ de saisie ?
+
 ```tsx
 import { useState, type ChangeEvent } from 'react'
 
@@ -144,6 +162,8 @@ function CityField() {
 `currentTarget` désigne le champ qui porte le gestionnaire. Pour `onChange={event => setCity(event.currentTarget.value)}`, TypeScript déduit le type de `event` directement dans le JSX.
 
 ## Soumettre un formulaire
+Au clic sur « Enregistrer », vous voulez lire la ville. Cette fois, le gestionnaire est placé sur le formulaire entier. `FormData` permet de retrouver la valeur d’un champ à partir de son nom.
+
 ```tsx
 import type { FormEvent } from 'react'
 
@@ -163,7 +183,7 @@ function save(event: FormEvent<HTMLFormElement>) {
 La clé de lecture vient de `name`. `get` peut fournir une chaîne, un fichier ou `null`. Le test écarte les cas où `trim` échouerait.
 
 ## Une chaîne peut être vide
-TypeScript autorise `''` comme valeur de type `string`. Pour vérifier le contenu réellement saisi, décrivez la règle avec Zod.
+Vous saisissez un espace. La valeur est bien de type `string`. Est-ce pour autant un nom de ville ? Décidons d’exiger au moins deux caractères après avoir supprimé les espaces au début et à la fin.
 
 ```ts
 import { z } from 'zod'
@@ -180,12 +200,14 @@ if (!result.success) {
 }
 ```
 
-`safeParse` renvoie soit des données validées, soit des erreurs. Pour une adresse, Zod 4 propose `z.email()`. Pour un nombre minimum de caractères, utilisez `z.string().min(8)`.
+Avec `' '`, `trim()` donne une chaîne vide. `safeParse` renvoie `success: false` et le message « Indiquez une ville ». Avec `'  Lyon  '`, `success` vaut `true` et `result.data.city` contient `'Lyon'`. C’est cette valeur nettoyée que vous pouvez envoyer.
 
 [Comprendre la validation avec Zod](https://zod.dev/basics)
 
 # 08 | Comprendre les génériques | Écrire une seule fonction qui conserve le type des éléments reçus.
 ## Pourquoi les chevrons ?
+Vous voulez récupérer la première ville d’une liste, puis le premier score d’une autre. La logique est identique. Comment écrire une seule fonction qui conserve la différence entre une ville et un score ?
+
 ```ts
 function first<T>(items: T[]): T | undefined {
   return items[0]
@@ -195,11 +217,13 @@ const city = first(['Lyon', 'Paris'])
 const score = first([12, 16])
 ```
 
-`T` représente le type d’un élément. Le type est déterminé pour chaque appel. La liste peut être vide, donc `undefined` fait partie du résultat.
+Lisez `first<T>` comme « pour un type d’élément `T` ». Au premier appel, TypeScript remplace `T` par `string`. Au second, il le remplace par `number`. Dans les deux cas, la liste pourrait être vide, d’où `undefined`.
 
 @branches Une fonction, plusieurs appels | first(['Lyon'])~string ou undefined | first([12])~number ou undefined | first<number>([])~undefined à l’exécution
 
 ## Limiter les valeurs acceptées
+Si vous essayez de lire `item.name` sur un type `T` quelconque, TypeScript vous arrête. Après tout, `T` pourrait être un nombre. Précisons ce que tous les objets reçus ont en commun.
+
 ```ts
 function initials<T extends { name: string }>(item: T) {
   return item.name.slice(0, 2).toUpperCase()
@@ -211,6 +235,8 @@ initials({ name: 'Ada', city: 'Lyon' }) // AD
 `extends` impose une forme minimale. Ici, tout objet possédant un nom convient. Si la fonction n’utilise que ce nom et renvoie toujours une chaîne, un simple paramètre `{ name: string }` suffit aussi.
 
 ## Lire une clé existante
+Avec le même livre, `read(book, 'title')` doit fournir du texte et `read(book, 'pages')` un nombre. Ici, le type du résultat dépend de la clé demandée.
+
 ```ts
 const book = { title: 'Dune', pages: 800 }
 type Book = typeof book
@@ -229,6 +255,8 @@ Dans un type, `typeof` récupère le type de la variable. `keyof` en extrait les
 
 # 09 | Lire et vérifier une API | Distinguer une panne HTTP d’une réponse JSON inutilisable.
 ## Que promet une fonction async ?
+La bibliothèque affiche les titres en majuscules. Le serveur annonce un succès HTTP. Pouvez-vous déjà appeler `toUpperCase()` sur chaque titre ? Voici une première version à examiner.
+
 ```ts
 type Book = { title: string }
 
@@ -244,6 +272,8 @@ async function getBooks(): Promise<Book[]> {
 **Le défaut de cet exemple** — L’annotation ne contrôle aucune propriété de la réponse. Le code pourrait appeler `toUpperCase()` sur un nombre.
 
 ## Vérifier les données à l’arrivée
+Reprenons `[{ "title": 42 }]`. Le JSON est lisible, mais le titre ne convient pas. Gardons la réponse en `unknown` jusqu’à ce que Zod ait vérifié chacun des livres.
+
 @flow De l’API à React | Réponse JSON~unknown | Schéma Zod~Vérifie chaque livre | Composant~Book[] ou erreur
 
 ```ts
@@ -263,6 +293,8 @@ async function getBooks(): Promise<Book[]> {
 `z.infer` déduit le type depuis le schéma. `parse` interrompt la lecture en lançant une erreur si la forme reçue est incorrecte. `safeParse` permet de traiter le résultat dans une condition.
 
 ## Quel message afficher ?
+Deux personnes voient une étagère vide. La première a reçu `[]`, la seconde une réponse HTTP 503. Seule la première sait que la bibliothèque est vide. Quel message aiderait la seconde ?
+
 | Situation | Détection | Message possible |
 |---|---|---|
 | Réseau indisponible | `fetch` échoue | Serveur inaccessible |
@@ -275,7 +307,7 @@ async function getBooks(): Promise<Book[]> {
 
 # 10 | Migrer le tableau de bord JWT | Passer un client React de JavaScript à TypeScript en conservant la connexion et le renouvellement.
 ## D’où part-on ?
-Une application en JavaScript affiche un accueil, un formulaire et un tableau de bord privé. Elle fonctionne déjà. Commencez par observer l’accès direct à `/dashboard` avant et après connexion.
+Une personne a enregistré `/dashboard` dans ses favoris. Elle doit pouvoir s’en servir après la migration. Avant de renommer un fichier, observez ce que fait l’application JavaScript si vous ouvrez ce lien avec puis sans session valide.
 
 | Fichier | Responsabilité | Migration |
 |---|---|---|
@@ -287,7 +319,9 @@ Une application en JavaScript affiche un accueil, un formulaire et un tableau de
 
 [Revoir le mécanisme de renouvellement](../jwt-refresh.html)
 
-## Quelles données traversent la frontière ?
+## Qu’envoie le formulaire et que reçoit le tableau de bord ?
+Le formulaire demande un e-mail et un mot de passe. Pour accueillir la personne connectée, le tableau de bord a seulement besoin de l’e-mail. Décrivons ces deux objets séparément.
+
 ```ts
 import { z } from 'zod'
 
@@ -304,6 +338,8 @@ async function readIdentity(response: Response): Promise<Identity> {
 Les identifiants sont envoyés par le formulaire. L’API renvoie l’identité vérifiée via `GET /api/me`. Le navigateur gère les deux cookies `HttpOnly`. Le composant manipule l’e-mail.
 
 ## Quel type donner au client HTTP ?
+Reprenons la version avec le proxy Vite. Si `GET /api/me` renvoie `401`, le client tente un renouvellement. En cas de succès, il relance la lecture une seule fois. Pourquoi la fonction renvoie-t-elle une `Response` alors qu’on attend un e-mail ?
+
 ```ts
 type PrivatePath = '/api/me' | '/api/private'
 
@@ -321,6 +357,8 @@ async function requestWithRefresh(path: PrivatePath): Promise<Response> {
 La fonction ne reçoit que les deux chemins de lecture privée. Elle rejoue une lecture au maximum. Le résultat reste une `Response`, car l’appelant doit encore vérifier le statut et les données de sa propre route.
 
 ## Passer l’identité à la page
+Après la tentative de renouvellement, une réponse `401` invite à se reconnecter. Si le serveur est en panne, le formulaire ne résoudra rien. Voici comment distinguer les deux situations avant d’ouvrir la page.
+
 ```tsx
 async function requireSession() {
   const response = await requestWithRefresh('/api/me')
@@ -335,7 +373,7 @@ async function requireSession() {
 Déclarez cette fonction comme `beforeLoad` sur la route protégée. `dashboardRoute.useRouteContext()` permet alors de lire l’e-mail typé. Une panne ou une identité invalide doit afficher une erreur distincte du formulaire de connexion.
 
 ## Vérifier les destinations des liens
-Une fois le routeur créé, enregistrez son type pour que TanStack Router connaisse les routes de l’application.
+Une lettre oubliée dans `/dashbord` suffit pour casser un lien. Enregistrons le type du routeur pour que TypeScript puisse comparer les destinations aux routes déclarées.
 
 ```tsx
 const router = createRouter({ routeTree })
@@ -352,6 +390,8 @@ Les composants `Link` et les appels à `navigate` peuvent ainsi signaler une fau
 [Typage du routeur TanStack](https://tanstack.com/router/latest/docs/framework/react/guide/type-safety)
 
 ## Quels états faut-il représenter ?
+Si vous affichez vous-même l’état de la connexion, quelles informations sont disponibles à chaque étape ? Seule une session reconnue donne accès à `user`. Seule une erreur fournit un message.
+
 ```ts
 type AuthState =
   | { status: 'loading' }
@@ -360,6 +400,6 @@ type AuthState =
   | { status: 'error'; message: string }
 ```
 
-Si un composant gère lui-même la session, cette union empêche de lire un utilisateur absent. Si le routeur gère déjà l’attente, la redirection et les erreurs, évitez de recopier la session dans un deuxième state.
+Le test `state.status === 'authenticated'` permet de lire `state.user.email`. Si le routeur gère déjà l’attente, la redirection et les erreurs, utilisez son contexte pour éviter de tenir une deuxième copie de la session à jour.
 
 **À vérifier** — Accès direct sans cookie, rechargement après connexion, expiration après 30 secondes, déconnexion et panne de l’API. Un type correct ne garantit pas à lui seul ces comportements.

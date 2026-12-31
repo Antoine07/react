@@ -19,7 +19,7 @@
 <div class="content-column"><div id="slides">
 <article id="slide-1" class="slide-card" aria-labelledby="titre-0" >
 <p class="question-kicker">Rendu côté serveur et hydratation<span class="pill">01 / 02</span></p>
-<div class="prose"><h2 id="titre-0">Qui construit le HTML du compteur ?</h2><p>Vous ouvrez la page sur une connexion lente. Le JavaScript de l’application arrive après le HTML. Que voyez-vous pendant l’attente ?</p>
+<div class="prose"><h2 id="titre-0">Qui construit le HTML du compteur ?</h2><p>Sur une connexion lente, la page HTML peut arriver bien avant le JavaScript. À cet instant, voyez-vous déjà le compteur ? La réponse dépend de ce que le serveur a placé dans <code>#root</code>.</p>
 <p><strong>Dans notre projet Vite</strong>, le navigateur reçoit un emplacement vide. Il affiche le compteur quand le JavaScript s’exécute.</p>
 <pre><code class="language-html"><span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;root&quot;</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
 </code></pre>
@@ -44,7 +44,7 @@
 </article>
 <article id="slide-2" class="slide-card" aria-labelledby="titre-1" hidden>
 <p class="question-kicker">Rendu côté serveur et hydratation<span class="pill">02 / 02</span></p>
-<div class="prose"><h2 id="titre-1">createRoot ou hydrateRoot ?</h2><p>Cliquez sur « +1 ». Le score reste à <strong>0</strong>. Cliquez sur « Activer React », puis à nouveau sur « +1 ». Le score passe à <strong>1</strong>. Pourquoi le bouton était-il visible dès le début ?</p>
+<div class="prose"><h2 id="titre-1">createRoot ou hydrateRoot ?</h2><p>Un bouton visible est-il déjà prêt à compter ? Cliquez sur « +1 » avant d’activer React. Le score reste à <strong>0</strong>. Cliquez sur « Activer React », puis à nouveau sur « +1 ». Cette fois, le score passe à <strong>1</strong>.</p>
 <iframe title="Le compteur avant et après hydratation" src="exemples/hydratation.html" style="height:190px"></iframe>
 <p>Pour cette démo, React a produit le HTML une fois, lors de la génération du cours. Le bouton est donc visible dès l’ouverture. <strong>L’hydratation</strong> relie ce bouton au code React qui gère les clics.</p>
 <ul>
@@ -68,7 +68,7 @@
 </code></pre>
 <p>Le serveur et le navigateur utilisent le même composant. En pratique, on appelle <code>hydrateRoot</code> dès que le script est prêt. Le bouton « Activer React » sert uniquement à observer les deux étapes.</p>
 </details>
-<p><strong>Erreur à éviter</strong> — Si le HTML indique 0 et que le composant démarre à 1, React signale un écart en développement. Utilisez la même valeur initiale des deux côtés.</p>
+<p><strong>Pourquoi React signale-t-il un écart à l’ouverture ?</strong> Si le HTML contient 0 et que le premier rendu du navigateur produit 1, les deux versions du compteur ne correspondent pas. Transmettez la même valeur initiale des deux côtés. Le score pourra ensuite évoluer au premier clic.</p>
 <p><a href="https://fr.react.dev/reference/react-dom/client/hydrateRoot">Documentation React · hydrateRoot</a></p>
 </div>
 <div class="chapter-end"><a class="button primary" href="index.html">Le parcours →</a></div></article>

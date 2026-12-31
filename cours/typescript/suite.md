@@ -1,5 +1,7 @@
 # 11 | Les types utilitaires | Dériver les données d’une fiche publique ou d’un formulaire depuis un seul modèle.
 ## Quel sous-ensemble afficher ?
+L’étiquette d’un produit affiche son titre et son prix. Le formulaire de création demande ces mêmes informations, car le serveur attribue l’identifiant. Si vous ajoutez une description au modèle, laquelle de ces deux vues doit la recevoir ?
+
 ```ts
 type Product = { id: number; title: string; price: number }
 type Label = Pick<Product, 'title' | 'price'>
@@ -7,11 +9,13 @@ type Draft = Omit<Product, 'id'>
 type Changes = Partial<Draft>
 ```
 
-`Pick` garde les propriétés indiquées. `Omit` les exclut. `Partial` rend chaque propriété facultative, pratique quand seul le prix change.
+Avec `Pick`, l’étiquette garde uniquement `title` et `price`. Avec `Omit`, le formulaire reçoit tout sauf `id`, donc aussi la future description. Avec `Partial`, vous pouvez envoyer une modification limitée à `{ price: 9 }`.
 
 **Erreur à éviter** — Affecter un objet complet à une variable de type `Label` ne supprime pas ses autres propriétés. Construisez explicitement les données que vous envoyez.
 
-## Figer une vue et décrire un dictionnaire
+## Comment détecter un tarif manquant ?
+Vous vendez deux formats à 8 € et 12 €. Si vous ajoutez `'medium'` à `Size`, vous voulez que TypeScript vous rappelle de fixer son prix. Observez le rôle de `Record`.
+
 ```ts
 type Snapshot = Readonly<Product>
 type Size = 'small' | 'large'
@@ -29,6 +33,8 @@ type Summary = ReturnType<typeof summarize>
 
 # 12 | Composants génériques | Conserver le type de l’objet sélectionné dans une interface réutilisable.
 ## Un même composant pour plusieurs données
+Une bibliothèque propose de choisir un livre, puis une ville de retrait. Dans les deux cas, le bouton affiche un libellé et transmet l’objet choisi au clic. Comment le réutiliser sans lui apprendre ce qu’est un livre ou une ville ?
+
 ```tsx
 type ChoiceProps<T> = {
   item: T
@@ -44,6 +50,8 @@ function Choice<T>({ item, label, onPick }: ChoiceProps<T>) {
 Le composant ignore la structure de `item`. Le parent fournit une fonction de présentation. Le même `T` relie la donnée, son libellé et la fonction appelée au clic.
 
 ## Qui choisit T ?
+Le bouton ci-dessous affiche « Dune ». Au clic, la console doit afficher 800. Comment TypeScript sait-il que `book.pages` est un nombre alors que vous n’avez écrit aucun type dans le JSX ?
+
 ```tsx
 <Choice
   item={{ title: 'Dune', pages: 800 }}
@@ -58,6 +66,8 @@ TypeScript déduit la forme du livre depuis `item`. Si le parent transmet une vi
 
 # 13 | useReducer et les actions | Relier chaque action aux seules données dont elle a besoin.
 ## Quelle action vient de se produire ?
+Pour ajouter des points, il faut préciser combien. Pour remettre le score à zéro, le nom de l’action suffit. Donnons à chaque action la forme dont elle a besoin.
+
 ```ts
 type Action =
   | { type: 'add'; amount: number }
@@ -78,6 +88,8 @@ function reducer(total: number, action: Action): number {
 `amount` existe seulement pour `add`. Quand tous les cas sont couverts, aucune valeur ne reste possible dans `default`. C’est le sens de `never`. Ajoutez une action sans écrire son cas et l’affectation signale l’oubli.
 
 ## Comment déclencher une action ?
+Le score démarre à zéro. Le bouton doit lui ajouter cinq points. Regardez la valeur envoyée par `dispatch` et cherchez quelle branche du reducer va la recevoir.
+
 ```tsx
 function Score() {
   const [total, dispatch] = useReducer(reducer, 0)
@@ -90,10 +102,12 @@ function Score() {
 }
 ```
 
-`dispatch({ type: 'add' })` est incomplet. TypeScript le détecte avant le clic. Si l’état est un tableau, renvoyez un nouveau tableau pour que React puisse observer le changement.
+Deux clics envoient la même action. Le reducer reçoit d’abord 0, puis 5. Le score atteint **10**. Si vous oubliez `amount` dans `dispatch({ type: 'add' })`, TypeScript signale l’erreur avant le premier clic.
 
 # 14 | Zustand et TypeScript | Partager une préférence entre deux composants sans perdre le type des actions.
 ## Décrire les données et les actions
+Un bouton permet de passer en vue compacte. Le résumé doit aussitôt afficher le mode choisi. Pour les relier, le store expose une préférence et une action pour l’inverser.
+
 ```ts
 import { create } from 'zustand'
 
@@ -111,6 +125,8 @@ const useSettings = create<Settings>()(set => ({
 Le premier appel fixe le type du store. Le second fournit l’état initial et les actions. `set` reçoit ici une fonction qui calcule la prochaine valeur depuis la précédente.
 
 ## Lire seulement ce qui sert
+Au départ, `compact` vaut `false`. Vous cliquez sur « Changer de vue ». Le bouton doit-il connaître la valeur actuelle de `compact` pour changer l’affichage ?
+
 ```tsx
 function LayoutButton() {
   const toggle = useSettings(state => state.toggle)
@@ -123,12 +139,14 @@ function Summary() {
 }
 ```
 
-Le bouton lit une fonction et le résumé lit un booléen. Chaque sélecteur conserve le type de la propriété choisie.
+Le bouton lit uniquement la fonction `toggle`. C’est elle qui lit la préférence actuelle et l’inverse. Le résumé reçoit alors `true` et affiche « Vue compacte ». Chaque sélecteur conserve le type de la propriété choisie.
 
 [Guide TypeScript de Zustand](https://zustand.docs.pmnd.rs/learn/guides/beginner-typescript)
 
 # 15 | TanStack Query et TypeScript | Déduire le type des données d’une requête et représenter l’attente.
 ## Où déclarer le type des données ?
+L’API doit renvoyer `["Ada", "Lin"]`. Que se passe-t-il si elle renvoie `["Ada", 42]` ? Vérifions la liste dans la fonction qui interroge le serveur. Les composants qui l’utilisent pourront alors se fier au résultat.
+
 ```ts
 import { z } from 'zod'
 
@@ -144,6 +162,8 @@ async function getNames(): Promise<string[]> {
 Une fonction qui vérifie sa réponse donne une base fiable à `useQuery`. La clé de requête identifie les données mises en cache. Si un filtre modifie le résultat, incluez-le dans cette clé.
 
 ## Quand peut-on lire data ?
+À l’ouverture de la page, la première réponse se fait encore attendre. Un appel immédiat à `query.data.join(', ')` risque donc d’échouer. Écartons d’abord les situations où nous ne pouvons pas afficher les noms.
+
 ```tsx
 function NamesList() {
   const query = useQuery({ queryKey: ['names'], queryFn: getNames })
@@ -166,6 +186,8 @@ const page = <QueryClientProvider client={client}>
 
 # 16 | Une route Express en TypeScript | Vérifier les paramètres d’une requête et préciser le contenu d’une réponse.
 ## Un paramètre d’URL arrive sous forme de texte
+Vous ouvrez `/pages/3`. Pour calculer la page suivante, vous ajoutez 1 au paramètre reçu. Sans conversion, vous obtiendriez `'31'`. Convertissons le texte, puis vérifions que le résultat représente un numéro de page valide.
+
 ```ts
 import type { Request, Response } from 'express'
 
@@ -184,6 +206,8 @@ function readPage(req: Request<{ page: string }>, res: Response<Result>) {
 Dans `app.get('/pages/:page', readPage)`, Express fournit du texte même pour `/pages/3`. Le type du paramètre décrit la donnée reçue. Le code vérifie ensuite sa valeur.
 
 ## Comment choisir le statut ?
+La fonction précédente vérifie la forme du numéro. Elle accepte 99 même si le document ne compte que dix pages. Pour distinguer un numéro invalide d’une page absente, il reste à chercher la page dans le document.
+
 | Demande | Décision |
 |---|---|
 | `/pages/abc` | `400` car le numéro est illisible |

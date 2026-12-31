@@ -1,5 +1,5 @@
 ## Qui construit le HTML du compteur ?
-Vous ouvrez la page sur une connexion lente. Le JavaScript de l’application arrive après le HTML. Que voyez-vous pendant l’attente ?
+Sur une connexion lente, la page HTML peut arriver bien avant le JavaScript. À cet instant, voyez-vous déjà le compteur ? La réponse dépend de ce que le serveur a placé dans `#root`.
 
 **Dans notre projet Vite**, le navigateur reçoit un emplacement vide. Il affiche le compteur quand le JavaScript s’exécute.
 
@@ -36,7 +36,7 @@ const html = renderToString(<Counter />)
 </details>
 
 ## createRoot ou hydrateRoot ?
-Cliquez sur « +1 ». Le score reste à **0**. Cliquez sur « Activer React », puis à nouveau sur « +1 ». Le score passe à **1**. Pourquoi le bouton était-il visible dès le début ?
+Un bouton visible est-il déjà prêt à compter ? Cliquez sur « +1 » avant d’activer React. Le score reste à **0**. Cliquez sur « Activer React », puis à nouveau sur « +1 ». Cette fois, le score passe à **1**.
 
 <iframe title="Le compteur avant et après hydratation" src="exemples/hydratation.html" style="height:190px"></iframe>
 
@@ -67,6 +67,6 @@ Le serveur et le navigateur utilisent le même composant. En pratique, on appell
 
 </details>
 
-**Erreur à éviter** — Si le HTML indique 0 et que le composant démarre à 1, React signale un écart en développement. Utilisez la même valeur initiale des deux côtés.
+**Pourquoi React signale-t-il un écart à l’ouverture ?** Si le HTML contient 0 et que le premier rendu du navigateur produit 1, les deux versions du compteur ne correspondent pas. Transmettez la même valeur initiale des deux côtés. Le score pourra ensuite évoluer au premier clic.
 
 [Documentation React · hydrateRoot](https://fr.react.dev/reference/react-dom/client/hydrateRoot)

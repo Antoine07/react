@@ -23,7 +23,8 @@
 <div class="content-column"><div id="slides">
 <article id="slide-1" class="slide-card" aria-labelledby="titre-0" >
 <p class="question-kicker">Hooks · Pour aller plus loin<span class="pill">01 / 06</span></p>
-<div class="prose"><h2 id="titre-0">useEffect · Arrêter de compter pendant une pause</h2><p>Simulez une reconnexion. Le compteur passe à 1. Mettez l’écoute en pause et simulez une autre reconnexion. Le compteur reste à <strong>1</strong>.</p>
+<div class="prose"><h2 id="titre-0">useEffect · Arrêter de compter pendant une pause</h2><p>Imaginez un tableau de bord qui compte les retours de la connexion Internet. Quand l’écoute est en pause, vous voulez conserver le compteur sans enregistrer de nouvelles reconnexions. Suffit-il de masquer le nombre ?</p>
+<p>Simulez une reconnexion, mettez l’écoute en pause, puis simulez-en une autre. Le compteur doit rester à <strong>1</strong>.</p>
 <div data-lab><iframe title="Compteur de reconnexions" src="exemples/reconnexions.html" class="double"></iframe>
 <details><summary>Modifier le code et tester</summary>
 <textarea class="editor" aria-label="Code de la démonstration" rows="17" spellcheck="false">function ConnectionCounter() {
@@ -119,7 +120,7 @@ ReactDOM.createRoot(document.getElementById('root')).render(&lt;ConnectionCounte
 </article>
 <article id="slide-2" class="slide-card" aria-labelledby="titre-1" hidden>
 <p class="question-kicker">Hooks · Pour aller plus loin<span class="pill">02 / 06</span></p>
-<div class="prose"><h2 id="titre-1">useMemo · Quand refaire le filtre ?</h2><p>Tapez « Lin », puis affichez les scores. La carte montre une information de plus. La liste des personnes reste la même.</p>
+<div class="prose"><h2 id="titre-1">useMemo · Quand refaire le filtre ?</h2><p>Tapez « Lin ». Avant d’afficher les scores, demandez-vous quelle information va changer sur la carte et quelle information pourrait modifier la liste des étudiants retenus. Cette distinction permet de choisir les dépendances du calcul.</p>
 <div data-lab><iframe title="Filtrer les étudiants et afficher les scores" src="exemples/filter.html" class="double"></iframe>
 <details><summary>Modifier le code et tester</summary>
 <textarea class="editor" aria-label="Code de la démonstration" rows="17" spellcheck="false">const students = [
@@ -211,7 +212,7 @@ ReactDOM.createRoot(document.getElementById('root')).render(&lt;StudentList /&gt
 </article>
 <article id="slide-3" class="slide-card" aria-labelledby="titre-2" hidden>
 <p class="question-kicker">Hooks · Pour aller plus loin<span class="pill">03 / 06</span></p>
-<div class="prose"><h2 id="titre-2">useFormStatus · Pourquoi le bouton affiche-t-il « Envoi… » ?</h2><p>Dans cette démo React 19, inscrivez Ada. Le bouton se désactive pendant la réponse simulée. Il redevient actif à la confirmation.</p>
+<div class="prose"><h2 id="titre-2">useFormStatus · Pourquoi le bouton affiche-t-il « Envoi… » ?</h2><p>Vous cliquez sur « Inscrire ». Pendant que le serveur prépare sa réponse, le formulaire reste à l’écran. Comment éviter d’envoyer deux fois l’inscription ? Dans cette démo React 19, inscrivez Ada et regardez le libellé du bouton avant puis après la confirmation.</p>
 <div data-lab><iframe title="Inscription simulée avec React 19" src="exemples/registration.html" class="double"></iframe>
 <details><summary>Modifier le code et tester</summary>
 <textarea class="editor" aria-label="Code de la démonstration" rows="17" spellcheck="false">async function registerStudent(previousMessage, formData) {
@@ -310,7 +311,7 @@ document.addEventListener('click', event => {
 </article>
 <article id="slide-4" class="slide-card" aria-labelledby="titre-3" hidden>
 <p class="question-kicker">Hooks · Pour aller plus loin<span class="pill">04 / 06</span></p>
-<div class="prose"><h2 id="titre-3">useSyncExternalStore · Afficher les places restantes</h2><p>Deux places sont libres. Après une réservation, la page doit afficher <strong>1</strong>. Le nombre de places est conservé en dehors de React.</p>
+<div class="prose"><h2 id="titre-3">useSyncExternalStore · Afficher les places restantes</h2><p>Le nombre de places est déjà tenu à jour par un service extérieur à React. Une réservation y fait passer le compteur de 2 à 1. Comment le composant peut-il apprendre que cette donnée a changé, sans en conserver sa propre copie ?</p>
 <div data-lab><iframe title="Places disponibles dans un atelier" src="exemples/seats.html" class="double"></iframe>
 <details><summary>Modifier le code et tester</summary>
 <textarea class="editor" aria-label="Code de la démonstration" rows="17" spellcheck="false">// Le système de réservation fonctionne en dehors de React.
@@ -405,7 +406,8 @@ ReactDOM.createRoot(document.getElementById('root')).render(&lt;Workshop /&gt;)<
 </article>
 <article id="slide-5" class="slide-card" aria-labelledby="titre-4" hidden>
 <p class="question-kicker">Hooks · Pour aller plus loin<span class="pill">05 / 06</span></p>
-<div class="prose"><h2 id="titre-4">Versions et imports</h2><p><strong>Dans les fichiers HTML</strong> — Le premier compteur utilise uniquement le DOM. Les démos React utilisent React et React DOM 19.3.1 en mode développement. Le <a href="react-html.html#1">premier fichier React</a> utilise <code>createElement</code>. Le <a href="jsx.html#2">fichier suivant</a> introduit JSX.</p>
+<div class="prose"><h2 id="titre-4">Versions et imports</h2><p>Vous reprenez un exemple qui appelle <code>React.useState</code> dans un fichier où les Hooks sont importés séparément. Si la console indique que <code>React</code> est inconnu, commencez par regarder comment le fichier charge la bibliothèque.</p>
+<p><strong>Dans les fichiers HTML</strong> — Le premier compteur utilise uniquement le DOM. Les démos React utilisent React et React DOM 19.3.1 en mode développement. Le <a href="react-html.html#1">premier fichier React</a> utilise <code>createElement</code>. Le <a href="jsx.html#2">fichier suivant</a> introduit JSX.</p>
 <p><strong>Dans Vite</strong> — Importez les Hooks depuis <code>react</code>. <code>useFormStatus</code> vient de <code>react-dom</code>. Vérifiez les versions disponibles dans <code>package.json</code>.</p>
 <ul>
 <li><a href="https://react.dev/blog/2024/12/05/react-19"><code>useFormState</code></a> est l’ancien nom déprécié de <code>useActionState</code>. Utilisez ce dernier dans les nouveaux exemples.</li>
@@ -418,7 +420,8 @@ ReactDOM.createRoot(document.getElementById('root')).render(&lt;Workshop /&gt;)<
 </article>
 <article id="slide-6" class="slide-card" aria-labelledby="titre-5" hidden>
 <p class="question-kicker">Hooks · Pour aller plus loin<span class="pill">06 / 06</span></p>
-<div class="prose"><h2 id="titre-5">Masquer un champ ou retirer son composant ?</h2><p>Tapez « Lin » dans A et B. Masquez les champs puis réaffichez-les. <strong>A garde « Lin ». B est vide.</strong></p>
+<div class="prose"><h2 id="titre-5">Masquer un champ ou retirer son composant ?</h2><p>Deux champs disparaissent exactement de la même façon à l’écran. Quand vous les faites revenir, l’un garde sa saisie et l’autre est vide. Pour comprendre pourquoi, il faut regarder ce qui reste dans l’arbre de composants.</p>
+<p>Tapez « Lin » dans A et B. Masquez les champs puis réaffichez-les. <strong>A garde « Lin ». B est vide.</strong></p>
 <div data-lab><iframe title="Conserver ou perdre la saisie de deux champs" src="exemples/student-panel.html" class="double"></iframe>
 <details><summary>Modifier le code et tester</summary>
 <textarea class="editor" aria-label="Code de la démonstration" rows="17" spellcheck="false">function StudentPanel({ label, visible }) {

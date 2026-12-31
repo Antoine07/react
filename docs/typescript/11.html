@@ -18,24 +18,26 @@
 <div class="progress-line"><span id="position" role="status" aria-live="polite">Slide 1 sur 3</span><span id="progress-label"></span></div><progress id="progress" max="3" value="1" aria-label="Progression du chapitre"></progress>
 <div class="learning-layout"><aside class="sidebar" id="outline"><p class="sidebar-title">DANS CE CHAPITRE</p><nav class="slide-list" aria-label="Sommaire des slides">
 <a class="slide-link" href="#1" data-slide-link="1"><small>01</small><span>Quel sous-ensemble afficher ?</span></a>
-<a class="slide-link" href="#2" data-slide-link="2"><small>02</small><span>Figer une vue et décrire un dictionnaire</span></a>
+<a class="slide-link" href="#2" data-slide-link="2"><small>02</small><span>Comment détecter un tarif manquant ?</span></a>
 <a class="slide-link" href="#3" data-slide-link="3"><span>Exercice 11 · Préparer une fiche publique</span></a></nav>
 <p class="keyboard-note"><kbd>←</kbd> <kbd>→</kbd> Naviguer · <kbd>F</kbd> Plein écran</p><a class="source-link" href="10.html">Projet JWT ↗</a><a class="source-link" href="index.html#exercices">Tous les exercices ↗</a></aside>
 <div class="content-column"><div id="slides">
 <article id="slide-1" class="slide-card" aria-labelledby="titre-0" >
 <p class="question-kicker">Les types utilitaires<span class="pill">01 / 03</span></p>
-<div class="prose"><h2 id="titre-0">Quel sous-ensemble afficher ?</h2><pre><code class="language-ts"><span class="hljs-keyword">type</span> <span class="hljs-title class_">Product</span> = { <span class="hljs-attr">id</span>: <span class="hljs-built_in">number</span>; <span class="hljs-attr">title</span>: <span class="hljs-built_in">string</span>; <span class="hljs-attr">price</span>: <span class="hljs-built_in">number</span> }
+<div class="prose"><h2 id="titre-0">Quel sous-ensemble afficher ?</h2><p>L’étiquette d’un produit affiche son titre et son prix. Le formulaire de création demande ces mêmes informations, car le serveur attribue l’identifiant. Si vous ajoutez une description au modèle, laquelle de ces deux vues doit la recevoir ?</p>
+<pre><code class="language-ts"><span class="hljs-keyword">type</span> <span class="hljs-title class_">Product</span> = { <span class="hljs-attr">id</span>: <span class="hljs-built_in">number</span>; <span class="hljs-attr">title</span>: <span class="hljs-built_in">string</span>; <span class="hljs-attr">price</span>: <span class="hljs-built_in">number</span> }
 <span class="hljs-keyword">type</span> <span class="hljs-title class_">Label</span> = <span class="hljs-title class_">Pick</span>&lt;<span class="hljs-title class_">Product</span>, <span class="hljs-string">&#x27;title&#x27;</span> | <span class="hljs-string">&#x27;price&#x27;</span>&gt;
 <span class="hljs-keyword">type</span> <span class="hljs-title class_">Draft</span> = <span class="hljs-title class_">Omit</span>&lt;<span class="hljs-title class_">Product</span>, <span class="hljs-string">&#x27;id&#x27;</span>&gt;
 <span class="hljs-keyword">type</span> <span class="hljs-title class_">Changes</span> = <span class="hljs-title class_">Partial</span>&lt;<span class="hljs-title class_">Draft</span>&gt;
 </code></pre>
-<p><code>Pick</code> garde les propriétés indiquées. <code>Omit</code> les exclut. <code>Partial</code> rend chaque propriété facultative, pratique quand seul le prix change.</p>
+<p>Avec <code>Pick</code>, l’étiquette garde uniquement <code>title</code> et <code>price</code>. Avec <code>Omit</code>, le formulaire reçoit tout sauf <code>id</code>, donc aussi la future description. Avec <code>Partial</code>, vous pouvez envoyer une modification limitée à <code>{ price: 9 }</code>.</p>
 <p><strong>Erreur à éviter</strong> — Affecter un objet complet à une variable de type <code>Label</code> ne supprime pas ses autres propriétés. Construisez explicitement les données que vous envoyez.</p>
 </div>
 </article>
 <article id="slide-2" class="slide-card" aria-labelledby="titre-1" hidden>
 <p class="question-kicker">Les types utilitaires<span class="pill">02 / 03</span></p>
-<div class="prose"><h2 id="titre-1">Figer une vue et décrire un dictionnaire</h2><pre><code class="language-ts"><span class="hljs-keyword">type</span> <span class="hljs-title class_">Snapshot</span> = <span class="hljs-title class_">Readonly</span>&lt;<span class="hljs-title class_">Product</span>&gt;
+<div class="prose"><h2 id="titre-1">Comment détecter un tarif manquant ?</h2><p>Vous vendez deux formats à 8 € et 12 €. Si vous ajoutez <code>'medium'</code> à <code>Size</code>, vous voulez que TypeScript vous rappelle de fixer son prix. Observez le rôle de <code>Record</code>.</p>
+<pre><code class="language-ts"><span class="hljs-keyword">type</span> <span class="hljs-title class_">Snapshot</span> = <span class="hljs-title class_">Readonly</span>&lt;<span class="hljs-title class_">Product</span>&gt;
 <span class="hljs-keyword">type</span> <span class="hljs-title class_">Size</span> = <span class="hljs-string">&#x27;small&#x27;</span> | <span class="hljs-string">&#x27;large&#x27;</span>
 <span class="hljs-keyword">const</span> <span class="hljs-attr">prices</span>: <span class="hljs-title class_">Record</span>&lt;<span class="hljs-title class_">Size</span>, <span class="hljs-built_in">number</span>&gt; = { <span class="hljs-attr">small</span>: <span class="hljs-number">8</span>, <span class="hljs-attr">large</span>: <span class="hljs-number">12</span> }
 

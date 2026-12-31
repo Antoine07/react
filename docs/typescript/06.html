@@ -26,12 +26,13 @@
 <div class="content-column"><div id="slides">
 <article id="slide-1" class="slide-card" aria-labelledby="titre-0" >
 <p class="question-kicker">Typer les Hooks<span class="pill">01 / 05</span></p>
-<div class="prose"><h2 id="titre-0">Quel type pour la première valeur ?</h2><p>Dans les extraits suivants, les Hooks sont importés depuis <code>react</code> et appelés au premier niveau d’un composant. Le type <code>Book</code> décrit un objet avec une propriété <code>title: string</code>.</p>
+<div class="prose"><h2 id="titre-0">Quel type pour la première valeur ?</h2><p>Un compteur démarre à zéro. Un livre sélectionné, lui, commence par être absent. Dans quel cas TypeScript peut-il deviner la prochaine valeur ?</p>
+<p>Dans ces extraits, on appelle les Hooks de <code>react</code> au début du composant. <code>Book</code> désigne un objet avec une propriété <code>title: string</code>.</p>
 <pre><code class="language-tsx"><span class="hljs-keyword">const</span> [count, setCount] = <span class="hljs-title function_">useState</span>(<span class="hljs-number">0</span>)
 <span class="hljs-keyword">const</span> [book, setBook] = useState&lt;<span class="hljs-title class_">Book</span> | <span class="hljs-literal">null</span>&gt;(<span class="hljs-literal">null</span>)
 <span class="hljs-keyword">const</span> [titles, setTitles] = useState&lt;<span class="hljs-built_in">string</span>[]&gt;([])
 </code></pre>
-<p>Avec <code>0</code>, TypeScript déduit un nombre. Avec <code>null</code>, il ignore qu’un livre arrivera ensuite. Les chevrons précisent les valeurs que le state pourra recevoir.</p>
+<p>Avec <code>0</code>, TypeScript déduit <code>number</code>. Avec <code>useState(null)</code> seul, il refuserait ensuite <code>setBook({ title: 'Dune' })</code> en mode strict. <code>&lt;Book | null&gt;</code> autorise les deux situations. Il reste à les distinguer à l’affichage.</p>
 <pre><code class="language-tsx"><span class="hljs-keyword">return</span> <span class="language-xml"><span class="hljs-tag">&lt;<span class="hljs-name">p</span>&gt;</span>{book ? book.title : &#x27;Aucun livre choisi&#x27;}<span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span></span>
 </code></pre>
 <p>Un tableau initialement vide peut aussi nécessiter une indication sur ses futurs éléments.</p>
@@ -39,7 +40,8 @@
 </article>
 <article id="slide-2" class="slide-card" aria-labelledby="titre-1" hidden>
 <p class="question-kicker">Typer les Hooks<span class="pill">02 / 05</span></p>
-<div class="prose"><h2 id="titre-1">Quand la référence est-elle disponible ?</h2><pre><code class="language-tsx"><span class="hljs-keyword">import</span> { useRef } <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;react&#x27;</span>
+<div class="prose"><h2 id="titre-1">Quand la référence est-elle disponible ?</h2><p>Vous voulez remettre le curseur dans le champ en cliquant sur « Chercher ». Au premier rendu, React n’a pas encore placé le champ dans la page. Comment représenter cette absence temporaire ?</p>
+<pre><code class="language-tsx"><span class="hljs-keyword">import</span> { useRef } <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;react&#x27;</span>
 
 <span class="hljs-keyword">function</span> <span class="hljs-title function_">Search</span>(<span class="hljs-params"></span>) {
   <span class="hljs-keyword">const</span> input = useRef&lt;<span class="hljs-title class_">HTMLInputElement</span>&gt;(<span class="hljs-literal">null</span>)
@@ -56,7 +58,8 @@
 </article>
 <article id="slide-3" class="slide-card" aria-labelledby="titre-2" hidden>
 <p class="question-kicker">Typer les Hooks<span class="pill">03 / 05</span></p>
-<div class="prose"><h2 id="titre-2">Un calcul ou un effet ?</h2><pre><code class="language-tsx"><span class="hljs-keyword">const</span> visible = <span class="hljs-title function_">useMemo</span>(
+<div class="prose"><h2 id="titre-2">Un calcul ou un effet ?</h2><p>Votre bibliothèque filtre les titres et passe à la page suivante toutes les cinq secondes. Les deux Hooks ci-dessous reçoivent une fonction. Regardez surtout ce que chacune renvoie.</p>
+<pre><code class="language-tsx"><span class="hljs-keyword">const</span> visible = <span class="hljs-title function_">useMemo</span>(
   <span class="hljs-function">() =&gt;</span> books.<span class="hljs-title function_">filter</span>(<span class="hljs-function"><span class="hljs-params">book</span> =&gt;</span> book.<span class="hljs-property">title</span>.<span class="hljs-title function_">includes</span>(query)),
   [books, query]
 )
@@ -67,12 +70,13 @@
 }, [])
 </code></pre>
 <p>Pour une liste <code>Book[]</code>, <code>visible</code> est aussi un <code>Book[]</code>. Le filtre peut être écrit directement si le calcul est peu coûteux.</p>
-<p>L’effet installe un minuteur. La fonction renvoyée le supprime. <strong>Erreur fréquente</strong> — Une fonction <code>async</code> renvoie une promesse. Placez le traitement asynchrone dans l’effet au lieu de déclarer l’effet lui-même <code>async</code>.</p>
+<p>L’effet installe un minuteur et renvoie la fonction qui l’arrête. Si vous déclarez la fonction de l’effet <code>async</code>, elle renvoie une promesse. React attend une fonction de nettoyage ou aucun résultat. Déclarez la fonction asynchrone à l’intérieur de l’effet et appelez-la depuis celui-ci.</p>
 </div>
 </article>
 <article id="slide-4" class="slide-card" aria-labelledby="titre-3" hidden>
 <p class="question-kicker">Typer les Hooks<span class="pill">04 / 05</span></p>
-<div class="prose"><h2 id="titre-3">Partager une préférence</h2><pre><code class="language-tsx"><span class="hljs-keyword">import</span> { createContext, useContext } <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;react&#x27;</span>
+<div class="prose"><h2 id="titre-3">Partager une préférence</h2><p>La barre de navigation peut être claire ou sombre. Avec <code>createContext('light')</code>, une faute comme <code>'drak'</code> passerait inaperçue. Limitons la préférence aux deux thèmes prévus.</p>
+<pre><code class="language-tsx"><span class="hljs-keyword">import</span> { createContext, useContext } <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;react&#x27;</span>
 
 <span class="hljs-keyword">type</span> <span class="hljs-title class_">Theme</span> = <span class="hljs-string">&#x27;light&#x27;</span> | <span class="hljs-string">&#x27;dark&#x27;</span>
 <span class="hljs-keyword">const</span> <span class="hljs-title class_">ThemeContext</span> = createContext&lt;<span class="hljs-title class_">Theme</span>&gt;(<span class="hljs-string">&#x27;light&#x27;</span>)

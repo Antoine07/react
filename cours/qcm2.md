@@ -1,4 +1,6 @@
 ## Fiche de révision · Les interactions
+Vous effacez une recherche et le curseur revient dans le champ. Quelles opérations concernent les données, et lesquelles concernent le navigateur ?
+
 - `useState` garde le texte du champ.
 - `useRef` permet de replacer le curseur.
 - `useEffect` démarre et arrête le minuteur.

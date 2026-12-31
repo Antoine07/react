@@ -18,7 +18,7 @@
 <div class="progress-line"><span id="position" role="status" aria-live="polite">Slide 1 sur 7</span><span id="progress-label"></span></div><progress id="progress" max="7" value="1" aria-label="Progression du chapitre"></progress>
 <div class="learning-layout"><aside class="sidebar" id="outline"><p class="sidebar-title">DANS CE CHAPITRE</p><nav class="slide-list" aria-label="Sommaire des slides">
 <a class="slide-link" href="#1" data-slide-link="1"><small>01</small><span>D’où part-on ?</span></a>
-<a class="slide-link" href="#2" data-slide-link="2"><small>02</small><span>Quelles données traversent la frontière ?</span></a>
+<a class="slide-link" href="#2" data-slide-link="2"><small>02</small><span>Qu’envoie le formulaire et que reçoit le tableau de bord ?</span></a>
 <a class="slide-link" href="#3" data-slide-link="3"><small>03</small><span>Quel type donner au client HTTP ?</span></a>
 <a class="slide-link" href="#4" data-slide-link="4"><small>04</small><span>Passer l’identité à la page</span></a>
 <a class="slide-link" href="#5" data-slide-link="5"><small>05</small><span>Vérifier les destinations des liens</span></a>
@@ -28,7 +28,7 @@
 <div class="content-column"><div id="slides">
 <article id="slide-1" class="slide-card" aria-labelledby="titre-0" >
 <p class="question-kicker">Migrer le tableau de bord JWT<span class="pill">01 / 07</span></p>
-<div class="prose"><h2 id="titre-0">D’où part-on ?</h2><p>Une application en JavaScript affiche un accueil, un formulaire et un tableau de bord privé. Elle fonctionne déjà. Commencez par observer l’accès direct à <code>/dashboard</code> avant et après connexion.</p>
+<div class="prose"><h2 id="titre-0">D’où part-on ?</h2><p>Une personne a enregistré <code>/dashboard</code> dans ses favoris. Elle doit pouvoir s’en servir après la migration. Avant de renommer un fichier, observez ce que fait l’application JavaScript si vous ouvrez ce lien avec puis sans session valide.</p>
 <div class="table-wrap"><table>
 <thead>
 <tr>
@@ -61,7 +61,8 @@
 </article>
 <article id="slide-2" class="slide-card" aria-labelledby="titre-1" hidden>
 <p class="question-kicker">Migrer le tableau de bord JWT<span class="pill">02 / 07</span></p>
-<div class="prose"><h2 id="titre-1">Quelles données traversent la frontière ?</h2><pre><code class="language-ts"><span class="hljs-keyword">import</span> { z } <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;zod&#x27;</span>
+<div class="prose"><h2 id="titre-1">Qu’envoie le formulaire et que reçoit le tableau de bord ?</h2><p>Le formulaire demande un e-mail et un mot de passe. Pour accueillir la personne connectée, le tableau de bord a seulement besoin de l’e-mail. Décrivons ces deux objets séparément.</p>
+<pre><code class="language-ts"><span class="hljs-keyword">import</span> { z } <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;zod&#x27;</span>
 
 <span class="hljs-keyword">type</span> <span class="hljs-title class_">Credentials</span> = { <span class="hljs-attr">email</span>: <span class="hljs-built_in">string</span>; <span class="hljs-attr">password</span>: <span class="hljs-built_in">string</span> }
 <span class="hljs-keyword">const</span> <span class="hljs-title class_">IdentitySchema</span> = z.<span class="hljs-title function_">object</span>({ <span class="hljs-attr">email</span>: z.<span class="hljs-title function_">email</span>() })
@@ -77,7 +78,8 @@
 </article>
 <article id="slide-3" class="slide-card" aria-labelledby="titre-2" hidden>
 <p class="question-kicker">Migrer le tableau de bord JWT<span class="pill">03 / 07</span></p>
-<div class="prose"><h2 id="titre-2">Quel type donner au client HTTP ?</h2><pre><code class="language-ts"><span class="hljs-keyword">type</span> <span class="hljs-title class_">PrivatePath</span> = <span class="hljs-string">&#x27;/api/me&#x27;</span> | <span class="hljs-string">&#x27;/api/private&#x27;</span>
+<div class="prose"><h2 id="titre-2">Quel type donner au client HTTP ?</h2><p>Reprenons la version avec le proxy Vite. Si <code>GET /api/me</code> renvoie <code>401</code>, le client tente un renouvellement. En cas de succès, il relance la lecture une seule fois. Pourquoi la fonction renvoie-t-elle une <code>Response</code> alors qu’on attend un e-mail ?</p>
+<pre><code class="language-ts"><span class="hljs-keyword">type</span> <span class="hljs-title class_">PrivatePath</span> = <span class="hljs-string">&#x27;/api/me&#x27;</span> | <span class="hljs-string">&#x27;/api/private&#x27;</span>
 
 <span class="hljs-keyword">async</span> <span class="hljs-keyword">function</span> <span class="hljs-title function_">requestWithRefresh</span>(<span class="hljs-params"><span class="hljs-attr">path</span>: <span class="hljs-title class_">PrivatePath</span></span>): <span class="hljs-title class_">Promise</span>&lt;<span class="hljs-title class_">Response</span>&gt; {
   <span class="hljs-keyword">const</span> response = <span class="hljs-keyword">await</span> <span class="hljs-title function_">fetch</span>(path)
@@ -94,7 +96,8 @@
 </article>
 <article id="slide-4" class="slide-card" aria-labelledby="titre-3" hidden>
 <p class="question-kicker">Migrer le tableau de bord JWT<span class="pill">04 / 07</span></p>
-<div class="prose"><h2 id="titre-3">Passer l’identité à la page</h2><pre><code class="language-tsx"><span class="hljs-keyword">async</span> <span class="hljs-keyword">function</span> <span class="hljs-title function_">requireSession</span>(<span class="hljs-params"></span>) {
+<div class="prose"><h2 id="titre-3">Passer l’identité à la page</h2><p>Après la tentative de renouvellement, une réponse <code>401</code> invite à se reconnecter. Si le serveur est en panne, le formulaire ne résoudra rien. Voici comment distinguer les deux situations avant d’ouvrir la page.</p>
+<pre><code class="language-tsx"><span class="hljs-keyword">async</span> <span class="hljs-keyword">function</span> <span class="hljs-title function_">requireSession</span>(<span class="hljs-params"></span>) {
   <span class="hljs-keyword">const</span> response = <span class="hljs-keyword">await</span> <span class="hljs-title function_">requestWithRefresh</span>(<span class="hljs-string">&#x27;/api/me&#x27;</span>)
   <span class="hljs-keyword">if</span> (response.<span class="hljs-property">status</span> === <span class="hljs-number">401</span>) {
     <span class="hljs-keyword">throw</span> <span class="hljs-title function_">redirect</span>({ <span class="hljs-attr">to</span>: <span class="hljs-string">&#x27;/login&#x27;</span>, <span class="hljs-attr">replace</span>: <span class="hljs-literal">true</span> })
@@ -108,7 +111,7 @@
 </article>
 <article id="slide-5" class="slide-card" aria-labelledby="titre-4" hidden>
 <p class="question-kicker">Migrer le tableau de bord JWT<span class="pill">05 / 07</span></p>
-<div class="prose"><h2 id="titre-4">Vérifier les destinations des liens</h2><p>Une fois le routeur créé, enregistrez son type pour que TanStack Router connaisse les routes de l’application.</p>
+<div class="prose"><h2 id="titre-4">Vérifier les destinations des liens</h2><p>Une lettre oubliée dans <code>/dashbord</code> suffit pour casser un lien. Enregistrons le type du routeur pour que TypeScript puisse comparer les destinations aux routes déclarées.</p>
 <pre><code class="language-tsx"><span class="hljs-keyword">const</span> router = <span class="hljs-title function_">createRouter</span>({ routeTree })
 
 <span class="hljs-keyword">declare</span> <span class="hljs-variable language_">module</span> <span class="hljs-string">&#x27;@tanstack/react-router&#x27;</span> {
@@ -123,13 +126,14 @@
 </article>
 <article id="slide-6" class="slide-card" aria-labelledby="titre-5" hidden>
 <p class="question-kicker">Migrer le tableau de bord JWT<span class="pill">06 / 07</span></p>
-<div class="prose"><h2 id="titre-5">Quels états faut-il représenter ?</h2><pre><code class="language-ts"><span class="hljs-keyword">type</span> <span class="hljs-title class_">AuthState</span> =
+<div class="prose"><h2 id="titre-5">Quels états faut-il représenter ?</h2><p>Si vous affichez vous-même l’état de la connexion, quelles informations sont disponibles à chaque étape ? Seule une session reconnue donne accès à <code>user</code>. Seule une erreur fournit un message.</p>
+<pre><code class="language-ts"><span class="hljs-keyword">type</span> <span class="hljs-title class_">AuthState</span> =
   | { <span class="hljs-attr">status</span>: <span class="hljs-string">&#x27;loading&#x27;</span> }
   | { <span class="hljs-attr">status</span>: <span class="hljs-string">&#x27;anonymous&#x27;</span> }
   | { <span class="hljs-attr">status</span>: <span class="hljs-string">&#x27;authenticated&#x27;</span>; <span class="hljs-attr">user</span>: <span class="hljs-title class_">Identity</span> }
   | { <span class="hljs-attr">status</span>: <span class="hljs-string">&#x27;error&#x27;</span>; <span class="hljs-attr">message</span>: <span class="hljs-built_in">string</span> }
 </code></pre>
-<p>Si un composant gère lui-même la session, cette union empêche de lire un utilisateur absent. Si le routeur gère déjà l’attente, la redirection et les erreurs, évitez de recopier la session dans un deuxième state.</p>
+<p>Le test <code>state.status === 'authenticated'</code> permet de lire <code>state.user.email</code>. Si le routeur gère déjà l’attente, la redirection et les erreurs, utilisez son contexte pour éviter de tenir une deuxième copie de la session à jour.</p>
 <p><strong>À vérifier</strong> — Accès direct sans cookie, rechargement après connexion, expiration après 30 secondes, déconnexion et panne de l’API. Un type correct ne garantit pas à lui seul ces comportements.</p>
 </div>
 </article>

@@ -22,8 +22,8 @@
 <div class="content-column"><div id="slides">
 <article id="slide-1" class="slide-card" aria-labelledby="titre-0" >
 <p class="question-kicker">Zustand · Partager un état<span class="pill">01 / 05</span></p>
-<div class="prose"><h2 id="titre-0">Qui doit retenir la sélection ?</h2><p>Une carte permet de choisir Lin. Le bandeau doit afficher ce choix et permettre de l’effacer. Où conserver le prénom pour que les deux vues restent d’accord ?</p>
-<p><strong>Avant de coder</strong>, dessinez les cartes, le bandeau et leur parent. Où placeriez-vous <code>useState</code> pour que les deux cartes et le bandeau voient le même nom ?</p>
+<div class="prose"><h2 id="titre-0">Qui doit retenir la sélection ?</h2><p>Vous cliquez sur la carte de Lin. Une coche apparaît sur sa carte et le bandeau affiche « Lin ». Depuis le bandeau, vous effacez la sélection. Comment la carte apprend-elle qu’elle doit retirer sa coche ?</p>
+<p>Si chaque composant garde sa propre copie du prénom, les deux copies peuvent se contredire. Où placeriez-vous un seul <code>useState</code> accessible aux deux cartes et au bandeau ?</p>
 <details><summary>Vérifier mon raisonnement</summary>
 <p>Le parent commun peut conserver <code>selectedName</code>. Il transmet le nom et les fonctions de modification par les props. Pour trois composants proches, cette solution suffit.</p>
 <p>Si plusieurs composants intermédiaires transmettent le même choix, le contexte devient utile. Avec Zustand, chaque vue peut aussi lire directement la valeur qui l’intéresse dans un store partagé.</p>
@@ -33,7 +33,7 @@
 </article>
 <article id="slide-2" class="slide-card" aria-labelledby="titre-1" hidden>
 <p class="question-kicker">Zustand · Partager un état<span class="pill">02 / 05</span></p>
-<div class="prose"><h2 id="titre-1">Une sélection, trois composants</h2><p>Un <strong>store</strong> conserve les données partagées et les actions qui les modifient. Un <strong>sélecteur</strong> choisit la valeur lue par un composant.</p>
+<div class="prose"><h2 id="titre-1">Une sélection, trois composants</h2><p>Imaginons maintenant que le bandeau soit dans l’en-tête du site et les cartes au fond d’une liste. Avec Zustand, les trois composants peuvent consulter une même sélection. L’objet qui conserve le prénom et les actions pour le changer s’appelle un <strong>store</strong>.</p>
 <figure class="dg" data-diagram="store"><figcaption>Une sélection partagée dans Zustand</figcaption><div class="dg-tree"><div class="dg-node state"><b>Store</b><span>selectedName · <strong data-out="selected">aucune</strong></span></div><div class="dg-fork"><div><div class="dg-node component"><b>Cartes</b><span>Ada <strong data-out="ada">○</strong> &nbsp; Lin <strong data-out="lin">○</strong></span></div></div><div><div class="dg-node component"><b>Bandeau</b><span><strong data-out="selected">aucune</strong></span></div></div></div></div><div class="dg-controls"><button type="button" data-do="ada">Choisir Ada</button><button type="button" data-do="lin">Choisir Lin</button><button type="button" data-do="clear">Effacer</button></div><div class="dg-status" role="status">Les traits représentent les abonnements. Les cartes et le bandeau consultent le même store.</div></figure>
 <p>Cliquez sur <strong>Ada</strong>, puis sur <strong>Lin</strong>. Observez la coche sur la carte et le texte du bandeau. Cliquez sur <strong>Effacer la sélection</strong>. La coche disparaît et le bandeau indique « aucune ».</p>
 <iframe title="Sélection partagée entre deux cartes et un bandeau" src="exemples/ateliers/index.html?demo=choice" style="height:255px"></iframe><a class="source" href="exemples/ateliers/index.html?demo=choice" target="_blank" rel="noopener">Ouvrir l’atelier seul ↗</a>
@@ -51,7 +51,8 @@
 </article>
 <article id="slide-3" class="slide-card" aria-labelledby="titre-2" hidden>
 <p class="question-kicker">Zustand · Partager un état<span class="pill">03 / 05</span></p>
-<div class="prose"><h2 id="titre-2">Suivre un clic sur Lin</h2><p>Voici ce que lit chaque composant dans <code>StudentChoice.jsx</code>.</p>
+<div class="prose"><h2 id="titre-2">Suivre un clic sur Lin</h2><p>Quand vous cliquez sur Lin, la carte appelle <code>selectStudent('Lin')</code>. Le store remplace le prénom sélectionné. Comment chaque carte sait-elle si elle doit afficher une coche ?</p>
+<p>Dans <code>StudentChoice.jsx</code>, la fonction passée à <code>useSelection</code> choisit ce que le composant lit dans le store. On l’appelle un <strong>sélecteur</strong>.</p>
 <pre><code class="language-jsx"><span class="hljs-keyword">function</span> <span class="hljs-title function_">StudentCard</span>(<span class="hljs-params">{ name }</span>) {
   <span class="hljs-keyword">const</span> selected = <span class="hljs-title function_">useSelection</span>(<span class="hljs-function"><span class="hljs-params">state</span> =&gt;</span> state.<span class="hljs-property">selectedName</span> === name)
   <span class="hljs-keyword">const</span> selectStudent = <span class="hljs-title function_">useSelection</span>(<span class="hljs-function"><span class="hljs-params">state</span> =&gt;</span> state.<span class="hljs-property">selectStudent</span>)
@@ -104,8 +105,9 @@
 </article>
 <article id="slide-5" class="slide-card" aria-labelledby="titre-4" hidden>
 <p class="question-kicker">Zustand · Partager un état<span class="pill">05 / 05</span></p>
-<div class="prose"><h2 id="titre-4">Pourquoi le compteur de favoris reste-t-il bloqué ?</h2><p>On ajoute Lin, mais le compteur reste à zéro. Avec <code>state.ids.push(id)</code>, on modifie le tableau existant. Le composant qui observe ce tableau peut manquer le changement.</p>
-<p>Créez un nouveau tableau et calculez le nombre de favoris avec <code>ids.length</code>. Après l’ajout de Lin, le compteur affiche <strong>1</strong>. Après son retrait, il revient à <strong>0</strong>.</p>
+<div class="prose"><h2 id="titre-4">Pourquoi le compteur de favoris reste-t-il bloqué ?</h2><p>Vous ajoutez Lin aux favoris. Le tableau contient bien son identifiant, mais le compteur reste à zéro. Le sélecteur <code>state =&gt; state.ids</code> a-t-il reçu un autre tableau ?</p>
+<p><code>state.ids.push(id)</code> modifie le tableau sur place. Pour le sélecteur, la référence reste la même. Avec <code>set(state =&gt; ({ ids: [...state.ids, id] }))</code>, le store fournit un nouveau tableau.</p>
+<p>Calculez ensuite le nombre de favoris avec <code>ids.length</code>. Après l’ajout de Lin, le compteur affiche <strong>1</strong>. Après son retrait, il revient à <strong>0</strong>.</p>
 <p><a href="https://zustand.docs.pmnd.rs/reference/apis/create">Créer un store Zustand</a> · <a href="tanstack-query.html">TanStack Query</a></p>
 </div>
 <div class="chapter-end"><a class="button primary" href="tanstack-query.html">TanStack Query · Actualiser les données →</a></div></article>

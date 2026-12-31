@@ -23,13 +23,14 @@
 <p class="question-kicker">Rendus et données en cache<span class="pill">01 / 04</span></p>
 <div class="prose"><h2 id="titre-0">useCallback · Pourquoi les cartes réagissent-elles au bouton d’aide ?</h2><p>Afficher l’aide laisse les noms d’Ada et de Lin inchangés. Pourtant, la console signale que React exécute à nouveau les deux cartes.</p>
 <iframe title="Sélection et aide" src="exemples/ateliers/index.html?demo=selection" style="height:300px"></iframe><a class="source" href="exemples/ateliers/index.html?demo=selection" target="_blank" rel="noopener">Ouvrir l’atelier seul ↗</a>
-<p>Les cartes reçoivent un prénom et une fonction. Le parent recrée la fonction à chaque rendu. Pour React, cette prop a changé.</p>
+<p>Les cartes utilisent <code>memo</code>. React compare donc chaque prop avec sa valeur précédente. Le prénom est identique. Qu’en est-il de la fonction transmise par le parent ?</p>
 <pre><code class="language-jsx"><span class="hljs-keyword">const</span> <span class="hljs-title function_">selectStudent</span> = name =&gt; <span class="hljs-title function_">setSelected</span>(name)
 </code></pre>
-<p>Avec <code>useCallback</code>, React peut fournir la même fonction aux cartes.</p>
+<p>Chaque exécution de cette ligne crée une nouvelle fonction, même si son code reste identique. <code>useCallback</code> permet de réutiliser la précédente tant que ses dépendances restent les mêmes.</p>
 <pre><code class="language-jsx"><span class="hljs-keyword">const</span> selectStudent = <span class="hljs-title function_">useCallback</span>(<span class="hljs-function"><span class="hljs-params">name</span> =&gt;</span> <span class="hljs-title function_">setSelected</span>(name), [])
 </code></pre>
-<p>Ici, <code>setSelected</code> est stable. Les cartes utilisent déjà <code>memo</code>, qui peut éviter un nouveau rendu si toutes leurs props restent identiques. Dans cet exemple simple, on pourrait aussi passer directement <code>setSelected</code>.</p>
+<p>Ici, <code>setSelected</code> est stable, d’où le tableau vide. Si toutes les props sont identiques, <code>memo</code> peut éviter le rendu des cartes. Dans cet exemple, on peut même leur passer directement <code>setSelected</code>.</p>
+<p>N’ajoutez cette optimisation que si les rendus répétés ont un coût perceptible.</p>
 <p><strong>Repère</strong> — <code>useCallback</code> garde une fonction. <code>useMemo</code> garde le résultat d’un calcul.</p>
 <p><a href="https://fr.react.dev/reference/react/useCallback">useCallback</a> · <a href="https://fr.react.dev/reference/react/memo">memo</a></p>
 </div>
@@ -42,9 +43,10 @@
 </article>
 <article id="slide-3" class="slide-card" aria-labelledby="titre-2" hidden>
 <p class="question-kicker">Rendus et données en cache<span class="pill">03 / 04</span></p>
-<div class="prose"><h2 id="titre-2">TanStack Query · Faut-il relire la liste à chaque retour ?</h2><p>Masquez la liste puis réaffichez-la dans la minute. Le numéro de lecture reste à <strong>1</strong>. Cliquez sur « Actualiser ». Il passe à <strong>2</strong>.</p>
+<div class="prose"><h2 id="titre-2">TanStack Query · Faut-il relire la liste à chaque retour ?</h2><p>Vous ouvrez la liste des inscriptions, passez sur une autre page et revenez aussitôt. Faut-il attendre une deuxième réponse du serveur pour revoir les mêmes noms ?</p>
 <iframe title="Cache des inscriptions" src="exemples/ateliers/index.html?demo=cache" style="height:300px"></iframe><a class="source" href="exemples/ateliers/index.html?demo=cache" target="_blank" rel="noopener">Ouvrir l’atelier seul ↗</a>
-<p>Le <strong>cache</strong> conserve une copie de la dernière réponse. Ici, TanStack Query peut la réutiliser pendant une minute. « Actualiser » demande une nouvelle lecture immédiatement.</p>
+<p>Masquez la liste, puis réaffichez-la dans la minute. Le numéro de lecture reste à <strong>1</strong>. TanStack Query a conservé la réponse dans son <strong>cache</strong> et la considère encore à jour.</p>
+<p>Une minute plus tard, la réponse peut être ancienne. Ce délai ne déclenche aucune requête à lui seul. Pour demander une nouvelle lecture tout de suite, cliquez sur « Actualiser ».</p>
 <details><summary>Voir les options de la requête</summary>
 <pre><code class="language-jsx"><span class="hljs-keyword">const</span> { data, isPending, isError, isFetching, refetch } = <span class="hljs-title function_">useQuery</span>({
   <span class="hljs-attr">queryKey</span>: [<span class="hljs-string">&#x27;students&#x27;</span>],

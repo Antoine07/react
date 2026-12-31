@@ -20,9 +20,10 @@
 <div class="content-column"><div id="slides">
 <article id="slide-1" class="slide-card" aria-labelledby="titre-0" >
 <p class="question-kicker">Retrouver un étudiant<span class="pill">01 / 03</span></p>
-<div class="prose"><h2 id="titre-0">Pourquoi ma recherche disparaît-elle au retour ?</h2><p>Tapez « Lin », ouvrez sa fiche, puis revenez à la liste. Vous voulez retrouver « Lin » dans le champ.</p>
+<div class="prose"><h2 id="titre-0">Pourquoi ma recherche disparaît-elle au retour ?</h2><p>Après une recherche sur « Lin », vous ouvrez sa fiche. En revenant à la liste, vous retrouvez tous les étudiants et le champ est vide. Pourtant, aucune ligne du code n’a demandé d’effacer le texte. Qu’est-il arrivé à <code>query</code> ?</p>
 <p>Si le composant <code>StudentList</code> garde la recherche, React l’oublie quand il retire la liste pour afficher la fiche.</p>
-<p><strong>Le parent reste présent pendant la navigation.</strong> En gardant <code>query</code> dans ce parent, on retrouve la saisie au retour.</p>
+<p>Remontez <code>query</code> dans le parent qui reste à l’écran pendant le passage d’une route à l’autre. Quand la liste revient, elle reçoit la saisie conservée par ce parent.</p>
+<p>Cette solution préserve le texte pendant la navigation dans l’application. Si la recherche doit aussi survivre à un rechargement ou être partagée par un lien, vous pourrez <a href="tanstack-router.html#1">l’inscrire dans l’adresse</a>.</p>
 <div class="table-wrap"><table>
 <thead>
 <tr>

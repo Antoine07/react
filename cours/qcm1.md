@@ -1,4 +1,6 @@
 ## Fiche de révision · Le compteur
+Deux compteurs affichent zéro. Vous cliquez sur celui d’Ada. Suivez le trajet du clic pour expliquer ce qui change dans la page.
+
 - Le DOM représente les éléments de la page.
 - Un composant décrit ce que React doit afficher.
 - Le parent transmet les props. Chaque compteur garde son score avec `useState`.

@@ -22,7 +22,8 @@
 <div class="content-column"><div id="slides">
 <article id="slide-1" class="slide-card" aria-labelledby="titre-0" >
 <p class="question-kicker">Projet · Gérer une session en mémoire<span class="pill">01 / 05</span></p>
-<div class="prose"><h2 id="titre-0">Comment passer du formulaire au tableau de bord ?</h2><p><code>App</code> garde le jeton de connexion dans son état. Quand le serveur accepte la connexion, <code>setToken</code> enregistre le jeton et React recalcule la page.</p>
+<div class="prose"><h2 id="titre-0">Comment passer du formulaire au tableau de bord ?</h2><p>Au départ, <code>App</code> affiche le formulaire. Après une connexion réussie, le même emplacement doit accueillir le tableau de bord. Au lieu de garder une variable pour chaque écran, demandons-nous quelle donnée permet déjà de choisir entre les deux.</p>
+<p><code>App</code> garde le jeton de connexion dans son état. Quand le serveur accepte la connexion, <code>setToken</code> enregistre le jeton et React recalcule la page.</p>
 <pre><code class="language-jsx"><span class="hljs-keyword">if</span> (!token) <span class="hljs-keyword">return</span> <span class="language-xml"><span class="hljs-tag">&lt;<span class="hljs-name">LoginForm</span> <span class="hljs-attr">onLogin</span>=<span class="hljs-string">{setToken}</span> /&gt;</span></span>
 <span class="hljs-keyword">return</span> <span class="language-xml"><span class="hljs-tag">&lt;<span class="hljs-name">Dashboard</span> <span class="hljs-attr">token</span>=<span class="hljs-string">{token}</span> /&gt;</span></span>
 </code></pre>
@@ -57,7 +58,7 @@
 </article>
 <article id="slide-2" class="slide-card" aria-labelledby="titre-1" hidden>
 <p class="question-kicker">Projet · Gérer une session en mémoire<span class="pill">02 / 05</span></p>
-<div class="prose"><h2 id="titre-1">Pourquoi désactiver le bouton de connexion ?</h2><p>La réponse peut prendre quelques secondes. Pendant l’attente, on évite un deuxième envoi.</p>
+<div class="prose"><h2 id="titre-1">Pourquoi désactiver le bouton de connexion ?</h2><p>Vous validez le formulaire. Rien ne semble se passer pendant la première seconde et vous cliquez à nouveau. Le serveur reçoit maintenant deux demandes. Pour éviter ce deuxième envoi, le formulaire doit rendre l’attente visible dès le premier clic.</p>
 <pre><code class="language-jsx">&lt;button type=<span class="hljs-string">&quot;submit&quot;</span> disabled={pending}&gt;
   {pending ? <span class="hljs-string">&#x27;Connexion…&#x27;</span> : <span class="hljs-string">&#x27;Se connecter&#x27;</span>}
 &lt;/button&gt;
@@ -91,7 +92,7 @@
 </article>
 <article id="slide-3" class="slide-card" aria-labelledby="titre-2" hidden>
 <p class="question-kicker">Projet · Gérer une session en mémoire<span class="pill">03 / 05</span></p>
-<div class="prose"><h2 id="titre-2">Envoyer le jeton lors de la lecture des étudiants</h2><p>Pour lire la liste privée, le navigateur joint le jeton à la requête envoyée à l’API de l’application. Le serveur peut alors vérifier qui demande la liste.</p>
+<div class="prose"><h2 id="titre-2">Envoyer le jeton lors de la lecture des étudiants</h2><p>Le serveur a renvoyé un jeton à la connexion. Comment saura-t-il que la demande suivante vient de la même personne ? Dans ce projet, c’est le code de l’application qui ajoute le jeton à l’en-tête <code>Authorization</code> avant d’envoyer la requête.</p>
 <pre><code class="language-js"><span class="hljs-keyword">async</span> <span class="hljs-keyword">function</span> <span class="hljs-title function_">fetchStudents</span>(<span class="hljs-params">token, signal</span>) {
   <span class="hljs-keyword">const</span> response = <span class="hljs-keyword">await</span> <span class="hljs-title function_">fetch</span>(<span class="hljs-string">&#x27;/api/eleves&#x27;</span>, {
     signal, <span class="hljs-attr">headers</span>: { <span class="hljs-title class_">Authorization</span>: <span class="hljs-string">&#x27;Bearer &#x27;</span> + token }
@@ -111,7 +112,7 @@
 </article>
 <article id="slide-4" class="slide-card" aria-labelledby="titre-3" hidden>
 <p class="question-kicker">Projet · Gérer une session en mémoire<span class="pill">04 / 05</span></p>
-<div class="prose"><h2 id="titre-3">Distinguer une session expirée d’une panne réseau</h2><p>Une connexion coupée ne permet pas de savoir si le jeton est encore valable. La réaction dépend du résultat de la requête.</p>
+<div class="prose"><h2 id="titre-3">Distinguer une session expirée d’une panne réseau</h2><p>Vous ouvrez la liste dans une salle où le réseau vient de tomber. Si le formulaire réapparaît aussitôt, vous risquez de croire que votre mot de passe est devenu incorrect. Pourtant, le serveur n’a donné aucune réponse. Avant d’effacer la session, distinguons un refus explicite d’une lecture interrompue.</p>
 <div class="table-wrap"><table>
 <thead>
 <tr>

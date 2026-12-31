@@ -24,7 +24,7 @@
 <div class="content-column"><div id="slides">
 <article id="slide-1" class="slide-card" aria-labelledby="titre-0" >
 <p class="question-kicker">4 · Renouveler le JWT<span class="pill">01 / 07</span></p>
-<div class="prose"><h2 id="titre-0">Faut-il se reconnecter à chaque expiration ?</h2><p>Camille ouvre son tableau de bord. Une minute plus tard, elle clique sur « Lire les données privées ». Son JWT a déjà expiré. Elle veut lire ses données sans retaper son mot de passe.</p>
+<div class="prose"><h2 id="titre-0">Faut-il se reconnecter à chaque expiration ?</h2><p>Camille lit une longue fiche. À son retour sur le tableau de bord, une nouvelle demande reçoit un <code>401</code> parce que le JWT a expiré. Peut-on garder un jeton d’accès de courte durée sans obliger Camille à ressaisir sans cesse son mot de passe ?</p>
 <p>À la connexion, Express lui donne <strong>deux jetons</strong>. Le navigateur les conserve dans deux cookies <code>HttpOnly</code>.</p>
 <div class="table-wrap"><table>
 <thead>
@@ -60,11 +60,13 @@
 </figure>
 <p>Le premier <code>401</code> indique que le serveur n’a pas reçu de JWT valide. Le navigateur possède encore le cookie de renouvellement. Express le vérifie et renvoie un nouveau JWT dans un cookie.</p>
 <p>Le client répète alors la lecture <strong>une seule fois</strong>. Camille voit ses données et reste sur le tableau de bord.</p>
+<p><strong>Pourquoi trois requêtes ?</strong> Le <code>200</code> de <code>/api/refresh</code> confirme l’émission du nouveau jeton. Il ne contient pas les données que Camille voulait lire. C’est le second <code>GET /api/private</code> qui les fournit.</p>
 </div>
 </article>
 <article id="slide-3" class="slide-card" aria-labelledby="titre-2" hidden>
 <p class="question-kicker">4 · Renouveler le JWT<span class="pill">03 / 07</span></p>
-<div class="prose"><h2 id="titre-2">Où Express retrouve-t-il la session ?</h2><p>Après avoir vérifié le mot de passe, Express crée un secret aléatoire. Dans cette démonstration, il associe ce secret à l’e-mail de Camille et à une date d’expiration dans une <code>Map</code>.</p>
+<div class="prose"><h2 id="titre-2">Où Express retrouve-t-il la session ?</h2><p>Le jeton de renouvellement de cet exemple est une suite aléatoire de caractères. Comment retrouver l’e-mail de Camille à partir de cette valeur ?</p>
+<p>À la connexion, Express enregistre une association dans une <code>Map</code>. La clé est le secret aléatoire. La valeur contient le compte et la date de fin de la session.</p>
 <pre><code class="language-js"><span class="hljs-comment">// Une seule Map pour toutes les connexions au serveur.</span>
 <span class="hljs-keyword">const</span> refreshTokens = <span class="hljs-keyword">new</span> <span class="hljs-title class_">Map</span>()
 
@@ -83,7 +85,8 @@ res.<span class="hljs-title function_">cookie</span>(<span class="hljs-string">&
 </article>
 <article id="slide-4" class="slide-card" aria-labelledby="titre-3" hidden>
 <p class="question-kicker">4 · Renouveler le JWT<span class="pill">04 / 07</span></p>
-<div class="prose"><h2 id="titre-3">Que vérifie POST /api/refresh ?</h2><p>Le JWT d’accès peut déjà avoir expiré. Cette route vérifie donc le <strong>jeton de renouvellement</strong>. Elle retrouve l’e-mail dans la session enregistrée par Express.</p>
+<div class="prose"><h2 id="titre-3">Que vérifie POST /api/refresh ?</h2><p>Supposons que le cookie d’accès ait déjà disparu. Si <code>/api/refresh</code> exigeait un JWT valide pour en créer un nouveau, chaque renouvellement arriverait trop tard.</p>
+<p>Cette route vérifie le <strong>jeton de renouvellement</strong>. Elle n’émet un nouveau JWT que si elle retrouve une session encore valide. L’e-mail utilisé pour la signature vient de cette session.</p>
 <pre><code class="language-js">app.<span class="hljs-title function_">post</span>(<span class="hljs-string">&#x27;/api/refresh&#x27;</span>, <span class="hljs-title function_">async</span> (req, res) =&gt; {
   <span class="hljs-keyword">const</span> key = req.<span class="hljs-property">cookies</span>.<span class="hljs-property">refresh_token</span>
   <span class="hljs-keyword">const</span> session = refreshTokens.<span class="hljs-title function_">get</span>(key)
@@ -99,12 +102,13 @@ res.<span class="hljs-title function_">cookie</span>(<span class="hljs-string">&
 })
 </code></pre>
 <p>Seul le cookie <code>token</code> est remplacé. La date de fin des sept jours reste inchangée.</p>
-<p><strong>Erreur à éviter</strong> — Si vous placez <code>requireAuth</code> devant cette route, il rejettera la demande dès que le JWT aura expiré. Le renouvellement deviendra impossible au moment où il est utile.</p>
+<p><strong>À retenir</strong> — <code>/api/private</code> utilise <code>requireAuth</code> pour vérifier le JWT. <code>/api/refresh</code> a sa propre vérification, car c’est justement la route à appeler lorsque le JWT manque ou a expiré.</p>
 </div>
 </article>
 <article id="slide-5" class="slide-card" aria-labelledby="titre-4" hidden>
 <p class="question-kicker">4 · Renouveler le JWT<span class="pill">05 / 07</span></p>
-<div class="prose"><h2 id="titre-4">Comment éviter une boucle de requêtes ?</h2><p>Dans <code>src/client.js</code>, une fonction regroupe les trois appels. Cette version simplifiée traite les lectures privées du tableau de bord.</p>
+<div class="prose"><h2 id="titre-4">Comment éviter une boucle de requêtes ?</h2><p>La première lecture reçoit <code>401</code>. Le client renouvelle le jeton puis recommence la lecture. Que se passe-t-il si cette deuxième lecture reçoit elle aussi <code>401</code> ?</p>
+<p>Pour éviter de recommencer indéfiniment, la fonction de <code>src/client.js</code> fait une seule tentative de renouvellement. Suivez les différents <code>return</code> dans cette version simplifiée.</p>
 <pre><code class="language-js"><span class="hljs-keyword">async</span> <span class="hljs-keyword">function</span> <span class="hljs-title function_">requestWithRefresh</span>(<span class="hljs-params">url</span>) {
   <span class="hljs-keyword">const</span> response = <span class="hljs-keyword">await</span> <span class="hljs-title function_">fetch</span>(url)
   <span class="hljs-keyword">if</span> (response.<span class="hljs-property">status</span> !== <span class="hljs-number">401</span>) <span class="hljs-keyword">return</span> response
@@ -122,7 +126,7 @@ res.<span class="hljs-title function_">cookie</span>(<span class="hljs-string">&
 </article>
 <article id="slide-6" class="slide-card" aria-labelledby="titre-5" hidden>
 <p class="question-kicker">4 · Renouveler le JWT<span class="pill">06 / 07</span></p>
-<div class="prose"><h2 id="titre-5">Quand revenir au formulaire ?</h2><p>TanStack Router vérifie la session en entrant sur la page. Le bouton vérifie l’accès au moment de lire les données. Les deux utilisent la même fonction.</p>
+<div class="prose"><h2 id="titre-5">Quand revenir au formulaire ?</h2><p>Le même problème peut se présenter à deux moments. Camille peut rouvrir le tableau de bord depuis un favori ou cliquer sur un bouton dans une page déjà ouverte. Les deux appels passent par <code>requestWithRefresh</code>. Le routeur et le composant réagissent au <strong>résultat final</strong>.</p>
 <pre><code class="language-js"><span class="hljs-comment">// Dans beforeLoad</span>
 <span class="hljs-keyword">const</span> response = <span class="hljs-keyword">await</span> <span class="hljs-title function_">requestWithRefresh</span>(<span class="hljs-string">&#x27;/api/me&#x27;</span>)
 <span class="hljs-keyword">if</span> (response.<span class="hljs-property">status</span> === <span class="hljs-number">401</span>) {

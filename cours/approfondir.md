@@ -1,5 +1,7 @@
 ## useEffect · Arrêter de compter pendant une pause
-Simulez une reconnexion. Le compteur passe à 1. Mettez l’écoute en pause et simulez une autre reconnexion. Le compteur reste à **1**.
+Imaginez un tableau de bord qui compte les retours de la connexion Internet. Quand l’écoute est en pause, vous voulez conserver le compteur sans enregistrer de nouvelles reconnexions. Suffit-il de masquer le nombre ?
+
+Simulez une reconnexion, mettez l’écoute en pause, puis simulez-en une autre. Le compteur doit rester à **1**.
 
 @demo 8
 
@@ -38,7 +40,7 @@ Sans `removeEventListener`, le compteur continue pendant la pause. À la reprise
 [Le nettoyage d’un effet](https://fr.react.dev/reference/react/useEffect)
 
 ## useMemo · Quand refaire le filtre ?
-Tapez « Lin », puis affichez les scores. La carte montre une information de plus. La liste des personnes reste la même.
+Tapez « Lin ». Avant d’afficher les scores, demandez-vous quelle information va changer sur la carte et quelle information pourrait modifier la liste des étudiants retenus. Cette distinction permet de choisir les dépendances du calcul.
 
 @demo 11
 
@@ -67,7 +69,7 @@ Avec `[]`, le calcul garderait le résultat initial même après une nouvelle sa
 [Réutiliser un calcul](https://fr.react.dev/reference/react/useMemo)
 
 ## useFormStatus · Pourquoi le bouton affiche-t-il « Envoi… » ?
-Dans cette démo React 19, inscrivez Ada. Le bouton se désactive pendant la réponse simulée. Il redevient actif à la confirmation.
+Vous cliquez sur « Inscrire ». Pendant que le serveur prépare sa réponse, le formulaire reste à l’écran. Comment éviter d’envoyer deux fois l’inscription ? Dans cette démo React 19, inscrivez Ada et regardez le libellé du bouton avant puis après la confirmation.
 
 @demo 12
 
@@ -103,7 +105,7 @@ Dans Vite, importez `useActionState` depuis `react` et `useFormStatus` depuis `r
 [Référence de useFormStatus en anglais](https://react.dev/reference/react-dom/hooks/useFormStatus)
 
 ## useSyncExternalStore · Afficher les places restantes
-Deux places sont libres. Après une réservation, la page doit afficher **1**. Le nombre de places est conservé en dehors de React.
+Le nombre de places est déjà tenu à jour par un service extérieur à React. Une réservation y fait passer le compteur de 2 à 1. Comment le composant peut-il apprendre que cette donnée a changé, sans en conserver sa propre copie ?
 
 @demo 13
 
@@ -136,6 +138,8 @@ La réservation retire une place, puis envoie le signal `change`. React relit al
 [Lire une donnée externe](https://fr.react.dev/reference/react/useSyncExternalStore)
 
 ## Versions et imports
+Vous reprenez un exemple qui appelle `React.useState` dans un fichier où les Hooks sont importés séparément. Si la console indique que `React` est inconnu, commencez par regarder comment le fichier charge la bibliothèque.
+
 **Dans les fichiers HTML** — Le premier compteur utilise uniquement le DOM. Les démos React utilisent React et React DOM 19.3.1 en mode développement. Le [premier fichier React](react-html.html#1) utilise `createElement`. Le [fichier suivant](jsx.html#2) introduit JSX.
 
 **Dans Vite** — Importez les Hooks depuis `react`. `useFormStatus` vient de `react-dom`. Vérifiez les versions disponibles dans `package.json`.
@@ -148,6 +152,8 @@ La réservation retire une place, puis envoie le signal `change`. React relit al
 [Hooks de React](https://react.dev/reference/react/hooks) · [Hooks de React DOM](https://react.dev/reference/react-dom/hooks) · [API use](https://react.dev/reference/react/use) · [React 19.2](https://react.dev/blog/2025/10/01/react-19-2)
 
 ## Masquer un champ ou retirer son composant ?
+Deux champs disparaissent exactement de la même façon à l’écran. Quand vous les faites revenir, l’un garde sa saisie et l’autre est vide. Pour comprendre pourquoi, il faut regarder ce qui reste dans l’arbre de composants.
+
 Tapez « Lin » dans A et B. Masquez les champs puis réaffichez-les. **A garde « Lin ». B est vide.**
 
 @demo 7

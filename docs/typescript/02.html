@@ -26,7 +26,8 @@
 <div class="content-column"><div id="slides">
 <article id="slide-1" class="slide-card" aria-labelledby="titre-0" >
 <p class="question-kicker">Données et fonctions<span class="pill">01 / 05</span></p>
-<div class="prose"><h2 id="titre-0">Une valeur, une liste ou une paire ?</h2><pre><code class="language-ts"><span class="hljs-keyword">const</span> title = <span class="hljs-string">&#x27;Balade à vélo&#x27;</span>   <span class="hljs-comment">// string</span>
+<div class="prose"><h2 id="titre-0">Une valeur, une liste ou une paire ?</h2><p>Pour calculer la recette, une liste de prix suffit. Pour imprimer un billet, vous avez aussi besoin du libellé du tarif. Comment associer « Adulte » et 12 € en conservant leur ordre ?</p>
+<pre><code class="language-ts"><span class="hljs-keyword">const</span> title = <span class="hljs-string">&#x27;Balade à vélo&#x27;</span>   <span class="hljs-comment">// string</span>
 <span class="hljs-keyword">const</span> price = <span class="hljs-number">12</span>                <span class="hljs-comment">// number</span>
 <span class="hljs-keyword">const</span> available = <span class="hljs-literal">true</span>          <span class="hljs-comment">// boolean</span>
 <span class="hljs-keyword">const</span> <span class="hljs-attr">prices</span>: <span class="hljs-built_in">number</span>[] = [<span class="hljs-number">12</span>, <span class="hljs-number">8</span>, <span class="hljs-number">15</span>]
@@ -37,7 +38,8 @@
 </article>
 <article id="slide-2" class="slide-card" aria-labelledby="titre-1" hidden>
 <p class="question-kicker">Données et fonctions<span class="pill">02 / 05</span></p>
-<div class="prose"><h2 id="titre-1">Quand un argument est facultatif</h2><pre><code class="language-ts"><span class="hljs-keyword">function</span> <span class="hljs-title function_">label</span>(<span class="hljs-params"><span class="hljs-attr">name</span>: <span class="hljs-built_in">string</span>, count = <span class="hljs-number">1</span>, <span class="hljs-attr">room</span>?: <span class="hljs-built_in">string</span></span>): <span class="hljs-built_in">string</span> {
+<div class="prose"><h2 id="titre-1">Quand un argument est facultatif</h2><p>Un billet porte toujours un nom. Si vous ne précisez pas la quantité, vous en voulez un. La salle, elle, est parfois inconnue. Ces deux informations peuvent être omises pour des raisons différentes.</p>
+<pre><code class="language-ts"><span class="hljs-keyword">function</span> <span class="hljs-title function_">label</span>(<span class="hljs-params"><span class="hljs-attr">name</span>: <span class="hljs-built_in">string</span>, count = <span class="hljs-number">1</span>, <span class="hljs-attr">room</span>?: <span class="hljs-built_in">string</span></span>): <span class="hljs-built_in">string</span> {
   <span class="hljs-keyword">const</span> text = name + <span class="hljs-string">&#x27; × &#x27;</span> + count
   <span class="hljs-keyword">return</span> room ? text + <span class="hljs-string">&#x27; · &#x27;</span> + room : text
 }
@@ -51,22 +53,24 @@
 </article>
 <article id="slide-3" class="slide-card" aria-labelledby="titre-2" hidden>
 <p class="question-kicker">Données et fonctions<span class="pill">03 / 05</span></p>
-<div class="prose"><h2 id="titre-2">Et s’il manque une valeur ?</h2><pre><code class="language-ts"><span class="hljs-keyword">const</span> prices = [<span class="hljs-number">12</span>, <span class="hljs-number">8</span>]
+<div class="prose"><h2 id="titre-2">Et s’il manque une valeur ?</h2><p>Un tarif gratuit et un tarif introuvable doivent-ils afficher le même message ? Cherchons une place à 0 € dans une liste qui n’en contient aucune.</p>
+<pre><code class="language-ts"><span class="hljs-keyword">const</span> prices = [<span class="hljs-number">12</span>, <span class="hljs-number">8</span>]
 <span class="hljs-keyword">const</span> free = prices.<span class="hljs-title function_">find</span>(<span class="hljs-function"><span class="hljs-params">price</span> =&gt;</span> price === <span class="hljs-number">0</span>)
 <span class="hljs-keyword">const</span> <span class="hljs-attr">selected</span>: <span class="hljs-built_in">number</span> | <span class="hljs-literal">null</span> = <span class="hljs-literal">null</span>
 </code></pre>
-<p><code>find</code> renvoie <code>undefined</code> quand aucun élément ne convient. Ici, <code>null</code> exprime un choix explicite de l’application, aucune place sélectionnée.</p>
+<p>Ici, <code>free</code> vaut <code>undefined</code> parce que <code>find</code> n’a rien trouvé. L’application utilise <code>null</code> pour indiquer que vous n’avez pas encore choisi de place.</p>
 <pre><code class="language-ts"><span class="hljs-keyword">function</span> <span class="hljs-title function_">formatPrice</span>(<span class="hljs-params"><span class="hljs-attr">price</span>: <span class="hljs-built_in">number</span> | <span class="hljs-literal">undefined</span></span>): <span class="hljs-built_in">string</span> {
   <span class="hljs-keyword">if</span> (price === <span class="hljs-literal">undefined</span>) <span class="hljs-keyword">return</span> <span class="hljs-string">&#x27;Tarif inconnu&#x27;</span>
   <span class="hljs-keyword">return</span> price.<span class="hljs-title function_">toFixed</span>(<span class="hljs-number">2</span>) + <span class="hljs-string">&#x27; €&#x27;</span>
 }
 </code></pre>
-<p><strong>Erreur à éviter</strong> — <code>if (!price)</code> traiterait aussi le tarif gratuit <code>0</code> comme une valeur manquante.</p>
+<p><code>formatPrice(free)</code> affiche « Tarif inconnu » et <code>formatPrice(0)</code> affiche « 0.00 € ». Avec <code>if (!price)</code>, les deux appels auraient affiché « Tarif inconnu ».</p>
 </div>
 </article>
 <article id="slide-4" class="slide-card" aria-labelledby="titre-3" hidden>
 <p class="question-kicker">Données et fonctions<span class="pill">04 / 05</span></p>
-<div class="prose"><h2 id="titre-3">Que faire d’une donnée inconnue ?</h2><pre><code class="language-ts"><span class="hljs-keyword">function</span> <span class="hljs-title function_">normalize</span>(<span class="hljs-params"><span class="hljs-attr">value</span>: <span class="hljs-built_in">unknown</span></span>): <span class="hljs-built_in">string</span> {
+<div class="prose"><h2 id="titre-3">Que faire d’une donnée inconnue ?</h2><p>Vous recevez un titre depuis un fichier. Vous aimeriez retirer les espaces inutiles avec <code>trim()</code>. Que se passe-t-il si le fichier contient le nombre 42 à la place du titre ?</p>
+<pre><code class="language-ts"><span class="hljs-keyword">function</span> <span class="hljs-title function_">normalize</span>(<span class="hljs-params"><span class="hljs-attr">value</span>: <span class="hljs-built_in">unknown</span></span>): <span class="hljs-built_in">string</span> {
   <span class="hljs-keyword">if</span> (<span class="hljs-keyword">typeof</span> value !== <span class="hljs-string">&#x27;string&#x27;</span>) <span class="hljs-keyword">return</span> <span class="hljs-string">&#x27;Sans titre&#x27;</span>
   <span class="hljs-keyword">return</span> value.<span class="hljs-title function_">trim</span>()
 }

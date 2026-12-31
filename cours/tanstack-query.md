@@ -1,5 +1,5 @@
 ## Combien reste-t-il de places ?
-Trois places sont libres. Une réservation acceptée fait passer le nombre à **2**. Une réservation refusée laisse **2** places.
+La page annonce trois places libres. Vous en réservez une. Pendant ce temps, quelqu’un d’autre peut aussi réserver. Pouvez-vous connaître le nombre exact de places restantes en retranchant simplement un à ce que vous voyez ?
 
 @atelier booking 315 Réserver une place et observer les lectures
 
@@ -9,10 +9,10 @@ Trois places sont libres. Une réservation acceptée fait passer le nombre à **
 | Réserver | 2 | 2 |
 | Simuler un refus | 2 | 2 |
 
-Dans cette démo, le serveur est simulé. Après une réservation acceptée, la page lui redemande combien de places restent.
+Dans cette démo, le serveur est simulé et vous êtes seul à réserver. Après confirmation, la page relit le nombre de places. La deuxième lecture renvoie **2**. Un refus laisse le nombre de places et le numéro de lecture inchangés.
 
 ## useQuery · Lire le nombre de places
-TanStack Query conserve une copie de la dernière réponse dans un **cache**.
+Chaque fois que le composant s’affiche, il a besoin du nombre de places. Doit-il interroger le serveur à chaque rendu ? Avec `useQuery`, il peut retrouver la dernière réponse dans une mémoire partagée, le **cache**.
 
 ```jsx
 const list = useQuery({
@@ -46,7 +46,9 @@ On crée le client en dehors du composant pour conserver le cache entre les rend
 </details>
 
 ## useMutation · Réserver puis actualiser
-Une **mutation** demande au serveur de modifier une donnée. Après la réservation, le serveur compte 2 places mais la copie locale en indique encore 3.
+La dernière lecture indique encore trois places. Vous venez pourtant d’en réserver une. Comment prévenir toutes les vues qui affichent ce nombre ?
+
+On appelle **mutation** une demande de modification envoyée au serveur. Lorsqu’elle réussit, on peut signaler à TanStack Query que la réponse précédente est périmée.
 
 @schema cache
 
@@ -65,7 +67,7 @@ Si la demande est refusée, `onSuccess` ne s’exécute pas. `booking.isError` p
 ## @exercice 36
 
 ## Deux erreurs que le numéro de lecture révèle
-**Le groupe B affiche Ada.** La fonction lit le bon groupe, mais les deux groupes partagent une clé. Ajoutez le groupe dans la clé. Avec l’exemple corrigé, B ouvre sa propre lecture n° 1 et affiche Lin.
+**Pourquoi le groupe B affiche-t-il Ada ?** Avec la clé `['students']`, le cache ne peut pas distinguer A de B. Utilisez `['students', groupId]`. Au premier affichage de B, sa propre lecture n° 1 affiche Lin.
 
 **Lin reste à zéro après la validation.** Si le serveur a bien enregistré le point, comparez la clé de la lecture à celle de l’invalidation.
 
@@ -74,7 +76,7 @@ Si la demande est refusée, `onSuccess` ne s’exécute pas. `booking.isError` p
 [Clés de requête](https://tanstack.com/query/v5/docs/framework/react/guides/query-keys) · [Fraîcheur et relecture](https://tanstack.com/query/v5/docs/framework/react/guides/important-defaults) · [Invalidation après écriture](https://tanstack.com/query/v5/docs/framework/react/guides/invalidations-from-mutations)
 
 ## Quel outil choisir pour le tableau de bord ?
-**Testez-vous.** Placez le filtre de recherche, les favoris et la progression confirmée par le serveur. Quelle donnée doit encore être exacte si une seconde personne modifie une fiche ?
+Avant de choisir un Hook, demandez-vous qui peut changer la donnée. Vous seul tapez dans votre champ de recherche. Plusieurs vues peuvent modifier vos favoris. Un autre professeur peut mettre à jour un score depuis son poste.
 
 | Besoin | Premier outil à envisager | Exemple |
 |---|---|---|

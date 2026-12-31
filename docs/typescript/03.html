@@ -25,7 +25,7 @@
 <div class="content-column"><div id="slides">
 <article id="slide-1" class="slide-card" aria-labelledby="titre-0" >
 <p class="question-kicker">Décrire un objet<span class="pill">01 / 04</span></p>
-<div class="prose"><h2 id="titre-0">Que contient une fiche ?</h2><p>Un type décrit les propriétés attendues. La fiche de Lin reste valide même si elle ne contient aucune photo.</p>
+<div class="prose"><h2 id="titre-0">Que contient une fiche ?</h2><p>Vous connaissez le prénom et l’identifiant de Lin, mais vous n’avez pas sa photo. La fiche doit rester utilisable. Marquez uniquement la photo comme facultative avec <code>?</code>.</p>
 <pre><code class="language-ts"><span class="hljs-keyword">type</span> <span class="hljs-title class_">Member</span> = {
   <span class="hljs-keyword">readonly</span> <span class="hljs-attr">id</span>: <span class="hljs-built_in">number</span>
   <span class="hljs-attr">name</span>: <span class="hljs-built_in">string</span>
@@ -41,7 +41,8 @@
 </article>
 <article id="slide-2" class="slide-card" aria-labelledby="titre-1" hidden>
 <p class="question-kicker">Décrire un objet<span class="pill">02 / 04</span></p>
-<div class="prose"><h2 id="titre-1">Choisir type ou interface</h2><pre><code class="language-ts"><span class="hljs-keyword">interface</span> <span class="hljs-title class_">Contact</span> {
+<div class="prose"><h2 id="titre-1">Choisir type ou interface</h2><p>Un enseignant et un étudiant ont tous les deux une adresse e-mail. Pour éviter de décrire cette propriété deux fois, nommons cette partie commune <code>Contact</code>.</p>
+<pre><code class="language-ts"><span class="hljs-keyword">interface</span> <span class="hljs-title class_">Contact</span> {
   <span class="hljs-attr">email</span>: <span class="hljs-built_in">string</span>
 }
 
@@ -52,12 +53,14 @@
 <span class="hljs-keyword">type</span> <span class="hljs-title class_">CourseName</span> = <span class="hljs-string">&#x27;React&#x27;</span> | <span class="hljs-string">&#x27;TypeScript&#x27;</span>
 <span class="hljs-keyword">type</span> <span class="hljs-title class_">Enrollment</span> = <span class="hljs-title class_">Member</span> &amp; <span class="hljs-title class_">Contact</span>
 </code></pre>
-<p><code>interface</code> décrit ici un objet et <code>extends</code> ajoute des propriétés. <code>type</code> donne un nom à une forme d’objet ou à une combinaison de types. L’intersection <code>Member &amp; Contact</code> exige les propriétés des deux objets.</p>
+<p><code>Teacher</code> reprend l’e-mail de <code>Contact</code> et ajoute <code>subject</code> grâce à <code>extends</code>. Pour décrire un objet, <code>type</code> et <code>interface</code> conviennent tous les deux.</p>
+<p><code>type</code> permet aussi de nommer des combinaisons. <code>CourseName</code> accepte <strong>l’un ou l’autre</strong> des deux titres. <code>Enrollment</code> demande <strong>à la fois</strong> les propriétés de <code>Member</code> et celles de <code>Contact</code>.</p>
 </div>
 </article>
 <article id="slide-3" class="slide-card" aria-labelledby="titre-2" hidden>
 <p class="question-kicker">Décrire un objet<span class="pill">03 / 04</span></p>
-<div class="prose"><h2 id="titre-2">Deux objets peuvent convenir à la même fonction</h2><pre><code class="language-ts"><span class="hljs-keyword">function</span> <span class="hljs-title function_">displayName</span>(<span class="hljs-params"><span class="hljs-attr">person</span>: { name: <span class="hljs-built_in">string</span> }</span>) {
+<div class="prose"><h2 id="titre-2">Deux objets peuvent convenir à la même fonction</h2><p>Faut-il créer une deuxième fonction pour afficher le nom d’une intervenante qui possède aussi une ville ? Regardez ce que la fonction lit réellement.</p>
+<pre><code class="language-ts"><span class="hljs-keyword">function</span> <span class="hljs-title function_">displayName</span>(<span class="hljs-params"><span class="hljs-attr">person</span>: { name: <span class="hljs-built_in">string</span> }</span>) {
   <span class="hljs-keyword">return</span> person.<span class="hljs-property">name</span>.<span class="hljs-title function_">toUpperCase</span>()
 }
 

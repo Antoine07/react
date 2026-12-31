@@ -22,7 +22,9 @@
 <div class="content-column"><div id="slides">
 <article id="slide-1" class="slide-card" aria-labelledby="titre-0" >
 <p class="question-kicker">React dans index.html<span class="pill">01 / 05</span></p>
-<div class="prose"><h2 id="titre-0">Démarrer avec un seul fichier index.html</h2><p><strong>React</strong> est une bibliothèque JavaScript pour construire des interfaces. Copiez ce code dans <code>index.html</code> et ouvrez le fichier avec une connexion Internet.</p>
+<div class="prose"><h2 id="titre-0">Démarrer avec un seul fichier index.html</h2><p>Imaginez que le score apparaisse aussi dans le titre de la page et dans une barre de progression. À chaque changement, il faudrait retrouver et modifier chacun de ces éléments. Que se passerait-il si vous en oubliiez un ?</p>
+<p>Avec <strong>React</strong>, vous décrivez à quoi la page doit ressembler pour une valeur donnée. React se charge de modifier le DOM pour obtenir cet affichage. Commençons avec une description très simple, un titre dans une page vide.</p>
+<p>Copiez ce code dans <code>index.html</code> et ouvrez le fichier avec une connexion Internet.</p>
 <pre><code class="language-html"><span class="hljs-meta">&lt;!doctype <span class="hljs-keyword">html</span>&gt;</span>
 <span class="hljs-tag">&lt;<span class="hljs-name">html</span> <span class="hljs-attr">lang</span>=<span class="hljs-string">&quot;fr&quot;</span>&gt;</span>
 <span class="hljs-tag">&lt;<span class="hljs-name">head</span>&gt;</span>
@@ -57,7 +59,8 @@
 </article>
 <article id="slide-2" class="slide-card" aria-labelledby="titre-1" hidden>
 <p class="question-kicker">React dans index.html<span class="pill">02 / 05</span></p>
-<div class="prose"><h2 id="titre-1">Afficher un premier bouton</h2><p>Dans le <a href="react-html.html#1">fichier index.html</a>, gardez la ligne <code>const root = …</code>. Remplacez la ligne <code>root.render(…)</code> par ces deux lignes.</p>
+<div class="prose"><h2 id="titre-1">Afficher un premier bouton</h2><p>Un titre n’a besoin que d’un texte. Pour un bouton, vous voulez aussi indiquer si l’on peut cliquer dessus. Où placer cette information dans la description de l’élément ?</p>
+<p>Dans le <a href="react-html.html#1">fichier index.html</a>, gardez la ligne <code>const root = …</code>. Remplacez la ligne <code>root.render(…)</code> par ces deux lignes.</p>
 <pre><code class="language-js"><span class="hljs-keyword">const</span> button = <span class="hljs-title class_">React</span>.<span class="hljs-title function_">createElement</span>(<span class="hljs-string">&#x27;button&#x27;</span>, { <span class="hljs-attr">disabled</span>: <span class="hljs-literal">true</span> }, <span class="hljs-string">&#x27;+1&#x27;</span>)
 root.<span class="hljs-title function_">render</span>(button)
 </code></pre>
@@ -69,7 +72,8 @@ root.<span class="hljs-title function_">render</span>(button)
 </article>
 <article id="slide-3" class="slide-card" aria-labelledby="titre-2" hidden>
 <p class="question-kicker">React dans index.html<span class="pill">03 / 05</span></p>
-<div class="prose"><h2 id="titre-2">Recalculer l’interface après un clic</h2><p>Un clic doit ajouter un point et afficher le nouveau score. Dans le script, conservez les imports et la ligne <code>const root = …</code>. Remplacez le reste du JavaScript par ce code.</p>
+<div class="prose"><h2 id="titre-2">Recalculer l’interface après un clic</h2><p>Le bouton doit maintenant réagir aux clics. Gardons le score dans une variable JavaScript. Pour chaque valeur, décrivons ensemble le texte du compteur et l’état du bouton.</p>
+<p>Dans le script, conservez les imports et la ligne <code>const root = …</code>. Remplacez le reste du JavaScript par ce code.</p>
 <pre><code class="language-js"><span class="hljs-keyword">const</span> h = <span class="hljs-title class_">React</span>.<span class="hljs-property">createElement</span>
 <span class="hljs-keyword">let</span> count = <span class="hljs-number">0</span>
 <span class="hljs-keyword">function</span> <span class="hljs-title function_">increment</span>(<span class="hljs-params"></span>) {
@@ -85,12 +89,12 @@ root.<span class="hljs-title function_">render</span>(button)
 <span class="hljs-title function_">renderCounter</span>()
 </code></pre>
 <p><code>h</code> abrège <code>React.createElement</code>. Au clic, <code>increment</code> augmente <code>count</code> puis appelle <code>renderCounter()</code> pour afficher le nouveau score.</p>
-<p>À 5, <code>count &gt;= 5</code> devient vrai. React désactive le bouton.</p>
+<p>À 5, <code>count &gt;= 5</code> devient vrai. React désactive le bouton. Remarquez ce qui a disparu de la fonction du clic. Elle n’a plus besoin de retrouver <code>output</code> et <code>button</code> dans la page. Pour le moment, elle doit encore demander un nouvel affichage avec <code>renderCounter()</code>.</p>
 </div>
 </article>
 <article id="slide-4" class="slide-card" aria-labelledby="titre-3" hidden>
 <p class="question-kicker">React dans index.html<span class="pill">04 / 05</span></p>
-<div class="prose"><h2 id="titre-3">Qu’est-ce qui change dans la page ?</h2><p>Au premier clic, seul le nombre change. Au cinquième, le bouton se désactive aussi.</p>
+<div class="prose"><h2 id="titre-3">Qu’est-ce qui change dans la page ?</h2><p>Un clic change-t-il tout le contenu de la page ? Observez le nombre et le bouton séparément. Du premier au quatrième clic, seul le nombre change. Au cinquième, le bouton se désactive aussi.</p>
 <div data-lab><iframe title="Compteur · Étape 2" src="exemples/02.html" class=""></iframe>
 <details><summary>Modifier le code et tester</summary>
 <textarea class="editor" aria-label="Code de la démonstration" rows="14" spellcheck="false">const root = ReactDOM.createRoot(document.getElementById('root'))

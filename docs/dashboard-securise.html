@@ -26,7 +26,7 @@
 <div class="content-column"><div id="slides">
 <article id="slide-1" class="slide-card" aria-labelledby="titre-0" >
 <p class="question-kicker">Un tableau de bord sécurisé<span class="pill">01 / 09</span></p>
-<div class="prose"><h2 id="titre-0">Qui peut ouvrir le tableau de bord ?</h2><p>Un professeur copie le lien d’une fiche. Un visiteur ouvre le même lien. Doit-il voir les notes de l’étudiant ?</p>
+<div class="prose"><h2 id="titre-0">Qui peut ouvrir le tableau de bord ?</h2><p>Un professeur envoie le lien de la fiche de Lin à un collègue. Le lien arrive aussi chez un visiteur. Si les deux ouvrent exactement la même adresse, comment décider qui pourra lire les scores ?</p>
 <figure class="route-map">
 <figcaption>Une adresse, trois résultats possibles</figcaption>
 <div class="route-url"><b>/dashboard/students/lin</b></div>
@@ -39,7 +39,7 @@
 </article>
 <article id="slide-2" class="slide-card" aria-labelledby="titre-1" hidden>
 <p class="question-kicker">Un tableau de bord sécurisé<span class="pill">02 / 09</span></p>
-<div class="prose"><h2 id="titre-1">Outlet · Garder le menu quand la page change</h2><p>Le menu reste visible pendant que le contenu passe de l’accueil au profil. On place le menu dans le composant parent.</p>
+<div class="prose"><h2 id="titre-1">Outlet · Garder le menu quand la page change</h2><p>Vous passez de l’accueil à « Mon compte ». Le contenu change, mais le menu appartient aux deux pages. Où l’écrire pour éviter de le répéter dans chaque composant ?</p>
 <pre><code class="language-text">/connexion
 /refus
 /dashboard
@@ -73,7 +73,7 @@
 </article>
 <article id="slide-3" class="slide-card" aria-labelledby="titre-2" hidden>
 <p class="question-kicker">Un tableau de bord sécurisé<span class="pill">03 / 09</span></p>
-<div class="prose"><h2 id="titre-2">beforeLoad · Contrôler l’entrée dans un espace privé</h2><p>Une personne ouvre directement <code>/dashboard/profil</code>. Le routeur vérifie d’abord la session sur la route parente.</p>
+<div class="prose"><h2 id="titre-2">beforeLoad · Contrôler l’entrée dans un espace privé</h2><p>Une personne a enregistré <code>/dashboard/profil</code> dans ses favoris. Elle peut donc ouvrir son profil sans passer par l’accueil. Pour couvrir tous les chemins d’accès, placez la vérification sur leur parent commun, <code>/dashboard</code>.</p>
 <pre><code class="language-jsx"><span class="hljs-keyword">import</span> { createRoute, redirect } <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;@tanstack/react-router&#x27;</span>
 
 <span class="hljs-keyword">const</span> dashboardRoute = <span class="hljs-title function_">createRoute</span>({
@@ -99,7 +99,7 @@
 </article>
 <article id="slide-5" class="slide-card" aria-labelledby="titre-4" hidden>
 <p class="question-kicker">Un tableau de bord sécurisé<span class="pill">05 / 09</span></p>
-<div class="prose"><h2 id="titre-4">401 ou 403 · Pourquoi l’accès est-il refusé ?</h2><p>Le compte visiteur peut ouvrir son profil. Il ne peut pas lire les scores. La règle sur le rôle concerne donc uniquement la branche des étudiants.</p>
+<div class="prose"><h2 id="titre-4">401 ou 403 · Pourquoi l’accès est-il refusé ?</h2><p>Une personne connectée peut consulter son profil et se voir refuser les scores. La session est valide. C’est le rôle qui compte ici. Ajoutons ce second contrôle sur la route <code>students</code> pour qu’il s’applique aussi aux fiches.</p>
 <pre><code class="language-jsx"><span class="hljs-attr">beforeLoad</span>: <span class="hljs-function">(<span class="hljs-params">{ context }</span>) =&gt;</span> {
   <span class="hljs-keyword">if</span> (context.<span class="hljs-property">user</span>.<span class="hljs-property">role</span> !== <span class="hljs-string">&#x27;prof&#x27;</span>) {
     <span class="hljs-keyword">throw</span> <span class="hljs-title function_">redirect</span>({ <span class="hljs-attr">to</span>: <span class="hljs-string">&#x27;/refus&#x27;</span> })
@@ -145,7 +145,7 @@
 </article>
 <article id="slide-7" class="slide-card" aria-labelledby="titre-6" hidden>
 <p class="question-kicker">Un tableau de bord sécurisé<span class="pill">07 / 09</span></p>
-<div class="prose"><h2 id="titre-6">Comment calculer les statistiques ?</h2><p>Le professeur voit deux étudiants. Ada a validé 2 exercices sur 5 et Lin 1 sur 5. La promotion a donc validé <strong>3 exercices sur 10, soit 30 %</strong>.</p>
+<div class="prose"><h2 id="titre-6">Comment calculer les statistiques ?</h2><p>Ada a validé 2 exercices sur 5 et Lin 1 sur 5. Au total, le groupe a validé <strong>3 exercices sur 10, soit 30 %</strong>. Vous tapez « Lin ». Sa progression individuelle est de 20 %. Quel pourcentage doit rester dans le bilan du groupe ?</p>
 <figure class="route-map">
 <figcaption>Tableau de bord du professeur</figcaption>
 <div class="route-parts"><span>Étudiants<strong>2</strong></span><span>Validations<strong>3 sur 10</strong></span><span>Progression<strong>30 %</strong></span></div>
@@ -161,7 +161,7 @@
 </article>
 <article id="slide-8" class="slide-card" aria-labelledby="titre-7" hidden>
 <p class="question-kicker">Un tableau de bord sécurisé<span class="pill">08 / 09</span></p>
-<div class="prose"><h2 id="titre-7">Déconnexion · Que deviennent les données ?</h2><p>Le professeur se déconnecte. Le visiteur utilise le même navigateur et clique sur « Précédent ». Les scores doivent rester invisibles.</p>
+<div class="prose"><h2 id="titre-7">Déconnexion · Que deviennent les données ?</h2><p>Le professeur se déconnecte. Un visiteur prend sa place sur le même navigateur et clique sur « Précédent ». Même si l’API refuse toute nouvelle lecture, une ancienne réponse peut encore se trouver dans le cache. Comment éviter d’afficher les scores des étudiants ?</p>
 <div class="table-wrap"><table>
 <thead>
 <tr>

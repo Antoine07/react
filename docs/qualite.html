@@ -64,7 +64,8 @@ ReactDOM.createRoot(document.getElementById('root')).render(&lt;App /&gt;)</text
 <script src="exemples/lib/jsx.js"></script>
 </template>
 <a class="source" href="exemples/notes.html" target="_blank" rel="noopener">Ouvrir l’exemple seul ↗</a></div>
-<p>Une <strong>clé</strong> permet à React de reconnaître une carte parmi les autres. <code>key={student.id}</code> suit la personne quand sa position change. La note reste alors associée à Ada.</p>
+<p>Avec l’index, la première carte garde la clé <code>0</code>. React conserve donc son état, y compris « À revoir », alors que son prénom vient de changer.</p>
+<p>Avec <code>key={student.id}</code>, la clé d’Ada se déplace avec elle. React retrouve sa carte en deuxième position et conserve sa note.</p>
 <details><summary>Comparer les deux clés après un tri</summary>
 <figure class="dg" data-diagram="keys"><figcaption>À qui appartient la note « À revoir » ?</figcaption><div class="dg-row"><div class="dg-column"><span class="dg-label">Clé = position</span><div class="dg-node state"><b><strong data-out="pos0">Ada</strong></b><span><strong data-out="posnote0">À revoir</strong></span></div><div class="dg-node "><b><strong data-out="pos1">Lin</strong></b><span><strong data-out="posnote1">Sans note</strong></span></div></div><div class="dg-column"><span class="dg-label">Clé = identifiant</span><div class="dg-node state"><b><strong data-out="id0">Ada</strong></b><span><strong data-out="idnote0">À revoir</strong></span></div><div class="dg-node "><b><strong data-out="id1">Lin</strong></b><span><strong data-out="idnote1">Sans note</strong></span></div></div></div><div class="dg-controls"><button type="button" data-do="sort">Inverser les cartes</button></div><div class="dg-status" role="status">La note a été écrite pour Ada. Inversez les cartes et regardez le nom au-dessus de la note.</div></figure>
 </details>
@@ -79,7 +80,7 @@ ReactDOM.createRoot(document.getElementById('root')).render(&lt;App /&gt;)</text
 </article>
 <article id="slide-3" class="slide-card" aria-labelledby="titre-2" hidden>
 <p class="question-kicker">Préparer la livraison<span class="pill">03 / 04</span></p>
-<div class="prose"><h2 id="titre-2">Vérifier le parcours complet au clavier</h2><p>Parcourez la page avec Tab et Maj + Tab. Validez le formulaire avec Entrée. Pouvez-vous retrouver le bouton actif à chaque étape ?</p>
+<div class="prose"><h2 id="titre-2">Vérifier le parcours complet au clavier</h2><p>Posez la souris. Pouvez-vous rechercher Lin, valider son exercice et revenir à la liste ? Utilisez Tab et Maj + Tab pour vous déplacer, puis Entrée pour envoyer le formulaire. À chaque étape, vous devez voir quel élément a le focus.</p>
 <ul>
 <li>Un champ porte un label explicite et un message d’erreur lisible.</li>
 <li>Un lien change de page. Un bouton déclenche une action.</li>
@@ -91,7 +92,7 @@ ReactDOM.createRoot(document.getElementById('root')).render(&lt;App /&gt;)</text
 </article>
 <article id="slide-4" class="slide-card" aria-labelledby="titre-3" hidden>
 <p class="question-kicker">Préparer la livraison<span class="pill">04 / 04</span></p>
-<div class="prose"><h2 id="titre-3">Vérifier que le projet fonctionne après une nouvelle installation</h2><p>Conservez <code>package.json</code>, <code>package-lock.json</code>, les sources et les consignes. Vérifiez sur une copie de travail propre avec la version de Node indiquée dans votre README.</p>
+<div class="prose"><h2 id="titre-3">Vérifier que le projet fonctionne après une nouvelle installation</h2><p>Votre projet démarre sur votre poste. Un autre groupe pourra-t-il le lancer à partir du dépôt ? Faites l’essai sur une copie propre, avec la version de Node indiquée dans votre README. Vérifiez que <code>package.json</code>, <code>package-lock.json</code>, les sources et les consignes sont présents.</p>
 <pre><code class="language-bash">npm ci
 npm <span class="hljs-built_in">test</span>
 npm run build

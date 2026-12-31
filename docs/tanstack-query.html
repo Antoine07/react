@@ -23,7 +23,7 @@
 <div class="content-column"><div id="slides">
 <article id="slide-1" class="slide-card" aria-labelledby="titre-0" >
 <p class="question-kicker">TanStack Query · Actualiser les données<span class="pill">01 / 06</span></p>
-<div class="prose"><h2 id="titre-0">Combien reste-t-il de places ?</h2><p>Trois places sont libres. Une réservation acceptée fait passer le nombre à <strong>2</strong>. Une réservation refusée laisse <strong>2</strong> places.</p>
+<div class="prose"><h2 id="titre-0">Combien reste-t-il de places ?</h2><p>La page annonce trois places libres. Vous en réservez une. Pendant ce temps, quelqu’un d’autre peut aussi réserver. Pouvez-vous connaître le nombre exact de places restantes en retranchant simplement un à ce que vous voyez ?</p>
 <iframe title="Réserver une place et observer les lectures" src="exemples/ateliers/index.html?demo=booking" style="height:315px"></iframe><a class="source" href="exemples/ateliers/index.html?demo=booking" target="_blank" rel="noopener">Ouvrir l’atelier seul ↗</a>
 <div class="table-wrap"><table>
 <thead>
@@ -51,12 +51,12 @@
 </tr>
 </tbody>
 </table></div>
-<p>Dans cette démo, le serveur est simulé. Après une réservation acceptée, la page lui redemande combien de places restent.</p>
+<p>Dans cette démo, le serveur est simulé et vous êtes seul à réserver. Après confirmation, la page relit le nombre de places. La deuxième lecture renvoie <strong>2</strong>. Un refus laisse le nombre de places et le numéro de lecture inchangés.</p>
 </div>
 </article>
 <article id="slide-2" class="slide-card" aria-labelledby="titre-1" hidden>
 <p class="question-kicker">TanStack Query · Actualiser les données<span class="pill">02 / 06</span></p>
-<div class="prose"><h2 id="titre-1">useQuery · Lire le nombre de places</h2><p>TanStack Query conserve une copie de la dernière réponse dans un <strong>cache</strong>.</p>
+<div class="prose"><h2 id="titre-1">useQuery · Lire le nombre de places</h2><p>Chaque fois que le composant s’affiche, il a besoin du nombre de places. Doit-il interroger le serveur à chaque rendu ? Avec <code>useQuery</code>, il peut retrouver la dernière réponse dans une mémoire partagée, le <strong>cache</strong>.</p>
 <pre><code class="language-jsx"><span class="hljs-keyword">const</span> list = <span class="hljs-title function_">useQuery</span>({
   <span class="hljs-attr">queryKey</span>: [<span class="hljs-string">&#x27;places&#x27;</span>],
   <span class="hljs-attr">queryFn</span>: readPlaces,
@@ -84,7 +84,8 @@
 </article>
 <article id="slide-3" class="slide-card" aria-labelledby="titre-2" hidden>
 <p class="question-kicker">TanStack Query · Actualiser les données<span class="pill">03 / 06</span></p>
-<div class="prose"><h2 id="titre-2">useMutation · Réserver puis actualiser</h2><p>Une <strong>mutation</strong> demande au serveur de modifier une donnée. Après la réservation, le serveur compte 2 places mais la copie locale en indique encore 3.</p>
+<div class="prose"><h2 id="titre-2">useMutation · Réserver puis actualiser</h2><p>La dernière lecture indique encore trois places. Vous venez pourtant d’en réserver une. Comment prévenir toutes les vues qui affichent ce nombre ?</p>
+<p>On appelle <strong>mutation</strong> une demande de modification envoyée au serveur. Lorsqu’elle réussit, on peut signaler à TanStack Query que la réponse précédente est périmée.</p>
 <figure class="dg" data-diagram="cache"><figcaption>Comment la page apprend-elle qu’une place a été réservée ?</figcaption><div class="dg-flow"><div class="dg-node event"><b>Serveur</b><span>Places · <strong data-out="server">3</strong></span></div><svg class="dg-link" width="32" height="22" aria-hidden="true" viewBox="0 0 32 22"><path d="M3 11H28M21 4L28 11L21 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="dg-node state"><b>Cache</b><span>Places · <strong data-out="cached">3</strong></span></div><svg class="dg-link" width="32" height="22" aria-hidden="true" viewBox="0 0 32 22"><path d="M3 11H28M21 4L28 11L21 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="dg-node component"><b>Composant</b><span>Places · <strong data-out="cached">3</strong></span></div></div><div class="dg-controls"><button type="button" data-do="step">Réserver une place</button>Lectures · <strong data-out="reads">1</strong></div><div class="dg-status" role="status">Première lecture. Le cache reçoit trois places et la page les affiche.</div></figure>
 <pre><code class="language-jsx"><span class="hljs-keyword">const</span> cache = <span class="hljs-title function_">useQueryClient</span>()
 <span class="hljs-keyword">const</span> booking = <span class="hljs-title function_">useMutation</span>({
@@ -125,7 +126,7 @@
 </article>
 <article id="slide-5" class="slide-card" aria-labelledby="titre-4" hidden>
 <p class="question-kicker">TanStack Query · Actualiser les données<span class="pill">05 / 06</span></p>
-<div class="prose"><h2 id="titre-4">Deux erreurs que le numéro de lecture révèle</h2><p><strong>Le groupe B affiche Ada.</strong> La fonction lit le bon groupe, mais les deux groupes partagent une clé. Ajoutez le groupe dans la clé. Avec l’exemple corrigé, B ouvre sa propre lecture n° 1 et affiche Lin.</p>
+<div class="prose"><h2 id="titre-4">Deux erreurs que le numéro de lecture révèle</h2><p><strong>Pourquoi le groupe B affiche-t-il Ada ?</strong> Avec la clé <code>['students']</code>, le cache ne peut pas distinguer A de B. Utilisez <code>['students', groupId]</code>. Au premier affichage de B, sa propre lecture n° 1 affiche Lin.</p>
 <p><strong>Lin reste à zéro après la validation.</strong> Si le serveur a bien enregistré le point, comparez la clé de la lecture à celle de l’invalidation.</p>
 <p><strong>Dans le projet avec connexion</strong>, une panne peut survenir après une écriture réussie. Relisez la progression avant de retenter une validation incertaine. Ne partagez pas le cache privé entre deux sessions. Le projet évalué conserve son propre système de requêtes et de gestion des accès.</p>
 <p><a href="https://tanstack.com/query/v5/docs/framework/react/guides/query-keys">Clés de requête</a> · <a href="https://tanstack.com/query/v5/docs/framework/react/guides/important-defaults">Fraîcheur et relecture</a> · <a href="https://tanstack.com/query/v5/docs/framework/react/guides/invalidations-from-mutations">Invalidation après écriture</a></p>
@@ -133,7 +134,7 @@
 </article>
 <article id="slide-6" class="slide-card" aria-labelledby="titre-5" hidden>
 <p class="question-kicker">TanStack Query · Actualiser les données<span class="pill">06 / 06</span></p>
-<div class="prose"><h2 id="titre-5">Quel outil choisir pour le tableau de bord ?</h2><p><strong>Testez-vous.</strong> Placez le filtre de recherche, les favoris et la progression confirmée par le serveur. Quelle donnée doit encore être exacte si une seconde personne modifie une fiche ?</p>
+<div class="prose"><h2 id="titre-5">Quel outil choisir pour le tableau de bord ?</h2><p>Avant de choisir un Hook, demandez-vous qui peut changer la donnée. Vous seul tapez dans votre champ de recherche. Plusieurs vues peuvent modifier vos favoris. Un autre professeur peut mettre à jour un score depuis son poste.</p>
 <div class="table-wrap"><table>
 <thead>
 <tr>

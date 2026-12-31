@@ -1,4 +1,6 @@
 ## Fiche de révision · L’architecture
+Les listes « À lire » et « À offrir » utilisent la même recherche. Vous tapez « Du » dans la première. Qu’est-ce que les deux listes partagent ?
+
 - Une fonction calcule les résultats. Un composant les affiche.
 - Un Hook personnalisé permet de réutiliser le code de recherche.
 - Un reducer calcule le prochain état à partir de l’état actuel et d’une action.

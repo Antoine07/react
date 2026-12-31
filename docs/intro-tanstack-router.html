@@ -24,7 +24,8 @@
 <div class="content-column"><div id="slides">
 <article id="slide-1" class="slide-card" aria-labelledby="titre-0" >
 <p class="question-kicker">1 · Découvrir TanStack Router<span class="pill">01 / 07</span></p>
-<div class="prose"><h2 id="titre-0">Comment envoyer un lien vers un article ?</h2><p>Vous voulez partager « Le marché du port ». Votre ami doit pouvoir ouvrir directement l’article, même s’il n’a jamais visité le blog.</p>
+<div class="prose"><h2 id="titre-0">Comment envoyer un lien vers un article ?</h2><p>Vous partagez « Le marché du port ». Votre ami doit pouvoir ouvrir directement l’article, même s’il n’a jamais visité le blog. Gardons ce besoin et reconstruisons la navigation avec <strong>TanStack Router</strong>.</p>
+<p>Il s’agit d’un second routeur. Le mini-blog utilise uniquement TanStack Router. Vous y retrouverez des idées familières, notamment une adresse par page et une partie variable pour désigner chaque article.</p>
 <p>Une <strong>route</strong> relie un chemin à un composant. TanStack Router lit l’adresse et choisit la page à afficher.</p>
 <figure class="route-map">
 <figcaption>Une adresse, une page</figcaption>
@@ -62,7 +63,8 @@
 </article>
 <article id="slide-2" class="slide-card" aria-labelledby="titre-1" hidden>
 <p class="question-kicker">1 · Découvrir TanStack Router<span class="pill">02 / 07</span></p>
-<div class="prose"><h2 id="titre-1">Déclarer une première route</h2><p>Dans un projet React avec Vite, on installe le routeur et ses outils de développement. Les deux paquets figurent déjà dans le mini-blog.</p>
+<div class="prose"><h2 id="titre-1">Déclarer une première route</h2><p>Pour commencer, imaginons un blog qui ne possède qu’une page d’accueil. Il faut décrire cette page, la rattacher à une racine commune, puis confier l’ensemble à React. Nous ajouterons le menu et les autres pages une fois ce premier trajet compris.</p>
+<p>Dans un projet React avec Vite, on installe le routeur et ses outils de développement. Les deux paquets figurent déjà dans le mini-blog.</p>
 <pre><code class="language-bash">npm i @tanstack/react-router
 npm i @tanstack/react-router-devtools
 </code></pre>
@@ -91,7 +93,8 @@ npm i @tanstack/react-router-devtools
 </article>
 <article id="slide-3" class="slide-card" aria-labelledby="titre-2" hidden>
 <p class="question-kicker">1 · Découvrir TanStack Router<span class="pill">03 / 07</span></p>
-<div class="prose"><h2 id="titre-2">Link et Outlet · Garder le menu à l’écran</h2><p>Quand le lecteur passe de l’accueil aux articles, seul le contenu sous le menu change. Le composant qui contient la partie commune s’appelle ici <code>Layout</code>.</p>
+<div class="prose"><h2 id="titre-2">Link et Outlet · Garder le menu à l’écran</h2><p>De l’accueil à la liste des articles, puis de la liste à un article, le menu reste identique. Si chaque page possédait sa propre copie du menu, il faudrait toutes les modifier pour ajouter un lien.</p>
+<p>Plaçons le menu dans un composant commun, <code>Layout</code>. Il réserve un emplacement à la page choisie par le routeur.</p>
 <pre><code class="language-jsx"><span class="hljs-keyword">import</span> { <span class="hljs-title class_">Link</span>, <span class="hljs-title class_">Outlet</span> } <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;@tanstack/react-router&#x27;</span>
 
 <span class="hljs-keyword">function</span> <span class="hljs-title function_">Layout</span>(<span class="hljs-params"></span>) {
@@ -118,7 +121,7 @@ npm i @tanstack/react-router-devtools
 </article>
 <article id="slide-4" class="slide-card" aria-labelledby="titre-3" hidden>
 <p class="question-kicker">1 · Découvrir TanStack Router<span class="pill">04 / 07</span></p>
-<div class="prose"><h2 id="titre-3">Devtools · Lire l’arbre des routes</h2><p>Le lecteur voit « Le marché du port ». Comment savoir quelle route a été choisie et quelle valeur elle a reçue ?</p>
+<div class="prose"><h2 id="titre-3">Devtools · Lire l’arbre des routes</h2><p>Vous avez cliqué sur « Le marché du port », mais le contenu attendu ne s’affiche pas. Avant de modifier le composant, vérifiez ce que le routeur a compris. A-t-il reconnu la route de l’article ? A-t-il reçu l’identifiant <code>port</code> ?</p>
 <p>TanStack Router Devtools permet d’inspecter les routes pendant le développement. Le composant se place dans <code>Layout</code>, sous <code>Outlet</code>.</p>
 <pre><code class="language-jsx"><span class="hljs-keyword">import</span> { <span class="hljs-title class_">TanStackRouterDevtools</span> } <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;@tanstack/react-router-devtools&#x27;</span>
 
@@ -162,7 +165,8 @@ npm i @tanstack/react-router-devtools
 </article>
 <article id="slide-5" class="slide-card" aria-labelledby="titre-4" hidden>
 <p class="question-kicker">1 · Découvrir TanStack Router<span class="pill">05 / 07</span></p>
-<div class="prose"><h2 id="titre-4">useParams · Quel article afficher ?</h2><p>Le signe <code>$</code> désigne la partie variable de l’adresse. Avec TanStack Router, on écrit <code>$articleId</code> là où React Router utilisait <code>:articleId</code>.</p>
+<div class="prose"><h2 id="titre-4">useParams · Quel article afficher ?</h2><p>Le blog a deux articles aujourd’hui. Si vous en ajoutez un troisième demain, faudra-t-il déclarer une nouvelle route ? Une seule règle suffit dès lors que la page peut extraire le code de l’article depuis l’adresse.</p>
+<p>Le signe <code>$</code> désigne la partie variable de l’adresse. Avec TanStack Router, on écrit <code>$articleId</code> là où React Router utilisait <code>:articleId</code>.</p>
 <pre><code class="language-jsx"><span class="hljs-keyword">const</span> articleRoute = <span class="hljs-title function_">createRoute</span>({
   <span class="hljs-attr">getParentRoute</span>: <span class="hljs-function">() =&gt;</span> rootRoute,
   <span class="hljs-attr">path</span>: <span class="hljs-string">&#x27;/articles/$articleId&#x27;</span>,
@@ -187,7 +191,8 @@ npm i @tanstack/react-router-devtools
 </article>
 <article id="slide-6" class="slide-card" aria-labelledby="titre-5" hidden>
 <p class="question-kicker">1 · Découvrir TanStack Router<span class="pill">06 / 07</span></p>
-<div class="prose"><h2 id="titre-5">useNavigate · Ouvrir un article après une action</h2><p>Le lecteur saisit le code <code>velo</code> puis valide le formulaire. L’application connaît alors l’adresse à ouvrir.</p>
+<div class="prose"><h2 id="titre-5">useNavigate · Ouvrir un article après une action</h2><p>Vous connaissez l’adresse d’un article quand vous affichez son titre. Un lien suffit. Sur l’accueil, le lecteur peut aussi saisir le code d’un article. Cette fois, la destination dépend de ce qu’il aura écrit au moment de valider.</p>
+<p>La fonction fournie par <code>useNavigate</code> permet de déclencher la navigation depuis le gestionnaire du formulaire. Essayez avec <code>velo</code>.</p>
 <pre><code class="language-jsx"><span class="hljs-keyword">import</span> { useNavigate } <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;@tanstack/react-router&#x27;</span>
 
 <span class="hljs-keyword">function</span> <span class="hljs-title function_">ArticleSearch</span>(<span class="hljs-params"></span>) {

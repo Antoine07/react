@@ -24,7 +24,8 @@
 <div class="content-column"><div id="slides">
 <article id="slide-1" class="slide-card" aria-labelledby="titre-0" >
 <p class="question-kicker">useReducer et les actions<span class="pill">01 / 03</span></p>
-<div class="prose"><h2 id="titre-0">Quelle action vient de se produire ?</h2><pre><code class="language-ts"><span class="hljs-keyword">type</span> <span class="hljs-title class_">Action</span> =
+<div class="prose"><h2 id="titre-0">Quelle action vient de se produire ?</h2><p>Pour ajouter des points, il faut préciser combien. Pour remettre le score à zéro, le nom de l’action suffit. Donnons à chaque action la forme dont elle a besoin.</p>
+<pre><code class="language-ts"><span class="hljs-keyword">type</span> <span class="hljs-title class_">Action</span> =
   | { <span class="hljs-attr">type</span>: <span class="hljs-string">&#x27;add&#x27;</span>; <span class="hljs-attr">amount</span>: <span class="hljs-built_in">number</span> }
   | { <span class="hljs-attr">type</span>: <span class="hljs-string">&#x27;reset&#x27;</span> }
 
@@ -44,7 +45,8 @@
 </article>
 <article id="slide-2" class="slide-card" aria-labelledby="titre-1" hidden>
 <p class="question-kicker">useReducer et les actions<span class="pill">02 / 03</span></p>
-<div class="prose"><h2 id="titre-1">Comment déclencher une action ?</h2><pre><code class="language-tsx"><span class="hljs-keyword">function</span> <span class="hljs-title function_">Score</span>(<span class="hljs-params"></span>) {
+<div class="prose"><h2 id="titre-1">Comment déclencher une action ?</h2><p>Le score démarre à zéro. Le bouton doit lui ajouter cinq points. Regardez la valeur envoyée par <code>dispatch</code> et cherchez quelle branche du reducer va la recevoir.</p>
+<pre><code class="language-tsx"><span class="hljs-keyword">function</span> <span class="hljs-title function_">Score</span>(<span class="hljs-params"></span>) {
   <span class="hljs-keyword">const</span> [total, dispatch] = <span class="hljs-title function_">useReducer</span>(reducer, <span class="hljs-number">0</span>)
   <span class="hljs-keyword">return</span> <span class="language-xml"><span class="hljs-tag">&lt;&gt;</span>
     <span class="hljs-tag">&lt;<span class="hljs-name">output</span>&gt;</span>{total}<span class="hljs-tag">&lt;/<span class="hljs-name">output</span>&gt;</span>
@@ -54,7 +56,7 @@
   <span class="hljs-tag">&lt;/&gt;</span></span>
 }
 </code></pre>
-<p><code>dispatch({ type: 'add' })</code> est incomplet. TypeScript le détecte avant le clic. Si l’état est un tableau, renvoyez un nouveau tableau pour que React puisse observer le changement.</p>
+<p>Deux clics envoient la même action. Le reducer reçoit d’abord 0, puis 5. Le score atteint <strong>10</strong>. Si vous oubliez <code>amount</code> dans <code>dispatch({ type: 'add' })</code>, TypeScript signale l’erreur avant le premier clic.</p>
 </div>
 </article>
 <article id="slide-3" class="slide-card exercise" aria-labelledby="titre-2" hidden>

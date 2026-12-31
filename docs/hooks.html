@@ -25,7 +25,8 @@
 <div class="content-column"><div id="slides">
 <article id="slide-1" class="slide-card" aria-labelledby="titre-0" >
 <p class="question-kicker">Une recherche en direct<span class="pill">01 / 08</span></p>
-<div class="prose"><h2 id="titre-0">Filtrer la liste sans perdre de données</h2><p>Cherchez « Ni », puis effacez le champ. Les trois villes réapparaissent.</p>
+<div class="prose"><h2 id="titre-0">Filtrer la liste sans perdre de données</h2><p>Cherchez « Ni », puis effacez le champ. Les trois villes réapparaissent. Essayez maintenant « xyz ». Vous n’obtenez aucun résultat. Si vous filtrez de nouveau cette liste vide, pourrez-vous retrouver Nice ?</p>
+<p>Il faut distinguer la <strong>liste de départ</strong> de ce que vous affichez pour une recherche donnée. La première est toujours disponible. La seconde se recalcule à chaque rendu.</p>
 <div data-lab><iframe title="Recherche de villes" src="exemples/recherche.html" class="double"></iframe>
 <details><summary>Modifier le code et tester</summary>
 <textarea class="editor" aria-label="Code de la démonstration" rows="17" spellcheck="false">const cities = ['Lyon', 'Nantes', 'Nice']
@@ -91,7 +92,8 @@ ReactDOM.createRoot(document.getElementById('root')).render(&lt;CitySearch /&gt;
 </article>
 <article id="slide-2" class="slide-card" aria-labelledby="titre-1" hidden>
 <p class="question-kicker">Une recherche en direct<span class="pill">02 / 08</span></p>
-<div class="prose"><h2 id="titre-1">Pourquoi un champ peut-il rester bloqué ?</h2><p>Vous tapez « N » et la lettre disparaît. Si <code>value</code> reste une chaîne vide, React remet le champ à vide. Voici comment garder la lettre.</p>
+<div class="prose"><h2 id="titre-1">Pourquoi un champ peut-il rester bloqué ?</h2><p>Vous tapez « N ». La lettre apparaît puis disparaît. En donnant <code>value={query}</code> au champ, vous avez demandé à React d’y afficher exactement le contenu de <code>query</code>. Si cette valeur reste vide, React remet le champ à vide.</p>
+<p>Pour que la lettre reste visible, transmettez la nouvelle saisie à React au moment où le navigateur la signale.</p>
 <pre><code class="language-jsx">&lt;label htmlFor=<span class="hljs-string">&quot;search&quot;</span>&gt;<span class="hljs-title class_">Chercher</span> une ville&lt;/label&gt;
 <span class="language-xml"><span class="hljs-tag">&lt;<span class="hljs-name">input</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;search&quot;</span> <span class="hljs-attr">value</span>=<span class="hljs-string">{query}</span>
        <span class="hljs-attr">onChange</span>=<span class="hljs-string">{event</span> =&gt;</span> setQuery(event.target.value)} /&gt;</span>
@@ -107,7 +109,8 @@ ReactDOM.createRoot(document.getElementById('root')).render(&lt;CitySearch /&gt;
 </article>
 <article id="slide-3" class="slide-card" aria-labelledby="titre-2" hidden>
 <p class="question-kicker">Une recherche en direct<span class="pill">03 / 08</span></p>
-<div class="prose"><h2 id="titre-2">Rechercher à chaque frappe ou à la confirmation ?</h2><p>Une recherche instantanée filtre dès la première lettre. Avec un bouton « Rechercher », on peut écrire « Nice » tout en gardant les anciens résultats jusqu’à la confirmation.</p>
+<div class="prose"><h2 id="titre-2">Rechercher à chaque frappe ou à la confirmation ?</h2><p>Vous cherchez « Nice » puis vous commencez à écrire « Nantes ». Les résultats doivent-ils changer dès le premier « N » ou rester ceux de Nice jusqu’à la validation ?</p>
+<p>Pour une recherche instantanée, un seul texte suffit. Avec un bouton de confirmation, deux textes peuvent être valides au même moment. La saisie en cours appartient au formulaire. La dernière recherche confirmée détermine les résultats.</p>
 <pre><code class="language-jsx"><span class="hljs-keyword">function</span> <span class="hljs-title function_">SearchForm</span>(<span class="hljs-params">{ onConfirm }</span>) {
   <span class="hljs-keyword">const</span> [draft, setDraft] = <span class="hljs-title function_">useState</span>(<span class="hljs-string">&#x27;&#x27;</span>)
 
@@ -128,7 +131,7 @@ ReactDOM.createRoot(document.getElementById('root')).render(&lt;CitySearch /&gt;
 </article>
 <article id="slide-4" class="slide-card" aria-labelledby="titre-3" hidden>
 <p class="question-kicker">Une recherche en direct<span class="pill">04 / 08</span></p>
-<div class="prose"><h2 id="titre-3">Effacer et recommencer à écrire</h2><p>Après « Effacer », l’utilisateur veut taper directement dans le champ.</p>
+<div class="prose"><h2 id="titre-3">Effacer et recommencer à écrire</h2><p>Après une recherche, vous cliquez sur « Effacer ». Le bouton reçoit le focus. Vider le champ ne suffit donc pas pour que vous puissiez aussitôt saisir un autre nom. C’est le clic lui-même qui doit rendre le focus au champ.</p>
 <pre><code class="language-jsx"><span class="hljs-keyword">const</span> inputRef = <span class="hljs-title function_">useRef</span>(<span class="hljs-literal">null</span>)
 
 <span class="hljs-keyword">function</span> <span class="hljs-title function_">clearSearch</span>(<span class="hljs-params"></span>) {
@@ -147,7 +150,8 @@ ReactDOM.createRoot(document.getElementById('root')).render(&lt;CitySearch /&gt;
 </article>
 <article id="slide-5" class="slide-card" aria-labelledby="titre-4" hidden>
 <p class="question-kicker">Une recherche en direct<span class="pill">05 / 08</span></p>
-<div class="prose"><h2 id="titre-4">useEffect · Afficher le nombre de résultats dans l’onglet</h2><p><a href="exemples/recherche.html">Ouvrez la recherche dans un onglet</a>. Son titre indique « 3 résultats ». Tapez « Ni ». L’onglet doit afficher « 1 résultat ».</p>
+<div class="prose"><h2 id="titre-4">useEffect · Afficher le nombre de résultats dans l’onglet</h2><p>Le nombre de résultats apparaît déjà dans le JSX. Vous voulez aussi le voir quand l’onglet est en arrière-plan. Le titre de l’onglet appartient au navigateur. Pour le tenir à jour, il faut lui signaler chaque changement du nombre de résultats, y compris si l’utilisateur efface sa recherche.</p>
+<p><a href="exemples/recherche.html">Ouvrez la recherche dans un onglet</a>. Son titre indique « 3 résultats ». Tapez « Ni ». L’onglet doit afficher « 1 résultat ».</p>
 <pre><code class="language-jsx"><span class="hljs-keyword">const</span> resultCount = results.<span class="hljs-property">length</span>
 <span class="hljs-title function_">useEffect</span>(<span class="hljs-function">() =&gt;</span> {
   <span class="hljs-keyword">const</span> previousTitle = <span class="hljs-variable language_">document</span>.<span class="hljs-property">title</span>
@@ -168,7 +172,8 @@ ReactDOM.createRoot(document.getElementById('root')).render(&lt;CitySearch /&gt;
 </article>
 <article id="slide-7" class="slide-card" aria-labelledby="titre-6" hidden>
 <p class="question-kicker">Une recherche en direct<span class="pill">07 / 08</span></p>
-<div class="prose"><h2 id="titre-6">Erreurs à éviter · Une recherche incohérente</h2><div class="table-wrap"><table>
+<div class="prose"><h2 id="titre-6">Erreurs à éviter · Une recherche incohérente</h2><p>Une recherche peut donner l’impression de fonctionner tant que vous ajoutez des lettres. Essayez aussi d’en retirer, de ne rien trouver puis d’effacer le champ. Le moment où l’affichage devient incohérent vous indique quelle valeur vérifier.</p>
+<div class="table-wrap"><table>
 <thead>
 <tr>
 <th>Symptôme à reproduire</th>

@@ -24,7 +24,8 @@
 <div class="content-column"><div id="slides">
 <article id="slide-1" class="slide-card" aria-labelledby="titre-0" >
 <p class="question-kicker">Composants génériques<span class="pill">01 / 03</span></p>
-<div class="prose"><h2 id="titre-0">Un même composant pour plusieurs données</h2><pre><code class="language-tsx"><span class="hljs-keyword">type</span> <span class="hljs-title class_">ChoiceProps</span>&lt;T&gt; = {
+<div class="prose"><h2 id="titre-0">Un même composant pour plusieurs données</h2><p>Une bibliothèque propose de choisir un livre, puis une ville de retrait. Dans les deux cas, le bouton affiche un libellé et transmet l’objet choisi au clic. Comment le réutiliser sans lui apprendre ce qu’est un livre ou une ville ?</p>
+<pre><code class="language-tsx"><span class="hljs-keyword">type</span> <span class="hljs-title class_">ChoiceProps</span>&lt;T&gt; = {
   <span class="hljs-attr">item</span>: T
   <span class="hljs-attr">label</span>: <span class="hljs-function">(<span class="hljs-params"><span class="hljs-attr">item</span>: T</span>) =&gt;</span> <span class="hljs-built_in">string</span>
   <span class="hljs-attr">onPick</span>: <span class="hljs-function">(<span class="hljs-params"><span class="hljs-attr">item</span>: T</span>) =&gt;</span> <span class="hljs-built_in">void</span>
@@ -39,7 +40,8 @@
 </article>
 <article id="slide-2" class="slide-card" aria-labelledby="titre-1" hidden>
 <p class="question-kicker">Composants génériques<span class="pill">02 / 03</span></p>
-<div class="prose"><h2 id="titre-1">Qui choisit T ?</h2><pre><code class="language-tsx">&lt;<span class="hljs-title class_">Choice</span>
+<div class="prose"><h2 id="titre-1">Qui choisit T ?</h2><p>Le bouton ci-dessous affiche « Dune ». Au clic, la console doit afficher 800. Comment TypeScript sait-il que <code>book.pages</code> est un nombre alors que vous n’avez écrit aucun type dans le JSX ?</p>
+<pre><code class="language-tsx">&lt;<span class="hljs-title class_">Choice</span>
   item={{ <span class="hljs-attr">title</span>: <span class="hljs-string">&#x27;Dune&#x27;</span>, <span class="hljs-attr">pages</span>: <span class="hljs-number">800</span> }}
   label={<span class="hljs-function"><span class="hljs-params">book</span> =&gt;</span> book.<span class="hljs-property">title</span>}
   onPick={<span class="hljs-function"><span class="hljs-params">book</span> =&gt;</span> <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(book.<span class="hljs-property">pages</span>)}

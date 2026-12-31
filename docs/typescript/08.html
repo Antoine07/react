@@ -25,19 +25,21 @@
 <div class="content-column"><div id="slides">
 <article id="slide-1" class="slide-card" aria-labelledby="titre-0" >
 <p class="question-kicker">Comprendre les génériques<span class="pill">01 / 04</span></p>
-<div class="prose"><h2 id="titre-0">Pourquoi les chevrons ?</h2><pre><code class="language-ts"><span class="hljs-keyword">function</span> first&lt;T&gt;(<span class="hljs-attr">items</span>: T[]): T | <span class="hljs-literal">undefined</span> {
+<div class="prose"><h2 id="titre-0">Pourquoi les chevrons ?</h2><p>Vous voulez récupérer la première ville d’une liste, puis le premier score d’une autre. La logique est identique. Comment écrire une seule fonction qui conserve la différence entre une ville et un score ?</p>
+<pre><code class="language-ts"><span class="hljs-keyword">function</span> first&lt;T&gt;(<span class="hljs-attr">items</span>: T[]): T | <span class="hljs-literal">undefined</span> {
   <span class="hljs-keyword">return</span> items[<span class="hljs-number">0</span>]
 }
 
 <span class="hljs-keyword">const</span> city = <span class="hljs-title function_">first</span>([<span class="hljs-string">&#x27;Lyon&#x27;</span>, <span class="hljs-string">&#x27;Paris&#x27;</span>])
 <span class="hljs-keyword">const</span> score = <span class="hljs-title function_">first</span>([<span class="hljs-number">12</span>, <span class="hljs-number">16</span>])
 </code></pre>
-<p><code>T</code> représente le type d’un élément. Le type est déterminé pour chaque appel. La liste peut être vide, donc <code>undefined</code> fait partie du résultat.</p>
+<p>Lisez <code>first&lt;T&gt;</code> comme « pour un type d’élément <code>T</code> ». Au premier appel, TypeScript remplace <code>T</code> par <code>string</code>. Au second, il le remplace par <code>number</code>. Dans les deux cas, la liste pourrait être vide, d’où <code>undefined</code>.</p>
 <figure class="route-map"><figcaption>Une fonction, plusieurs appels</figcaption><div class="route-parts"><span>first(['Lyon'])<strong>string ou undefined</strong></span><span>first([12])<strong>number ou undefined</strong></span><span>first&lt;number&gt;([])<strong>undefined à l’exécution</strong></span></div></figure></div>
 </article>
 <article id="slide-2" class="slide-card" aria-labelledby="titre-1" hidden>
 <p class="question-kicker">Comprendre les génériques<span class="pill">02 / 04</span></p>
-<div class="prose"><h2 id="titre-1">Limiter les valeurs acceptées</h2><pre><code class="language-ts"><span class="hljs-keyword">function</span> initials&lt;T <span class="hljs-keyword">extends</span> { <span class="hljs-attr">name</span>: <span class="hljs-built_in">string</span> }&gt;(<span class="hljs-attr">item</span>: T) {
+<div class="prose"><h2 id="titre-1">Limiter les valeurs acceptées</h2><p>Si vous essayez de lire <code>item.name</code> sur un type <code>T</code> quelconque, TypeScript vous arrête. Après tout, <code>T</code> pourrait être un nombre. Précisons ce que tous les objets reçus ont en commun.</p>
+<pre><code class="language-ts"><span class="hljs-keyword">function</span> initials&lt;T <span class="hljs-keyword">extends</span> { <span class="hljs-attr">name</span>: <span class="hljs-built_in">string</span> }&gt;(<span class="hljs-attr">item</span>: T) {
   <span class="hljs-keyword">return</span> item.<span class="hljs-property">name</span>.<span class="hljs-title function_">slice</span>(<span class="hljs-number">0</span>, <span class="hljs-number">2</span>).<span class="hljs-title function_">toUpperCase</span>()
 }
 
@@ -48,7 +50,8 @@
 </article>
 <article id="slide-3" class="slide-card" aria-labelledby="titre-2" hidden>
 <p class="question-kicker">Comprendre les génériques<span class="pill">03 / 04</span></p>
-<div class="prose"><h2 id="titre-2">Lire une clé existante</h2><pre><code class="language-ts"><span class="hljs-keyword">const</span> book = { <span class="hljs-attr">title</span>: <span class="hljs-string">&#x27;Dune&#x27;</span>, <span class="hljs-attr">pages</span>: <span class="hljs-number">800</span> }
+<div class="prose"><h2 id="titre-2">Lire une clé existante</h2><p>Avec le même livre, <code>read(book, 'title')</code> doit fournir du texte et <code>read(book, 'pages')</code> un nombre. Ici, le type du résultat dépend de la clé demandée.</p>
+<pre><code class="language-ts"><span class="hljs-keyword">const</span> book = { <span class="hljs-attr">title</span>: <span class="hljs-string">&#x27;Dune&#x27;</span>, <span class="hljs-attr">pages</span>: <span class="hljs-number">800</span> }
 <span class="hljs-keyword">type</span> <span class="hljs-title class_">Book</span> = <span class="hljs-keyword">typeof</span> book
 <span class="hljs-keyword">type</span> <span class="hljs-title class_">Key</span> = keyof <span class="hljs-title class_">Book</span> <span class="hljs-comment">// &#x27;title&#x27; ou &#x27;pages&#x27;</span>
 

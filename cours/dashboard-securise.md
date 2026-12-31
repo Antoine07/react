@@ -1,5 +1,5 @@
 ## Qui peut ouvrir le tableau de bord ?
-Un professeur copie le lien d’une fiche. Un visiteur ouvre le même lien. Doit-il voir les notes de l’étudiant ?
+Un professeur envoie le lien de la fiche de Lin à un collègue. Le lien arrive aussi chez un visiteur. Si les deux ouvrent exactement la même adresse, comment décider qui pourra lire les scores ?
 
 <figure class="route-map">
 <figcaption>Une adresse, trois résultats possibles</figcaption>
@@ -14,7 +14,7 @@ TanStack Router décide quelle page présenter. L’API vérifie les droits à c
 [Routes protégées et contrôle côté serveur](https://tanstack.com/router/latest/docs/framework/react/guide/authenticated-routes)
 
 ## Outlet · Garder le menu quand la page change
-Le menu reste visible pendant que le contenu passe de l’accueil au profil. On place le menu dans le composant parent.
+Vous passez de l’accueil à « Mon compte ». Le contenu change, mais le menu appartient aux deux pages. Où l’écrire pour éviter de le répéter dans chaque composant ?
 
 ```text
 /connexion
@@ -55,7 +55,7 @@ Le chemin `profil` complète celui du parent. Dans l’arbre, `dashboardRoute.ad
 **Si seul le menu apparaît**, vérifiez la présence de `<Outlet />` et le rattachement de la page enfant à son parent.
 
 ## beforeLoad · Contrôler l’entrée dans un espace privé
-Une personne ouvre directement `/dashboard/profil`. Le routeur vérifie d’abord la session sur la route parente.
+Une personne a enregistré `/dashboard/profil` dans ses favoris. Elle peut donc ouvrir son profil sans passer par l’accueil. Pour couvrir tous les chemins d’accès, placez la vérification sur leur parent commun, `/dashboard`.
 
 ```jsx
 import { createRoute, redirect } from '@tanstack/react-router'
@@ -79,7 +79,7 @@ La redirection interrompt le chargement des pages enfants. Sinon, elles reçoive
 ## @exercice 39
 
 ## 401 ou 403 · Pourquoi l’accès est-il refusé ?
-Le compte visiteur peut ouvrir son profil. Il ne peut pas lire les scores. La règle sur le rôle concerne donc uniquement la branche des étudiants.
+Une personne connectée peut consulter son profil et se voir refuser les scores. La session est valide. C’est le rôle qui compte ici. Ajoutons ce second contrôle sur la route `students` pour qu’il s’applique aussi aux fiches.
 
 ```jsx
 beforeLoad: ({ context }) => {
@@ -104,7 +104,7 @@ Masquer le lien « Étudiants » ne suffit pas. Même si la requête arrive dire
 ## @exercice 40
 
 ## Comment calculer les statistiques ?
-Le professeur voit deux étudiants. Ada a validé 2 exercices sur 5 et Lin 1 sur 5. La promotion a donc validé **3 exercices sur 10, soit 30 %**.
+Ada a validé 2 exercices sur 5 et Lin 1 sur 5. Au total, le groupe a validé **3 exercices sur 10, soit 30 %**. Vous tapez « Lin ». Sa progression individuelle est de 20 %. Quel pourcentage doit rester dans le bilan du groupe ?
 
 <figure class="route-map">
 <figcaption>Tableau de bord du professeur</figcaption>
@@ -122,7 +122,7 @@ const percent = capacity ? Math.round(100 * total / capacity) : 0
 La recherche change les lignes visibles. Les statistiques utilisent toujours la liste complète. Si le groupe est vide, le taux vaut 0 %.
 
 ## Déconnexion · Que deviennent les données ?
-Le professeur se déconnecte. Le visiteur utilise le même navigateur et clique sur « Précédent ». Les scores doivent rester invisibles.
+Le professeur se déconnecte. Un visiteur prend sa place sur le même navigateur et clique sur « Précédent ». Même si l’API refuse toute nouvelle lecture, une ancienne réponse peut encore se trouver dans le cache. Comment éviter d’afficher les scores des étudiants ?
 
 | Moment | Comportement attendu |
 |---|---|

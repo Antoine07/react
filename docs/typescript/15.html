@@ -24,7 +24,8 @@
 <div class="content-column"><div id="slides">
 <article id="slide-1" class="slide-card" aria-labelledby="titre-0" >
 <p class="question-kicker">TanStack Query et TypeScript<span class="pill">01 / 03</span></p>
-<div class="prose"><h2 id="titre-0">Où déclarer le type des données ?</h2><pre><code class="language-ts"><span class="hljs-keyword">import</span> { z } <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;zod&#x27;</span>
+<div class="prose"><h2 id="titre-0">Où déclarer le type des données ?</h2><p>L’API doit renvoyer <code>[&quot;Ada&quot;, &quot;Lin&quot;]</code>. Que se passe-t-il si elle renvoie <code>[&quot;Ada&quot;, 42]</code> ? Vérifions la liste dans la fonction qui interroge le serveur. Les composants qui l’utilisent pourront alors se fier au résultat.</p>
+<pre><code class="language-ts"><span class="hljs-keyword">import</span> { z } <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;zod&#x27;</span>
 
 <span class="hljs-keyword">const</span> <span class="hljs-title class_">Names</span> = z.<span class="hljs-title function_">array</span>(z.<span class="hljs-title function_">string</span>())
 
@@ -39,7 +40,8 @@
 </article>
 <article id="slide-2" class="slide-card" aria-labelledby="titre-1" hidden>
 <p class="question-kicker">TanStack Query et TypeScript<span class="pill">02 / 03</span></p>
-<div class="prose"><h2 id="titre-1">Quand peut-on lire data ?</h2><pre><code class="language-tsx"><span class="hljs-keyword">function</span> <span class="hljs-title function_">NamesList</span>(<span class="hljs-params"></span>) {
+<div class="prose"><h2 id="titre-1">Quand peut-on lire data ?</h2><p>À l’ouverture de la page, la première réponse se fait encore attendre. Un appel immédiat à <code>query.data.join(', ')</code> risque donc d’échouer. Écartons d’abord les situations où nous ne pouvons pas afficher les noms.</p>
+<pre><code class="language-tsx"><span class="hljs-keyword">function</span> <span class="hljs-title function_">NamesList</span>(<span class="hljs-params"></span>) {
   <span class="hljs-keyword">const</span> query = <span class="hljs-title function_">useQuery</span>({ <span class="hljs-attr">queryKey</span>: [<span class="hljs-string">&#x27;names&#x27;</span>], <span class="hljs-attr">queryFn</span>: getNames })
   <span class="hljs-keyword">if</span> (query.<span class="hljs-property">isPending</span>) <span class="hljs-keyword">return</span> <span class="language-xml"><span class="hljs-tag">&lt;<span class="hljs-name">p</span>&gt;</span>Chargement…<span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span></span>
   <span class="hljs-keyword">if</span> (query.<span class="hljs-property">isError</span>) <span class="hljs-keyword">return</span> <span class="language-xml"><span class="hljs-tag">&lt;<span class="hljs-name">p</span>&gt;</span>{query.error.message}<span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span></span>

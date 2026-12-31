@@ -24,7 +24,8 @@
 <div class="content-column"><div id="slides">
 <article id="slide-1" class="slide-card" aria-labelledby="titre-0" >
 <p class="question-kicker">Une route Express en TypeScript<span class="pill">01 / 03</span></p>
-<div class="prose"><h2 id="titre-0">Un paramètre d’URL arrive sous forme de texte</h2><pre><code class="language-ts"><span class="hljs-keyword">import</span> <span class="hljs-keyword">type</span> { <span class="hljs-title class_">Request</span>, <span class="hljs-title class_">Response</span> } <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;express&#x27;</span>
+<div class="prose"><h2 id="titre-0">Un paramètre d’URL arrive sous forme de texte</h2><p>Vous ouvrez <code>/pages/3</code>. Pour calculer la page suivante, vous ajoutez 1 au paramètre reçu. Sans conversion, vous obtiendriez <code>'31'</code>. Convertissons le texte, puis vérifions que le résultat représente un numéro de page valide.</p>
+<pre><code class="language-ts"><span class="hljs-keyword">import</span> <span class="hljs-keyword">type</span> { <span class="hljs-title class_">Request</span>, <span class="hljs-title class_">Response</span> } <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;express&#x27;</span>
 
 <span class="hljs-keyword">type</span> <span class="hljs-title class_">Result</span> = { <span class="hljs-attr">page</span>: <span class="hljs-built_in">number</span> } | { <span class="hljs-attr">message</span>: <span class="hljs-built_in">string</span> }
 
@@ -42,7 +43,8 @@
 </article>
 <article id="slide-2" class="slide-card" aria-labelledby="titre-1" hidden>
 <p class="question-kicker">Une route Express en TypeScript<span class="pill">02 / 03</span></p>
-<div class="prose"><h2 id="titre-1">Comment choisir le statut ?</h2><div class="table-wrap"><table>
+<div class="prose"><h2 id="titre-1">Comment choisir le statut ?</h2><p>La fonction précédente vérifie la forme du numéro. Elle accepte 99 même si le document ne compte que dix pages. Pour distinguer un numéro invalide d’une page absente, il reste à chercher la page dans le document.</p>
+<div class="table-wrap"><table>
 <thead>
 <tr>
 <th>Demande</th>

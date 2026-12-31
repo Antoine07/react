@@ -13,14 +13,14 @@
 <div class="toolbar-actions"><button class="text-button" id="print">Imprimer / PDF ↗</button><button class="text-button mobile-only" id="toggle-outline" aria-expanded="false" aria-controls="outline">Sommaire ☰</button></div></div>
 <div class="progress-line"><span id="position" role="status" aria-live="polite">Slide 1 sur 3</span><span id="progress-label"></span></div><progress id="progress" max="3" value="1" aria-label="Progression du chapitre"></progress>
 <div class="learning-layout"><aside class="sidebar" id="outline"><p class="sidebar-title">DANS CE CHAPITRE</p><nav class="slide-list" aria-label="Sommaire des slides">
-<a class="slide-link" href="#1" data-slide-link="1"><small>01</small><span>Décrire les comportements à conserver avant de réorganiser le code</span></a>
+<a class="slide-link" href="#1" data-slide-link="1"><small>01</small><span>Comment vérifier qu’une réorganisation conserve le même comportement ?</span></a>
 <a class="slide-link" href="#2" data-slide-link="2"><span>Atelier 30 · Réorganiser une liste sans changer son comportement</span></a>
 <a class="slide-link" href="#3" data-slide-link="3"><small>03</small><span>Relecture croisée</span></a></nav>
 <p class="keyboard-note"><kbd>←</kbd> <kbd>→</kbd> Naviguer · <kbd>F</kbd> Plein écran</p><a class="source-link" href="projet.html">Projet fil rouge ↗</a><a class="source-link" href="ressources.html">Exemples et ressources ↗</a></aside>
 <div class="content-column"><div id="slides">
 <article id="slide-1" class="slide-card" aria-labelledby="titre-0" >
 <p class="question-kicker">Réorganiser le code<span class="pill">01 / 03</span></p>
-<div class="prose"><h2 id="titre-0">Décrire les comportements à conserver avant de réorganiser le code</h2><p>Relevez le comportement de la liste avant de déplacer le code. Remplissez la dernière colonne après chaque modification.</p>
+<div class="prose"><h2 id="titre-0">Comment vérifier qu’une réorganisation conserve le même comportement ?</h2><p>Vous déplacez la recherche dans un Hook. La liste s’affiche toujours, mais le champ se vide à chaque validation. Pour repérer ce genre de changement, rejouez le même scénario avant et après chaque modification.</p>
 <div class="table-wrap"><table>
 <thead>
 <tr>
@@ -65,7 +65,7 @@
 </article>
 <article id="slide-3" class="slide-card" aria-labelledby="titre-2" hidden>
 <p class="question-kicker">Réorganiser le code<span class="pill">03 / 03</span></p>
-<div class="prose"><h2 id="titre-2">Relecture croisée</h2><p>Échangez le code avec un binôme. Retrouvez où changer l’adresse de lecture, où le bouton est désactivé et où la validation met à jour le score.</p>
+<div class="prose"><h2 id="titre-2">Relecture croisée</h2><p>Confiez votre code à un binôme avec une demande précise. « On change l’adresse de la liste. Quel fichier ouvrirais-tu ? » Recommencez avec la limite des validations, puis avec le texte du bouton. Si la réponse est difficile à trouver, regardez ensemble où ces responsabilités se mélangent.</p>
 <p>Pour cette liste, quelques props suffisent. Un contexte devient utile lorsque plusieurs branches éloignées ont besoin des mêmes données.</p>
 <p>Le Hook demande la liste, le reducer décide du prochain état et le composant affiche les cartes.</p>
 </div>

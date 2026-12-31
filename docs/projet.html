@@ -22,7 +22,7 @@
 <div class="content-column"><div id="slides">
 <article id="slide-1" class="slide-card" aria-labelledby="titre-0" >
 <p class="question-kicker">Projet fil rouge<span class="pill">01 / 05</span></p>
-<div class="prose"><h2 id="titre-0">Suivre les exercices d’une promotion</h2><p>Créez un tableau de bord pour un formateur. Il doit pouvoir rechercher un étudiant, valider son travail et voir combien d’exercices la classe a terminés.</p>
+<div class="prose"><h2 id="titre-0">Suivre les exercices d’une promotion</h2><p>Un formateur recherche Lin, valide un exercice et ouvre sa fiche pour vérifier son score. En revenant à la liste, il veut retrouver sa recherche et le total de toute la promotion. C’est le parcours que vous allez construire dans votre tableau de bord.</p>
 <p>Si Lin gagne un point, sa carte, sa fiche et le total changent ensemble. Masquer Ada avec un filtre ne doit jamais retirer ses points du total.</p>
 <p>Les exercices courts sont indépendants. En fin de journée, un atelier reprend le tableau de bord. Vous pouvez faire chaque atelier séparément ou enrichir le même projet pendant les cinq jours.</p>
 <p><a href="dom.html">Commencer par le compteur natif</a> · <a href="ressources.html">Retrouver les fichiers de travail</a></p>
@@ -30,7 +30,8 @@
 </article>
 <article id="slide-2" class="slide-card" aria-labelledby="titre-1" hidden>
 <p class="question-kicker">Projet fil rouge<span class="pill">02 / 05</span></p>
-<div class="prose"><h2 id="titre-1">Modèle de données</h2><div class="table-wrap"><table>
+<div class="prose"><h2 id="titre-1">Modèle de données</h2><p>Deux étudiants peuvent porter le même prénom. Pour ajouter un point à la bonne personne, chaque fiche comporte un identifiant stable. Le nom sert à l’affichage et le nombre d’exercices validés sert au calcul du total.</p>
+<div class="table-wrap"><table>
 <thead>
 <tr>
 <th>Champ</th>
@@ -62,7 +63,8 @@
 </article>
 <article id="slide-3" class="slide-card" aria-labelledby="titre-2" hidden>
 <p class="question-kicker">Projet fil rouge<span class="pill">03 / 05</span></p>
-<div class="prose"><h2 id="titre-2">Un atelier de synthèse par jour</h2><div class="table-wrap"><table>
+<div class="prose"><h2 id="titre-2">Un atelier de synthèse par jour</h2><p>À chaque étape, vérifiez ce que le formateur peut faire. Gardez aussi un exemple qui doit continuer à fonctionner quand vous enrichissez le tableau de bord.</p>
+<div class="table-wrap"><table>
 <thead>
 <tr>
 <th>Jour</th>
@@ -104,7 +106,7 @@
 </article>
 <article id="slide-4" class="slide-card" aria-labelledby="titre-3" hidden>
 <p class="question-kicker">Projet fil rouge<span class="pill">04 / 05</span></p>
-<div class="prose"><h2 id="titre-3">Architecture et validation</h2><p>Le projet final sépare les routes et la session dans <code>app</code>, les composants et les règles du groupe dans <code>features/students</code> et le transport dans <code>services</code>. L’API locale conserve les données pendant la durée du serveur.</p>
+<div class="prose"><h2 id="titre-3">Architecture et validation</h2><p>Quand Lin gagne un point, le bouton, la requête et le calcul du total ont chacun un rôle. Dans le projet final, <code>features/students</code> contient les composants et les règles de calcul, <code>services</code> envoie les requêtes et <code>app</code> gère les routes et la session. L’API locale conserve les scores tant que le serveur fonctionne.</p>
 <p><strong>Scénario de réception</strong> — Connectez le professeur, recherchez « LIN », validez un exercice et ouvrez la fiche. Revenez, effacez le filtre et contrôlez le bilan. Déconnectez-vous et connectez le visiteur. Il doit voir un refus.</p>
 <p><strong>À expliquer</strong> — Où vit la saisie ? Pourquoi la clé reste-t-elle stable ? Quelle opération du serveur décide de la nouvelle valeur ? Que se passe-t-il si la réponse se perd ?</p>
 </div>

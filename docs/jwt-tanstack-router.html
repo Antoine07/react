@@ -24,7 +24,7 @@
 <div class="content-column"><div id="slides">
 <article id="slide-1" class="slide-card" aria-labelledby="titre-0" >
 <p class="question-kicker">3 · JWT et TanStack Router<span class="pill">01 / 07</span></p>
-<div class="prose"><h2 id="titre-0">Que se passe-t-il si on ouvre directement /dashboard ?</h2><p>Une personne a enregistré le lien du tableau de bord. Elle l’ouvre le lendemain. Comment savoir si elle est encore connectée ?</p>
+<div class="prose"><h2 id="titre-0">Que se passe-t-il si on ouvre directement /dashboard ?</h2><p>Camille ajoute <code>/dashboard</code> à ses favoris et ouvre le lien le lendemain. Elle arrive directement sur cette adresse. Aucune fonction du bouton « Connexion » n’a été exécutée. Où placer la vérification pour qu’elle fonctionne aussi dans ce cas ?</p>
 <div class="table-wrap"><table>
 <thead>
 <tr>
@@ -53,7 +53,7 @@
 </article>
 <article id="slide-2" class="slide-card" aria-labelledby="titre-1" hidden>
 <p class="question-kicker">3 · JWT et TanStack Router<span class="pill">02 / 07</span></p>
-<div class="prose"><h2 id="titre-1">GET /api/me · Qui est connecté ?</h2><p>Une seule route s’ajoute à l’API de démonstration. Elle utilise le même middleware <code>requireAuth</code>.</p>
+<div class="prose"><h2 id="titre-1">GET /api/me · Qui est connecté ?</h2><p>À l’ouverture du tableau de bord, la page a seulement besoin de connaître l’identité de la personne connectée. Ajoutons une route <code>GET /api/me</code> à Express. Le mot <code>me</code> désigne le compte reconnu à partir du cookie de cette requête. Le navigateur n’envoie aucun e-mail dans l’adresse.</p>
 <pre><code class="language-js">app.<span class="hljs-title function_">get</span>(<span class="hljs-string">&#x27;/api/me&#x27;</span>, requireAuth, <span class="hljs-function">(<span class="hljs-params">req, res</span>) =&gt;</span> {
   res.<span class="hljs-title function_">set</span>(<span class="hljs-string">&#x27;Cache-Control&#x27;</span>, <span class="hljs-string">&#x27;no-store&#x27;</span>)
   res.<span class="hljs-title function_">json</span>({ <span class="hljs-attr">email</span>: req.<span class="hljs-property">user</span> })
@@ -86,7 +86,8 @@
 </article>
 <article id="slide-3" class="slide-card" aria-labelledby="titre-2" hidden>
 <p class="question-kicker">3 · JWT et TanStack Router<span class="pill">03 / 07</span></p>
-<div class="prose"><h2 id="titre-2">beforeLoad · Vérifier avant d’afficher</h2><p>TanStack Router appelle <code>beforeLoad</code> avant de charger la page. Pour le tableau de bord, cette fonction demande <code>/api/me</code>.</p>
+<div class="prose"><h2 id="titre-2">beforeLoad · Vérifier avant d’afficher</h2><p>Un composant qui vérifie la connexion dans un effet a déjà effectué un premier rendu. Pour éviter d’afficher le tableau de bord pendant cette vérification, TanStack Router permet de l’effectuer à l’entrée de la route.</p>
+<p>Avant de charger la page, le routeur appelle <code>beforeLoad</code>. Cette fonction attend la réponse de <code>/api/me</code>. Elle peut laisser la navigation se poursuivre, rediriger le visiteur ou signaler une panne.</p>
 <pre><code class="language-jsx"><span class="hljs-keyword">const</span> dashboardRoute = <span class="hljs-title function_">createRoute</span>({
   <span class="hljs-attr">getParentRoute</span>: <span class="hljs-function">() =&gt;</span> rootRoute,
   <span class="hljs-attr">path</span>: <span class="hljs-string">&#x27;/dashboard&#x27;</span>,
@@ -114,7 +115,8 @@
 </article>
 <article id="slide-4" class="slide-card" aria-labelledby="titre-3" hidden>
 <p class="question-kicker">3 · JWT et TanStack Router<span class="pill">04 / 07</span></p>
-<div class="prose"><h2 id="titre-3">useRouteContext · D’où vient l’e-mail ?</h2><p>Quand <code>beforeLoad</code> renvoie <code>{ email }</code>, TanStack Router rend cette valeur disponible dans le contexte de la route.</p>
+<div class="prose"><h2 id="titre-3">useRouteContext · D’où vient l’e-mail ?</h2><p>La vérification vient de réussir. <code>beforeLoad</code> a déjà reçu l’e-mail de Camille. Faut-il redemander <code>/api/me</code> pour écrire le message de bienvenue ?</p>
+<p>En renvoyant <code>{ email }</code>, <code>beforeLoad</code> met cette valeur à la disposition de la page dans le <strong>contexte de la route</strong>. Le composant peut la lire directement.</p>
 <pre><code class="language-jsx"><span class="hljs-keyword">function</span> <span class="hljs-title function_">Dashboard</span>(<span class="hljs-params"></span>) {
   <span class="hljs-keyword">const</span> { email } = dashboardRoute.<span class="hljs-title function_">useRouteContext</span>()
   <span class="hljs-keyword">return</span> <span class="language-xml"><span class="hljs-tag">&lt;<span class="hljs-name">h1</span>&gt;</span>Bienvenue {email}<span class="hljs-tag">&lt;/<span class="hljs-name">h1</span>&gt;</span></span>
@@ -131,7 +133,8 @@
 </article>
 <article id="slide-5" class="slide-card" aria-labelledby="titre-4" hidden>
 <p class="question-kicker">3 · JWT et TanStack Router<span class="pill">05 / 07</span></p>
-<div class="prose"><h2 id="titre-4">useNavigate ou redirect ?</h2><p>Après la réussite du formulaire, <code>Login</code> ouvre le tableau de bord. Le routeur vérifie alors la session.</p>
+<div class="prose"><h2 id="titre-4">useNavigate ou redirect ?</h2><p>Deux actions peuvent conduire au même formulaire de connexion. Une personne clique sur « Se déconnecter », ou une vérification refuse l’accès à une route privée. Comment choisir entre <code>navigate</code> et <code>redirect</code> ?</p>
+<p>Regardez <strong>où la décision est prise</strong>. Dans un composant, le gestionnaire d’un événement peut demander une navigation après une réponse réussie. Par exemple, <code>Login</code> ouvre le tableau de bord après confirmation des identifiants.</p>
 <pre><code class="language-jsx"><span class="hljs-keyword">const</span> navigate = <span class="hljs-title function_">useNavigate</span>()
 
 <span class="hljs-keyword">async</span> <span class="hljs-keyword">function</span> <span class="hljs-title function_">login</span>(<span class="hljs-params">event</span>) {
@@ -172,7 +175,8 @@
 </article>
 <article id="slide-6" class="slide-card" aria-labelledby="titre-5" hidden>
 <p class="question-kicker">3 · JWT et TanStack Router<span class="pill">06 / 07</span></p>
-<div class="prose"><h2 id="titre-5">Et si le jeton expire pendant la lecture ?</h2><p>Le tableau de bord est ouvert depuis quinze minutes. La personne clique sur « Lire les données privées ». Sa page est encore visible, mais le jeton a expiré.</p>
+<div class="prose"><h2 id="titre-5">Et si le jeton expire pendant la lecture ?</h2><p>Camille ouvre le tableau de bord au moment de sa connexion. Elle s’absente quinze minutes puis clique sur « Lire les données privées ». Son JWT a expiré entre-temps. Pourtant, la page est toujours là.</p>
+<p><code>beforeLoad</code> a vérifié la session à l’entrée de la route. Le clic ne change aucune adresse. C’est la réponse de la nouvelle requête qui indique si la lecture est encore autorisée.</p>
 <pre><code class="language-js"><span class="hljs-keyword">const</span> response = <span class="hljs-keyword">await</span> <span class="hljs-title function_">fetch</span>(<span class="hljs-string">&#x27;/api/private&#x27;</span>)
 <span class="hljs-keyword">if</span> (response.<span class="hljs-property">status</span> === <span class="hljs-number">401</span>) {
   <span class="hljs-keyword">await</span> <span class="hljs-title function_">navigate</span>({ <span class="hljs-attr">to</span>: <span class="hljs-string">&#x27;/login&#x27;</span>, <span class="hljs-attr">replace</span>: <span class="hljs-literal">true</span> })

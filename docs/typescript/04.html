@@ -26,7 +26,8 @@
 <div class="content-column"><div id="slides">
 <article id="slide-1" class="slide-card" aria-labelledby="titre-0" >
 <p class="question-kicker">Unions et narrowing<span class="pill">01 / 05</span></p>
-<div class="prose"><h2 id="titre-0">Limiter les valeurs autorisées</h2><pre><code class="language-ts"><span class="hljs-keyword">type</span> <span class="hljs-title class_">Role</span> = <span class="hljs-string">&#x27;admin&#x27;</span> | <span class="hljs-string">&#x27;teacher&#x27;</span> | <span class="hljs-string">&#x27;student&#x27;</span>
+<div class="prose"><h2 id="titre-0">Limiter les valeurs autorisées</h2><p>Vous avez écrit <code>'teatcher'</code> au lieu de <code>'teacher'</code>. Un paramètre de type <code>string</code> l’accepterait sans difficulté. Comment signaler l’erreur dès l’appel ?</p>
+<pre><code class="language-ts"><span class="hljs-keyword">type</span> <span class="hljs-title class_">Role</span> = <span class="hljs-string">&#x27;admin&#x27;</span> | <span class="hljs-string">&#x27;teacher&#x27;</span> | <span class="hljs-string">&#x27;student&#x27;</span>
 
 <span class="hljs-keyword">function</span> <span class="hljs-title function_">canEdit</span>(<span class="hljs-params"><span class="hljs-attr">role</span>: <span class="hljs-title class_">Role</span></span>) {
   <span class="hljs-keyword">return</span> role === <span class="hljs-string">&#x27;admin&#x27;</span> || role === <span class="hljs-string">&#x27;teacher&#x27;</span>
@@ -40,9 +41,10 @@
 </article>
 <article id="slide-2" class="slide-card" aria-labelledby="titre-1" hidden>
 <p class="question-kicker">Unions et narrowing<span class="pill">02 / 05</span></p>
-<div class="prose"><h2 id="titre-1">Comment préciser le type dans une branche ?</h2><pre><code class="language-ts"><span class="hljs-keyword">type</span> <span class="hljs-title class_">Contact</span> = { <span class="hljs-attr">email</span>: <span class="hljs-built_in">string</span> } | { <span class="hljs-attr">phone</span>: <span class="hljs-built_in">string</span> }
+<div class="prose"><h2 id="titre-1">Comment préciser le type dans une branche ?</h2><p>Pour envoyer une confirmation, vous recevez soit une adresse e-mail, soit un numéro de téléphone. Avant de lire <code>email</code>, il faut savoir si cette propriété existe.</p>
+<pre><code class="language-ts"><span class="hljs-keyword">type</span> <span class="hljs-title class_">Recipient</span> = { <span class="hljs-attr">email</span>: <span class="hljs-built_in">string</span> } | { <span class="hljs-attr">phone</span>: <span class="hljs-built_in">string</span> }
 
-<span class="hljs-keyword">function</span> <span class="hljs-title function_">destination</span>(<span class="hljs-params"><span class="hljs-attr">contact</span>: <span class="hljs-title class_">Contact</span></span>) {
+<span class="hljs-keyword">function</span> <span class="hljs-title function_">destination</span>(<span class="hljs-params"><span class="hljs-attr">contact</span>: <span class="hljs-title class_">Recipient</span></span>) {
   <span class="hljs-keyword">if</span> (<span class="hljs-string">&#x27;email&#x27;</span> <span class="hljs-keyword">in</span> contact) <span class="hljs-keyword">return</span> contact.<span class="hljs-property">email</span>
   <span class="hljs-keyword">return</span> contact.<span class="hljs-property">phone</span>
 }
@@ -52,7 +54,7 @@
 </article>
 <article id="slide-3" class="slide-card" aria-labelledby="titre-2" hidden>
 <p class="question-kicker">Unions et narrowing<span class="pill">03 / 05</span></p>
-<div class="prose"><h2 id="titre-2">Une seule situation à la fois</h2><p>Avec deux indicateurs <code>isLoading</code> et <code>hasError</code>, les deux peuvent être vrais simultanément. Quel écran choisir ?</p>
+<div class="prose"><h2 id="titre-2">Une seule situation à la fois</h2><p>Imaginez deux indicateurs, <code>isLoading</code> et <code>isAuthenticated</code>. S’ils valent tous les deux <code>true</code>, faut-il afficher « Vérification… » ou l’e-mail ? Pour notre écran, nous voulons choisir une seule situation à la fois.</p>
 <pre><code class="language-ts"><span class="hljs-keyword">type</span> <span class="hljs-title class_">Session</span> =
   | { <span class="hljs-attr">status</span>: <span class="hljs-string">&#x27;loading&#x27;</span> }
   | { <span class="hljs-attr">status</span>: <span class="hljs-string">&#x27;anonymous&#x27;</span> }
@@ -64,7 +66,8 @@
 </article>
 <article id="slide-4" class="slide-card" aria-labelledby="titre-3" hidden>
 <p class="question-kicker">Unions et narrowing<span class="pill">04 / 05</span></p>
-<div class="prose"><h2 id="titre-3">Lire seulement les données disponibles</h2><pre><code class="language-ts"><span class="hljs-keyword">function</span> <span class="hljs-title function_">greeting</span>(<span class="hljs-params"><span class="hljs-attr">session</span>: <span class="hljs-title class_">Session</span></span>) {
+<div class="prose"><h2 id="titre-3">Lire seulement les données disponibles</h2><p>Une personne anonyme n’a pas d’e-mail à afficher. Comment écrire le message de bienvenue pour que TypeScript sache à quel moment l’adresse est disponible ?</p>
+<pre><code class="language-ts"><span class="hljs-keyword">function</span> <span class="hljs-title function_">greeting</span>(<span class="hljs-params"><span class="hljs-attr">session</span>: <span class="hljs-title class_">Session</span></span>) {
   <span class="hljs-keyword">if</span> (session.<span class="hljs-property">status</span> === <span class="hljs-string">&#x27;loading&#x27;</span>) <span class="hljs-keyword">return</span> <span class="hljs-string">&#x27;Vérification…&#x27;</span>
   <span class="hljs-keyword">if</span> (session.<span class="hljs-property">status</span> === <span class="hljs-string">&#x27;anonymous&#x27;</span>) <span class="hljs-keyword">return</span> <span class="hljs-string">&#x27;Se connecter&#x27;</span>
   <span class="hljs-keyword">return</span> <span class="hljs-string">&#x27;Bienvenue &#x27;</span> + session.<span class="hljs-property">email</span>

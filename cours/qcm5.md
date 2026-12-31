@@ -1,4 +1,6 @@
 ## Fiche de révision · La qualité
+Votre test réussit, mais un utilisateur ne peut pas valider son exercice au clavier. Quel comportement avez-vous réellement vérifié ?
+
 - Un test décrit une action et le résultat attendu.
 - Si la réponse arrive plus tard, le test attend ce que l’utilisateur verra.
 - Un essai au clavier complète les tests automatisés.

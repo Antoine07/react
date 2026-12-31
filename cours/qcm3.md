@@ -1,4 +1,6 @@
 ## Fiche de révision · La session
+Vous ouvrez le lien d’une fiche privée. Le routeur reconnaît l’adresse. Que reste-t-il à vérifier avant de montrer les scores ?
+
 - L’adresse choisit la fiche. Le parent garde la recherche.
 - Pendant la lecture, la page indique qu’elle attend. Ensuite, elle affiche la liste, un message de liste vide ou une erreur.
 - Le serveur vérifie l’identité et les droits à chaque demande privée.

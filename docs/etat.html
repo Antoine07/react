@@ -13,7 +13,7 @@
 <div class="toolbar-actions"><button class="text-button" id="print">Imprimer / PDF ↗</button><button class="text-button mobile-only" id="toggle-outline" aria-expanded="false" aria-controls="outline">Sommaire ☰</button></div></div>
 <div class="progress-line"><span id="position" role="status" aria-live="polite">Slide 1 sur 9</span><span id="progress-label"></span></div><progress id="progress" max="9" value="1" aria-label="Progression du chapitre"></progress>
 <div class="learning-layout"><aside class="sidebar" id="outline"><p class="sidebar-title">DANS CE CHAPITRE</p><nav class="slide-list" aria-label="Sommaire des slides">
-<a class="slide-link" href="#1" data-slide-link="1"><small>01</small><span>useState · Comment garder une valeur après un clic ?</span></a>
+<a class="slide-link" href="#1" data-slide-link="1"><small>01</small><span>Pourquoi une variable locale ne suffit-elle pas ?</span></a>
 <a class="slide-link" href="#2" data-slide-link="2"><small>02</small><span>Un compteur par étudiant</span></a>
 <a class="slide-link" href="#3" data-slide-link="3"><span>Exercice 05 · Compter les points de deux équipes</span></a>
 <a class="slide-link" href="#4" data-slide-link="4"><small>04</small><span>Du clic à l’écran</span></a>
@@ -26,7 +26,21 @@
 <div class="content-column"><div id="slides">
 <article id="slide-1" class="slide-card" aria-labelledby="titre-0" >
 <p class="question-kicker">La mémoire du composant<span class="pill">01 / 09</span></p>
-<div class="prose"><h2 id="titre-0">useState · Comment garder une valeur après un clic ?</h2><p>Le bouton « Afficher » révèle un code et devient « Masquer ». Comment savoir quel texte afficher au prochain clic ?</p>
+<div class="prose"><h2 id="titre-0">Pourquoi une variable locale ne suffit-elle pas ?</h2><p>Vous voulez un bouton qui affiche le nombre de clics. Essayons d’abord avec une variable locale. Que devrait afficher le bouton au premier clic ?</p>
+<pre><code class="language-jsx"><span class="hljs-keyword">function</span> <span class="hljs-title function_">Counter</span>(<span class="hljs-params"></span>) {
+  <span class="hljs-keyword">let</span> count = <span class="hljs-number">0</span>
+
+  <span class="hljs-keyword">function</span> <span class="hljs-title function_">increment</span>(<span class="hljs-params"></span>) {
+    count += <span class="hljs-number">1</span>
+    <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(count)
+  }
+
+  <span class="hljs-keyword">return</span> <span class="language-xml"><span class="hljs-tag">&lt;<span class="hljs-name">button</span> <span class="hljs-attr">onClick</span>=<span class="hljs-string">{increment}</span>&gt;</span>{count}<span class="hljs-tag">&lt;/<span class="hljs-name">button</span>&gt;</span></span>
+}
+</code></pre>
+<p>La console affiche 1, puis 2. Le bouton affiche toujours 0. Modifier <code>count</code> ne demande aucun nouvel affichage à React. Et si React rappelle <code>Counter</code> pour une autre raison, la ligne <code>let count = 0</code> crée une nouvelle variable qui repart de zéro.</p>
+<p>Il nous faut donc deux choses. <strong>Conserver une valeur entre les appels du composant et demander un nouvel affichage quand elle change.</strong> Le Hook <code>useState</code> fait les deux.</p>
+<p>Observez le même besoin avec un bouton qui révèle un code. Il suffit de retenir si le code est visible pour choisir le texte du bouton et masquer ou montrer le code.</p>
 <div data-lab><iframe title="Afficher ou masquer un code fictif" src="exemples/visibility.html" class="double"></iframe>
 <details><summary>Modifier le code et tester</summary>
 <textarea class="editor" aria-label="Code de la démonstration" rows="17" spellcheck="false">function SecretField() {
@@ -77,7 +91,7 @@ ReactDOM.createRoot(document.getElementById('root')).render(&lt;SecretField /&gt
 </article>
 <article id="slide-2" class="slide-card" aria-labelledby="titre-1" hidden>
 <p class="question-kicker">La mémoire du composant<span class="pill">02 / 09</span></p>
-<div class="prose"><h2 id="titre-1">Un compteur par étudiant</h2><p>Ada gagne un point. Lin doit rester à zéro. Pour cela, chaque <code>Counter</code> garde son propre score.</p>
+<div class="prose"><h2 id="titre-1">Un compteur par étudiant</h2><p>Reprenons le compteur qui restait à zéro. Cette fois, confions le score à React. Si on affiche <code>&lt;Counter name=&quot;Ada&quot; /&gt;</code> et <code>&lt;Counter name=&quot;Lin&quot; /&gt;</code> côte à côte, chaque emplacement a sa propre mémoire.</p>
 <pre><code class="language-jsx"><span class="hljs-keyword">function</span> <span class="hljs-title function_">Counter</span>(<span class="hljs-params">{ name }</span>) {
   <span class="hljs-keyword">const</span> [count, setCount] = <span class="hljs-title class_">React</span>.<span class="hljs-title function_">useState</span>(<span class="hljs-number">0</span>)
   <span class="hljs-keyword">return</span> <span class="language-xml"><span class="hljs-tag">&lt;<span class="hljs-name">button</span> <span class="hljs-attr">onClick</span>=<span class="hljs-string">{()</span> =&gt;</span> setCount(count + 1)}&gt;
@@ -85,7 +99,7 @@ ReactDOM.createRoot(document.getElementById('root')).render(&lt;SecretField /&gt
   <span class="hljs-tag">&lt;/<span class="hljs-name">button</span>&gt;</span></span>
 }
 </code></pre>
-<p>Avec <code>let count = 0</code> dans la fonction, le compteur repartirait de zéro à chaque rendu. Avec <code>useState(0)</code>, le zéro sert au départ. React retient ensuite le score de chaque carte.</p>
+<p>Au départ, React fournit 0 à chaque compteur. Cliquez sur celui d’Ada. Sa fonction appelle <code>setCount(1)</code>. Au rendu suivant, React fournit 1 au compteur d’Ada. Lin conserve 0. Les deux cartes utilisent la même fonction <code>Counter</code> et chacune possède son propre état.</p>
 <div data-lab><iframe title="Compteur · Étape 5" src="exemples/05.html" class="double"></iframe>
 <details><summary>Modifier le code et tester</summary>
 <textarea class="editor" aria-label="Code de la démonstration" rows="16" spellcheck="false">function Counter({ name }) {
@@ -137,7 +151,7 @@ Verts   0   [ +1 ] [ +2 ] [ Remise à zéro ]
 </article>
 <article id="slide-4" class="slide-card" aria-labelledby="titre-3" hidden>
 <p class="question-kicker">La mémoire du composant<span class="pill">04 / 09</span></p>
-<div class="prose"><h2 id="titre-3">Du clic à l’écran</h2><p>Ada a 2 points. Elle clique sur « +1 ». À quel moment le 3 apparaît-il ?</p>
+<div class="prose"><h2 id="titre-3">Du clic à l’écran</h2><p>Ada a 2 points. Elle clique sur « +1 ». À quel moment le 3 apparaît-il ? Pour le comprendre, séparons ce que fait la fonction du bouton, ce que calcule React et ce que le navigateur finit par afficher.</p>
 <figure class="dg" data-diagram="render"><figcaption>À quel moment voit-on le 3 ?</figcaption><div class="dg-flow"><div class="dg-node event"><b>1 · Clic</b><span>+1 pour Ada</span></div><svg class="dg-link" width="32" height="22" aria-hidden="true" viewBox="0 0 32 22"><path d="M3 11H28M21 4L28 11L21 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="dg-node state"><b>2 · État</b><span>Score · <strong data-out="score">2</strong></span></div><svg class="dg-link" width="32" height="22" aria-hidden="true" viewBox="0 0 32 22"><path d="M3 11H28M21 4L28 11L21 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="dg-node component"><b>3 · Rendu</b><span>Vue · <strong data-out="view">2</strong></span></div><svg class="dg-link" width="32" height="22" aria-hidden="true" viewBox="0 0 32 22"><path d="M3 11H28M21 4L28 11L21 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="dg-node dom"><b>4 · Commit</b><span>DOM · <strong data-out="dom">2</strong></span></div><svg class="dg-link" width="32" height="22" aria-hidden="true" viewBox="0 0 32 22"><path d="M3 11H28M21 4L28 11L21 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="dg-node dom"><b>5 · Écran</b><span>Affiché · <strong data-out="screen">2</strong></span></div></div><div class="dg-controls"><button type="button" data-do="step">Étape suivante</button></div><div class="dg-status" role="status">Avant le clic, le DOM contient 2 et l’écran affiche 2. Avancez étape par étape.</div></figure>
 <ol>
 <li><strong>Clic</strong>. Le bouton demande à React de passer à 3.</li>
@@ -150,7 +164,8 @@ Verts   0   [ +1 ] [ +2 ] [ Remise à zéro ]
 </article>
 <article id="slide-5" class="slide-card" aria-labelledby="titre-4" hidden>
 <p class="question-kicker">La mémoire du composant<span class="pill">05 / 09</span></p>
-<div class="prose"><h2 id="titre-4">Pourquoi deux appels à setCount donnent-ils parfois 1 ?</h2><p>Le compteur part de 0. Pendant le clic, <code>count</code> garde la valeur du rendu en cours.</p>
+<div class="prose"><h2 id="titre-4">Pourquoi deux appels à setCount donnent-ils parfois 1 ?</h2><p>Vous voulez accorder deux points en un clic. Le premier réflexe est d’écrire deux fois <code>setCount(count + 1)</code>. Si vous partez de zéro, le bouton affiche pourtant 1. Pourquoi ?</p>
+<p>Chaque rendu donne à la fonction du clic un <strong>instantané</strong> du score. Dans la fonction créée quand le score vaut 0, chaque lecture de <code>count</code> donne 0, même après le premier appel à <code>setCount</code>.</p>
 <pre><code class="language-js"><span class="hljs-keyword">function</span> <span class="hljs-title function_">replaceTwice</span>(<span class="hljs-params"></span>) {
   <span class="hljs-title function_">setCount</span>(count + <span class="hljs-number">1</span>)
   <span class="hljs-title function_">setCount</span>(count + <span class="hljs-number">1</span>)
@@ -185,13 +200,14 @@ Verts   0   [ +1 ] [ +2 ] [ Remise à zéro ]
 </tr>
 </tbody>
 </table></div>
-<p>La console affiche encore <strong>0</strong> pendant le clic. Dans <code>previousCount =&gt; previousCount + 1</code>, React donne à la fonction le dernier résultat calculé. Le deuxième appel reçoit donc 1.</p>
+<p>Dans <code>replaceTwice</code>, les deux expressions demandent la même chose, « remplace le score par 1 ». Dans <code>incrementTwice</code>, chaque fonction reçoit le résultat de la précédente. La première transforme 0 en 1, la deuxième transforme 1 en 2.</p>
+<p><strong>Comment choisir ?</strong> Pour recommencer une partie, vous connaissez la valeur voulue, <code>setCount(0)</code>. Pour ajouter un point au score en attente, écrivez <code>setCount(previous =&gt; previous + 1)</code>.</p>
 <p><a href="https://fr.react.dev/learn/state-as-a-snapshot">L’état pendant un rendu</a> · <a href="https://fr.react.dev/learn/queueing-a-series-of-state-updates">Cumuler des mises à jour</a></p>
 </div>
 </article>
 <article id="slide-6" class="slide-card" aria-labelledby="titre-5" hidden>
 <p class="question-kicker">La mémoire du composant<span class="pill">06 / 09</span></p>
-<div class="prose"><h2 id="titre-5">Faut-il mémoriser le nombre de places libres ?</h2><p>Sur cinq places, deux sont réservées. Il en reste trois. Faut-il garder les deux nombres en mémoire ?</p>
+<div class="prose"><h2 id="titre-5">Faut-il mémoriser le nombre de places libres ?</h2><p>Vous avez cinq places et deux réservations. Une troisième personne réserve. Si vous mémorisez séparément le nombre de réservations et le nombre de places libres, il suffit d’oublier une mise à jour pour afficher « 3 réservées, 3 libres ». Comment rendre cette contradiction impossible ?</p>
 <pre><code class="language-jsx"><span class="hljs-keyword">const</span> [count, setCount] = <span class="hljs-title class_">React</span>.<span class="hljs-title function_">useState</span>(<span class="hljs-number">2</span>)
 <span class="hljs-keyword">const</span> remaining = <span class="hljs-number">5</span> - count
 </code></pre>
@@ -224,7 +240,7 @@ Verts   0   [ +1 ] [ +2 ] [ Remise à zéro ]
 </article>
 <article id="slide-7" class="slide-card" aria-labelledby="titre-6" hidden>
 <p class="question-kicker">La mémoire du composant<span class="pill">07 / 09</span></p>
-<div class="prose"><h2 id="titre-6">Modifier une réservation sans perdre son nom</h2><p>Il reste deux places pour le concert de jazz. Quand une personne réserve, il doit rester une place et le nom du concert doit toujours apparaître.</p>
+<div class="prose"><h2 id="titre-6">Modifier une réservation sans perdre son nom</h2><p>Une réservation change le nombre de places disponibles, mais le nom du concert reste le même. Si l’état contient à la fois le titre et les places, comment modifier une seule propriété sans perdre l’autre ?</p>
 <pre><code class="language-jsx"><span class="hljs-keyword">function</span> <span class="hljs-title function_">Concert</span>(<span class="hljs-params"></span>) {
   <span class="hljs-keyword">const</span> [show, setShow] = <span class="hljs-title class_">React</span>.<span class="hljs-title function_">useState</span>({ <span class="hljs-attr">title</span>: <span class="hljs-string">&#x27;Jazz&#x27;</span>, <span class="hljs-attr">seats</span>: <span class="hljs-number">2</span> })
 
@@ -241,14 +257,14 @@ Verts   0   [ +1 ] [ +2 ] [ Remise à zéro ]
 
 <span class="hljs-title class_">ReactDOM</span>.<span class="hljs-title function_">createRoot</span>(<span class="hljs-variable language_">document</span>.<span class="hljs-title function_">getElementById</span>(<span class="hljs-string">&#x27;root&#x27;</span>)).<span class="hljs-title function_">render</span>(<span class="language-xml"><span class="hljs-tag">&lt;<span class="hljs-name">Concert</span> /&gt;</span></span>)
 </code></pre>
-<p><code>...show</code> copie les propriétés du concert. <code>seats</code> remplace ensuite le nombre de places. Après le clic, on lit <strong>Jazz 1</strong>.</p>
+<p>L’objet qui décrit le concert au premier rendu doit rester intact. <code>{ ...show, seats: show.seats - 1 }</code> crée un nouvel objet, reprend les propriétés existantes et remplace <code>seats</code>. Le dernier champ écrit l’emporte. Après le clic, on lit <strong>Jazz 1</strong>.</p>
 <p><strong>Erreur fréquente</strong> — Avec <code>setShow({ seats: show.seats - 1 })</code>, le nouveau concert ne contient plus de titre. Le mot « Jazz » disparaît.</p>
 <p><a href="https://fr.react.dev/learn/updating-objects-in-state">Mettre à jour un objet</a></p>
 </div>
 </article>
 <article id="slide-8" class="slide-card" aria-labelledby="titre-7" hidden>
 <p class="question-kicker">La mémoire du composant<span class="pill">08 / 09</span></p>
-<div class="prose"><h2 id="titre-7">map · Un bouton par concert</h2><p>Réservez la dernière place pour le concert de rock. Le bouton affiche « Complet ». Les deux places de jazz restent disponibles.</p>
+<div class="prose"><h2 id="titre-7">map · Un bouton par concert</h2><p>Ajoutons un second concert. Il reste deux places pour le jazz et une pour le rock. Quand vous réservez la dernière place de rock, quel objet doit changer ? L’identifiant du concert permet de le reconnaître, même si on réorganise la liste.</p>
 <div data-lab><iframe title="Réserver une place de concert" src="exemples/tickets.html" class="double"></iframe>
 <details><summary>Modifier le code et tester</summary>
 <textarea class="editor" aria-label="Code de la démonstration" rows="17" spellcheck="false">function TicketOffice() {

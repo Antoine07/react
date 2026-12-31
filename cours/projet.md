@@ -1,5 +1,5 @@
 ## Suivre les exercices d’une promotion
-Créez un tableau de bord pour un formateur. Il doit pouvoir rechercher un étudiant, valider son travail et voir combien d’exercices la classe a terminés.
+Un formateur recherche Lin, valide un exercice et ouvre sa fiche pour vérifier son score. En revenant à la liste, il veut retrouver sa recherche et le total de toute la promotion. C’est le parcours que vous allez construire dans votre tableau de bord.
 
 Si Lin gagne un point, sa carte, sa fiche et le total changent ensemble. Masquer Ada avec un filtre ne doit jamais retirer ses points du total.
 
@@ -8,6 +8,8 @@ Les exercices courts sont indépendants. En fin de journée, un atelier reprend 
 [Commencer par le compteur natif](dom.html) · [Retrouver les fichiers de travail](ressources.html)
 
 ## Modèle de données
+Deux étudiants peuvent porter le même prénom. Pour ajouter un point à la bonne personne, chaque fiche comporte un identifiant stable. Le nom sert à l’affichage et le nombre d’exercices validés sert au calcul du total.
+
 | Champ | Exemple | Règle |
 |---|---|---|
 | `id` | `'ada'` | Chaîne unique et stable |
@@ -19,6 +21,8 @@ Au démarrage, Ada a validé deux exercices et Lin aucun. Le total initial vaut 
 Chaque étudiant peut valider cinq exercices. Un clic ajoute un point. Le compte visiteur permet de vérifier le refus d’accès.
 
 ## Un atelier de synthèse par jour
+À chaque étape, vérifiez ce que le formateur peut faire. Gardez aussi un exemple qui doit continuer à fonctionner quand vous enrichissez le tableau de bord.
+
 | Jour | Travail à réaliser | Comment vérifier le résultat |
 |---|---|---|
 | [J1](dashboard.html) | Cartes React, props et état commun | Validez une fois pour Lin. Lin passe à 1, Ada reste à 2 et le total passe à 3. |
@@ -32,7 +36,7 @@ Les [formulaires](formulaires.html) et [essais de performance](optimisation.html
 Les ateliers [08](dashboard.html#4), [14](hooks.html#8), [20](recherche.html#2), [24](acces.html#2), [30](refactorisation.html#2) et [34](soutenance.html#2) composent le projet fil rouge.
 
 ## Architecture et validation
-Le projet final sépare les routes et la session dans `app`, les composants et les règles du groupe dans `features/students` et le transport dans `services`. L’API locale conserve les données pendant la durée du serveur.
+Quand Lin gagne un point, le bouton, la requête et le calcul du total ont chacun un rôle. Dans le projet final, `features/students` contient les composants et les règles de calcul, `services` envoie les requêtes et `app` gère les routes et la session. L’API locale conserve les scores tant que le serveur fonctionne.
 
 **Scénario de réception** — Connectez le professeur, recherchez « LIN », validez un exercice et ouvrez la fiche. Revenez, effacez le filtre et contrôlez le bilan. Déconnectez-vous et connectez le visiteur. Il doit voir un refus.
 

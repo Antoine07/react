@@ -23,7 +23,8 @@
 <div class="content-column"><div id="slides">
 <article id="slide-1" class="slide-card" aria-labelledby="titre-0" >
 <p class="question-kicker">Cookies et CORS sur deux ports<span class="pill">01 / 06</span></p>
-<div class="prose"><h2 id="titre-0">Les deux adresses ont-elles la même origine ?</h2><p>Camille ouvre <code>http://localhost:8080</code>. Le bouton du tableau de bord appelle <code>http://localhost:8081/api/private</code>.</p>
+<div class="prose"><h2 id="titre-0">Les deux adresses ont-elles la même origine ?</h2><p>La connexion et le renouvellement fonctionnent derrière le proxy Vite. Déplaçons maintenant la page et l’API sur deux ports distincts. Le mécanisme des jetons reste le même. Ce qui change, c’est l’adresse que le navigateur doit contacter.</p>
+<p>Camille ouvre <code>http://localhost:8080</code>. Le bouton du tableau de bord appelle <code>http://localhost:8081/api/private</code>.</p>
 <p>Une <strong>origine</strong> se compose du protocole, de l’hôte et du port. Il suffit qu’un seul de ces trois éléments change pour obtenir une autre origine.</p>
 <div class="table-wrap"><table>
 <thead>
@@ -62,7 +63,8 @@
 </article>
 <article id="slide-2" class="slide-card" aria-labelledby="titre-1" hidden>
 <p class="question-kicker">Cookies et CORS sur deux ports<span class="pill">02 / 06</span></p>
-<div class="prose"><h2 id="titre-1">Pourquoi ajouter credentials dans fetch ?</h2><p>Avec le proxy Vite, la page appelait <code>/api/private</code> sur sa propre origine. Ici, React appelle directement une autre origine. Par défaut, <code>fetch</code> réserve les cookies aux requêtes de même origine.</p>
+<div class="prose"><h2 id="titre-1">Pourquoi ajouter credentials dans fetch ?</h2><p>Derrière le proxy Vite, <code>fetch('/api/private')</code> adressait la demande à l’origine de la page. Avec les deux ports, cette même ligne appellerait le port 8080. Or l’API est accessible sur 8081.</p>
+<p>Il faut préciser son adresse complète. Et puisque <code>fetch</code> réserve par défaut les cookies aux requêtes de même origine, il faut aussi lui demander de les inclure dans cet échange.</p>
 <pre><code class="language-js"><span class="hljs-title function_">fetch</span>(<span class="hljs-string">&#x27;http://localhost:8081/api/private&#x27;</span>, {
   <span class="hljs-attr">credentials</span>: <span class="hljs-string">&#x27;include&#x27;</span>
 })
@@ -74,7 +76,8 @@
 </article>
 <article id="slide-3" class="slide-card" aria-labelledby="titre-2" hidden>
 <p class="question-kicker">Cookies et CORS sur deux ports<span class="pill">03 / 06</span></p>
-<div class="prose"><h2 id="titre-2">Quelle origine autoriser dans Express ?</h2><p>Le navigateur doit savoir si le code de la page React peut lire la réponse de l’API. <strong>CORS</strong> désigne les règles de partage des réponses entre origines.</p>
+<div class="prose"><h2 id="titre-2">Quelle origine autoriser dans Express ?</h2><p>L’appel indique maintenant où envoyer la demande et quels cookies le navigateur peut transmettre. Il reste une question. Le code chargé depuis le port 8080 a-t-il le droit de lire la réponse reçue du port 8081 ?</p>
+<p>Le navigateur applique les règles <strong>CORS</strong> de partage des réponses entre origines. Pour répondre à sa question, Express doit indiquer quelle page est autorisée à lire les données.</p>
 <p>Dans <code>server.js</code>, le middleware <code>cors</code> est placé avant les routes. Il reçoit l’origine de la <strong>page qui demande les données</strong>.</p>
 <pre><code class="language-js"><span class="hljs-keyword">import</span> cors <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;cors&#x27;</span>
 
@@ -94,7 +97,8 @@ app.<span class="hljs-title function_">use</span>(<span class="hljs-title functi
 </article>
 <article id="slide-4" class="slide-card" aria-labelledby="titre-3" hidden>
 <p class="question-kicker">Cookies et CORS sur deux ports<span class="pill">04 / 06</span></p>
-<div class="prose"><h2 id="titre-3">Où vont les requêtes avec Docker ?</h2><p><a href="exemples/jwt-docker-cors.zip">Télécharger le projet Docker et CORS</a> · Dans le dossier décompressé, lancez <code>docker compose up --build</code> puis ouvrez <code>http://localhost:8080</code>.</p>
+<div class="prose"><h2 id="titre-3">Où vont les requêtes avec Docker ?</h2><p>Le navigateur voit deux adresses sur votre ordinateur. Dans le projet Docker, les deux arrivent d’abord chez Nginx. Le port d’arrivée lui indique s’il doit servir les fichiers de React ou transmettre la demande à Express.</p>
+<p><a href="exemples/jwt-docker-cors.zip">Télécharger le projet Docker et CORS</a> · Dans le dossier décompressé, lancez <code>docker compose up --build</code> puis ouvrez <code>http://localhost:8080</code>.</p>
 <div class="table-wrap"><table>
 <thead>
 <tr>
@@ -120,7 +124,8 @@ app.<span class="hljs-title function_">use</span>(<span class="hljs-title functi
 </article>
 <article id="slide-5" class="slide-card" aria-labelledby="titre-4" hidden>
 <p class="question-kicker">Cookies et CORS sur deux ports<span class="pill">05 / 06</span></p>
-<div class="prose"><h2 id="titre-4">Que regarder dans l’onglet Réseau ?</h2><p>Ouvrez les outils du navigateur avant de vous connecter avec <code>demo@example.com</code> et <code>Demo123456!</code>.</p>
+<div class="prose"><h2 id="titre-4">Que regarder dans l’onglet Réseau ?</h2><p>Une erreur CORS et un refus de connexion peuvent tous deux empêcher le tableau de bord de s’afficher. Pour savoir lequel vous observez, demandez-vous si le code JavaScript a pu lire le statut de la réponse.</p>
+<p>Ouvrez les outils du navigateur avant de vous connecter avec <code>demo@example.com</code> et <code>Demo123456!</code>.</p>
 <div class="table-wrap"><table>
 <thead>
 <tr>

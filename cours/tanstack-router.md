@@ -1,5 +1,5 @@
 ## Pourquoi mettre une recherche dans l’adresse ?
-Vous cherchez un concert de jazz à 30 € maximum. Vous envoyez le lien à un ami. Il ouvre la page et retrouve exactement vos filtres.
+Vous avez filtré le catalogue pour voir les concerts de jazz à 30 € maximum. Vous envoyez le lien à un ami. Il l’ouvre et voit **tous les concerts**. Qu’est-ce qui a manqué dans le lien ?
 
 <figure class="route-map">
 <figcaption>Une adresse que l’on peut partager</figcaption>
@@ -12,7 +12,7 @@ Une recherche conservée uniquement dans `useState` disparaît au rechargement. 
 **TanStack Router** associe une adresse à un composant. Il permet aussi de vérifier les paramètres de l’adresse et de les modifier depuis React.
 
 ## Comment afficher la bonne page ?
-Une **route** associe un chemin à une page. Le catalogue et la fiche d’un concert utilisent deux routes.
+Le catalogue, la fiche du concert 42 et celle du concert 73 ont trois adresses. Combien de composants de page faut-il écrire ? Deux suffisent, car les deux fiches ont la même présentation.
 
 | Adresse | Page affichée |
 |---|---|
@@ -36,7 +36,7 @@ const concertRoute = createRoute({
 })
 ```
 
-`$concertId` représente la partie variable du chemin. Elle joue le même rôle que `:concertId` avec React Router.
+Une **route** associe un chemin à une page. Dans la route de la fiche, `$concertId` représente la partie qui varie. Elle joue le même rôle que `:concertId` avec React Router.
 
 On rassemble les routes dans un arbre. `RouterProvider` affiche la page qui correspond à l’adresse actuelle.
 
@@ -52,7 +52,7 @@ function App() {
 [Définir les routes en JavaScript](https://tanstack.com/router/latest/docs/framework/react/routing/code-based-routing)
 
 ## Link et useParams · Ouvrir une fiche
-Dans le catalogue, le lien indique la route et le numéro du concert.
+Vous cliquez sur « Jazz au parc ». Le catalogue connaît l’identifiant du concert, `'42'`. Comment le transmettre à la fiche pour qu’elle fonctionne aussi si on l’ouvre directement ?
 
 ```jsx
 import { Link } from '@tanstack/react-router'
@@ -80,7 +80,7 @@ function ConcertPage() {
 [Paramètres du chemin](https://tanstack.com/router/latest/docs/framework/react/guide/path-params)
 
 ## useSearch · Retrouver les filtres
-Dans `/concerts?style=jazz&maxPrice=30`, les informations après `?` sont les **paramètres de recherche**. Ils précisent quels concerts afficher.
+Le prix maximal passe de 30 € à 20 €. Vous restez dans le catalogue. Le chemin `/concerts` reste donc le même. Seule la partie après le `?` change. Elle contient les **paramètres de recherche**.
 
 Un lien peut modifier ces paramètres en restant sur la même page.
 
@@ -104,7 +104,7 @@ const { style, maxPrice } = listRoute.useSearch()
 Quand le prix affiché vient de l’adresse, le bouton « Précédent » retrouve aussi le filtre précédent si chaque choix a créé une entrée dans l’historique.
 
 ## validateSearch · Que faire d’un prix invalide ?
-Quelqu’un ouvre `/concerts?maxPrice=bonjour`. Comparer les tarifs au mot « bonjour » risque de masquer tous les concerts.
+Un lien peut être modifié à la main. Que doit afficher la page si quelqu’un ouvre `/concerts?maxPrice=bonjour` ? Décidons d’appliquer un plafond de 100 € en l’absence de prix valide, tout en acceptant 0 pour les concerts gratuits.
 
 Zod décrit les valeurs acceptées. Dans la déclaration de `listRoute`, on ajoute `validateSearch`.
 
@@ -139,7 +139,7 @@ La validation fournit une valeur utilisable au composant. L’adresse affichée 
 ## @exercice 37
 
 ## Router et Query · Qui fait quoi ?
-Le lecteur sélectionne « Jazz ». La page doit demander les concerts de jazz au serveur.
+Vous passez du jazz au rock puis revenez au jazz. Le routeur retrouve votre choix dans l’adresse. Pour retrouver aussi la liste correspondante, TanStack Query doit pouvoir distinguer les réponses du serveur.
 
 <figure class="route-map">
 <figcaption>Du filtre aux résultats</figcaption>

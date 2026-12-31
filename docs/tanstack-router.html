@@ -25,7 +25,7 @@
 <div class="content-column"><div id="slides">
 <article id="slide-1" class="slide-card" aria-labelledby="titre-0" >
 <p class="question-kicker">TanStack Router · Navigation et filtres<span class="pill">01 / 08</span></p>
-<div class="prose"><h2 id="titre-0">Pourquoi mettre une recherche dans l’adresse ?</h2><p>Vous cherchez un concert de jazz à 30 € maximum. Vous envoyez le lien à un ami. Il ouvre la page et retrouve exactement vos filtres.</p>
+<div class="prose"><h2 id="titre-0">Pourquoi mettre une recherche dans l’adresse ?</h2><p>Vous avez filtré le catalogue pour voir les concerts de jazz à 30 € maximum. Vous envoyez le lien à un ami. Il l’ouvre et voit <strong>tous les concerts</strong>. Qu’est-ce qui a manqué dans le lien ?</p>
 <figure class="route-map">
 <figcaption>Une adresse que l’on peut partager</figcaption>
 <div class="route-url"><b>/concerts</b><span>?style=jazz</span><span>&amp;maxPrice=30</span></div>
@@ -37,7 +37,7 @@
 </article>
 <article id="slide-2" class="slide-card" aria-labelledby="titre-1" hidden>
 <p class="question-kicker">TanStack Router · Navigation et filtres<span class="pill">02 / 08</span></p>
-<div class="prose"><h2 id="titre-1">Comment afficher la bonne page ?</h2><p>Une <strong>route</strong> associe un chemin à une page. Le catalogue et la fiche d’un concert utilisent deux routes.</p>
+<div class="prose"><h2 id="titre-1">Comment afficher la bonne page ?</h2><p>Le catalogue, la fiche du concert 42 et celle du concert 73 ont trois adresses. Combien de composants de page faut-il écrire ? Deux suffisent, car les deux fiches ont la même présentation.</p>
 <div class="table-wrap"><table>
 <thead>
 <tr>
@@ -74,7 +74,7 @@
   <span class="hljs-attr">component</span>: <span class="hljs-title class_">ConcertPage</span>
 })
 </code></pre>
-<p><code>$concertId</code> représente la partie variable du chemin. Elle joue le même rôle que <code>:concertId</code> avec React Router.</p>
+<p>Une <strong>route</strong> associe un chemin à une page. Dans la route de la fiche, <code>$concertId</code> représente la partie qui varie. Elle joue le même rôle que <code>:concertId</code> avec React Router.</p>
 <p>On rassemble les routes dans un arbre. <code>RouterProvider</code> affiche la page qui correspond à l’adresse actuelle.</p>
 <pre><code class="language-jsx"><span class="hljs-keyword">const</span> routeTree = rootRoute.<span class="hljs-title function_">addChildren</span>([listRoute, concertRoute])
 <span class="hljs-keyword">const</span> router = <span class="hljs-title function_">createRouter</span>({ routeTree })
@@ -88,7 +88,7 @@
 </article>
 <article id="slide-3" class="slide-card" aria-labelledby="titre-2" hidden>
 <p class="question-kicker">TanStack Router · Navigation et filtres<span class="pill">03 / 08</span></p>
-<div class="prose"><h2 id="titre-2">Link et useParams · Ouvrir une fiche</h2><p>Dans le catalogue, le lien indique la route et le numéro du concert.</p>
+<div class="prose"><h2 id="titre-2">Link et useParams · Ouvrir une fiche</h2><p>Vous cliquez sur « Jazz au parc ». Le catalogue connaît l’identifiant du concert, <code>'42'</code>. Comment le transmettre à la fiche pour qu’elle fonctionne aussi si on l’ouvre directement ?</p>
 <pre><code class="language-jsx"><span class="hljs-keyword">import</span> { <span class="hljs-title class_">Link</span> } <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;@tanstack/react-router&#x27;</span>
 
 <span class="hljs-keyword">function</span> <span class="hljs-title function_">ConcertList</span>(<span class="hljs-params"></span>) {
@@ -110,7 +110,7 @@
 </article>
 <article id="slide-4" class="slide-card" aria-labelledby="titre-3" hidden>
 <p class="question-kicker">TanStack Router · Navigation et filtres<span class="pill">04 / 08</span></p>
-<div class="prose"><h2 id="titre-3">useSearch · Retrouver les filtres</h2><p>Dans <code>/concerts?style=jazz&amp;maxPrice=30</code>, les informations après <code>?</code> sont les <strong>paramètres de recherche</strong>. Ils précisent quels concerts afficher.</p>
+<div class="prose"><h2 id="titre-3">useSearch · Retrouver les filtres</h2><p>Le prix maximal passe de 30 € à 20 €. Vous restez dans le catalogue. Le chemin <code>/concerts</code> reste donc le même. Seule la partie après le <code>?</code> change. Elle contient les <strong>paramètres de recherche</strong>.</p>
 <p>Un lien peut modifier ces paramètres en restant sur la même page.</p>
 <pre><code class="language-jsx">&lt;<span class="hljs-title class_">Link</span> to=<span class="hljs-string">&quot;/concerts&quot;</span> search={{ <span class="hljs-attr">style</span>: <span class="hljs-string">&#x27;jazz&#x27;</span>, <span class="hljs-attr">maxPrice</span>: <span class="hljs-number">30</span> }}&gt;
   <span class="hljs-title class_">Jazz</span> à <span class="hljs-number">30</span> € maximum
@@ -142,7 +142,7 @@
 </article>
 <article id="slide-5" class="slide-card" aria-labelledby="titre-4" hidden>
 <p class="question-kicker">TanStack Router · Navigation et filtres<span class="pill">05 / 08</span></p>
-<div class="prose"><h2 id="titre-4">validateSearch · Que faire d’un prix invalide ?</h2><p>Quelqu’un ouvre <code>/concerts?maxPrice=bonjour</code>. Comparer les tarifs au mot « bonjour » risque de masquer tous les concerts.</p>
+<div class="prose"><h2 id="titre-4">validateSearch · Que faire d’un prix invalide ?</h2><p>Un lien peut être modifié à la main. Que doit afficher la page si quelqu’un ouvre <code>/concerts?maxPrice=bonjour</code> ? Décidons d’appliquer un plafond de 100 € en l’absence de prix valide, tout en acceptant 0 pour les concerts gratuits.</p>
 <p>Zod décrit les valeurs acceptées. Dans la déclaration de <code>listRoute</code>, on ajoute <code>validateSearch</code>.</p>
 <pre><code class="language-jsx"><span class="hljs-keyword">import</span> { z } <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;zod&#x27;</span>
 
@@ -194,7 +194,7 @@
 </article>
 <article id="slide-7" class="slide-card" aria-labelledby="titre-6" hidden>
 <p class="question-kicker">TanStack Router · Navigation et filtres<span class="pill">07 / 08</span></p>
-<div class="prose"><h2 id="titre-6">Router et Query · Qui fait quoi ?</h2><p>Le lecteur sélectionne « Jazz ». La page doit demander les concerts de jazz au serveur.</p>
+<div class="prose"><h2 id="titre-6">Router et Query · Qui fait quoi ?</h2><p>Vous passez du jazz au rock puis revenez au jazz. Le routeur retrouve votre choix dans l’adresse. Pour retrouver aussi la liste correspondante, TanStack Query doit pouvoir distinguer les réponses du serveur.</p>
 <figure class="route-map">
 <figcaption>Du filtre aux résultats</figcaption>
 <div class="route-flow"><span>Router<strong>style = jazz</strong></span><i aria-hidden="true">→</i><span>Query<strong>Concerts de jazz</strong></span><i aria-hidden="true">→</i><span>React<strong>Liste à l’écran</strong></span></div>
