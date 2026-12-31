@@ -8,19 +8,19 @@
 <header class="site-header"><a class="brand" href="index.html"><span class="brand-icon" aria-hidden="true">r.</span> Le labo React <span class="brand-course">/ CODA</span></a>
 <nav class="header-actions" aria-label="Navigation principale"><a class="back-link" href="index.html#j2">← Le parcours</a><button class="icon-button" id="fullscreen" title="Plein écran (F)" aria-label="Passer en plein écran">⤢</button></nav></header>
 <main class="learning-main" id="contenu">
-<div class="page-heading"><div><p class="eyebrow">Jour 2 / Interactions · Manipulations</p><h1>Quatre Hooks en pratique</h1><p>Découvrez comment conserver une saisie, cibler un champ, gérer un minuteur et réutiliser un calcul.</p></div><span class="chapter-count">11 slides</span></div>
+<div class="page-heading"><div><p class="eyebrow">Jour 2 / Interactions · État, DOM et effets</p><h1>Quatre Hooks en pratique</h1><p>Utilisez useState, useRef, useEffect et useMemo pour répondre à quatre besoins différents.</p></div><span class="chapter-count">11 slides</span></div>
 <div class="deck-toolbar"><div class="mode-switch" role="group" aria-label="Mode d’affichage"><button id="mode-slides" aria-pressed="true">Slides</button><button id="mode-reading" aria-pressed="false">Lecture continue</button></div>
 <div class="toolbar-actions"><button class="text-button" id="print">Imprimer / PDF ↗</button><button class="text-button mobile-only" id="toggle-outline" aria-expanded="false" aria-controls="outline">Sommaire ☰</button></div></div>
 <div class="progress-line"><span id="position" role="status" aria-live="polite">Slide 1 sur 11</span><span id="progress-label"></span></div><progress id="progress" max="11" value="1" aria-label="Progression du chapitre"></progress>
 <div class="learning-layout"><aside class="sidebar" id="outline"><p class="sidebar-title">DANS CE CHAPITRE</p><nav class="slide-list" aria-label="Sommaire des slides">
-<a class="slide-link" href="#1" data-slide-link="1"><small>01</small><span>Choisir un Hook</span></a>
-<a class="slide-link" href="#2" data-slide-link="2"><small>02</small><span>useState · Retenir la recherche</span></a>
-<a class="slide-link" href="#3" data-slide-link="3"><small>03</small><span>Appeler les Hooks avant les retours conditionnels</span></a>
+<a class="slide-link" href="#1" data-slide-link="1"><small>01</small><span>Choisir un Hook en fonction du besoin</span></a>
+<a class="slide-link" href="#2" data-slide-link="2"><small>02</small><span>useState · Conserver la saisie</span></a>
+<a class="slide-link" href="#3" data-slide-link="3"><small>03</small><span>Calculer les résultats pendant le rendu</span></a>
 <a class="slide-link" href="#4" data-slide-link="4"><small>04</small><span>useRef · Replacer le curseur dans un champ</span></a>
 <a class="slide-link" href="#5" data-slide-link="5"><span>Exercice 09 · Placer le curseur dans le premier champ vide</span></a>
-<a class="slide-link" href="#6" data-slide-link="6"><small>06</small><span>Synchroniser un chronomètre avec useEffect</span></a>
+<a class="slide-link" href="#6" data-slide-link="6"><small>06</small><span>useEffect · Démarrer et arrêter un minuteur</span></a>
 <a class="slide-link" href="#7" data-slide-link="7"><span>Exercice 10 · Créer un compte à rebours</span></a>
-<a class="slide-link" href="#8" data-slide-link="8"><small>08</small><span>Réutiliser le résultat d’un calcul avec useMemo</span></a>
+<a class="slide-link" href="#8" data-slide-link="8"><small>08</small><span>useMemo · Réutiliser le résultat d’un calcul</span></a>
 <a class="slide-link" href="#9" data-slide-link="9"><span>Exercice 11 · Éviter un tri inutile avec useMemo</span></a>
 <a class="slide-link" href="#10" data-slide-link="10"><span>Exercice 12 · Choisir entre calcul, clic et effet</span></a>
 <a class="slide-link" href="#11" data-slide-link="11"><small>11</small><span>Récapitulatif · Quel Hook choisir ?</span></a></nav>
@@ -28,46 +28,54 @@
 <div class="content-column"><div id="slides">
 <article id="slide-1" class="slide-card" aria-labelledby="titre-0" >
 <p class="question-kicker">Quatre Hooks en pratique<span class="pill">01 / 11</span></p>
-<div class="prose"><h2 id="titre-0">Choisir un Hook</h2><p>Les <strong>Hooks</strong> sont des fonctions qui vous permettent d’utiliser des fonctionnalités de React dans vos composants. Vous avez déjà utilisé <code>useState</code> pour conserver le score d’un compteur.</p>
-<p>Pour une recherche, vous pouvez avoir besoin de mémoriser le texte, de replacer le curseur dans le champ ou de mettre à jour le titre de l’onglet. Voici comment choisir le Hook adapté à chaque tâche.</p>
+<div class="prose"><h2 id="titre-0">Choisir un Hook en fonction du besoin</h2><p>Un champ de recherche peut afficher le texte saisi, reprendre le focus après un clic et indiquer le nombre de résultats. Ces opérations n’ont pas toutes besoin d’un Hook.</p>
 <div class="table-wrap"><table>
 <thead>
 <tr>
-<th>Je veux…</th>
-<th>Hook</th>
-<th>Exemple</th>
+<th>Besoin</th>
+<th>Solution</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Retenir une valeur</td>
+<td>Conserver le texte entre deux rendus</td>
 <td><a href="guide-hooks.html#2">useState</a></td>
-<td>Garder le texte saisi</td>
 </tr>
 <tr>
-<td>Agir sur un élément de la page</td>
+<td>Déterminer le nombre de résultats</td>
+<td><a href="guide-hooks.html#3">Un calcul pendant le rendu</a></td>
+</tr>
+<tr>
+<td>Placer le curseur dans un champ</td>
 <td><a href="guide-hooks.html#4">useRef</a></td>
-<td>Replacer le curseur</td>
 </tr>
 <tr>
-<td>Démarrer et arrêter une action extérieure à React</td>
+<td>Synchroniser un minuteur avec le bouton Pause</td>
 <td><a href="guide-hooks.html#6">useEffect</a></td>
-<td>Faire tourner un chronomètre</td>
 </tr>
 <tr>
-<td>Réutiliser un calcul coûteux</td>
+<td>Réutiliser le résultat d’un tri coûteux</td>
 <td><a href="guide-hooks.html#8">useMemo</a></td>
-<td>Éviter de trier deux fois la même liste</td>
 </tr>
 </tbody>
 </table></div>
-<p>Appelez ces Hooks au début d’un composant ou d’un Hook personnalisé. Pour un simple calcul comme <code>results.length</code>, aucun Hook supplémentaire n’est nécessaire.</p>
-<p><a href="https://fr.react.dev/reference/react/hooks">Les Hooks de React</a></p>
+<p>Dans les démonstrations, les appels aux Hooks commencent par <code>React.</code>, par exemple <code>React.useState(0)</code>. Dans un projet Vite, vous pouvez conserver cette écriture en ajoutant cet import en tête du fichier.</p>
+<pre><code class="language-jsx"><span class="hljs-keyword">import</span> * <span class="hljs-keyword">as</span> <span class="hljs-title class_">React</span> <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;react&#x27;</span>
+</code></pre>
+<p>Vous pouvez aussi importer les Hooks séparément, comme dans le <a href="regles-hooks.html#1">compteur du chapitre sur les règles d’appel</a>.</p>
+<p><a href="https://fr.react.dev/reference/react/hooks">Référence des Hooks de React</a></p>
 </div>
 </article>
 <article id="slide-2" class="slide-card" aria-labelledby="titre-1" hidden>
 <p class="question-kicker">Quatre Hooks en pratique<span class="pill">02 / 11</span></p>
-<div class="prose"><h2 id="titre-1">useState · Retenir la recherche</h2><p><code>useState</code> conserve une valeur entre deux rendus. Dans une recherche, il suffit de conserver le texte saisi. Le composant peut retrouver les résultats à partir de ce texte et de la liste des villes.</p>
+<div class="prose"><h2 id="titre-1">useState · Conserver la saisie</h2><p><code>useState</code> associe une valeur d’état à un composant. Il renvoie la valeur disponible pour le rendu en cours et une fonction qui permet de demander sa mise à jour.</p>
+<pre><code class="language-jsx"><span class="hljs-keyword">const</span> [query, setQuery] = <span class="hljs-title class_">React</span>.<span class="hljs-title function_">useState</span>(<span class="hljs-string">&#x27;&#x27;</span>)
+</code></pre>
+<p>Au premier rendu, <code>query</code> vaut <code>''</code>. Le champ affiche cette chaîne vide. Chaque modification du champ déclenche <code>onChange</code>, qui transmet le nouveau texte à <code>setQuery</code>.</p>
+<pre><code class="language-jsx">&lt;input id=<span class="hljs-string">&quot;search&quot;</span> value={query}
+  onChange={<span class="hljs-function"><span class="hljs-params">event</span> =&gt;</span> <span class="hljs-title function_">setQuery</span>(event.<span class="hljs-property">target</span>.<span class="hljs-property">value</span>)} /&gt;
+</code></pre>
+<p>Tapez « Ni » dans le champ, puis effacez votre saisie.</p>
 <div data-lab><iframe title="Filtrer les résultats avec useState" src="exemples/basic-search.html" class="double"></iframe>
 <details><summary>Modifier le code et tester</summary>
 <textarea class="editor" aria-label="Code de la démonstration" rows="17" spellcheck="false">const cities = ['Lyon', 'Nantes', 'Nice']
@@ -109,195 +117,82 @@ ReactDOM.createRoot(document.getElementById('root')).render(&lt;CitySearch /&gt;
 <script src="exemples/lib/jsx.js"></script>
 </template>
 <a class="source" href="exemples/basic-search.html" target="_blank" rel="noopener">Ouvrir l’exemple seul ↗</a></div>
-<pre><code class="language-jsx"><span class="hljs-keyword">const</span> [query, setQuery] = <span class="hljs-title class_">React</span>.<span class="hljs-title function_">useState</span>(<span class="hljs-string">&#x27;&#x27;</span>)
-</code></pre>
-<p>Seul <strong>le texte saisi</strong> doit être conservé dans l’état. Quand vous tapez la deuxième lettre, le champ transmet le texte entier, <code>'Ni'</code>. Le composant reçoit cette valeur au rendu suivant et filtre la liste complète. Effacez le champ. La recherche vaut de nouveau <code>''</code> et les trois villes correspondent.</p>
-<p>Si vous gardiez aussi la liste filtrée dans l’état, vous devriez penser à la restaurer. Ici, le calcul du rendu s’en charge.</p>
-<p><a href="https://fr.react.dev/learn/choosing-the-state-structure">Choisir les données à garder en mémoire</a></p>
-</div>
-</article>
-<article id="slide-3" class="slide-card" aria-labelledby="titre-2" hidden>
-<p class="question-kicker">Quatre Hooks en pratique<span class="pill">03 / 11</span></p>
-<div class="prose"><h2 id="titre-2">Appeler les Hooks avant les retours conditionnels</h2><p>React associe chaque appel à un Hook à sa position dans le composant. Pour retrouver les bonnes valeurs au rendu suivant, il faut appeler les Hooks dans le même ordre.</p>
-<p>L’exemple ci-dessous contient une erreur volontaire. Le composant commence par afficher un bouton. Cliquez sur « Afficher le compteur » et comparez les deux exécutions de la fonction.</p>
-<div data-lab><iframe title="Ordre des appels à useState dans Counter" src="exemples/hook-order.html" class="double"></iframe><div class="edit-actions"><button type="button" class="button primary" data-fix>Essayer la correction</button>
-<button type="button" class="button" data-original>Revenir au code initial</button></div><p data-version role="status">Code initial · Repérez les deux appels à useState</p>
-<pre><code data-counter-source>function Counter() {
-  const [visible, setVisible] = React.useState(false)
-
-  if (!visible) {
-    return &lt;button onClick={() =&gt; setVisible(true)}&gt;
-      Afficher le compteur
-    &lt;/button&gt;
-  }
-
-  const [count, setCount] = React.useState(0)
-
-  return (
-    &lt;section&gt;
-      &lt;output&gt;{count}&lt;/output&gt;
-      &lt;button onClick={() =&gt; setCount(count + 1)}&gt;+1&lt;/button&gt;
-    &lt;/section&gt;
-  )
-}</code></pre>
-<template data-correction>function Counter() {
-  const [visible, setVisible] = React.useState(false)
-  const [count, setCount] = React.useState(0)
-
-  if (!visible) {
-    return &lt;button onClick={() =&gt; setVisible(true)}&gt;
-      Afficher le compteur
-    &lt;/button&gt;
-  }
-
-  return (
-    &lt;section&gt;
-      &lt;output&gt;{count}&lt;/output&gt;
-      &lt;button onClick={() =&gt; setCount(count + 1)}&gt;+1&lt;/button&gt;
-    &lt;/section&gt;
-  )
-}</template>
-<details><summary>Modifier le code et tester</summary>
-<textarea class="editor" aria-label="Code de la démonstration" rows="17" spellcheck="false">function Counter() {
-  const [visible, setVisible] = React.useState(false)
-
-  if (!visible) {
-    return &lt;button onClick={() =&gt; setVisible(true)}&gt;
-      Afficher le compteur
-    &lt;/button&gt;
-  }
-
-  const [count, setCount] = React.useState(0)
-
-  return (
-    &lt;section&gt;
-      &lt;output&gt;{count}&lt;/output&gt;
-      &lt;button onClick={() =&gt; setCount(count + 1)}&gt;+1&lt;/button&gt;
-    &lt;/section&gt;
-  )
-}</textarea>
-<div class="edit-actions"><button class="button primary" data-run>Exécuter →</button><button class="button" data-reset>Réinitialiser</button></div>
-</details><template>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ordre des appels à useState dans Counter</title><style>body{font:1rem system-ui;color:#203b36;background:#f7f8f2;display:grid;place-content:center;min-height:94vh;margin:0}section{display:flex;align-items:center;justify-content:center;gap:clamp(8px,4vw,25px);padding:10px}output{font-size:2rem;font-weight:650;min-width:1ch}button{background:#275c47;color:white;border:0;border-radius:12px;padding:12px 20px;font:inherit;cursor:pointer}button:disabled{opacity:.45}#erreur{color:#943623;max-width:80vw;overflow-wrap:anywhere}main{width:min(92vw,26rem);padding:10px 0}main div{display:flex;gap:.5rem;margin-top:8px}input{min-width:0;flex:1;font:inherit;border:1px solid #718478;border-radius:10px;padding:8px}main button{padding:10px}ul{padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin:6px 0;min-height:32px}li{padding:6px 10px;background:#e2f299;border-radius:10px}main p{margin:10px 0 0}main output{font-size:1.15rem}main{display:grid;gap:12px;width:min(90vw,24rem)}main p,main ul{margin:0}main section{justify-content:space-between;padding:0;gap:6px}main section button{min-width:9rem}main label{cursor:pointer;align-self:center}main output{background:#e2f299;padding:3px 8px;border-radius:8px}main input:focus{outline:3px solid #275c47;outline-offset:1px}#erreur:empty{display:none}main[role=alert]{color:#8c311c;line-height:1.35;gap:8px}main button{justify-self:start}</style>
-
-<div id="root"></div>
-<p id="erreur" role="alert"></p>
-<script>window.addEventListener("error",event=>document.getElementById("erreur").textContent=event.message)</script>
-<script src="exemples/lib/react19.js"></script>
-<script type="text/jsx">
-/* SOURCE */
-function CounterError({ error }) {
-  const extraHook = /#310\b|Rendered more hooks/.test(error.message)
-  return (
-    <main role="alert">
-      <strong>{extraHook ? 'Le nombre de Hooks a changé' : 'Erreur dans le compteur'}</strong>
-      <p>{extraHook
-        ? 'Avant le clic, Counter appelle useState une fois. Après le clic, il l’appelle deux fois. Quelle ligne a été sautée au premier rendu ?'
-        : error.message}</p>
-      <button onClick={() => root.render(<Counter />)}>Rejouer</button>
-    </main>
-  )
-}
-
-const root = ReactDOM.createRoot(document.getElementById('root'), {
-  onUncaughtError(error) {
-    setTimeout(() => root.render(<CounterError error={error} />), 0)
-  }
-})
-root.render(<Counter />)
-
-</script>
-<script src="exemples/lib/jsx.js"></script>
-</template>
-<a class="source" href="exemples/hook-order.html" target="_blank" rel="noopener">Ouvrir l’exemple seul ↗</a></div>
 <div class="table-wrap"><table>
 <thead>
 <tr>
-<th>Quand ?</th>
-<th>Premier appel</th>
-<th>Deuxième appel</th>
+<th>Action</th>
+<th>Valeur de <code>query</code> au rendu suivant</th>
+<th>Villes affichées</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Au départ</td>
-<td><code>visible</code> vaut <code>false</code></td>
-<td>Le <code>return</code> arrête la fonction avant <code>count</code></td>
+<td>Taper « N »</td>
+<td><code>'N'</code></td>
+<td>Lyon, Nantes, Nice</td>
 </tr>
 <tr>
-<td>Après le clic</td>
-<td><code>visible</code> vaut <code>true</code></td>
-<td>React découvre un appel supplémentaire</td>
+<td>Ajouter « i »</td>
+<td><code>'Ni'</code></td>
+<td>Nice</td>
+</tr>
+<tr>
+<td>Cliquer sur « Effacer »</td>
+<td><code>''</code></td>
+<td>Lyon, Nantes, Nice</td>
 </tr>
 </tbody>
 </table></div>
-<p>Le premier rendu s’arrête après <code>useState(false)</code>. Au clic, React rencontre aussi <code>useState(0)</code>. C’est cet appel supplémentaire qui provoque l’erreur.</p>
-<p>Dans cette version simplifiée, plaçons la déclaration du score avant la condition. Les deux appels ont maintenant lieu avant de choisir ce qu’on affiche.</p>
-<pre><code class="language-jsx"><span class="hljs-keyword">function</span> <span class="hljs-title function_">Counter</span>(<span class="hljs-params"></span>) {
-  <span class="hljs-keyword">const</span> [visible, setVisible] = <span class="hljs-title class_">React</span>.<span class="hljs-title function_">useState</span>(<span class="hljs-literal">false</span>)
-  <span class="hljs-keyword">const</span> [count, setCount] = <span class="hljs-title class_">React</span>.<span class="hljs-title function_">useState</span>(<span class="hljs-number">0</span>)
-
-  <span class="hljs-keyword">if</span> (!visible) {
-    <span class="hljs-keyword">return</span> <span class="language-xml"><span class="hljs-tag">&lt;<span class="hljs-name">button</span> <span class="hljs-attr">onClick</span>=<span class="hljs-string">{()</span> =&gt;</span> setVisible(true)}&gt;Afficher le compteur<span class="hljs-tag">&lt;/<span class="hljs-name">button</span>&gt;</span></span>
+<p><code>setQuery</code> demande un nouveau rendu. La variable <code>query</code> conserve sa valeur dans le gestionnaire en cours. C’est au rendu suivant que le composant reçoit le nouveau texte.</p>
+<p><a href="https://fr.react.dev/reference/react/useState">Mettre à jour un état avec useState</a></p>
+</div>
+</article>
+<article id="slide-3" class="slide-card" aria-labelledby="titre-2" hidden>
+<p class="question-kicker">Quatre Hooks en pratique<span class="pill">03 / 11</span></p>
+<div class="prose"><h2 id="titre-2">Calculer les résultats pendant le rendu</h2><p>Le texte saisi peut changer indépendamment de la liste des villes. En revanche, la liste visible et le nombre de résultats se déduisent entièrement de ces deux données.</p>
+<p>Dans le composant de <a href="guide-hooks.html#2">la recherche</a>, le tableau <code>cities</code> contient Lyon, Nantes et Nice. Juste après l’appel à <code>useState</code>, le composant effectue ce calcul.</p>
+<pre><code class="language-jsx"><span class="hljs-keyword">const</span> searchTerm = query.<span class="hljs-title function_">trim</span>().<span class="hljs-title function_">toLowerCase</span>()
+<span class="hljs-keyword">const</span> results = cities.<span class="hljs-title function_">filter</span>(<span class="hljs-function"><span class="hljs-params">city</span> =&gt;</span>
+  city.<span class="hljs-title function_">toLowerCase</span>().<span class="hljs-title function_">includes</span>(searchTerm)
+)
+<span class="hljs-keyword">const</span> resultCount = results.<span class="hljs-property">length</span>
+</code></pre>
+<p>Pour <code>'Ni'</code>, <code>searchTerm</code> vaut <code>'ni'</code>. Le tableau <code>results</code> contient uniquement <code>'Nice'</code> et <code>resultCount</code> vaut <code>1</code>. Si le champ est vide, le filtre retrouve toutes les villes.</p>
+<h3>Afficher un message sous condition</h3>
+<p>Le composant suivant reçoit la liste filtrée. Il peut renvoyer un message à la place de la liste quand elle est vide.</p>
+<pre><code class="language-jsx"><span class="hljs-keyword">function</span> <span class="hljs-title function_">Results</span>(<span class="hljs-params">{ results }</span>) {
+  <span class="hljs-keyword">if</span> (results.<span class="hljs-property">length</span> === <span class="hljs-number">0</span>) {
+    <span class="hljs-keyword">return</span> <span class="language-xml"><span class="hljs-tag">&lt;<span class="hljs-name">p</span>&gt;</span>Aucun résultat<span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span></span>
   }
 
-  <span class="hljs-keyword">return</span> <span class="language-xml"><span class="hljs-tag">&lt;<span class="hljs-name">button</span> <span class="hljs-attr">onClick</span>=<span class="hljs-string">{()</span> =&gt;</span> setCount(count + 1)}&gt;Score · {count}<span class="hljs-tag">&lt;/<span class="hljs-name">button</span>&gt;</span></span>
+  <span class="hljs-keyword">return</span> <span class="language-xml"><span class="hljs-tag">&lt;<span class="hljs-name">ul</span>&gt;</span>{results.map(city =&gt; <span class="hljs-tag">&lt;<span class="hljs-name">li</span> <span class="hljs-attr">key</span>=<span class="hljs-string">{city}</span>&gt;</span>{city}<span class="hljs-tag">&lt;/<span class="hljs-name">li</span>&gt;</span>)}<span class="hljs-tag">&lt;/<span class="hljs-name">ul</span>&gt;</span></span>
 }
 </code></pre>
-<p><strong>À retenir</strong> — Vous pouvez changer le JSX renvoyé en fonction de <code>visible</code>. Gardez les appels à <code>useState</code> au premier niveau, dans le même ordre, avant les retours conditionnels. Avec « Essayer la correction », le compteur s’ouvre à 0.</p>
-<details><summary>Exemple avec deux états indépendants</summary>
-<div data-lab><iframe title="Modifier un prénom et un âge indépendamment" src="exemples/profile.html" class="double"></iframe>
-<details><summary>Modifier le code et tester</summary>
-<textarea class="editor" aria-label="Code de la démonstration" rows="17" spellcheck="false">function Profile() {
-  const [name, setName] = React.useState('Ada')
-  const [age, setAge] = React.useState(20)
-
-  return (
-    &lt;main&gt;
-      &lt;label htmlFor=&quot;name&quot;&gt;Prénom&lt;/label&gt;
-      &lt;div&gt;
-        &lt;input id=&quot;name&quot; value={name}
-          onChange={event =&gt; setName(event.target.value)} /&gt;
-        &lt;button onClick={() =&gt; setAge(age + 1)}&gt;Ajouter un an&lt;/button&gt;
-      &lt;/div&gt;
-      &lt;p&gt;1 · name = &lt;output&gt;{name}&lt;/output&gt;&lt;/p&gt;
-      &lt;p&gt;2 · age = &lt;output&gt;{age}&lt;/output&gt;&lt;/p&gt;
-    &lt;/main&gt;
-  )
-}
-
-ReactDOM.createRoot(document.getElementById('root')).render(&lt;Profile /&gt;)</textarea>
-<div class="edit-actions"><button class="button primary" data-run>Exécuter →</button><button class="button" data-reset>Réinitialiser</button></div>
-</details><template>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Modifier un prénom et un âge indépendamment</title><style>body{font:1rem system-ui;color:#203b36;background:#f7f8f2;display:grid;place-content:center;min-height:94vh;margin:0}section{display:flex;align-items:center;justify-content:center;gap:clamp(8px,4vw,25px);padding:10px}output{font-size:2rem;font-weight:650;min-width:1ch}button{background:#275c47;color:white;border:0;border-radius:12px;padding:12px 20px;font:inherit;cursor:pointer}button:disabled{opacity:.45}#erreur{color:#943623;max-width:80vw;overflow-wrap:anywhere}main{width:min(92vw,26rem);padding:10px 0}main div{display:flex;gap:.5rem;margin-top:8px}input{min-width:0;flex:1;font:inherit;border:1px solid #718478;border-radius:10px;padding:8px}main button{padding:10px}ul{padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin:6px 0;min-height:32px}li{padding:6px 10px;background:#e2f299;border-radius:10px}main p{margin:10px 0 0}main output{font-size:1.15rem}main{display:grid;gap:12px;width:min(90vw,24rem)}main p,main ul{margin:0}main section{justify-content:space-between;padding:0;gap:6px}main section button{min-width:9rem}main label{cursor:pointer;align-self:center}main output{background:#e2f299;padding:3px 8px;border-radius:8px}main input:focus{outline:3px solid #275c47;outline-offset:1px}#erreur:empty{display:none}</style>
-
-<div id="root"></div>
-<p id="erreur" role="alert"></p>
-<script>window.addEventListener("error",event=>document.getElementById("erreur").textContent=event.message)</script>
-<script src="exemples/lib/react19.js"></script>
-<script type="text/jsx">
-/* SOURCE */
-</script>
-<script src="exemples/lib/jsx.js"></script>
-</template>
-<a class="source" href="exemples/profile.html" target="_blank" rel="noopener">Ouvrir l’exemple seul ↗</a></div>
-<p>Le premier appel retient le prénom et le deuxième l’âge. Modifier le prénom laisse l’âge intact.</p>
-</details>
-<details><summary>Peut-on appeler useState dans une boucle ?</summary>
-<p>La liste peut changer de taille. Donnez à chaque carte son propre composant. La boucle affiche les cartes, et chaque carte appelle <code>useState</code>.</p>
-</details>
-<details><summary>Et dans la fonction du bouton ?</summary>
-<p>Déclarez <code>const [visible, setVisible] = React.useState(false)</code> au début du composant. Le bouton appelle <code>setVisible(true)</code> au clic.</p>
-</details>
-<p><a href="https://fr.react.dev/reference/rules/rules-of-hooks">Règles des Hooks</a></p>
+<p>Le parent conserve le champ de recherche et affiche <code>&lt;Results results={results} /&gt;</code> en dessous. Le <code>return</code> de <code>Results</code> termine uniquement le rendu de cet enfant. Vous pouvez toujours modifier la saisie.</p>
+<p>Conservez la saisie dans l’état et calculez le reste à chaque rendu. Si vous stockiez aussi <code>results</code> et <code>resultCount</code>, il faudrait mettre ces trois valeurs à jour ensemble.</p>
+<p><a href="https://fr.react.dev/learn/choosing-the-state-structure">Choisir la structure de l’état</a> · <a href="regles-hooks.html#3">Placer les Hooks avant un retour conditionnel</a></p>
 </div>
 </article>
 <article id="slide-4" class="slide-card" aria-labelledby="titre-3" hidden>
 <p class="question-kicker">Quatre Hooks en pratique<span class="pill">04 / 11</span></p>
-<div class="prose"><h2 id="titre-3">useRef · Replacer le curseur dans un champ</h2><p><code>useRef</code> vous permet de conserver une référence à un élément du DOM. Vous pouvez ensuite appeler une méthode du navigateur sur cet élément, par exemple <code>focus()</code> pour placer le curseur dans un champ.</p>
-<p>Tapez « Lin » dans le groupe B, puis cliquez sur « Effacer ». Le champ se vide et le curseur revient dans ce même champ.</p>
+<div class="prose"><h2 id="titre-3">useRef · Replacer le curseur dans un champ</h2><p>Le bouton « Effacer » réalise deux opérations. Il vide le texte affiché et rend le focus au champ pour que vous puissiez écrire de nouveau. La première opération utilise l’état. La seconde nécessite un accès à l’élément du DOM.</p>
+<h3>Relier une référence au champ</h3>
+<p><code>useRef</code> renvoie un objet que React conserve entre les rendus. Sa propriété <code>current</code> vaut initialement <code>null</code>.</p>
+<pre><code class="language-jsx"><span class="hljs-keyword">const</span> inputId = <span class="hljs-title class_">React</span>.<span class="hljs-title function_">useId</span>()
+<span class="hljs-keyword">const</span> inputRef = <span class="hljs-title class_">React</span>.<span class="hljs-title function_">useRef</span>(<span class="hljs-literal">null</span>)
+<span class="hljs-keyword">const</span> [query, setQuery] = <span class="hljs-title class_">React</span>.<span class="hljs-title function_">useState</span>(<span class="hljs-string">&#x27;&#x27;</span>)
+</code></pre>
+<p>L’identifiant fourni par <code>useId</code> associe le champ à son étiquette. Passez la référence au champ avec la prop <code>ref</code>. Une fois le champ ajouté au DOM, React place l’élément dans <code>inputRef.current</code>.</p>
+<pre><code class="language-jsx">&lt;input id={inputId} ref={inputRef} value={query}
+  onChange={<span class="hljs-function"><span class="hljs-params">event</span> =&gt;</span> <span class="hljs-title function_">setQuery</span>(event.<span class="hljs-property">target</span>.<span class="hljs-property">value</span>)} /&gt;
+</code></pre>
+<h3>Agir au clic</h3>
+<pre><code class="language-jsx"><span class="hljs-keyword">function</span> <span class="hljs-title function_">clearSearch</span>(<span class="hljs-params"></span>) {
+  <span class="hljs-title function_">setQuery</span>(<span class="hljs-string">&#x27;&#x27;</span>)
+  inputRef.<span class="hljs-property">current</span>.<span class="hljs-title function_">focus</span>()
+}
+</code></pre>
+<p>Tapez « Lin » dans le groupe B et cliquez sur « Effacer » dans ce groupe. Tapez ensuite « Ada » sans cliquer ailleurs. Le texte apparaît dans le champ B, car chaque instance de <code>SearchField</code> possède sa propre référence.</p>
 <div data-lab><iframe title="Deux champs de recherche" src="exemples/fields.html" class="double"></iframe>
 <details><summary>Modifier le code et tester</summary>
 <textarea class="editor" aria-label="Code de la démonstration" rows="17" spellcheck="false">function SearchField({ label }) {
@@ -341,23 +236,14 @@ ReactDOM.createRoot(document.getElementById('root')).render(
 <script src="exemples/lib/jsx.js"></script>
 </template>
 <a class="source" href="exemples/fields.html" target="_blank" rel="noopener">Ouvrir l’exemple seul ↗</a></div>
-<pre><code class="language-jsx"><span class="hljs-keyword">const</span> inputRef = <span class="hljs-title class_">React</span>.<span class="hljs-title function_">useRef</span>(<span class="hljs-literal">null</span>)
-</code></pre>
-<p>Dans <code>&lt;input ref={inputRef} /&gt;</code>, la prop <code>ref</code> relie la référence au champ. Une fois le champ affiché, <code>inputRef.current</code> désigne cet élément de la page.</p>
-<pre><code class="language-jsx"><span class="hljs-keyword">function</span> <span class="hljs-title function_">clearSearch</span>(<span class="hljs-params"></span>) {
-  <span class="hljs-title function_">setQuery</span>(<span class="hljs-string">&#x27;&#x27;</span>)
-  inputRef.<span class="hljs-property">current</span>.<span class="hljs-title function_">focus</span>()
-}
-</code></pre>
-<p><code>setQuery('')</code> vide le texte au prochain rendu. <code>focus()</code> donne immédiatement le focus au champ B, qui se trouve toujours dans la page. Pour le vérifier, tapez « Ada » sans cliquer de nouveau dans le champ.</p>
-<p><strong>Pourquoi ne pas stocker la saisie dans la ref ?</strong> React garde le même objet de référence entre les rendus. Modifier <code>current</code> ne déclenche aucun rendu. Pour une valeur qui doit se voir à l’écran, utilisez un état.</p>
+<p>Modifier <code>current</code> ne déclenche aucun rendu. Utilisez l’état pour le texte que React doit afficher et la référence pour accéder au champ.</p>
 <details><summary>Que devient la référence si le champ disparaît ?</summary>
 <figure class="dg" data-diagram="ref"><figcaption>Quel champ la référence désigne-t-elle ?</figcaption><div class="dg-flow"><div class="dg-node state"><b>useRef</b><span>inputRef.current</span></div><svg class="dg-link" width="32" height="22" aria-hidden="true" viewBox="0 0 32 22"><path d="M3 11H28M21 4L28 11L21 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="dg-node dom"><b>Élément du DOM</b><span>&lt;input&gt;</span></div><svg class="dg-link" width="32" height="22" aria-hidden="true" viewBox="0 0 32 22"><path d="M3 11H28M21 4L28 11L21 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="dg-node dom"><b>Champ visible</b><span><input aria-label="Prénom de démonstration" value="Ada"></span></div></div><div class="dg-controls"><button type="button" data-do="focus">Placer le curseur</button><button type="button" data-do="toggle">Retirer le champ</button></div><div class="dg-status" role="status">Donnez le focus au champ puis retirez-le. Le composant reste présent.</div></figure>
-<p>Quand React retire le champ, <code>inputRef.current</code> redevient <code>null</code>.</p>
+<p>Quand React retire le champ, <code>inputRef.current</code> redevient <code>null</code>. Si le bouton reste accessible sans le champ, <code>inputRef.current?.focus()</code> évite d’appeler la méthode sur une valeur absente.</p>
 </details>
-<details><summary>Pourquoi le clic sur « Groupe B » cible-t-il le bon champ ?</summary>
-<p><code>React.useId()</code> donne à chaque champ son propre identifiant. Le <code>htmlFor</code> de l’étiquette et le <code>id</code> du champ utilisent la même valeur. Un clic sur l’étiquette B active donc le champ B.</p>
-<p><a href="https://fr.react.dev/reference/react/useId">Associer une étiquette à un champ avec useId</a></p>
+<details><summary>Associer une étiquette à chaque champ avec useId</summary>
+<p>Chaque instance de <code>SearchField</code> reçoit un identifiant unique. Elle utilise le même identifiant pour le <code>htmlFor</code> de l’étiquette et le <code>id</code> du champ. Cliquer sur « Groupe B » active ainsi le champ du groupe B.</p>
+<p><a href="https://fr.react.dev/reference/react/useId">Créer des identifiants avec useId</a></p>
 </details>
 <p><a href="https://fr.react.dev/reference/react/useRef">Accéder au DOM avec useRef</a></p>
 </div>
@@ -370,8 +256,8 @@ ReactDOM.createRoot(document.getElementById('root')).render(
 </article>
 <article id="slide-6" class="slide-card" aria-labelledby="titre-5" hidden>
 <p class="question-kicker">Quatre Hooks en pratique<span class="pill">06 / 11</span></p>
-<div class="prose"><h2 id="titre-5">Synchroniser un chronomètre avec useEffect</h2><p><code>useEffect</code> permet de synchroniser un composant avec un système extérieur à React. Un minuteur du navigateur en est un exemple. Une fois lancé, il continue à appeler votre fonction à intervalles réguliers jusqu’à ce que vous l’arrêtiez.</p>
-<p>Dans ce chronomètre, React conserve le temps écoulé dans <code>seconds</code> et indique avec <code>running</code> si le chronomètre doit fonctionner. L’effet démarre et arrête le minuteur en fonction de <code>running</code>.</p>
+<div class="prose"><h2 id="titre-5">useEffect · Démarrer et arrêter un minuteur</h2><p>Un <strong>effet</strong> synchronise un composant avec un système extérieur à React. Le chronomètre utilise un minuteur du navigateur. Une fois créé, le minuteur continue à fonctionner jusqu’à ce qu’on l’arrête.</p>
+<p>Dans le composant <code>Stopwatch</code>, <code>seconds</code> contient le temps écoulé et <code>running</code> indique si le chronomètre doit fonctionner. Un clic sur « Démarrer » change <code>running</code>. Le navigateur se charge ensuite de déclencher les mises à jour successives du temps.</p>
 <div data-lab><iframe title="Chronomètre de l’exercice" src="exemples/timer.html" class="double"></iframe>
 <details><summary>Modifier le code et tester</summary>
 <textarea class="editor" aria-label="Code de la démonstration" rows="17" spellcheck="false">function Stopwatch() {
@@ -410,9 +296,11 @@ ReactDOM.createRoot(document.getElementById('root')).render(&lt;Stopwatch /&gt;)
 <script src="exemples/lib/jsx.js"></script>
 </template>
 <a class="source" href="exemples/timer.html" target="_blank" rel="noopener">Ouvrir l’exemple seul ↗</a></div>
-<h3>Démarrer et arrêter le minuteur</h3>
-<p>La fonction passée à <code>useEffect</code> s’exécute après le premier affichage, puis lorsque <code>running</code> change. Si le chronomètre est en pause, elle se termine immédiatement. Sinon, elle crée un minuteur.</p>
-<pre><code class="language-jsx"><span class="hljs-title class_">React</span>.<span class="hljs-title function_">useEffect</span>(<span class="hljs-function">() =&gt;</span> {
+<h3>Appeler le Hook et exécuter l’effet</h3>
+<pre><code class="language-jsx"><span class="hljs-keyword">const</span> [seconds, setSeconds] = <span class="hljs-title class_">React</span>.<span class="hljs-title function_">useState</span>(<span class="hljs-number">0</span>)
+<span class="hljs-keyword">const</span> [running, setRunning] = <span class="hljs-title class_">React</span>.<span class="hljs-title function_">useState</span>(<span class="hljs-literal">false</span>)
+
+<span class="hljs-title class_">React</span>.<span class="hljs-title function_">useEffect</span>(<span class="hljs-function">() =&gt;</span> {
   <span class="hljs-keyword">if</span> (!running) <span class="hljs-keyword">return</span>
   <span class="hljs-keyword">const</span> timerId = <span class="hljs-built_in">setInterval</span>(<span class="hljs-function">() =&gt;</span> {
     <span class="hljs-title function_">setSeconds</span>(<span class="hljs-function"><span class="hljs-params">previous</span> =&gt;</span> previous + <span class="hljs-number">1</span>)
@@ -420,20 +308,47 @@ ReactDOM.createRoot(document.getElementById('root')).render(&lt;Stopwatch /&gt;)
   <span class="hljs-keyword">return</span> <span class="hljs-function">() =&gt;</span> <span class="hljs-built_in">clearInterval</span>(timerId)
 }, [running])
 </code></pre>
-<p>La fonction que l’effet renvoie s’appelle la <strong>fonction de nettoyage</strong>. React l’appelle avant de relancer l’effet avec une nouvelle valeur de <code>running</code> et lorsque le composant disparaît.</p>
-<ul>
-<li>Après un clic sur <strong>Démarrer</strong>, <code>running</code> vaut vrai. <code>setInterval</code> ajoute 1 au compteur chaque seconde.</li>
-<li>En <strong>pause</strong>, React exécute ce nettoyage. Comme <code>running</code> vaut faux, le <code>if</code> empêche de redémarrer.</li>
-<li>À la <strong>reprise</strong>, un nouveau minuteur repart du temps conservé dans <code>seconds</code>.</li>
-</ul>
+<p><strong>Pendant le rendu</strong>, le composant appelle les trois Hooks dans le même ordre. Le <code>if</code> se trouve à l’intérieur de la fonction passée à <code>useEffect</code>. Il détermine si elle doit créer un minuteur. L’appel au Hook reste systématique.</p>
+<p><strong>Après la mise à jour du DOM</strong>, React exécute la fonction de l’effet au montage puis lorsque <code>running</code> change. Avant d’exécuter le nouvel effet, React appelle la fonction de nettoyage renvoyée par le précédent, si elle existe.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Événement</th>
+<th>Ce que fait React</th>
+<th>Minuteurs actifs</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Affichage initial</td>
+<td><code>running</code> vaut <code>false</code>. La fonction s’arrête au premier <code>return</code>.</td>
+<td>0</td>
+</tr>
+<tr>
+<td>Démarrer</td>
+<td><code>running</code> passe à <code>true</code>. L’effet crée un minuteur.</td>
+<td>1</td>
+</tr>
+<tr>
+<td>Une seconde s’écoule</td>
+<td><code>seconds</code> change. <code>running</code> est identique, l’effet ne redémarre pas.</td>
+<td>1</td>
+</tr>
+<tr>
+<td>Pause</td>
+<td>Le nettoyage appelle <code>clearInterval</code>. Le nouvel effet s’arrête au premier <code>return</code>.</td>
+<td>0</td>
+</tr>
+</tbody>
+</table></div>
 <h3>Les dépendances de l’effet</h3>
-<p>Le tableau <code>[running]</code> indique à React de comparer la valeur de <code>running</code> à celle du rendu précédent. Le minuteur utilise <code>setSeconds(previous =&gt; previous + 1)</code>. React lui fournit le temps précédent, ce qui évite de lire <code>seconds</code> dans l’effet. Passer de 3 à 4 ne redémarre donc pas le minuteur.</p>
-<p><strong>Vérifiez</strong> — Mettez en pause à 3. Attendez quelques secondes puis reprenez. Le nombre suivant doit être 4. Si plusieurs secondes s’ajoutent d’un coup, vérifiez que le nettoyage arrête bien le minuteur créé par ce même effet.</p>
-<details><summary>Que se passe-t-il quand on quitte la page du chronomètre ?</summary>
+<p>La fonction de l’effet lit <code>running</code>. Pour incrémenter le temps, elle transmet une fonction à <code>setSeconds</code>. React fournit à cette fonction la valeur précédente. L’effet n’a donc pas besoin de lire <code>seconds</code>, et React garantit que <code>setSeconds</code> reste stable.</p>
+<p>Mettez en pause à 3 secondes. Le compteur doit rester à 3 et passer à 4 après la reprise. Sans nettoyage, le premier minuteur continuerait à fonctionner pendant la pause.</p>
+<details><summary>Suivre le minuteur jusqu’au retrait du composant</summary>
 <figure class="dg" data-diagram="effect"><figcaption>Quand le minuteur fonctionne-t-il ?</figcaption><div class="dg-flow"><div class="dg-node component"><b>Montage</b><span>running = false</span></div><svg class="dg-link" width="32" height="22" aria-hidden="true" viewBox="0 0 32 22"><path d="M3 11H28M21 4L28 11L21 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="dg-node event"><b>Démarrage</b><span>1 intervalle</span></div><svg class="dg-link" width="32" height="22" aria-hidden="true" viewBox="0 0 32 22"><path d="M3 11H28M21 4L28 11L21 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="dg-node event"><b>Pause</b><span>Nettoyage</span></div><svg class="dg-link" width="32" height="22" aria-hidden="true" viewBox="0 0 32 22"><path d="M3 11H28M21 4L28 11L21 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="dg-node dom"><b>Démontage</b><span>0 intervalle</span></div></div><div class="dg-controls"><button type="button" data-do="step">Démarrer</button>Intervalles actifs · <strong data-out="active">0</strong></div><div class="dg-status" role="status">Au montage, l’effet voit que running vaut false. Il ne lance rien.</div></figure>
-<p>Quand React retire le composant, il exécute aussi le nettoyage. Sans <code>clearInterval</code>, le minuteur continuerait à tourner.</p>
+<p>Quand React retire <code>Stopwatch</code> de la page, il exécute aussi le dernier nettoyage. En développement, <code>StrictMode</code> peut effectuer un cycle supplémentaire de configuration et de nettoyage pour repérer les effets mal nettoyés.</p>
 </details>
-<details><summary>Autre exemple · Que devient l’horloge quand on la masque ?</summary>
+<details><summary>Comparer avec une horloge qui démarre au montage</summary>
 <div data-lab><iframe title="Afficher ou masquer une horloge" src="exemples/clock.html" class="double"></iframe>
 <details><summary>Modifier le code et tester</summary>
 <textarea class="editor" aria-label="Code de la démonstration" rows="17" spellcheck="false">function Clock() {
@@ -473,15 +388,15 @@ ReactDOM.createRoot(document.getElementById('root')).render(&lt;App /&gt;)</text
 <script src="exemples/lib/jsx.js"></script>
 </template>
 <a class="source" href="exemples/clock.html" target="_blank" rel="noopener">Ouvrir l’exemple seul ↗</a></div>
-<p><code>Clock</code> affiche l’heure du navigateur. Une fois par seconde, le minuteur lit l’heure et demande un nouveau rendu.</p>
+<p><code>Clock</code> affiche l’heure du navigateur et actualise cette valeur chaque seconde.</p>
 <pre><code class="language-jsx"><span class="hljs-title class_">React</span>.<span class="hljs-title function_">useEffect</span>(<span class="hljs-function">() =&gt;</span> {
   <span class="hljs-keyword">const</span> timerId = <span class="hljs-built_in">setInterval</span>(<span class="hljs-function">() =&gt;</span> <span class="hljs-title function_">setNow</span>(<span class="hljs-keyword">new</span> <span class="hljs-title class_">Date</span>()), <span class="hljs-number">1000</span>)
   <span class="hljs-keyword">return</span> <span class="hljs-function">() =&gt;</span> <span class="hljs-built_in">clearInterval</span>(timerId)
 }, [])
 </code></pre>
-<p>Ici, <code>[]</code> indique que l’effet ne dépend d’aucune valeur qui change entre les rendus. Masquer l’horloge retire <code>Clock</code> de la page et arrête son minuteur. Réaffichez-la après quelques secondes. Elle indique l’heure actuelle.</p>
+<p>Ici, l’effet n’utilise aucune valeur réactive susceptible de changer entre les rendus. Le tableau vide <code>[]</code> convient. Masquer l’horloge retire <code>Clock</code> de la page et arrête son minuteur. Réaffichez-la pour lire l’heure actuelle.</p>
 </details>
-<p><a href="https://fr.react.dev/reference/react/useEffect">Comprendre useEffect et le nettoyage</a></p>
+<p><a href="https://fr.react.dev/reference/react/useEffect">Synchroniser un composant avec useEffect</a></p>
 </div>
 </article>
 <article id="slide-7" class="slide-card exercise" aria-labelledby="titre-6" hidden>
@@ -493,20 +408,10 @@ ReactDOM.createRoot(document.getElementById('root')).render(&lt;App /&gt;)</text
 </article>
 <article id="slide-8" class="slide-card" aria-labelledby="titre-7" hidden>
 <p class="question-kicker">Quatre Hooks en pratique<span class="pill">08 / 11</span></p>
-<div class="prose"><h2 id="titre-7">Réutiliser le résultat d’un calcul avec useMemo</h2><p>Lors d’un rendu, React exécute à nouveau la fonction de votre composant. Si elle trie une liste de 20 000 cours, elle recommence le tri même lorsque vous changez seulement la couleur de la page.</p>
-<p>Commencez par écrire le calcul directement dans le composant, par exemple <code>const results = searchCourses(query)</code>. Si le tri ralentit sensiblement l’affichage, vous pouvez mesurer sa durée avec les outils de performance du navigateur.</p>
-<p><strong><code>useMemo</code></strong> permet de réutiliser le résultat du dernier calcul tant que ses dépendances restent identiques. Dans ce catalogue, la liste des cours est fixe. Seule la recherche <code>query</code> peut modifier le résultat.</p>
-<figure class="dg" data-diagram="memo"><figcaption>Quel changement oblige à refaire le tri ?</figcaption><div class="dg-node state"><b>Catalogue</b><span>Recherche · <strong data-out="query">SQL</strong> &nbsp; Thème · <strong data-out="theme">clair</strong></span></div><div class="dg-fork dg-down"><div><div class="dg-node component"><b>Sans useMemo</b><span>Tris · <strong data-out="all">1</strong></span></div></div><div><div class="dg-node component"><b>Avec useMemo</b><span>Tris · <strong data-out="memo">1</strong></span></div></div></div><div class="dg-controls"><button type="button" data-do="theme">Changer le thème</button><button type="button" data-do="query">Changer la recherche</button></div><div class="dg-status" role="status">Simulation d’un rendu par action. Le tri dépend uniquement de la recherche.</div></figure>
-<p>Remplacez l’appel direct à <code>searchCourses</code> par cette ligne.</p>
-<pre><code class="language-jsx"><span class="hljs-keyword">const</span> results = <span class="hljs-title class_">React</span>.<span class="hljs-title function_">useMemo</span>(<span class="hljs-function">() =&gt;</span> <span class="hljs-title function_">searchCourses</span>(query), [query])
-</code></pre>
-<ul>
-<li><strong>Si vous changez le thème</strong>, <code>query</code> est identique. React peut reprendre la liste déjà triée.</li>
-<li><strong>Si vous tapez une autre recherche</strong>, <code>query</code> change. React rappelle <code>searchCourses</code>.</li>
-</ul>
-<p>Tapez « SQL ». Le catalogue affiche 5 000 résultats. Avec <code>[]</code>, React pourrait continuer à afficher les 20 000 cours du premier rendu, puisque vous ne lui avez indiqué aucune dépendance.</p>
-<p><code>useMemo</code> est une optimisation. Votre composant doit fournir les mêmes résultats si vous retirez ce Hook.</p>
-<details><summary>Comparer avec le catalogue sans useMemo</summary>
+<div class="prose"><h2 id="titre-7">useMemo · Réutiliser le résultat d’un calcul</h2><p><code>useMemo</code> permet de réutiliser le résultat d’un calcul pur entre deux rendus. Cette optimisation est utile si le calcul ralentit l’interface et que ses données changent peu.</p>
+<p>Le catalogue contient 20 000 cours. <code>searchCourses(query)</code> filtre les titres et les trie. Une nouvelle saisie modifie les résultats. Un changement de thème modifie uniquement les couleurs.</p>
+<h3>Observer le calcul</h3>
+<p>Dans cette démonstration, le composant commence par exécuter <code>const results = searchCourses(query)</code> à chaque rendu. Ouvrez la console, tapez « SQL », puis changez de thème. La liste contient toujours 5 000 cours, mais « Calcul du filtre » apparaît de nouveau.</p>
 <div data-lab><iframe title="Filtrer et trier 20 000 cours" src="exemples/catalog.html" class="double"></iframe>
 <details><summary>Modifier le code et tester</summary>
 <textarea class="editor" aria-label="Code de la démonstration" rows="17" spellcheck="false">const courses = Array.from({ length: 20000 }, (_, index) =&gt; ({
@@ -554,9 +459,15 @@ ReactDOM.createRoot(document.getElementById('root')).render(&lt;Catalog /&gt;)</
 <script src="exemples/lib/jsx.js"></script>
 </template>
 <a class="source" href="exemples/catalog.html" target="_blank" rel="noopener">Ouvrir l’exemple seul ↗</a></div>
-<p>Dans la console, « Calcul du filtre » apparaît même quand seul le thème change. Remplacez <code>const results = searchCourses(query)</code> par la ligne avec <code>useMemo</code> et comparez.</p>
-<p>Si les cours viennent aussi d’une prop, le calcul doit suivre le texte et la liste, par exemple <code>[query, courses]</code>.</p>
-</details>
+<h3>Réutiliser la liste triée</h3>
+<p>Dans l’éditeur de la démonstration, remplacez l’appel direct à <code>searchCourses</code> par cette ligne.</p>
+<pre><code class="language-jsx"><span class="hljs-keyword">const</span> results = <span class="hljs-title class_">React</span>.<span class="hljs-title function_">useMemo</span>(<span class="hljs-function">() =&gt;</span> <span class="hljs-title function_">searchCourses</span>(query), [query])
+</code></pre>
+<p>Le premier argument est la fonction de calcul. Le second contient ses dépendances. Dans cet exemple, le catalogue est défini en dehors du composant. Seul <code>query</code> peut modifier le résultat du calcul.</p>
+<figure class="dg" data-diagram="memo"><figcaption>Quel changement oblige à refaire le tri ?</figcaption><div class="dg-node state"><b>Catalogue</b><span>Recherche · <strong data-out="query">SQL</strong> &nbsp; Thème · <strong data-out="theme">clair</strong></span></div><div class="dg-fork dg-down"><div><div class="dg-node component"><b>Sans useMemo</b><span>Tris · <strong data-out="all">1</strong></span></div></div><div><div class="dg-node component"><b>Avec useMemo</b><span>Tris · <strong data-out="memo">1</strong></span></div></div></div><div class="dg-controls"><button type="button" data-do="theme">Changer le thème</button><button type="button" data-do="query">Changer la recherche</button></div><div class="dg-status" role="status">Simulation d’un rendu par action. Le tri dépend uniquement de la recherche.</div></figure>
+<p>Exécutez la nouvelle version, tapez « SQL » et changez de thème. React peut reprendre la liste triée. Tapez ensuite « CSS ». Le nombre de résultats reste à 5 000, mais les titres changent et le calcul doit être refait.</p>
+<p><strong>Une dépendance manquante</strong> peut laisser les anciens résultats à l’écran. Avec <code>[]</code>, la saisie ne déclencherait plus le recalcul attendu. Si le catalogue venait aussi d’une prop <code>courses</code>, il faudrait prendre en compte cette prop et la recherche.</p>
+<p>Pour une petite liste, commencez par le calcul direct. Le résultat doit rester correct sans <code>useMemo</code>.</p>
 <p><a href="https://fr.react.dev/reference/react/useMemo">Réutiliser un calcul avec useMemo</a></p>
 </div>
 </article>
@@ -579,36 +490,37 @@ ReactDOM.createRoot(document.getElementById('root')).render(&lt;Catalog /&gt;)</
 </article>
 <article id="slide-11" class="slide-card" aria-labelledby="titre-10" hidden>
 <p class="question-kicker">Quatre Hooks en pratique<span class="pill">11 / 11</span></p>
-<div class="prose"><h2 id="titre-10">Récapitulatif · Quel Hook choisir ?</h2><p>Pour choisir un Hook, essayez de finir la phrase « Quand cette valeur change, je veux… ». Si vous voulez simplement afficher le nombre de résultats, <code>results.length</code> suffit. Si vous voulez changer le titre de l’onglet du navigateur, vous devez synchroniser un élément extérieur au composant.</p>
+<div class="prose"><h2 id="titre-10">Récapitulatif · Quel Hook choisir ?</h2><p>Distinguez le travail nécessaire pour produire l’affichage, ce qui doit arriver lors d’une action précise et ce qui doit rester synchronisé avec un système extérieur.</p>
 <div class="table-wrap"><table class="hook-guide"><thead><tr><th>Hook</th>
-<th>Question à se poser</th>
-<th>Essai</th>
+<th>Quand l’utiliser</th>
+<th>Exemple</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><code>useState</code></td>
-<td>Que faut-il garder entre deux rendus ?</td>
-<td><a href="etat.html#3">Créer deux compteurs</a></td>
+<td><a href="guide-hooks.html#2"><code>useState</code></a></td>
+<td>Conserver une donnée qui détermine l’affichage</td>
+<td>Texte saisi</td>
 </tr>
 <tr>
-<td><code>useRef</code></td>
-<td>Quel élément dois-je cibler au clic ?</td>
-<td><a href="guide-hooks.html#5">Rétablir le curseur</a></td>
+<td><a href="guide-hooks.html#4"><code>useRef</code></a></td>
+<td>Retrouver un élément du DOM</td>
+<td>Champ à cibler</td>
 </tr>
 <tr>
-<td><code>useEffect</code></td>
-<td>Quel système extérieur doit démarrer, suivre une valeur ou s’arrêter ?</td>
-<td><a href="guide-hooks.html#7">Arrêter le décompte</a></td>
+<td><a href="guide-hooks.html#6"><code>useEffect</code></a></td>
+<td>Synchroniser un système extérieur avec l’état</td>
+<td>Minuteur du navigateur</td>
 </tr>
 <tr>
-<td><code>useMemo</code></td>
-<td>Quel calcul coûteux se répète avec les mêmes données ?</td>
-<td><a href="guide-hooks.html#9">Limiter le tri</a></td>
+<td><a href="guide-hooks.html#8"><code>useMemo</code></a></td>
+<td>Éviter de répéter un calcul coûteux</td>
+<td>Tri du catalogue</td>
 </tr>
 </tbody>
 </table></div>
-<p>La <a href="https://fr.react.dev/reference/react">référence française</a> présente React 18. Les compléments signalent aussi les nouveautés de React 19.</p>
+<p>Deux opérations fréquentes se passent de Hook supplémentaire. Vous pouvez <a href="guide-hooks.html#3">calculer le nombre de résultats</a> pendant le rendu et appeler <code>focus()</code> directement dans le gestionnaire du clic.</p>
+<p>Les <a href="regles-hooks.html">règles d’appel</a> s’appliquent aux quatre Hooks de ce chapitre. Les autres Hooks sont regroupés ci-dessous pour consultation.</p>
 <details><summary>Les 15 autres Hooks en un coup d’œil · consultation facultative</summary>
 <div class="table-wrap"><table class="hook-guide"><thead><tr><th>Hook</th>
 <th>Besoin concret</th>
@@ -639,7 +551,7 @@ ReactDOM.createRoot(document.getElementById('root')).render(&lt;Catalog /&gt;)</
 <tr>
 <td><code>useImperativeHandle</code></td>
 <td>Exposer une méthode de l’enfant au parent</td>
-<td><a href="guide-hooks.html#4">Cibler un champ</a></td>
+<td><a href="https://react.dev/reference/react/useImperativeHandle">Exposer une méthode</a></td>
 </tr>
 <tr>
 <td><code>useLayoutEffect</code></td>

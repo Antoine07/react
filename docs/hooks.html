@@ -25,7 +25,8 @@
 <div class="content-column"><div id="slides">
 <article id="slide-1" class="slide-card" aria-labelledby="titre-0" >
 <p class="question-kicker">Une recherche en direct<span class="pill">01 / 08</span></p>
-<div class="prose"><h2 id="titre-0">Filtrer la liste sans perdre de données</h2><p>Pour filtrer une liste, conservez la liste d’origine et calculez les éléments visibles pendant le rendu. Vous pouvez ainsi retrouver toutes les villes en effaçant le champ, même après une recherche qui n’a donné aucun résultat.</p>
+<div class="prose"><h2 id="titre-0">Filtrer la liste sans perdre de données</h2><p>Cette recherche réunit trois Hooks. <code>useState</code> conserve la saisie, <code>useRef</code> permet de replacer le curseur et <code>useEffect</code> synchronise le titre de l’onglet avec le nombre de résultats. Le filtre porte sur trois villes. Un calcul direct suffit.</p>
+<p>Dans les extraits suivants, les Hooks sont importés depuis <code>react</code> avec <code>import { useState, useRef, useEffect } from 'react'</code>.</p>
 <div data-lab><iframe title="Recherche de villes" src="exemples/recherche.html" class="double"></iframe>
 <details><summary>Modifier le code et tester</summary>
 <textarea class="editor" aria-label="Code de la démonstration" rows="17" spellcheck="false">const cities = ['Lyon', 'Nantes', 'Nice']

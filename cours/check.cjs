@@ -232,7 +232,10 @@ async function checkHookOrder(path, card) {
   const editor = lab.querySelector('textarea')
   const initial = editor.value
   const frame = lab.querySelector('iframe')
-  assert.equal(card.querySelectorAll('.prose > details').length, 3)
+  const fixedCode = lab.querySelector('[data-correction]').content.textContent
+  const excerpt = card.querySelector('.prose > pre code').textContent.trim()
+  const normalize = text => text.replace(/\s+/g,' ').trim()
+  assert(normalize(fixedCode).includes(normalize(excerpt)), 'Extrait différent de la correction du compteur')
   await checkCounter(frame.contentWindow, false)
   for (const fixed of [false, true]) {
     lab.querySelector(fixed ? '[data-fix]' : '[data-run]').click()
@@ -696,7 +699,8 @@ async function verify() {
       diagrams.add(figure.dataset.diagram)
     }
     if(file==='index.html'){
-      assert.equal(all('.path-card').length,38)
+      assert.equal(all('.path-card').length,39)
+      assert.deepEqual(all('#j2 .path-card').slice(0,2).map(a=>a.getAttribute('href')), ['regles-hooks.html','guide-hooks.html'])
       assert.equal(all('#installation').length,1)
       assert.equal($('#installation h2').textContent,'Installation')
       assert.equal(all('a[href*="localhost:5173"]').length,1)
@@ -816,14 +820,19 @@ async function verify() {
         const doc=await load(path,frame.srcdoc)
         assert(doc.document.querySelector('button'),file)
         if (file === 'guide-hooks.html') {
+          assert($('#slide-3 a[href="regles-hooks.html#3"]'))
+          assert.equal(all('[data-counter-source]').length, 0)
           const hooks = all('#slide-11 .hook-guide tbody tr td:first-child code').map(el=>el.textContent)
           const expected = 'useState useReducer useOptimistic useContext useRef useImperativeHandle useEffect useLayoutEffect useEffectEvent useInsertionEffect useMemo useCallback useTransition useDeferredValue useId useSyncExternalStore useDebugValue useActionState useFormStatus'.split(' ')
           assert.deepEqual(hooks.sort(),expected.sort())
           await checkSearch(doc, false)
-          await runExample(path, $('#slide-3 iframe[src="exemples/profile.html"]').closest('[data-lab]'), checkProfile)
           await checkGuideExamples(path, w.document, [[5,4]])
           await checkPractice(w.document, path)
           await runExample(path, $('iframe[src="exemples/clock.html"]').closest('[data-lab]'), checkClock)
+        } else if (file === 'regles-hooks.html') {
+          assert.equal($('.chapter-end a').getAttribute('href'), 'guide-hooks.html')
+          assert($('#slide-2 .route-map'))
+          await checkProfile(doc)
           await checkHookOrder(path, $('#slide-3'))
         } else if (file === 'formulaires.html') {
           await checkDistance(doc)

@@ -15,7 +15,7 @@ Les exemples locaux utilisent React et React DOM 19.3.1 en mode développement. 
 
 [Menu du restaurant](composants.html#4) · [Billetterie](etat.html#8) · [Chronomètre et horloge](guide-hooks.html#6) · [Conversion de distances](formulaires.html#1) · [Articles d’un blog](api.html#4)
 
-[Guide des Hooks et cas d’usage](guide-hooks.html) · [Démo de recherche autonome](exemples/recherche.html)
+[Règles des Hooks](regles-hooks.html) · [Quatre Hooks en pratique](guide-hooks.html) · [Démo de recherche autonome](exemples/recherche.html)
 
 ### Schémas à manipuler
 
@@ -43,7 +43,7 @@ Pour les quatre premiers projets, lancez `npm ci` puis `npm run dev` dans le dos
 
 Pour le complément CORS, suivez le README de l’archive Docker. React utilise le port 8080 et l’API le port 8081.
 
-[Récapitulatif des 19 Hooks](guide-hooks.html#11) · [Démonstrations complémentaires](approfondir.html) · [Exercices et ateliers par numéro](ressources.html#exercices)
+[Choisir un Hook et consulter les autres Hooks](guide-hooks.html#11) · [Démonstrations complémentaires](approfondir.html) · [Exercices et ateliers par numéro](ressources.html#exercices)
 
 ### Après les cinq jours · Approfondissements facultatifs
 

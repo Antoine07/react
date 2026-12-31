@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f7f8f2"><title>Les règles des Hooks · Le labo React</title>
+<link rel="stylesheet" href="assets/site.css"><link rel="stylesheet" href="assets/slides.css"><link rel="stylesheet" href="assets/labo.css">
+
+<link rel="stylesheet" href="assets/routes.css"><noscript><style>.slide-card[hidden]{display:block!important}.slide-card{margin-bottom:24px}.card-controls,.deck-toolbar,.edit-actions,.editor,.qcm-submit{display:none!important}.print-answer{display:block!important}</style></noscript></head>
+<body class="deck-page"><a class="skip-link" href="#contenu">Aller au contenu</a>
+<header class="site-header"><a class="brand" href="index.html"><span class="brand-icon" aria-hidden="true">r.</span> Le labo React <span class="brand-course">/ CODA</span></a>
+<nav class="header-actions" aria-label="Navigation principale"><a class="back-link" href="index.html#j2">← Le parcours</a><button class="icon-button" id="fullscreen" title="Plein écran (F)" aria-label="Passer en plein écran">⤢</button></nav></header>
+<main class="learning-main" id="contenu">
+<div class="page-heading"><div><p class="eyebrow">Jour 2 / Interactions · Fondamentaux</p><h1>Les règles des Hooks</h1><p>Découvrez où appeler un Hook et pourquoi l’ordre des appels doit rester stable d’un rendu à l’autre.</p></div><span class="chapter-count">5 slides</span></div>
+<div class="deck-toolbar"><div class="mode-switch" role="group" aria-label="Mode d’affichage"><button id="mode-slides" aria-pressed="true">Slides</button><button id="mode-reading" aria-pressed="false">Lecture continue</button></div>
+<div class="toolbar-actions"><button class="text-button" id="print">Imprimer / PDF ↗</button><button class="text-button mobile-only" id="toggle-outline" aria-expanded="false" aria-controls="outline">Sommaire ☰</button></div></div>
+<div class="progress-line"><span id="position" role="status" aria-live="polite">Slide 1 sur 5</span><span id="progress-label"></span></div><progress id="progress" max="5" value="1" aria-label="Progression du chapitre"></progress>
+<div class="learning-layout"><aside class="sidebar" id="outline"><p class="sidebar-title">DANS CE CHAPITRE</p><nav class="slide-list" aria-label="Sommaire des slides">
+<a class="slide-link" href="#1" data-slide-link="1"><small>01</small><span>Les deux règles d’appel</span></a>
+<a class="slide-link" href="#2" data-slide-link="2"><small>02</small><span>Comment React retrouve les valeurs d’état</span></a>
+<a class="slide-link" href="#3" data-slide-link="3"><small>03</small><span>Un Hook après un retour conditionnel</span></a>
+<a class="slide-link" href="#4" data-slide-link="4"><small>04</small><span>Des Hooks dans une liste de composants</span></a>
+<a class="slide-link" href="#5" data-slide-link="5"><small>05</small><span>Repérer les appels interdits</span></a></nav>
+<p class="keyboard-note"><kbd>←</kbd> <kbd>→</kbd> Naviguer · <kbd>F</kbd> Plein écran</p><a class="source-link" href="projet.html">Projet fil rouge ↗</a><a class="source-link" href="ressources.html">Exemples et ressources ↗</a></aside>
+<div class="content-column"><div id="slides">
+<article id="slide-1" class="slide-card" aria-labelledby="titre-0" >
+<p class="question-kicker">Les règles des Hooks<span class="pill">01 / 05</span></p>
+<div class="prose"><h2 id="titre-0">Les deux règles d’appel</h2><p>Un <strong>Hook</strong> est une fonction qui permet d’utiliser une fonctionnalité de React dans un composant. Vous avez déjà utilisé <code>useState</code> pour conserver le score d’un compteur.</p>
+<p>Pour <code>useState</code>, <code>useRef</code>, <code>useEffect</code>, <code>useMemo</code> et les Hooks personnalisés, deux règles s’appliquent.</p>
+<ol>
+<li><strong>Appelez les Hooks depuis un composant React ou un Hook personnalisé.</strong> Un Hook personnalisé est une fonction dont le nom commence par <code>use</code>, comme <code>useSearch</code>, et qui permet de réutiliser une logique faisant appel à des Hooks.</li>
+<li><strong>Appelez-les au niveau racine de la fonction</strong>, avant tout retour conditionnel. Un appel au niveau racine se trouve directement dans le corps de la fonction, en dehors des conditions, des boucles et des fonctions imbriquées.</li>
+</ol>
+<h3>Un appel pendant le rendu, une mise à jour au clic</h3>
+<p>Dans un projet Vite, vous pouvez placer cet exemple dans <code>src/App.jsx</code>.</p>
+<pre><code class="language-jsx"><span class="hljs-keyword">import</span> { useState } <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;react&#x27;</span>
+
+<span class="hljs-keyword">export</span> <span class="hljs-keyword">default</span> <span class="hljs-keyword">function</span> <span class="hljs-title function_">App</span>(<span class="hljs-params"></span>) {
+  <span class="hljs-keyword">const</span> [count, setCount] = <span class="hljs-title function_">useState</span>(<span class="hljs-number">0</span>)
+
+  <span class="hljs-keyword">function</span> <span class="hljs-title function_">increment</span>(<span class="hljs-params"></span>) {
+    <span class="hljs-title function_">setCount</span>(<span class="hljs-function"><span class="hljs-params">previous</span> =&gt;</span> previous + <span class="hljs-number">1</span>)
+  }
+
+  <span class="hljs-keyword">return</span> <span class="language-xml"><span class="hljs-tag">&lt;<span class="hljs-name">button</span> <span class="hljs-attr">onClick</span>=<span class="hljs-string">{increment}</span>&gt;</span>Score · {count}<span class="hljs-tag">&lt;/<span class="hljs-name">button</span>&gt;</span></span>
+}
+</code></pre>
+<p>Pendant le <strong>rendu</strong>, React appelle <code>App</code>. L’appel à <code>useState</code> fournit le score actuel et la fonction <code>setCount</code>.</p>
+<p>Au <strong>clic</strong>, le navigateur déclenche l’événement. React appelle <code>increment</code>, qui demande une mise à jour avec <code>setCount</code>. Lors du rendu suivant, <code>useState</code> fournit le nouveau score.</p>
+<p><strong>La distinction essentielle</strong> tient au rôle de chaque fonction. <code>useState</code> est un Hook. <code>setCount</code> est la fonction de mise à jour que ce Hook renvoie. Vous pouvez appeler <code>setCount</code> dans le gestionnaire du clic.</p>
+<p><a href="https://fr.react.dev/reference/rules/rules-of-hooks">Règles des Hooks</a> · <a href="https://fr.react.dev/learn/responding-to-events">Réagir aux événements</a></p>
+</div>
+</article>
+<article id="slide-2" class="slide-card" aria-labelledby="titre-1" hidden>
+<p class="question-kicker">Les règles des Hooks<span class="pill">02 / 05</span></p>
+<div class="prose"><h2 id="titre-1">Comment React retrouve les valeurs d’état</h2><p>Chaque instance d’un composant possède son propre état. Pour distinguer plusieurs appels à <code>useState</code> dans une même instance, React s’appuie sur leur <strong>ordre d’exécution</strong>.</p>
+<p>Voici les deux appels du composant <code>Profile</code>. Dans les démonstrations du cours, <code>React.useState</code> désigne le même Hook que <code>useState</code> importé depuis <code>react</code>.</p>
+<pre><code class="language-jsx"><span class="hljs-keyword">const</span> [name, setName] = <span class="hljs-title class_">React</span>.<span class="hljs-title function_">useState</span>(<span class="hljs-string">&#x27;Ada&#x27;</span>)
+<span class="hljs-keyword">const</span> [age, setAge] = <span class="hljs-title class_">React</span>.<span class="hljs-title function_">useState</span>(<span class="hljs-number">20</span>)
+</code></pre>
+<p>Cliquez une fois sur « Ajouter un an ». Observez les deux valeurs renvoyées au rendu suivant.</p>
+<div data-lab><iframe title="Modifier un prénom et un âge indépendamment" src="exemples/profile.html" class="double"></iframe>
+<details><summary>Modifier le code et tester</summary>
+<textarea class="editor" aria-label="Code de la démonstration" rows="17" spellcheck="false">function Profile() {
+  const [name, setName] = React.useState('Ada')
+  const [age, setAge] = React.useState(20)
+
+  return (
+    &lt;main&gt;
+      &lt;label htmlFor=&quot;name&quot;&gt;Prénom&lt;/label&gt;
+      &lt;div&gt;
+        &lt;input id=&quot;name&quot; value={name}
+          onChange={event =&gt; setName(event.target.value)} /&gt;
+        &lt;button onClick={() =&gt; setAge(age + 1)}&gt;Ajouter un an&lt;/button&gt;
+      &lt;/div&gt;
+      &lt;p&gt;1 · name = &lt;output&gt;{name}&lt;/output&gt;&lt;/p&gt;
+      &lt;p&gt;2 · age = &lt;output&gt;{age}&lt;/output&gt;&lt;/p&gt;
+    &lt;/main&gt;
+  )
+}
+
+ReactDOM.createRoot(document.getElementById('root')).render(&lt;Profile /&gt;)</textarea>
+<div class="edit-actions"><button class="button primary" data-run>Exécuter →</button><button class="button" data-reset>Réinitialiser</button></div>
+</details><template>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modifier un prénom et un âge indépendamment</title><style>body{font:1rem system-ui;color:#203b36;background:#f7f8f2;display:grid;place-content:center;min-height:94vh;margin:0}section{display:flex;align-items:center;justify-content:center;gap:clamp(8px,4vw,25px);padding:10px}output{font-size:2rem;font-weight:650;min-width:1ch}button{background:#275c47;color:white;border:0;border-radius:12px;padding:12px 20px;font:inherit;cursor:pointer}button:disabled{opacity:.45}#erreur{color:#943623;max-width:80vw;overflow-wrap:anywhere}main{width:min(92vw,26rem);padding:10px 0}main div{display:flex;gap:.5rem;margin-top:8px}input{min-width:0;flex:1;font:inherit;border:1px solid #718478;border-radius:10px;padding:8px}main button{padding:10px}ul{padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin:6px 0;min-height:32px}li{padding:6px 10px;background:#e2f299;border-radius:10px}main p{margin:10px 0 0}main output{font-size:1.15rem}main{display:grid;gap:12px;width:min(90vw,24rem)}main p,main ul{margin:0}main section{justify-content:space-between;padding:0;gap:6px}main section button{min-width:9rem}main label{cursor:pointer;align-self:center}main output{background:#e2f299;padding:3px 8px;border-radius:8px}main input:focus{outline:3px solid #275c47;outline-offset:1px}#erreur:empty{display:none}</style>
+
+<div id="root"></div>
+<p id="erreur" role="alert"></p>
+<script>window.addEventListener("error",event=>document.getElementById("erreur").textContent=event.message)</script>
+<script src="exemples/lib/react19.js"></script>
+<script type="text/jsx">
+/* SOURCE */
+</script>
+<script src="exemples/lib/jsx.js"></script>
+</template>
+<a class="source" href="exemples/profile.html" target="_blank" rel="noopener">Ouvrir l’exemple seul ↗</a></div>
+<figure class="route-map">
+<figcaption>Valeurs renvoyées par les deux appels à useState dans Profile</figcaption>
+<div class="route-flow"><span>Premier rendu<strong>1 · Ada<br>2 · 20</strong></span><i aria-hidden="true">→</i><span>Au clic<strong>setAge(21)</strong></span><i aria-hidden="true">→</i><span>Rendu suivant<strong>1 · Ada<br>2 · 21</strong></span></div>
+</figure>
+<p>Le deuxième appel s’écrit toujours <code>React.useState(20)</code>. La valeur <code>20</code> sert à initialiser l’état. Lors du rendu suivant, React renvoie la valeur mise à jour, <code>21</code>.</p>
+<p>Les noms <code>name</code> et <code>age</code> sont des variables locales. Les renommer ne change pas la façon dont React retrouve chaque valeur. Pour conserver cette correspondance, <strong>chaque rendu doit appeler les mêmes Hooks dans le même ordre</strong>.</p>
+<p><a href="https://fr.react.dev/reference/react/useState">Initialiser et mettre à jour un état</a></p>
+</div>
+</article>
+<article id="slide-3" class="slide-card" aria-labelledby="titre-2" hidden>
+<p class="question-kicker">Les règles des Hooks<span class="pill">03 / 05</span></p>
+<div class="prose"><h2 id="titre-2">Un Hook après un retour conditionnel</h2><p>L’instruction <code>return</code> termine immédiatement l’exécution d’une fonction. Si un Hook apparaît après un <code>return</code> conditionnel, certains rendus risquent de ne jamais l’appeler.</p>
+<p>Le composant <code>Counter</code> ci-dessous contient volontairement cette erreur. Cliquez sur « Afficher le compteur ».</p>
+<div data-lab><iframe title="Ordre des appels à useState dans Counter" src="exemples/hook-order.html" class="double"></iframe><div class="edit-actions"><button type="button" class="button primary" data-fix>Essayer la correction</button>
+<button type="button" class="button" data-original>Revenir au code initial</button></div><p data-version role="status">Code initial · Repérez les deux appels à useState</p>
+<pre><code data-counter-source>function Counter() {
+  const [visible, setVisible] = React.useState(false)
+
+  if (!visible) {
+    return &lt;button onClick={() =&gt; setVisible(true)}&gt;
+      Afficher le compteur
+    &lt;/button&gt;
+  }
+
+  const [count, setCount] = React.useState(0)
+
+  return (
+    &lt;section&gt;
+      &lt;output&gt;{count}&lt;/output&gt;
+      &lt;button onClick={() =&gt; setCount(count + 1)}&gt;+1&lt;/button&gt;
+    &lt;/section&gt;
+  )
+}</code></pre>
+<template data-correction>function Counter() {
+  const [visible, setVisible] = React.useState(false)
+  const [count, setCount] = React.useState(0)
+
+  if (!visible) {
+    return &lt;button onClick={() =&gt; setVisible(true)}&gt;
+      Afficher le compteur
+    &lt;/button&gt;
+  }
+
+  return (
+    &lt;section&gt;
+      &lt;output&gt;{count}&lt;/output&gt;
+      &lt;button onClick={() =&gt; setCount(count + 1)}&gt;+1&lt;/button&gt;
+    &lt;/section&gt;
+  )
+}</template>
+<details><summary>Modifier le code et tester</summary>
+<textarea class="editor" aria-label="Code de la démonstration" rows="17" spellcheck="false">function Counter() {
+  const [visible, setVisible] = React.useState(false)
+
+  if (!visible) {
+    return &lt;button onClick={() =&gt; setVisible(true)}&gt;
+      Afficher le compteur
+    &lt;/button&gt;
+  }
+
+  const [count, setCount] = React.useState(0)
+
+  return (
+    &lt;section&gt;
+      &lt;output&gt;{count}&lt;/output&gt;
+      &lt;button onClick={() =&gt; setCount(count + 1)}&gt;+1&lt;/button&gt;
+    &lt;/section&gt;
+  )
+}</textarea>
+<div class="edit-actions"><button class="button primary" data-run>Exécuter →</button><button class="button" data-reset>Réinitialiser</button></div>
+</details><template>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ordre des appels à useState dans Counter</title><style>body{font:1rem system-ui;color:#203b36;background:#f7f8f2;display:grid;place-content:center;min-height:94vh;margin:0}section{display:flex;align-items:center;justify-content:center;gap:clamp(8px,4vw,25px);padding:10px}output{font-size:2rem;font-weight:650;min-width:1ch}button{background:#275c47;color:white;border:0;border-radius:12px;padding:12px 20px;font:inherit;cursor:pointer}button:disabled{opacity:.45}#erreur{color:#943623;max-width:80vw;overflow-wrap:anywhere}main{width:min(92vw,26rem);padding:10px 0}main div{display:flex;gap:.5rem;margin-top:8px}input{min-width:0;flex:1;font:inherit;border:1px solid #718478;border-radius:10px;padding:8px}main button{padding:10px}ul{padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin:6px 0;min-height:32px}li{padding:6px 10px;background:#e2f299;border-radius:10px}main p{margin:10px 0 0}main output{font-size:1.15rem}main{display:grid;gap:12px;width:min(90vw,24rem)}main p,main ul{margin:0}main section{justify-content:space-between;padding:0;gap:6px}main section button{min-width:9rem}main label{cursor:pointer;align-self:center}main output{background:#e2f299;padding:3px 8px;border-radius:8px}main input:focus{outline:3px solid #275c47;outline-offset:1px}#erreur:empty{display:none}main[role=alert]{color:#8c311c;line-height:1.35;gap:8px}main button{justify-self:start}</style>
+
+<div id="root"></div>
+<p id="erreur" role="alert"></p>
+<script>window.addEventListener("error",event=>document.getElementById("erreur").textContent=event.message)</script>
+<script src="exemples/lib/react19.js"></script>
+<script type="text/jsx">
+/* SOURCE */
+function CounterError({ error }) {
+  const extraHook = /#310\b|Rendered more hooks/.test(error.message)
+  return (
+    <main role="alert">
+      <strong>{extraHook ? 'Le nombre de Hooks a changé' : 'Erreur dans le compteur'}</strong>
+      <p>{extraHook
+        ? 'Avant le clic, Counter appelle useState une fois. Après le clic, il l’appelle deux fois. Quelle ligne a été sautée au premier rendu ?'
+        : error.message}</p>
+      <button onClick={() => root.render(<Counter />)}>Rejouer</button>
+    </main>
+  )
+}
+
+const root = ReactDOM.createRoot(document.getElementById('root'), {
+  onUncaughtError(error) {
+    setTimeout(() => root.render(<CounterError error={error} />), 0)
+  }
+})
+root.render(<Counter />)
+
+</script>
+<script src="exemples/lib/jsx.js"></script>
+</template>
+<a class="source" href="exemples/hook-order.html" target="_blank" rel="noopener">Ouvrir l’exemple seul ↗</a></div>
+<h3>Comparer les deux rendus</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Rendu de <code>Counter</code></th>
+<th>Premier appel</th>
+<th>Deuxième appel</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Initial</td>
+<td><code>visible</code> vaut <code>false</code></td>
+<td>Aucun. Le <code>return</code> termine la fonction.</td>
+</tr>
+<tr>
+<td>Après le clic</td>
+<td><code>visible</code> vaut <code>true</code></td>
+<td>React rencontre <code>useState(0)</code> pour la première fois.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Le clic appelle <code>setVisible(true)</code>. C’est pendant le rendu qui suit que React détecte un appel supplémentaire et signale l’erreur.</p>
+<h3>Corriger l’ordre des appels</h3>
+<p>Placez les deux appels avant le <code>if</code>. Voici le début du composant corrigé.</p>
+<pre><code class="language-jsx"><span class="hljs-keyword">const</span> [visible, setVisible] = <span class="hljs-title class_">React</span>.<span class="hljs-title function_">useState</span>(<span class="hljs-literal">false</span>)
+<span class="hljs-keyword">const</span> [count, setCount] = <span class="hljs-title class_">React</span>.<span class="hljs-title function_">useState</span>(<span class="hljs-number">0</span>)
+
+<span class="hljs-keyword">if</span> (!visible) {
+  <span class="hljs-keyword">return</span> <span class="language-xml"><span class="hljs-tag">&lt;<span class="hljs-name">button</span> <span class="hljs-attr">onClick</span>=<span class="hljs-string">{()</span> =&gt;</span> setVisible(true)}&gt;
+    Afficher le compteur
+  <span class="hljs-tag">&lt;/<span class="hljs-name">button</span>&gt;</span></span>
+}
+</code></pre>
+<p>Sélectionnez « Essayer la correction », puis « Afficher le compteur ». Les deux appels s’exécutent à chaque rendu. Le <code>if</code> choisit le JSX à afficher. Le score démarre à zéro et deux clics sur « +1 » le portent à 2.</p>
+<p>Vous pouvez aussi afficher un composant enfant sous condition. Dans ce cas, <a href="approfondir.html#6">retirer le composant de l’arbre</a> supprime son état. Si vous l’affichez de nouveau, le score repart de zéro.</p>
+</div>
+</article>
+<article id="slide-4" class="slide-card" aria-labelledby="titre-3" hidden>
+<p class="question-kicker">Les règles des Hooks<span class="pill">04 / 05</span></p>
+<div class="prose"><h2 id="titre-3">Des Hooks dans une liste de composants</h2><p>Chaque ligne d’une liste de produits doit pouvoir afficher ou masquer sa description. Pour conserver ce choix, chaque ligne a besoin de son propre état.</p>
+<h3>Appel interdit dans map</h3>
+<pre><code class="language-jsx"><span class="hljs-keyword">function</span> <span class="hljs-title function_">ProductList</span>(<span class="hljs-params">{ products }</span>) {
+  <span class="hljs-keyword">return</span> products.<span class="hljs-title function_">map</span>(<span class="hljs-function"><span class="hljs-params">product</span> =&gt;</span> {
+    <span class="hljs-keyword">const</span> [open, setOpen] = <span class="hljs-title class_">React</span>.<span class="hljs-title function_">useState</span>(<span class="hljs-literal">false</span>)
+    <span class="hljs-keyword">return</span> (
+      <span class="language-xml"><span class="hljs-tag">&lt;<span class="hljs-name">button</span> <span class="hljs-attr">key</span>=<span class="hljs-string">{product.id}</span> <span class="hljs-attr">onClick</span>=<span class="hljs-string">{()</span> =&gt;</span> setOpen(!open)}&gt;
+        {open ? product.description : product.name}
+      <span class="hljs-tag">&lt;/<span class="hljs-name">button</span>&gt;</span></span>
+    )
+  })
+}
+</code></pre>
+<p>Ici, <code>useState</code> est appelé dans la fonction passée à <code>map</code>. Avec deux produits, <code>ProductList</code> appelle deux fois <code>useState</code>. Si la liste passe à trois produits, le même composant l’appelle trois fois. L’appel dans <code>map</code> reste interdit même si votre liste a une taille fixe.</p>
+<h3>Confier l’état à chaque ligne</h3>
+<p>Définissez <code>ProductRow</code> en dehors de <code>ProductList</code>. Le parent peut alors afficher une ligne par produit.</p>
+<pre><code class="language-jsx"><span class="hljs-keyword">function</span> <span class="hljs-title function_">ProductRow</span>(<span class="hljs-params">{ product }</span>) {
+  <span class="hljs-keyword">const</span> [open, setOpen] = <span class="hljs-title class_">React</span>.<span class="hljs-title function_">useState</span>(<span class="hljs-literal">false</span>)
+
+  <span class="hljs-keyword">return</span> (
+    <span class="language-xml"><span class="hljs-tag">&lt;<span class="hljs-name">button</span> <span class="hljs-attr">onClick</span>=<span class="hljs-string">{()</span> =&gt;</span> setOpen(!open)}&gt;
+      {open ? product.description : product.name}
+    <span class="hljs-tag">&lt;/<span class="hljs-name">button</span>&gt;</span></span>
+  )
+}
+
+<span class="hljs-keyword">function</span> <span class="hljs-title function_">ProductList</span>(<span class="hljs-params">{ products }</span>) {
+  <span class="hljs-keyword">return</span> products.<span class="hljs-title function_">map</span>(<span class="hljs-function"><span class="hljs-params">product</span> =&gt;</span> (
+    <span class="language-xml"><span class="hljs-tag">&lt;<span class="hljs-name">ProductRow</span> <span class="hljs-attr">key</span>=<span class="hljs-string">{product.id}</span> <span class="hljs-attr">product</span>=<span class="hljs-string">{product}</span> /&gt;</span></span>
+  ))
+}
+</code></pre>
+<p><code>ProductList</code> n’appelle aucun Hook. Chaque instance de <code>ProductRow</code> appelle <code>useState</code> une fois à chaque rendu. Ajouter un produit crée une nouvelle instance avec son propre état.</p>
+<p>La <code>key</code> stable permet à React de reconnaître une ligne parmi ses voisines après un tri. L’ordre des Hooks permet ensuite de retrouver les valeurs <strong>à l’intérieur de cette ligne</strong>.</p>
+<p><a href="https://fr.react.dev/learn/rendering-lists">Afficher des listes</a> · <a href="https://fr.react.dev/learn/preserving-and-resetting-state">Préserver et réinitialiser l’état</a></p>
+</div>
+</article>
+<article id="slide-5" class="slide-card" aria-labelledby="titre-4" hidden>
+<p class="question-kicker">Les règles des Hooks<span class="pill">05 / 05</span></p>
+<div class="prose"><h2 id="titre-4">Repérer les appels interdits</h2><p>Commencez par identifier la fonction qui contient l’appel au Hook. Vérifiez ensuite si tous les chemins d’exécution du composant passent par cet appel dans le même ordre.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Emplacement interdit</th>
+<th>Correction</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Dans un <code>if</code>, un ternaire ou à droite de <code>&amp;&amp;</code></td>
+<td>Appelez le Hook au niveau racine et appliquez la condition au résultat.</td>
+</tr>
+<tr>
+<td>Après un <code>return</code> conditionnel</td>
+<td>Déplacez le Hook avant le retour, ou confiez l’état à un composant enfant.</td>
+</tr>
+<tr>
+<td>Dans une boucle ou la fonction passée à <code>map</code></td>
+<td>Extrayez un composant pour chaque élément qui a besoin d’un état.</td>
+</tr>
+<tr>
+<td>Dans un gestionnaire comme <code>onClick</code></td>
+<td>Appelez le Hook pendant le rendu et utilisez la fonction de mise à jour au clic.</td>
+</tr>
+<tr>
+<td>Dans une fonction JavaScript ordinaire</td>
+<td>Passez les données en arguments ou extrayez un Hook personnalisé.</td>
+</tr>
+<tr>
+<td>Dans une fonction passée à <code>useEffect</code>, <code>useMemo</code> ou <code>useReducer</code></td>
+<td>Lisez les valeurs au niveau racine du composant puis utilisez-les dans la fonction.</td>
+</tr>
+<tr>
+<td>Dans un bloc <code>try</code>, <code>catch</code> ou <code>finally</code></td>
+<td>Déplacez les appels aux Hooks en dehors de ces blocs.</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Vérifier le code avec ESLint</h3>
+<p>La règle <code>react-hooks/rules-of-hooks</code> du plugin <code>eslint-plugin-react-hooks</code> détecte notamment les appels conditionnels. Dans un projet qui active cette règle, lancez la vérification depuis le dossier contenant <code>package.json</code>.</p>
+<pre><code class="language-bash">npx eslint src/App.jsx
+</code></pre>
+<p>Un message signalant un appel conditionnel indique qu’au moins un chemin d’exécution peut éviter le Hook. Recherchez aussi les retours placés <strong>avant</strong> la ligne signalée.</p>
+<details><summary>Cas particulier de l’API use de React 19</summary>
+<p><code>use</code> permet de lire un contexte ou une promesse. React autorise cette API précise dans une condition ou une boucle. Elle doit toujours être appelée dans un composant ou un Hook personnalisé et ne peut pas être entourée d’un <code>try/catch</code>. Cette exception ne s’étend pas à <code>useState</code>, <code>useRef</code>, <code>useEffect</code> ou <code>useMemo</code>.</p>
+<p><a href="https://react.dev/reference/react/use">Référence de use</a></p>
+</details>
+<p><a href="https://react.dev/reference/eslint-plugin-react-hooks/lints/rules-of-hooks">Référence de la règle ESLint</a></p>
+</div>
+<div class="chapter-end"><a class="button primary" href="guide-hooks.html">Quatre Hooks en pratique →</a></div></article>
+</div><nav class="card-controls" aria-label="Navigation des slides"><button class="button" id="previous" disabled>← Précédente</button><span class="page-number" id="page-number"></span><button class="button primary" id="next">Suivante →</button></nav>
+</div></div></main>
+<footer class="site-footer"><span>Le labo React / CODA</span><a href="index.html#j2">Retour au parcours ↑</a></footer>
+<script defer src="assets/runtime-local.js"></script>
+<script defer src="assets/slides.js"></script></body></html>
