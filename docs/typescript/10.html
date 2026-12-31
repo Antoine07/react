@@ -17,9 +17,9 @@
 <div class="toolbar-actions"><button class="text-button" id="print">Imprimer / PDF ↗</button><button class="text-button mobile-only" id="toggle-outline" aria-expanded="false" aria-controls="outline">Sommaire ☰</button></div></div>
 <div class="progress-line"><span id="position" role="status" aria-live="polite">Slide 1 sur 7</span><span id="progress-label"></span></div><progress id="progress" max="7" value="1" aria-label="Progression du chapitre"></progress>
 <div class="learning-layout"><aside class="sidebar" id="outline"><p class="sidebar-title">DANS CE CHAPITRE</p><nav class="slide-list" aria-label="Sommaire des slides">
-<a class="slide-link" href="#1" data-slide-link="1"><small>01</small><span>D’où part-on ?</span></a>
-<a class="slide-link" href="#2" data-slide-link="2"><small>02</small><span>Qu’envoie le formulaire et que reçoit le tableau de bord ?</span></a>
-<a class="slide-link" href="#3" data-slide-link="3"><small>03</small><span>Quel type donner au client HTTP ?</span></a>
+<a class="slide-link" href="#1" data-slide-link="1"><small>01</small><span>Préparer la migration du client</span></a>
+<a class="slide-link" href="#2" data-slide-link="2"><small>02</small><span>Distinguer les identifiants de l’identité vérifiée</span></a>
+<a class="slide-link" href="#3" data-slide-link="3"><small>03</small><span>Typer les lectures privées</span></a>
 <a class="slide-link" href="#4" data-slide-link="4"><small>04</small><span>Passer l’identité à la page</span></a>
 <a class="slide-link" href="#5" data-slide-link="5"><small>05</small><span>Vérifier les destinations des liens</span></a>
 <a class="slide-link" href="#6" data-slide-link="6"><small>06</small><span>Quels états faut-il représenter ?</span></a>
@@ -28,7 +28,26 @@
 <div class="content-column"><div id="slides">
 <article id="slide-1" class="slide-card" aria-labelledby="titre-0" >
 <p class="question-kicker">Migrer le tableau de bord JWT<span class="pill">01 / 07</span></p>
-<div class="prose"><h2 id="titre-0">D’où part-on ?</h2><p>Une personne a enregistré <code>/dashboard</code> dans ses favoris. Elle doit pouvoir s’en servir après la migration. Avant de renommer un fichier, observez ce que fait l’application JavaScript si vous ouvrez ce lien avec puis sans session valide.</p>
+<div class="prose"><h2 id="titre-0">Préparer la migration du client</h2><p>Vous pouvez introduire TypeScript dans une application existante fichier par fichier. Dans le <a href="../exemples/jwt-refresh-minimal.zip">projet JWT avec renouvellement</a>, commencez par le client HTTP, puis vérifiez les composants et les routes. Le serveur Express conserve son code JavaScript.</p>
+<p>Dans le dossier décompressé, installez les dépendances du projet et les types de React.</p>
+<pre><code class="language-bash">npm ci
+npm install -D typescript@5.9 @types/react@19 @types/react-dom@19
+</code></pre>
+<p>Créez un fichier <code>tsconfig.json</code> à la racine du projet. Cette configuration limite la vérification au client et accepte encore les fichiers JavaScript pendant la migration.</p>
+<pre><code class="language-json"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;compilerOptions&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+    <span class="hljs-attr">&quot;target&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;ES2022&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;module&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;ESNext&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;moduleResolution&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Bundler&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;jsx&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;react-jsx&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;strict&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-literal"><span class="hljs-keyword">true</span></span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;allowJs&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-literal"><span class="hljs-keyword">true</span></span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;noEmit&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-literal"><span class="hljs-keyword">true</span></span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;skipLibCheck&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-literal"><span class="hljs-keyword">true</span></span>
+  <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;include&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span><span class="hljs-string">&quot;src&quot;</span><span class="hljs-punctuation">]</span>
+<span class="hljs-punctuation">}</span>
+</code></pre>
 <div class="table-wrap"><table>
 <thead>
 <tr>
@@ -55,13 +74,13 @@
 </tr>
 </tbody>
 </table></div>
-<p><code>allowJs</code> permet de migrer un fichier à la fois. Après chaque renommage, adaptez les imports et le script de la page HTML. Vérifiez le comportement et les types séparément.</p>
+<p>Après chaque renommage, adaptez les imports et le script référencé dans <code>index.html</code>. Lancez <code>npx tsc --noEmit</code> pour vérifier le code déjà migré, puis <code>npm run dev</code> pour tester l’accès à <code>/dashboard</code> avant et après connexion.</p>
 <p><a href="../jwt-refresh.html">Revoir le mécanisme de renouvellement</a></p>
 </div>
 </article>
 <article id="slide-2" class="slide-card" aria-labelledby="titre-1" hidden>
 <p class="question-kicker">Migrer le tableau de bord JWT<span class="pill">02 / 07</span></p>
-<div class="prose"><h2 id="titre-1">Qu’envoie le formulaire et que reçoit le tableau de bord ?</h2><p>Le formulaire demande un e-mail et un mot de passe. Pour accueillir la personne connectée, le tableau de bord a seulement besoin de l’e-mail. Décrivons ces deux objets séparément.</p>
+<div class="prose"><h2 id="titre-1">Distinguer les identifiants de l’identité vérifiée</h2><p>Le formulaire demande un e-mail et un mot de passe. Installez Zod avec <code>npm install zod@4</code> pour valider la réponse du serveur. Pour accueillir la personne connectée, le tableau de bord a seulement besoin de l’e-mail. Décrivons ces deux objets séparément.</p>
 <pre><code class="language-ts"><span class="hljs-keyword">import</span> { z } <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;zod&#x27;</span>
 
 <span class="hljs-keyword">type</span> <span class="hljs-title class_">Credentials</span> = { <span class="hljs-attr">email</span>: <span class="hljs-built_in">string</span>; <span class="hljs-attr">password</span>: <span class="hljs-built_in">string</span> }
@@ -78,7 +97,7 @@
 </article>
 <article id="slide-3" class="slide-card" aria-labelledby="titre-2" hidden>
 <p class="question-kicker">Migrer le tableau de bord JWT<span class="pill">03 / 07</span></p>
-<div class="prose"><h2 id="titre-2">Quel type donner au client HTTP ?</h2><p>Reprenons la version avec le proxy Vite. Si <code>GET /api/me</code> renvoie <code>401</code>, le client tente un renouvellement. En cas de succès, il relance la lecture une seule fois. Pourquoi la fonction renvoie-t-elle une <code>Response</code> alors qu’on attend un e-mail ?</p>
+<div class="prose"><h2 id="titre-2">Typer les lectures privées</h2><p>Le client accepte deux chemins privés. Si une lecture reçoit <code>401</code>, il tente un renouvellement, puis relance la lecture une seule fois après confirmation. Le type <code>PrivatePath</code> limite les adresses que vous pouvez transmettre à cette fonction.</p>
 <pre><code class="language-ts"><span class="hljs-keyword">type</span> <span class="hljs-title class_">PrivatePath</span> = <span class="hljs-string">&#x27;/api/me&#x27;</span> | <span class="hljs-string">&#x27;/api/private&#x27;</span>
 
 <span class="hljs-keyword">async</span> <span class="hljs-keyword">function</span> <span class="hljs-title function_">requestWithRefresh</span>(<span class="hljs-params"><span class="hljs-attr">path</span>: <span class="hljs-title class_">PrivatePath</span></span>): <span class="hljs-title class_">Promise</span>&lt;<span class="hljs-title class_">Response</span>&gt; {

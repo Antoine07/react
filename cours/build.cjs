@@ -101,9 +101,9 @@ const chapters=days.flatMap((_,i)=>[
 const extensions = [
   ['zustand', 'Zustand · Partager un état', 'Garder la sélection à jour dans les cartes et le bandeau.', 'État partagé'],
   ['tanstack-query', 'TanStack Query · Actualiser les données', 'Afficher les places restantes après une réservation.', 'Données distantes'],
-  ['tanstack-router', 'TanStack Router · Navigation et filtres', 'Partager une recherche par son adresse et ouvrir la fiche d’un livre.', 'Navigation'],
+  ['tanstack-router', 'TanStack Router · Navigation et filtres', 'Partager les filtres du catalogue et ouvrir la fiche d’un concert.', 'Navigation'],
   ['dashboard-securise', 'Un tableau de bord sécurisé', 'Protéger les pages avec TanStack Router et contrôler les droits avec l’API.', 'Accès privés'],
-  ['ssr', 'Rendu côté serveur et hydratation', 'Pourquoi le compteur est-il visible avant de réagir aux clics ?', 'SSR']
+  ['ssr', 'Rendu côté serveur et hydratation', 'Afficher le HTML du compteur et activer les interactions avec React.', 'SSR']
 ].map(([slug,title,desc,kind])=>({slug,title,desc,kind,optional:true,items:slides(fs.readFileSync(slug+'.md','utf8'))}))
 const other = [['approfondir','Hooks · Pour aller plus loin','Démonstrations facultatives et repères de version. Retournez au guide pour les exercices essentiels.'],['projet','Projet fil rouge','Un tableau de bord pour suivre les exercices de la promotion.'],['ressources','Exemples et ressources','Pour démarrer, réviser ou retrouver les fichiers du projet.']].map(([slug,title,desc])=>({slug,title,desc,kind:'CODA',items:slides(fs.readFileSync(slug+'.md','utf8'))}))
 const exerciseIndex = days.map(([name], dayIndex) => {
@@ -154,7 +154,7 @@ function card(c){
 write('index.html',page('React · 3ᵉ année',`<main class="home" id="contenu"><section class="hero"><div>
 <p class="eyebrow"><span class="status-dot"></span>Développement web / 3ᵉ année</p>
 <h1>Apprendre React.<br>Du compteur<br><span>au dashboard.</span></h1>
-<p class="hero-description">Découvrez chaque notion avec un exemple à manipuler. En fin de journée, appliquez-la au tableau de bord de la promotion.</p>
+<p class="hero-description">Apprenez à composer une interface, à gérer son état et à la relier à une API. Chaque jour, vous enrichirez le tableau de bord de la promotion.</p>
 <div class="actions"><a class="button primary" href="dom.html">Commencer le parcours →</a><a class="button" href="projet.html">Découvrir le projet</a></div>
 <p class="hero-note">5 jours · ${chapters.flatMap(c=>c.items).filter(item=>item.practice).length} activités · ${extensions.length} approfondissements facultatifs</p>
 <aside class="install-card" id="installation" aria-labelledby="installation-title">

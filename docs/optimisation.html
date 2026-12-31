@@ -13,17 +13,17 @@
 <div class="toolbar-actions"><button class="text-button" id="print">Imprimer / PDF ↗</button><button class="text-button mobile-only" id="toggle-outline" aria-expanded="false" aria-controls="outline">Sommaire ☰</button></div></div>
 <div class="progress-line"><span id="position" role="status" aria-live="polite">Slide 1 sur 4</span><span id="progress-label"></span></div><progress id="progress" max="4" value="1" aria-label="Progression du chapitre"></progress>
 <div class="learning-layout"><aside class="sidebar" id="outline"><p class="sidebar-title">DANS CE CHAPITRE</p><nav class="slide-list" aria-label="Sommaire des slides">
-<a class="slide-link" href="#1" data-slide-link="1"><small>01</small><span>useCallback · Pourquoi les cartes réagissent-elles au bouton d’aide ?</span></a>
+<a class="slide-link" href="#1" data-slide-link="1"><small>01</small><span>Stabiliser une fonction avec useCallback</span></a>
 <a class="slide-link" href="#2" data-slide-link="2"><span>Exercice 28 · Éviter les rendus inutiles des contacts</span></a>
-<a class="slide-link" href="#3" data-slide-link="3"><small>03</small><span>TanStack Query · Faut-il relire la liste à chaque retour ?</span></a>
+<a class="slide-link" href="#3" data-slide-link="3"><small>03</small><span>Retrouver une réponse dans le cache de TanStack Query</span></a>
 <a class="slide-link" href="#4" data-slide-link="4"><span>Exercice 29 · Réutiliser une liste pendant trois secondes</span></a></nav>
 <p class="keyboard-note"><kbd>←</kbd> <kbd>→</kbd> Naviguer · <kbd>F</kbd> Plein écran</p><a class="source-link" href="projet.html">Projet fil rouge ↗</a><a class="source-link" href="ressources.html">Exemples et ressources ↗</a></aside>
 <div class="content-column"><div id="slides">
 <article id="slide-1" class="slide-card" aria-labelledby="titre-0" >
 <p class="question-kicker">Rendus et données en cache<span class="pill">01 / 04</span></p>
-<div class="prose"><h2 id="titre-0">useCallback · Pourquoi les cartes réagissent-elles au bouton d’aide ?</h2><p>Afficher l’aide laisse les noms d’Ada et de Lin inchangés. Pourtant, la console signale que React exécute à nouveau les deux cartes.</p>
+<div class="prose"><h2 id="titre-0">Stabiliser une fonction avec useCallback</h2><p><code>useCallback</code> permet de réutiliser une fonction entre deux rendus. Cette optimisation peut être utile lorsque vous transmettez une fonction à un composant optimisé avec <code>memo</code>.</p>
 <iframe title="Sélection et aide" src="exemples/ateliers/index.html?demo=selection" style="height:300px"></iframe><a class="source" href="exemples/ateliers/index.html?demo=selection" target="_blank" rel="noopener">Ouvrir l’atelier seul ↗</a>
-<p>Les cartes utilisent <code>memo</code>. React compare donc chaque prop avec sa valeur précédente. Le prénom est identique. Qu’en est-il de la fonction transmise par le parent ?</p>
+<p>Ouvrez la console et affichez l’aide. Les cartes s’exécutent à nouveau. Le prénom reste identique, mais à chaque rendu le parent transmet une nouvelle fonction.</p>
 <pre><code class="language-jsx"><span class="hljs-keyword">const</span> <span class="hljs-title function_">selectStudent</span> = name =&gt; <span class="hljs-title function_">setSelected</span>(name)
 </code></pre>
 <p>Chaque exécution de cette ligne crée une nouvelle fonction, même si son code reste identique. <code>useCallback</code> permet de réutiliser la précédente tant que ses dépendances restent les mêmes.</p>
@@ -43,7 +43,10 @@
 </article>
 <article id="slide-3" class="slide-card" aria-labelledby="titre-2" hidden>
 <p class="question-kicker">Rendus et données en cache<span class="pill">03 / 04</span></p>
-<div class="prose"><h2 id="titre-2">TanStack Query · Faut-il relire la liste à chaque retour ?</h2><p>Vous ouvrez la liste des inscriptions, passez sur une autre page et revenez aussitôt. Faut-il attendre une deuxième réponse du serveur pour revoir les mêmes noms ?</p>
+<div class="prose"><h2 id="titre-2">Retrouver une réponse dans le cache de TanStack Query</h2><p><strong>TanStack Query</strong> conserve les réponses du serveur dans un cache partagé. Pour essayer cet exemple dans un projet Vite, installez la bibliothèque.</p>
+<pre><code class="language-bash">npm install @tanstack/react-query@5
+</code></pre>
+<p>Un <code>QueryClient</code> gère le cache. <code>QueryClientProvider</code> le met à la disposition des composants placés sous lui. Vous trouverez <a href="tanstack-query.html#1">la configuration complète</a> dans le chapitre consacré à cette bibliothèque.</p>
 <iframe title="Cache des inscriptions" src="exemples/ateliers/index.html?demo=cache" style="height:300px"></iframe><a class="source" href="exemples/ateliers/index.html?demo=cache" target="_blank" rel="noopener">Ouvrir l’atelier seul ↗</a>
 <p>Masquez la liste, puis réaffichez-la dans la minute. Le numéro de lecture reste à <strong>1</strong>. TanStack Query a conservé la réponse dans son <strong>cache</strong> et la considère encore à jour.</p>
 <p>Une minute plus tard, la réponse peut être ancienne. Ce délai ne déclenche aucune requête à lui seul. Pour demander une nouvelle lecture tout de suite, cliquez sur « Actualiser ».</p>

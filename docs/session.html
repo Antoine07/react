@@ -13,8 +13,8 @@
 <div class="toolbar-actions"><button class="text-button" id="print">Imprimer / PDF ↗</button><button class="text-button mobile-only" id="toggle-outline" aria-expanded="false" aria-controls="outline">Sommaire ☰</button></div></div>
 <div class="progress-line"><span id="position" role="status" aria-live="polite">Slide 1 sur 5</span><span id="progress-label"></span></div><progress id="progress" max="5" value="1" aria-label="Progression du chapitre"></progress>
 <div class="learning-layout"><aside class="sidebar" id="outline"><p class="sidebar-title">DANS CE CHAPITRE</p><nav class="slide-list" aria-label="Sommaire des slides">
-<a class="slide-link" href="#1" data-slide-link="1"><small>01</small><span>Comment passer du formulaire au tableau de bord ?</span></a>
-<a class="slide-link" href="#2" data-slide-link="2"><small>02</small><span>Pourquoi désactiver le bouton de connexion ?</span></a>
+<a class="slide-link" href="#1" data-slide-link="1"><small>01</small><span>Afficher la page qui correspond à la session</span></a>
+<a class="slide-link" href="#2" data-slide-link="2"><small>02</small><span>Bloquer un deuxième envoi pendant la connexion</span></a>
 <a class="slide-link" href="#3" data-slide-link="3"><small>03</small><span>Envoyer le jeton lors de la lecture des étudiants</span></a>
 <a class="slide-link" href="#4" data-slide-link="4"><small>04</small><span>Distinguer une session expirée d’une panne réseau</span></a>
 <a class="slide-link" href="#5" data-slide-link="5"><span>Exercice 23 · Conserver la session pendant une panne réseau</span></a></nav>
@@ -22,8 +22,7 @@
 <div class="content-column"><div id="slides">
 <article id="slide-1" class="slide-card" aria-labelledby="titre-0" >
 <p class="question-kicker">Projet · Gérer une session en mémoire<span class="pill">01 / 05</span></p>
-<div class="prose"><h2 id="titre-0">Comment passer du formulaire au tableau de bord ?</h2><p>Au départ, <code>App</code> affiche le formulaire. Après une connexion réussie, le même emplacement doit accueillir le tableau de bord. Au lieu de garder une variable pour chaque écran, demandons-nous quelle donnée permet déjà de choisir entre les deux.</p>
-<p><code>App</code> garde le jeton de connexion dans son état. Quand le serveur accepte la connexion, <code>setToken</code> enregistre le jeton et React recalcule la page.</p>
+<div class="prose"><h2 id="titre-0">Afficher la page qui correspond à la session</h2><p><code>App</code> conserve le jeton dans son état. Si aucun jeton n’est disponible, le composant affiche le formulaire. Lorsque la connexion réussit, <code>setToken</code> enregistre le jeton et React affiche le tableau de bord.</p>
 <pre><code class="language-jsx"><span class="hljs-keyword">if</span> (!token) <span class="hljs-keyword">return</span> <span class="language-xml"><span class="hljs-tag">&lt;<span class="hljs-name">LoginForm</span> <span class="hljs-attr">onLogin</span>=<span class="hljs-string">{setToken}</span> /&gt;</span></span>
 <span class="hljs-keyword">return</span> <span class="language-xml"><span class="hljs-tag">&lt;<span class="hljs-name">Dashboard</span> <span class="hljs-attr">token</span>=<span class="hljs-string">{token}</span> /&gt;</span></span>
 </code></pre>
@@ -58,7 +57,7 @@
 </article>
 <article id="slide-2" class="slide-card" aria-labelledby="titre-1" hidden>
 <p class="question-kicker">Projet · Gérer une session en mémoire<span class="pill">02 / 05</span></p>
-<div class="prose"><h2 id="titre-1">Pourquoi désactiver le bouton de connexion ?</h2><p>Vous validez le formulaire. Rien ne semble se passer pendant la première seconde et vous cliquez à nouveau. Le serveur reçoit maintenant deux demandes. Pour éviter ce deuxième envoi, le formulaire doit rendre l’attente visible dès le premier clic.</p>
+<div class="prose"><h2 id="titre-1">Bloquer un deuxième envoi pendant la connexion</h2><p>Vous validez le formulaire. Rien ne semble se passer pendant la première seconde et vous cliquez à nouveau. Le serveur reçoit maintenant deux demandes. Pour éviter ce deuxième envoi, le formulaire doit rendre l’attente visible dès le premier clic.</p>
 <pre><code class="language-jsx">&lt;button type=<span class="hljs-string">&quot;submit&quot;</span> disabled={pending}&gt;
   {pending ? <span class="hljs-string">&#x27;Connexion…&#x27;</span> : <span class="hljs-string">&#x27;Se connecter&#x27;</span>}
 &lt;/button&gt;

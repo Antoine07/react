@@ -13,7 +13,7 @@
 <div class="toolbar-actions"><button class="text-button" id="print">Imprimer / PDF ↗</button><button class="text-button mobile-only" id="toggle-outline" aria-expanded="false" aria-controls="outline">Sommaire ☰</button></div></div>
 <div class="progress-line"><span id="position" role="status" aria-live="polite">Slide 1 sur 4</span><span id="progress-label"></span></div><progress id="progress" max="4" value="1" aria-label="Progression du chapitre"></progress>
 <div class="learning-layout"><aside class="sidebar" id="outline"><p class="sidebar-title">DANS CE CHAPITRE</p><nav class="slide-list" aria-label="Sommaire des slides">
-<a class="slide-link" href="#1" data-slide-link="1"><small>01</small><span>Pourquoi la note d’Ada passe-t-elle chez Lin ?</span></a>
+<a class="slide-link" href="#1" data-slide-link="1"><small>01</small><span>Préserver l’état des cartes après un tri</span></a>
 <a class="slide-link" href="#2" data-slide-link="2"><span>Exercice 33 · Garder les annotations après un tri</span></a>
 <a class="slide-link" href="#3" data-slide-link="3"><small>03</small><span>Vérifier le parcours complet au clavier</span></a>
 <a class="slide-link" href="#4" data-slide-link="4"><small>04</small><span>Vérifier que le projet fonctionne après une nouvelle installation</span></a></nav>
@@ -21,7 +21,7 @@
 <div class="content-column"><div id="slides">
 <article id="slide-1" class="slide-card" aria-labelledby="titre-0" >
 <p class="question-kicker">Préparer la livraison<span class="pill">01 / 04</span></p>
-<div class="prose"><h2 id="titre-0">Pourquoi la note d’Ada passe-t-elle chez Lin ?</h2><p>Saisissez « À revoir » pour Ada puis inversez les cartes. Avec <code>key={index}</code>, la note reste sur la première carte. Elle apparaît chez Lin.</p>
+<div class="prose"><h2 id="titre-0">Préserver l’état des cartes après un tri</h2><p>React utilise les clés pour reconnaître les éléments d’une liste entre deux rendus. Saisissez « À revoir » pour Ada puis inversez les cartes. Avec <code>key={index}</code>, la note reste sur la première carte et apparaît chez Lin.</p>
 <div data-lab><iframe title="À qui appartient la note après le tri ?" src="exemples/notes.html" class="double"></iframe>
 <details><summary>Modifier le code et tester</summary>
 <textarea class="editor" aria-label="Code de la démonstration" rows="17" spellcheck="false">function Card({ student }) {
@@ -92,7 +92,7 @@ ReactDOM.createRoot(document.getElementById('root')).render(&lt;App /&gt;)</text
 </article>
 <article id="slide-4" class="slide-card" aria-labelledby="titre-3" hidden>
 <p class="question-kicker">Préparer la livraison<span class="pill">04 / 04</span></p>
-<div class="prose"><h2 id="titre-3">Vérifier que le projet fonctionne après une nouvelle installation</h2><p>Votre projet démarre sur votre poste. Un autre groupe pourra-t-il le lancer à partir du dépôt ? Faites l’essai sur une copie propre, avec la version de Node indiquée dans votre README. Vérifiez que <code>package.json</code>, <code>package-lock.json</code>, les sources et les consignes sont présents.</p>
+<div class="prose"><h2 id="titre-3">Vérifier que le projet fonctionne après une nouvelle installation</h2><p>Pour vérifier que votre projet contient tout le nécessaire, installez-le à partir d’une copie propre du dépôt avec la version de Node indiquée dans votre README. Le dépôt doit contenir <code>package.json</code>, <code>package-lock.json</code>, les sources et les consignes de lancement.</p>
 <pre><code class="language-bash">npm ci
 npm <span class="hljs-built_in">test</span>
 npm run build

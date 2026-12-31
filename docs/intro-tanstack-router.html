@@ -13,20 +13,19 @@
 <div class="toolbar-actions"><button class="text-button" id="print">Imprimer / PDF ↗</button><button class="text-button mobile-only" id="toggle-outline" aria-expanded="false" aria-controls="outline">Sommaire ☰</button></div></div>
 <div class="progress-line"><span id="position" role="status" aria-live="polite">Slide 1 sur 7</span><span id="progress-label"></span></div><progress id="progress" max="7" value="1" aria-label="Progression du chapitre"></progress>
 <div class="learning-layout"><aside class="sidebar" id="outline"><p class="sidebar-title">DANS CE CHAPITRE</p><nav class="slide-list" aria-label="Sommaire des slides">
-<a class="slide-link" href="#1" data-slide-link="1"><small>01</small><span>Comment envoyer un lien vers un article ?</span></a>
+<a class="slide-link" href="#1" data-slide-link="1"><small>01</small><span>Découvrir les routes de TanStack Router</span></a>
 <a class="slide-link" href="#2" data-slide-link="2"><small>02</small><span>Déclarer une première route</span></a>
 <a class="slide-link" href="#3" data-slide-link="3"><small>03</small><span>Link et Outlet · Garder le menu à l’écran</span></a>
 <a class="slide-link" href="#4" data-slide-link="4"><small>04</small><span>Devtools · Lire l’arbre des routes</span></a>
-<a class="slide-link" href="#5" data-slide-link="5"><small>05</small><span>useParams · Quel article afficher ?</span></a>
+<a class="slide-link" href="#5" data-slide-link="5"><small>05</small><span>Lire l’identifiant d’un article avec useParams</span></a>
 <a class="slide-link" href="#6" data-slide-link="6"><small>06</small><span>useNavigate · Ouvrir un article après une action</span></a>
 <a class="slide-link" href="#7" data-slide-link="7"><span>Exercice 21A · Créer un mini-blog de voyage</span></a></nav>
 <p class="keyboard-note"><kbd>←</kbd> <kbd>→</kbd> Naviguer · <kbd>F</kbd> Plein écran</p><a class="source-link" href="projet.html">Projet fil rouge ↗</a><a class="source-link" href="ressources.html">Exemples et ressources ↗</a></aside>
 <div class="content-column"><div id="slides">
 <article id="slide-1" class="slide-card" aria-labelledby="titre-0" >
 <p class="question-kicker">1 · Découvrir TanStack Router<span class="pill">01 / 07</span></p>
-<div class="prose"><h2 id="titre-0">Comment envoyer un lien vers un article ?</h2><p>Vous partagez « Le marché du port ». Votre ami doit pouvoir ouvrir directement l’article, même s’il n’a jamais visité le blog. Gardons ce besoin et reconstruisons la navigation avec <strong>TanStack Router</strong>.</p>
-<p>Il s’agit d’un second routeur. Le mini-blog utilise uniquement TanStack Router. Vous y retrouverez des idées familières, notamment une adresse par page et une partie variable pour désigner chaque article.</p>
-<p>Une <strong>route</strong> relie un chemin à un composant. TanStack Router lit l’adresse et choisit la page à afficher.</p>
+<div class="prose"><h2 id="titre-0">Découvrir les routes de TanStack Router</h2><p><strong>TanStack Router</strong> associe chaque adresse à un composant à l’aide d’un arbre de routes. Nous allons reprendre le blog avec cette bibliothèque. Ce projet est indépendant de l’exemple avec React Router.</p>
+<p>Le chemin <code>/articles/$articleId</code> représente toutes les fiches du blog. Dans <code>/articles/port</code>, le paramètre <code>articleId</code> vaut <code>'port'</code>.</p>
 <figure class="route-map">
 <figcaption>Une adresse, une page</figcaption>
 <div class="route-url"><b>/articles/</b><span>port</span></div>
@@ -58,17 +57,20 @@
 </tr>
 </tbody>
 </table></div>
-<p><a href="exemples/mini-blog.zip">Télécharger le mini-blog commenté</a> · Après décompression, lancez <code>npm ci</code> puis <code>npm run dev</code> dans le dossier du projet. Le blog s’ouvre sur le port 5175.</p>
+<p><a href="exemples/mini-blog.zip">Téléchargez le mini-blog commenté</a>, décompressez-le et ouvrez un terminal dans le dossier qui contient <code>package.json</code>.</p>
+<pre><code class="language-bash">npm ci
+npm run dev
+</code></pre>
+<p>Ouvrez <code>http://localhost:5175</code>. <code>npm ci</code> installe les versions enregistrées dans <code>package-lock.json</code>.</p>
 </div>
 </article>
 <article id="slide-2" class="slide-card" aria-labelledby="titre-1" hidden>
 <p class="question-kicker">1 · Découvrir TanStack Router<span class="pill">02 / 07</span></p>
-<div class="prose"><h2 id="titre-1">Déclarer une première route</h2><p>Pour commencer, imaginons un blog qui ne possède qu’une page d’accueil. Il faut décrire cette page, la rattacher à une racine commune, puis confier l’ensemble à React. Nous ajouterons le menu et les autres pages une fois ce premier trajet compris.</p>
-<p>Dans un projet React avec Vite, on installe le routeur et ses outils de développement. Les deux paquets figurent déjà dans le mini-blog.</p>
+<div class="prose"><h2 id="titre-1">Déclarer une première route</h2><p>Pour créer votre propre exemple avec Vite, installez le routeur et ses outils de développement. Le mini-blog téléchargé contient déjà ces deux paquets.</p>
 <pre><code class="language-bash">npm i @tanstack/react-router
 npm i @tanstack/react-router-devtools
 </code></pre>
-<p>Voici une première page qui s’affiche à l’adresse <code>/</code>.</p>
+<p>Dans ce nouveau projet, remplacez le contenu de <code>src/main.jsx</code> par le code suivant. La première route affiche l’accueil à l’adresse <code>/</code>.</p>
 <pre><code class="language-jsx"><span class="hljs-keyword">import</span> { createRoot } <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;react-dom/client&#x27;</span>
 <span class="hljs-keyword">import</span> { createRootRoute, createRoute, createRouter, <span class="hljs-title class_">RouterProvider</span> } <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;@tanstack/react-router&#x27;</span>
 
@@ -121,8 +123,8 @@ npm i @tanstack/react-router-devtools
 </article>
 <article id="slide-4" class="slide-card" aria-labelledby="titre-3" hidden>
 <p class="question-kicker">1 · Découvrir TanStack Router<span class="pill">04 / 07</span></p>
-<div class="prose"><h2 id="titre-3">Devtools · Lire l’arbre des routes</h2><p>Vous avez cliqué sur « Le marché du port », mais le contenu attendu ne s’affiche pas. Avant de modifier le composant, vérifiez ce que le routeur a compris. A-t-il reconnu la route de l’article ? A-t-il reçu l’identifiant <code>port</code> ?</p>
-<p>TanStack Router Devtools permet d’inspecter les routes pendant le développement. Le composant se place dans <code>Layout</code>, sous <code>Outlet</code>.</p>
+<div class="prose"><h2 id="titre-3">Devtools · Lire l’arbre des routes</h2><p>TanStack Router Devtools permet d’inspecter les routes qui correspondent à l’adresse actuelle et les paramètres reçus par chaque page. Dans le mini-blog, ouvrez le panneau, puis comparez la liste et la fiche d’un article.</p>
+<p>Pour ajouter ce panneau à votre propre application, placez le composant sous <code>Outlet</code> dans <code>Layout</code>.</p>
 <pre><code class="language-jsx"><span class="hljs-keyword">import</span> { <span class="hljs-title class_">TanStackRouterDevtools</span> } <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;@tanstack/react-router-devtools&#x27;</span>
 
 <span class="hljs-keyword">function</span> <span class="hljs-title function_">Layout</span>(<span class="hljs-params"></span>) {
@@ -165,7 +167,7 @@ npm i @tanstack/react-router-devtools
 </article>
 <article id="slide-5" class="slide-card" aria-labelledby="titre-4" hidden>
 <p class="question-kicker">1 · Découvrir TanStack Router<span class="pill">05 / 07</span></p>
-<div class="prose"><h2 id="titre-4">useParams · Quel article afficher ?</h2><p>Le blog a deux articles aujourd’hui. Si vous en ajoutez un troisième demain, faudra-t-il déclarer une nouvelle route ? Une seule règle suffit dès lors que la page peut extraire le code de l’article depuis l’adresse.</p>
+<div class="prose"><h2 id="titre-4">Lire l’identifiant d’un article avec useParams</h2><p>Une route dynamique permet de réutiliser le même composant pour tous les articles. La valeur de l’identifiant provient de l’adresse.</p>
 <p>Le signe <code>$</code> désigne la partie variable de l’adresse. Avec TanStack Router, on écrit <code>$articleId</code> là où React Router utilisait <code>:articleId</code>.</p>
 <pre><code class="language-jsx"><span class="hljs-keyword">const</span> articleRoute = <span class="hljs-title function_">createRoute</span>({
   <span class="hljs-attr">getParentRoute</span>: <span class="hljs-function">() =&gt;</span> rootRoute,

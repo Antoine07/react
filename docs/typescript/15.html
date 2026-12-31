@@ -17,20 +17,24 @@
 <div class="toolbar-actions"><button class="text-button" id="print">Imprimer / PDF ↗</button><button class="text-button mobile-only" id="toggle-outline" aria-expanded="false" aria-controls="outline">Sommaire ☰</button></div></div>
 <div class="progress-line"><span id="position" role="status" aria-live="polite">Slide 1 sur 3</span><span id="progress-label"></span></div><progress id="progress" max="3" value="1" aria-label="Progression du chapitre"></progress>
 <div class="learning-layout"><aside class="sidebar" id="outline"><p class="sidebar-title">DANS CE CHAPITRE</p><nav class="slide-list" aria-label="Sommaire des slides">
-<a class="slide-link" href="#1" data-slide-link="1"><small>01</small><span>Où déclarer le type des données ?</span></a>
-<a class="slide-link" href="#2" data-slide-link="2"><small>02</small><span>Quand peut-on lire data ?</span></a>
+<a class="slide-link" href="#1" data-slide-link="1"><small>01</small><span>Déduire le type d’une requête</span></a>
+<a class="slide-link" href="#2" data-slide-link="2"><small>02</small><span>Afficher les données après la vérification</span></a>
 <a class="slide-link" href="#3" data-slide-link="3"><span>Exercice 15 · Mettre une liste en cache</span></a></nav>
 <p class="keyboard-note"><kbd>←</kbd> <kbd>→</kbd> Naviguer · <kbd>F</kbd> Plein écran</p><a class="source-link" href="10.html">Projet JWT ↗</a><a class="source-link" href="index.html#exercices">Tous les exercices ↗</a></aside>
 <div class="content-column"><div id="slides">
 <article id="slide-1" class="slide-card" aria-labelledby="titre-0" >
 <p class="question-kicker">TanStack Query et TypeScript<span class="pill">01 / 03</span></p>
-<div class="prose"><h2 id="titre-0">Où déclarer le type des données ?</h2><p>L’API doit renvoyer <code>[&quot;Ada&quot;, &quot;Lin&quot;]</code>. Que se passe-t-il si elle renvoie <code>[&quot;Ada&quot;, 42]</code> ? Vérifions la liste dans la fonction qui interroge le serveur. Les composants qui l’utilisent pourront alors se fier au résultat.</p>
+<div class="prose"><h2 id="titre-0">Déduire le type d’une requête</h2><p>TanStack Query déduit le type des données à partir de la fonction de lecture. En vérifiant la réponse avec Zod dans cette fonction, vous pouvez détecter une liste invalide comme <code>[&quot;Ada&quot;, 42]</code> avant de l’afficher.</p>
+<p>Dans votre projet Vite TypeScript, installez les deux paquets.</p>
+<pre><code class="language-bash">npm install zod@4 @tanstack/react-query@5
+</code></pre>
+<p>Pour essayer cet exemple sans serveur distant, créez <code>public/names.json</code> avec le contenu <code>[&quot;Ada&quot;, &quot;Lin&quot;]</code>. Ajoutez la fonction suivante à <code>src/App.tsx</code>.</p>
 <pre><code class="language-ts"><span class="hljs-keyword">import</span> { z } <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;zod&#x27;</span>
 
 <span class="hljs-keyword">const</span> <span class="hljs-title class_">Names</span> = z.<span class="hljs-title function_">array</span>(z.<span class="hljs-title function_">string</span>())
 
 <span class="hljs-keyword">async</span> <span class="hljs-keyword">function</span> <span class="hljs-title function_">getNames</span>(<span class="hljs-params"></span>): <span class="hljs-title class_">Promise</span>&lt;<span class="hljs-built_in">string</span>[]&gt; {
-  <span class="hljs-keyword">const</span> response = <span class="hljs-keyword">await</span> <span class="hljs-title function_">fetch</span>(<span class="hljs-string">&#x27;/api/names&#x27;</span>)
+  <span class="hljs-keyword">const</span> response = <span class="hljs-keyword">await</span> <span class="hljs-title function_">fetch</span>(<span class="hljs-string">&#x27;/names.json&#x27;</span>)
   <span class="hljs-keyword">if</span> (!response.<span class="hljs-property">ok</span>) <span class="hljs-keyword">throw</span> <span class="hljs-keyword">new</span> <span class="hljs-title class_">Error</span>(<span class="hljs-string">&#x27;Lecture impossible&#x27;</span>)
   <span class="hljs-keyword">return</span> <span class="hljs-title class_">Names</span>.<span class="hljs-title function_">parse</span>(<span class="hljs-keyword">await</span> response.<span class="hljs-title function_">json</span>())
 }
@@ -40,8 +44,10 @@
 </article>
 <article id="slide-2" class="slide-card" aria-labelledby="titre-1" hidden>
 <p class="question-kicker">TanStack Query et TypeScript<span class="pill">02 / 03</span></p>
-<div class="prose"><h2 id="titre-1">Quand peut-on lire data ?</h2><p>À l’ouverture de la page, la première réponse se fait encore attendre. Un appel immédiat à <code>query.data.join(', ')</code> risque donc d’échouer. Écartons d’abord les situations où nous ne pouvons pas afficher les noms.</p>
-<pre><code class="language-tsx"><span class="hljs-keyword">function</span> <span class="hljs-title function_">NamesList</span>(<span class="hljs-params"></span>) {
+<div class="prose"><h2 id="titre-1">Afficher les données après la vérification</h2><p>Au premier rendu, <code>query.data</code> peut encore valoir <code>undefined</code>. Traitez le chargement et l’erreur avant de lire la liste. Complétez <code>src/App.tsx</code> avec le composant suivant.</p>
+<pre><code class="language-tsx"><span class="hljs-keyword">import</span> { <span class="hljs-title class_">QueryClient</span>, <span class="hljs-title class_">QueryClientProvider</span>, useQuery } <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;@tanstack/react-query&#x27;</span>
+
+<span class="hljs-keyword">function</span> <span class="hljs-title function_">NamesList</span>(<span class="hljs-params"></span>) {
   <span class="hljs-keyword">const</span> query = <span class="hljs-title function_">useQuery</span>({ <span class="hljs-attr">queryKey</span>: [<span class="hljs-string">&#x27;names&#x27;</span>], <span class="hljs-attr">queryFn</span>: getNames })
   <span class="hljs-keyword">if</span> (query.<span class="hljs-property">isPending</span>) <span class="hljs-keyword">return</span> <span class="language-xml"><span class="hljs-tag">&lt;<span class="hljs-name">p</span>&gt;</span>Chargement…<span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span></span>
   <span class="hljs-keyword">if</span> (query.<span class="hljs-property">isError</span>) <span class="hljs-keyword">return</span> <span class="language-xml"><span class="hljs-tag">&lt;<span class="hljs-name">p</span>&gt;</span>{query.error.message}<span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span></span>
@@ -50,11 +56,14 @@
 </code></pre>
 <p>Après ces deux retours, <code>query.data</code> est un tableau de chaînes. Le composant doit être placé sous un <code>QueryClientProvider</code> qui reçoit un client stable.</p>
 <pre><code class="language-tsx"><span class="hljs-keyword">const</span> client = <span class="hljs-keyword">new</span> <span class="hljs-title class_">QueryClient</span>()
-<span class="hljs-keyword">const</span> page = <span class="language-xml"><span class="hljs-tag">&lt;<span class="hljs-name">QueryClientProvider</span> <span class="hljs-attr">client</span>=<span class="hljs-string">{client}</span>&gt;</span>
-  <span class="hljs-tag">&lt;<span class="hljs-name">NamesList</span> /&gt;</span>
-<span class="hljs-tag">&lt;/<span class="hljs-name">QueryClientProvider</span>&gt;</span></span>
+<span class="hljs-keyword">export</span> <span class="hljs-keyword">default</span> <span class="hljs-keyword">function</span> <span class="hljs-title function_">App</span>(<span class="hljs-params"></span>) {
+  <span class="hljs-keyword">return</span> <span class="language-xml"><span class="hljs-tag">&lt;<span class="hljs-name">QueryClientProvider</span> <span class="hljs-attr">client</span>=<span class="hljs-string">{client}</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">NamesList</span> /&gt;</span>
+  <span class="hljs-tag">&lt;/<span class="hljs-name">QueryClientProvider</span>&gt;</span></span>
+}
 </code></pre>
 <p><a href="https://tanstack.com/query/latest/docs/framework/react/typescript">TypeScript avec TanStack Query</a></p>
+<p>Les trois blocs des deux fiches remplacent le contenu du fichier. La page affiche « Ada, Lin ». Remplacez <code>&quot;Lin&quot;</code> par <code>42</code> dans le JSON puis rechargez pour vérifier le traitement de l’erreur.</p>
 </div>
 </article>
 <article id="slide-3" class="slide-card exercise" aria-labelledby="titre-2" hidden>

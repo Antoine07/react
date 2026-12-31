@@ -13,12 +13,12 @@
 <div class="toolbar-actions"><button class="text-button" id="print">Imprimer / PDF ↗</button><button class="text-button mobile-only" id="toggle-outline" aria-expanded="false" aria-controls="outline">Sommaire ☰</button></div></div>
 <div class="progress-line"><span id="position" role="status" aria-live="polite">Slide 1 sur 9</span><span id="progress-label"></span></div><progress id="progress" max="9" value="1" aria-label="Progression du chapitre"></progress>
 <div class="learning-layout"><aside class="sidebar" id="outline"><p class="sidebar-title">DANS CE CHAPITRE</p><nav class="slide-list" aria-label="Sommaire des slides">
-<a class="slide-link" href="#1" data-slide-link="1"><small>01</small><span>Pourquoi une variable locale ne suffit-elle pas ?</span></a>
+<a class="slide-link" href="#1" data-slide-link="1"><small>01</small><span>Conserver une valeur entre deux rendus</span></a>
 <a class="slide-link" href="#2" data-slide-link="2"><small>02</small><span>Un compteur par étudiant</span></a>
 <a class="slide-link" href="#3" data-slide-link="3"><span>Exercice 05 · Compter les points de deux équipes</span></a>
 <a class="slide-link" href="#4" data-slide-link="4"><small>04</small><span>Du clic à l’écran</span></a>
 <a class="slide-link" href="#5" data-slide-link="5"><small>05</small><span>Pourquoi deux appels à setCount donnent-ils parfois 1 ?</span></a>
-<a class="slide-link" href="#6" data-slide-link="6"><small>06</small><span>Faut-il mémoriser le nombre de places libres ?</span></a>
+<a class="slide-link" href="#6" data-slide-link="6"><small>06</small><span>Calculer les valeurs qui dépendent de l’état</span></a>
 <a class="slide-link" href="#7" data-slide-link="7"><small>07</small><span>Modifier une réservation sans perdre son nom</span></a>
 <a class="slide-link" href="#8" data-slide-link="8"><small>08</small><span>map · Un bouton par concert</span></a>
 <a class="slide-link" href="#9" data-slide-link="9"><span>Exercice 06 · Calculer le montant d’un panier</span></a></nav>
@@ -26,7 +26,7 @@
 <div class="content-column"><div id="slides">
 <article id="slide-1" class="slide-card" aria-labelledby="titre-0" >
 <p class="question-kicker">La mémoire du composant<span class="pill">01 / 09</span></p>
-<div class="prose"><h2 id="titre-0">Pourquoi une variable locale ne suffit-elle pas ?</h2><p>Vous voulez un bouton qui affiche le nombre de clics. Essayons d’abord avec une variable locale. Que devrait afficher le bouton au premier clic ?</p>
+<div class="prose"><h2 id="titre-0">Conserver une valeur entre deux rendus</h2><p>L’<strong>état</strong> permet à un composant de conserver des informations d’un rendu à l’autre. Pour voir à quoi il sert, essayez d’abord de compter les clics avec une variable locale.</p>
 <pre><code class="language-jsx"><span class="hljs-keyword">function</span> <span class="hljs-title function_">Counter</span>(<span class="hljs-params"></span>) {
   <span class="hljs-keyword">let</span> count = <span class="hljs-number">0</span>
 
@@ -39,7 +39,7 @@
 }
 </code></pre>
 <p>La console affiche 1, puis 2. Le bouton affiche toujours 0. Modifier <code>count</code> ne demande aucun nouvel affichage à React. Et si React rappelle <code>Counter</code> pour une autre raison, la ligne <code>let count = 0</code> crée une nouvelle variable qui repart de zéro.</p>
-<p>Il nous faut donc deux choses. <strong>Conserver une valeur entre les appels du composant et demander un nouvel affichage quand elle change.</strong> Le Hook <code>useState</code> fait les deux.</p>
+<p><code>useState</code> fournit une valeur que React conserve entre les rendus et une fonction qui permet de la modifier et de demander un nouveau rendu.</p>
 <p>Observez le même besoin avec un bouton qui révèle un code. Il suffit de retenir si le code est visible pour choisir le texte du bouton et masquer ou montrer le code.</p>
 <div data-lab><iframe title="Afficher ou masquer un code fictif" src="exemples/visibility.html" class="double"></iframe>
 <details><summary>Modifier le code et tester</summary>
@@ -151,7 +151,7 @@ Verts   0   [ +1 ] [ +2 ] [ Remise à zéro ]
 </article>
 <article id="slide-4" class="slide-card" aria-labelledby="titre-3" hidden>
 <p class="question-kicker">La mémoire du composant<span class="pill">04 / 09</span></p>
-<div class="prose"><h2 id="titre-3">Du clic à l’écran</h2><p>Ada a 2 points. Elle clique sur « +1 ». À quel moment le 3 apparaît-il ? Pour le comprendre, séparons ce que fait la fonction du bouton, ce que calcule React et ce que le navigateur finit par afficher.</p>
+<div class="prose"><h2 id="titre-3">Du clic à l’écran</h2><p>Quand vous cliquez sur « +1 », vous demandez à React d’afficher un nouveau score. Entre le clic et l’affichage du 3, React doit calculer la prochaine version de l’interface, puis mettre à jour le DOM.</p>
 <figure class="dg" data-diagram="render"><figcaption>À quel moment voit-on le 3 ?</figcaption><div class="dg-flow"><div class="dg-node event"><b>1 · Clic</b><span>+1 pour Ada</span></div><svg class="dg-link" width="32" height="22" aria-hidden="true" viewBox="0 0 32 22"><path d="M3 11H28M21 4L28 11L21 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="dg-node state"><b>2 · État</b><span>Score · <strong data-out="score">2</strong></span></div><svg class="dg-link" width="32" height="22" aria-hidden="true" viewBox="0 0 32 22"><path d="M3 11H28M21 4L28 11L21 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="dg-node component"><b>3 · Rendu</b><span>Vue · <strong data-out="view">2</strong></span></div><svg class="dg-link" width="32" height="22" aria-hidden="true" viewBox="0 0 32 22"><path d="M3 11H28M21 4L28 11L21 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="dg-node dom"><b>4 · Commit</b><span>DOM · <strong data-out="dom">2</strong></span></div><svg class="dg-link" width="32" height="22" aria-hidden="true" viewBox="0 0 32 22"><path d="M3 11H28M21 4L28 11L21 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="dg-node dom"><b>5 · Écran</b><span>Affiché · <strong data-out="screen">2</strong></span></div></div><div class="dg-controls"><button type="button" data-do="step">Étape suivante</button></div><div class="dg-status" role="status">Avant le clic, le DOM contient 2 et l’écran affiche 2. Avancez étape par étape.</div></figure>
 <ol>
 <li><strong>Clic</strong>. Le bouton demande à React de passer à 3.</li>
@@ -207,7 +207,7 @@ Verts   0   [ +1 ] [ +2 ] [ Remise à zéro ]
 </article>
 <article id="slide-6" class="slide-card" aria-labelledby="titre-5" hidden>
 <p class="question-kicker">La mémoire du composant<span class="pill">06 / 09</span></p>
-<div class="prose"><h2 id="titre-5">Faut-il mémoriser le nombre de places libres ?</h2><p>Vous avez cinq places et deux réservations. Une troisième personne réserve. Si vous mémorisez séparément le nombre de réservations et le nombre de places libres, il suffit d’oublier une mise à jour pour afficher « 3 réservées, 3 libres ». Comment rendre cette contradiction impossible ?</p>
+<div class="prose"><h2 id="titre-5">Calculer les valeurs qui dépendent de l’état</h2><p>Une salle contient cinq places. Si vous connaissez le nombre de réservations, vous pouvez calculer le nombre de places libres à chaque rendu. Vous évitez ainsi de devoir mettre deux valeurs à jour après chaque réservation.</p>
 <pre><code class="language-jsx"><span class="hljs-keyword">const</span> [count, setCount] = <span class="hljs-title class_">React</span>.<span class="hljs-title function_">useState</span>(<span class="hljs-number">2</span>)
 <span class="hljs-keyword">const</span> remaining = <span class="hljs-number">5</span> - count
 </code></pre>
@@ -334,7 +334,7 @@ ReactDOM.createRoot(document.getElementById('root')).render(&lt;TicketOffice /&g
 <p><strong>Essai</strong> — Un clavier et deux souris coûtent 100 €. Vider le panier ramène toutes les quantités et le total à zéro.</p>
 <p><strong>Bonus</strong> — Appliquez 10 % de réduction au-delà de 300 €. À 300 € exactement, le prix reste inchangé.</p>
 </div>
-<div class="chapter-end"><a class="button primary" href="vite.html">Passer à Vite →</a></div></article>
+<div class="chapter-end"><a class="button primary" href="vite.html">Créer une application React avec Vite →</a></div></article>
 </div><nav class="card-controls" aria-label="Navigation des slides"><button class="button" id="previous" disabled>← Précédente</button><span class="page-number" id="page-number"></span><button class="button primary" id="next">Suivante →</button></nav>
 </div></div></main>
 <footer class="site-footer"><span>Le labo React / CODA</span><a href="index.html#j1">Retour au parcours ↑</a></footer>

@@ -24,7 +24,9 @@
 <div class="content-column"><div id="slides">
 <article id="slide-1" class="slide-card" aria-labelledby="titre-0" >
 <p class="question-kicker">Zustand et TypeScript<span class="pill">01 / 03</span></p>
-<div class="prose"><h2 id="titre-0">Décrire les données et les actions</h2><p>Un bouton permet de passer en vue compacte. Le résumé doit aussitôt afficher le mode choisi. Pour les relier, le store expose une préférence et une action pour l’inverser.</p>
+<div class="prose"><h2 id="titre-0">Décrire les données et les actions</h2><p>Le type d’un store Zustand décrit à la fois ses données et les actions disponibles. Ici, le bouton change la préférence d’affichage et le résumé lit la valeur choisie.</p>
+<pre><code class="language-bash">npm install zustand@5
+</code></pre>
 <pre><code class="language-ts"><span class="hljs-keyword">import</span> { create } <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;zustand&#x27;</span>
 
 <span class="hljs-keyword">type</span> <span class="hljs-title class_">Settings</span> = {

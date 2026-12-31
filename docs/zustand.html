@@ -13,31 +13,34 @@
 <div class="toolbar-actions"><button class="text-button" id="print">Imprimer / PDF ↗</button><button class="text-button mobile-only" id="toggle-outline" aria-expanded="false" aria-controls="outline">Sommaire ☰</button></div></div>
 <div class="progress-line"><span id="position" role="status" aria-live="polite">Slide 1 sur 5</span><span id="progress-label"></span></div><progress id="progress" max="5" value="1" aria-label="Progression du chapitre"></progress>
 <div class="learning-layout"><aside class="sidebar" id="outline"><p class="sidebar-title">DANS CE CHAPITRE</p><nav class="slide-list" aria-label="Sommaire des slides">
-<a class="slide-link" href="#1" data-slide-link="1"><small>01</small><span>Qui doit retenir la sélection ?</span></a>
-<a class="slide-link" href="#2" data-slide-link="2"><small>02</small><span>Une sélection, trois composants</span></a>
-<a class="slide-link" href="#3" data-slide-link="3"><small>03</small><span>Suivre un clic sur Lin</span></a>
+<a class="slide-link" href="#1" data-slide-link="1"><small>01</small><span>Partager un état avec Zustand</span></a>
+<a class="slide-link" href="#2" data-slide-link="2"><small>02</small><span>Créer un store</span></a>
+<a class="slide-link" href="#3" data-slide-link="3"><small>03</small><span>Lire la sélection depuis deux composants</span></a>
 <a class="slide-link" href="#4" data-slide-link="4"><span>Exercice 35 · Partager des favoris avec Zustand</span></a>
-<a class="slide-link" href="#5" data-slide-link="5"><small>05</small><span>Pourquoi le compteur de favoris reste-t-il bloqué ?</span></a></nav>
+<a class="slide-link" href="#5" data-slide-link="5"><small>05</small><span>Mettre à jour un tableau dans le store</span></a></nav>
 <p class="keyboard-note"><kbd>←</kbd> <kbd>→</kbd> Naviguer · <kbd>F</kbd> Plein écran</p><a class="source-link" href="projet.html">Projet fil rouge ↗</a><a class="source-link" href="ressources.html">Exemples et ressources ↗</a></aside>
 <div class="content-column"><div id="slides">
 <article id="slide-1" class="slide-card" aria-labelledby="titre-0" >
 <p class="question-kicker">Zustand · Partager un état<span class="pill">01 / 05</span></p>
-<div class="prose"><h2 id="titre-0">Qui doit retenir la sélection ?</h2><p>Vous cliquez sur la carte de Lin. Une coche apparaît sur sa carte et le bandeau affiche « Lin ». Depuis le bandeau, vous effacez la sélection. Comment la carte apprend-elle qu’elle doit retirer sa coche ?</p>
-<p>Si chaque composant garde sa propre copie du prénom, les deux copies peuvent se contredire. Où placeriez-vous un seul <code>useState</code> accessible aux deux cartes et au bandeau ?</p>
-<details><summary>Vérifier mon raisonnement</summary>
-<p>Le parent commun peut conserver <code>selectedName</code>. Il transmet le nom et les fonctions de modification par les props. Pour trois composants proches, cette solution suffit.</p>
-<p>Si plusieurs composants intermédiaires transmettent le même choix, le contexte devient utile. Avec Zustand, chaque vue peut aussi lire directement la valeur qui l’intéresse dans un store partagé.</p>
-</details>
-<p>Si la solution avec le parent reste difficile à expliquer, reprenez <a href="etat.html#3">les compteurs indépendants</a> puis <a href="contexte.html">le partage avec un contexte</a>. Vous pouvez revenir ici après la soutenance.</p>
+<div class="prose"><h2 id="titre-0">Partager un état avec Zustand</h2><p><strong>Zustand</strong> est une bibliothèque de gestion d’état. Elle permet à plusieurs composants de lire et de modifier une même donnée, même si ces composants sont éloignés dans l’arbre React.</p>
+<p>Prenons une liste d’étudiants. Une carte permet de choisir une personne et un bandeau affiche son nom. Les deux composants doivent rester synchronisés quand vous effacez la sélection depuis le bandeau.</p>
+<h3>Choisir où conserver la sélection</h3>
+<p>Si le bandeau et les cartes ont un parent commun proche, vous pouvez <a href="dashboard.html">remonter l’état</a> dans ce parent. Lorsque plusieurs composants intermédiaires doivent transmettre la sélection, vous pouvez aussi utiliser <a href="contexte.html">le contexte</a> ou un <strong>store</strong> Zustand.</p>
+<p>Un store regroupe les données et les actions qui permettent de les modifier. Chaque composant choisit les données auxquelles il s’abonne.</p>
+<h3>Installer Zustand</h3>
+<p>Dans un projet React avec Vite, exécutez la commande suivante.</p>
+<pre><code class="language-bash">npm install zustand@5
+</code></pre>
+<p>Vous pouvez aussi retrouver l’exemple complet dans <code>src/StudentChoice.jsx</code> de <a href="exemples/ateliers.zip">l’archive des ateliers</a>.</p>
 </div>
 </article>
 <article id="slide-2" class="slide-card" aria-labelledby="titre-1" hidden>
 <p class="question-kicker">Zustand · Partager un état<span class="pill">02 / 05</span></p>
-<div class="prose"><h2 id="titre-1">Une sélection, trois composants</h2><p>Imaginons maintenant que le bandeau soit dans l’en-tête du site et les cartes au fond d’une liste. Avec Zustand, les trois composants peuvent consulter une même sélection. L’objet qui conserve le prénom et les actions pour le changer s’appelle un <strong>store</strong>.</p>
+<div class="prose"><h2 id="titre-1">Créer un store</h2><p>La sélection contient un prénom et deux actions. <code>selectStudent</code> enregistre le prénom choisi. <code>clearSelection</code> le remplace par une chaîne vide.</p>
 <figure class="dg" data-diagram="store"><figcaption>Une sélection partagée dans Zustand</figcaption><div class="dg-tree"><div class="dg-node state"><b>Store</b><span>selectedName · <strong data-out="selected">aucune</strong></span></div><div class="dg-fork"><div><div class="dg-node component"><b>Cartes</b><span>Ada <strong data-out="ada">○</strong> &nbsp; Lin <strong data-out="lin">○</strong></span></div></div><div><div class="dg-node component"><b>Bandeau</b><span><strong data-out="selected">aucune</strong></span></div></div></div></div><div class="dg-controls"><button type="button" data-do="ada">Choisir Ada</button><button type="button" data-do="lin">Choisir Lin</button><button type="button" data-do="clear">Effacer</button></div><div class="dg-status" role="status">Les traits représentent les abonnements. Les cartes et le bandeau consultent le même store.</div></figure>
 <p>Cliquez sur <strong>Ada</strong>, puis sur <strong>Lin</strong>. Observez la coche sur la carte et le texte du bandeau. Cliquez sur <strong>Effacer la sélection</strong>. La coche disparaît et le bandeau indique « aucune ».</p>
 <iframe title="Sélection partagée entre deux cartes et un bandeau" src="exemples/ateliers/index.html?demo=choice" style="height:255px"></iframe><a class="source" href="exemples/ateliers/index.html?demo=choice" target="_blank" rel="noopener">Ouvrir l’atelier seul ↗</a>
-<p>Ouvrez <code>src/StudentChoice.jsx</code> dans <a href="exemples/ateliers.zip">l’archive des ateliers</a>. Zustand 5 y est déjà installé.</p>
+<p>Dans un projet Vite, placez ce code au début de <strong><code>src/App.jsx</code></strong>, en dehors des composants.</p>
 <pre><code class="language-jsx"><span class="hljs-keyword">import</span> { create } <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;zustand&#x27;</span>
 
 <span class="hljs-keyword">const</span> useSelection = <span class="hljs-title function_">create</span>(<span class="hljs-function"><span class="hljs-params">set</span> =&gt;</span> ({
@@ -51,8 +54,7 @@
 </article>
 <article id="slide-3" class="slide-card" aria-labelledby="titre-2" hidden>
 <p class="question-kicker">Zustand · Partager un état<span class="pill">03 / 05</span></p>
-<div class="prose"><h2 id="titre-2">Suivre un clic sur Lin</h2><p>Quand vous cliquez sur Lin, la carte appelle <code>selectStudent('Lin')</code>. Le store remplace le prénom sélectionné. Comment chaque carte sait-elle si elle doit afficher une coche ?</p>
-<p>Dans <code>StudentChoice.jsx</code>, la fonction passée à <code>useSelection</code> choisit ce que le composant lit dans le store. On l’appelle un <strong>sélecteur</strong>.</p>
+<div class="prose"><h2 id="titre-2">Lire la sélection depuis deux composants</h2><p>La fonction que vous passez à <code>useSelection</code> s’appelle un <strong>sélecteur</strong>. Elle précise la partie du store dont le composant a besoin. Ajoutez cette carte à la suite du store dans <code>src/App.jsx</code>.</p>
 <pre><code class="language-jsx"><span class="hljs-keyword">function</span> <span class="hljs-title function_">StudentCard</span>(<span class="hljs-params">{ name }</span>) {
   <span class="hljs-keyword">const</span> selected = <span class="hljs-title function_">useSelection</span>(<span class="hljs-function"><span class="hljs-params">state</span> =&gt;</span> state.<span class="hljs-property">selectedName</span> === name)
   <span class="hljs-keyword">const</span> selectStudent = <span class="hljs-title function_">useSelection</span>(<span class="hljs-function"><span class="hljs-params">state</span> =&gt;</span> state.<span class="hljs-property">selectStudent</span>)
@@ -61,7 +63,25 @@
   <span class="hljs-tag">&lt;/<span class="hljs-name">button</span>&gt;</span></span>
 }
 </code></pre>
-<p>La carte de Lin lit un booléen, <code>state.selectedName === 'Lin'</code>. Le bandeau lit le prénom complet. Ces deux sélecteurs consultent le même store.</p>
+<p>Chaque carte lit un booléen pour savoir si elle doit afficher une coche. Le bandeau, lui, lit le prénom complet. Complétez le fichier avec les deux composants suivants.</p>
+<pre><code class="language-jsx"><span class="hljs-keyword">function</span> <span class="hljs-title function_">Summary</span>(<span class="hljs-params"></span>) {
+  <span class="hljs-keyword">const</span> name = <span class="hljs-title function_">useSelection</span>(<span class="hljs-function"><span class="hljs-params">state</span> =&gt;</span> state.<span class="hljs-property">selectedName</span>)
+  <span class="hljs-keyword">const</span> clear = <span class="hljs-title function_">useSelection</span>(<span class="hljs-function"><span class="hljs-params">state</span> =&gt;</span> state.<span class="hljs-property">clearSelection</span>)
+  <span class="hljs-keyword">return</span> <span class="language-xml"><span class="hljs-tag">&lt;&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">p</span>&gt;</span>Sélection · {name || &#x27;aucune&#x27;}<span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">button</span> <span class="hljs-attr">onClick</span>=<span class="hljs-string">{clear}</span>&gt;</span>Effacer la sélection<span class="hljs-tag">&lt;/<span class="hljs-name">button</span>&gt;</span>
+  <span class="hljs-tag">&lt;/&gt;</span></span>
+}
+
+<span class="hljs-keyword">export</span> <span class="hljs-keyword">default</span> <span class="hljs-keyword">function</span> <span class="hljs-title function_">App</span>(<span class="hljs-params"></span>) {
+  <span class="hljs-keyword">return</span> <span class="language-xml"><span class="hljs-tag">&lt;&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">StudentCard</span> <span class="hljs-attr">name</span>=<span class="hljs-string">&quot;Ada&quot;</span> /&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">StudentCard</span> <span class="hljs-attr">name</span>=<span class="hljs-string">&quot;Lin&quot;</span> /&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">Summary</span> /&gt;</span>
+  <span class="hljs-tag">&lt;/&gt;</span></span>
+}
+</code></pre>
+<p>Lancez <code>npm run dev</code>. Le tableau indique le résultat du sélecteur de chaque carte et le texte du bandeau.</p>
 <div class="table-wrap"><table>
 <thead>
 <tr>
@@ -92,7 +112,7 @@
 </tr>
 </tbody>
 </table></div>
-<p>Après l’effacement, le sélecteur d’Ada donne encore <code>false</code>. Ce changement du store ne déclenche donc pas à lui seul un nouveau rendu de sa carte. Son parent pourrait toujours la refaire rendre.</p>
+<p>Après l’effacement, le sélecteur d’Ada donne encore <code>false</code>. Ce changement du store ne déclenche donc pas à lui seul un nouveau rendu de sa carte. Un rendu de son parent peut toutefois entraîner un nouveau rendu de la carte.</p>
 <p><strong>À vous</strong> — Comment conserver plusieurs favoris simultanément ? Un tableau d’identifiants permet de retrouver les personnes dans la liste d’origine, même si leurs noms changent.</p>
 </div>
 </article>
@@ -105,7 +125,7 @@
 </article>
 <article id="slide-5" class="slide-card" aria-labelledby="titre-4" hidden>
 <p class="question-kicker">Zustand · Partager un état<span class="pill">05 / 05</span></p>
-<div class="prose"><h2 id="titre-4">Pourquoi le compteur de favoris reste-t-il bloqué ?</h2><p>Vous ajoutez Lin aux favoris. Le tableau contient bien son identifiant, mais le compteur reste à zéro. Le sélecteur <code>state =&gt; state.ids</code> a-t-il reçu un autre tableau ?</p>
+<div class="prose"><h2 id="titre-4">Mettre à jour un tableau dans le store</h2><p>Lorsque vous ajoutez une personne aux favoris, le composant qui lit <code>state.ids</code> doit recevoir un nouveau tableau pour détecter le changement.</p>
 <p><code>state.ids.push(id)</code> modifie le tableau sur place. Pour le sélecteur, la référence reste la même. Avec <code>set(state =&gt; ({ ids: [...state.ids, id] }))</code>, le store fournit un nouveau tableau.</p>
 <p>Calculez ensuite le nombre de favoris avec <code>ids.length</code>. Après l’ajout de Lin, le compteur affiche <strong>1</strong>. Après son retrait, il revient à <strong>0</strong>.</p>
 <p><a href="https://zustand.docs.pmnd.rs/reference/apis/create">Créer un store Zustand</a> · <a href="tanstack-query.html">TanStack Query</a></p>

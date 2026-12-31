@@ -1,5 +1,5 @@
-## Qui construit le HTML du compteur ?
-Sur une connexion lente, la page HTML peut arriver bien avant le JavaScript. À cet instant, voyez-vous déjà le compteur ? La réponse dépend de ce que le serveur a placé dans `#root`.
+## Afficher le compteur avec le rendu côté serveur
+Le **rendu côté serveur** permet au navigateur d’afficher le contenu d’un composant avant que le JavaScript de l’application soit disponible. La différence se voit dans le HTML que le serveur envoie.
 
 **Dans notre projet Vite**, le navigateur reçoit un emplacement vide. Il affiche le compteur quand le JavaScript s’exécute.
 
@@ -35,8 +35,10 @@ const html = renderToString(<Counter />)
 
 </details>
 
-## createRoot ou hydrateRoot ?
-Un bouton visible est-il déjà prêt à compter ? Cliquez sur « +1 » avant d’activer React. Le score reste à **0**. Cliquez sur « Activer React », puis à nouveau sur « +1 ». Cette fois, le score passe à **1**.
+## Réutiliser le HTML avec hydrateRoot
+L’**hydratation** permet à React de réutiliser le HTML initial et de gérer les interactions. La démonstration sépare volontairement ces deux étapes.
+
+Cliquez sur « +1 » avant d’activer React. Le score reste à **0**. Cliquez sur « Activer React », puis à nouveau sur « +1 ». Le score passe à **1**.
 
 <iframe title="Le compteur avant et après hydratation" src="exemples/hydratation.html" style="height:190px"></iframe>
 

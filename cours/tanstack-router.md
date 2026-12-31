@@ -1,5 +1,5 @@
-## Pourquoi mettre une recherche dans l’adresse ?
-Vous avez filtré le catalogue pour voir les concerts de jazz à 30 € maximum. Vous envoyez le lien à un ami. Il l’ouvre et voit **tous les concerts**. Qu’est-ce qui a manqué dans le lien ?
+## Partager une recherche avec son adresse
+Une URL peut décrire à la fois la page ouverte et les filtres sélectionnés. Dans ce catalogue, le chemin indique que vous consultez les concerts et les paramètres de recherche précisent le style et le prix maximal.
 
 <figure class="route-map">
 <figcaption>Une adresse que l’on peut partager</figcaption>
@@ -7,12 +7,20 @@ Vous avez filtré le catalogue pour voir les concerts de jazz à 30 € maximum.
 <div class="route-parts"><span>Page<strong>Concerts</strong></span><span>Style<strong>Jazz</strong></span><span>Prix maximal<strong>30 €</strong></span></div>
 </figure>
 
-Une recherche conservée uniquement dans `useState` disparaît au rechargement. Ici, la page relit les filtres dans l’URL.
+En partageant cette adresse, vous transmettez aussi le filtre « Jazz à 30 € maximum ». TanStack Router lit les paramètres à l’ouverture de la page et vous permet de les modifier depuis React.
 
-**TanStack Router** associe une adresse à un composant. Il permet aussi de vérifier les paramètres de l’adresse et de les modifier depuis React.
+### Préparer le catalogue
 
-## Comment afficher la bonne page ?
-Le catalogue, la fiche du concert 42 et celle du concert 73 ont trois adresses. Combien de composants de page faut-il écrire ? Deux suffisent, car les deux fiches ont la même présentation.
+Dans un nouveau [projet Vite](vite.html), installez TanStack Router pour la navigation, Zod pour la validation des paramètres et TanStack Query pour le chargement des concerts.
+
+```bash
+npm install @tanstack/react-router@1 zod@4 @tanstack/react-query@5
+```
+
+Les deux fiches suivantes composent ensemble le fichier `src/App.jsx`. Conservez le `main.jsx` généré par Vite.
+
+## Déclarer les routes du catalogue
+Le catalogue et les fiches des concerts utilisent deux composants. Vous pouvez afficher autant de fiches que nécessaire en faisant varier l’identifiant du concert.
 
 | Adresse | Page affichée |
 |---|---|
@@ -44,7 +52,7 @@ On rassemble les routes dans un arbre. `RouterProvider` affiche la page qui corr
 const routeTree = rootRoute.addChildren([listRoute, concertRoute])
 const router = createRouter({ routeTree })
 
-function App() {
+export default function App() {
   return <RouterProvider router={router} />
 }
 ```
@@ -52,7 +60,7 @@ function App() {
 [Définir les routes en JavaScript](https://tanstack.com/router/latest/docs/framework/react/routing/code-based-routing)
 
 ## Link et useParams · Ouvrir une fiche
-Vous cliquez sur « Jazz au parc ». Le catalogue connaît l’identifiant du concert, `'42'`. Comment le transmettre à la fiche pour qu’elle fonctionne aussi si on l’ouvre directement ?
+Ajoutez les deux composants suivants dans `src/App.jsx`. Dans `ConcertList`, `Link` indique la route de la fiche et l’identifiant du concert.
 
 ```jsx
 import { Link } from '@tanstack/react-router'
@@ -73,7 +81,7 @@ function ConcertPage() {
 }
 ```
 
-**Résultat** — La page affiche « Concert n° 42 ». Pour le concert suivant, le même composant reçoit un autre identifiant.
+Lancez `npm run dev` et ouvrez le chemin `/concerts` sur le serveur indiqué. Cliquez sur « Jazz au parc ». La page affiche « Concert n° 42 ». Remplacez 42 par 73 dans l’adresse pour ouvrir une autre fiche avec le même composant.
 
 **Erreur fréquente** — `concertId` vaut ici `'42'`. Si le catalogue contient des identifiants numériques, `42 === '42'` vaut faux.
 
@@ -103,7 +111,7 @@ const { style, maxPrice } = listRoute.useSearch()
 
 Quand le prix affiché vient de l’adresse, le bouton « Précédent » retrouve aussi le filtre précédent si chaque choix a créé une entrée dans l’historique.
 
-## validateSearch · Que faire d’un prix invalide ?
+## Valider les paramètres de recherche avec Zod
 Un lien peut être modifié à la main. Que doit afficher la page si quelqu’un ouvre `/concerts?maxPrice=bonjour` ? Décidons d’appliquer un plafond de 100 € en l’absence de prix valide, tout en acceptant 0 pour les concerts gratuits.
 
 Zod décrit les valeurs acceptées. Dans la déclaration de `listRoute`, on ajoute `validateSearch`.
@@ -139,7 +147,9 @@ La validation fournit une valeur utilisable au composant. L’adresse affichée 
 ## @exercice 37
 
 ## Router et Query · Qui fait quoi ?
-Vous passez du jazz au rock puis revenez au jazz. Le routeur retrouve votre choix dans l’adresse. Pour retrouver aussi la liste correspondante, TanStack Query doit pouvoir distinguer les réponses du serveur.
+TanStack Router conserve le style choisi dans l’adresse. TanStack Query conserve une copie des résultats pour chaque style. Pour associer les deux, incluez le style dans la clé de la requête.
+
+L’extrait suppose que vous avez [configuré le fournisseur de requêtes](tanstack-query.html#1) et que votre API fournit une fonction de lecture `fetchConcerts(style, signal)`.
 
 <figure class="route-map">
 <figcaption>Du filtre aux résultats</figcaption>

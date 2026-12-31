@@ -14,8 +14,8 @@
 <div class="progress-line"><span id="position" role="status" aria-live="polite">Slide 1 sur 8</span><span id="progress-label"></span></div><progress id="progress" max="8" value="1" aria-label="Progression du chapitre"></progress>
 <div class="learning-layout"><aside class="sidebar" id="outline"><p class="sidebar-title">DANS CE CHAPITRE</p><nav class="slide-list" aria-label="Sommaire des slides">
 <a class="slide-link" href="#1" data-slide-link="1"><small>01</small><span>Filtrer la liste sans perdre de données</span></a>
-<a class="slide-link" href="#2" data-slide-link="2"><small>02</small><span>Pourquoi un champ peut-il rester bloqué ?</span></a>
-<a class="slide-link" href="#3" data-slide-link="3"><small>03</small><span>Rechercher à chaque frappe ou à la confirmation ?</span></a>
+<a class="slide-link" href="#2" data-slide-link="2"><small>02</small><span>Contrôler la valeur d’un champ</span></a>
+<a class="slide-link" href="#3" data-slide-link="3"><small>03</small><span>Distinguer la saisie de la recherche confirmée</span></a>
 <a class="slide-link" href="#4" data-slide-link="4"><small>04</small><span>Effacer et recommencer à écrire</span></a>
 <a class="slide-link" href="#5" data-slide-link="5"><small>05</small><span>useEffect · Afficher le nombre de résultats dans l’onglet</span></a>
 <a class="slide-link" href="#6" data-slide-link="6"><span>Exercice 13 · Afficher le nombre de films dans l’onglet</span></a>
@@ -25,8 +25,7 @@
 <div class="content-column"><div id="slides">
 <article id="slide-1" class="slide-card" aria-labelledby="titre-0" >
 <p class="question-kicker">Une recherche en direct<span class="pill">01 / 08</span></p>
-<div class="prose"><h2 id="titre-0">Filtrer la liste sans perdre de données</h2><p>Cherchez « Ni », puis effacez le champ. Les trois villes réapparaissent. Essayez maintenant « xyz ». Vous n’obtenez aucun résultat. Si vous filtrez de nouveau cette liste vide, pourrez-vous retrouver Nice ?</p>
-<p>Il faut distinguer la <strong>liste de départ</strong> de ce que vous affichez pour une recherche donnée. La première est toujours disponible. La seconde se recalcule à chaque rendu.</p>
+<div class="prose"><h2 id="titre-0">Filtrer la liste sans perdre de données</h2><p>Pour filtrer une liste, conservez la liste d’origine et calculez les éléments visibles pendant le rendu. Vous pouvez ainsi retrouver toutes les villes en effaçant le champ, même après une recherche qui n’a donné aucun résultat.</p>
 <div data-lab><iframe title="Recherche de villes" src="exemples/recherche.html" class="double"></iframe>
 <details><summary>Modifier le code et tester</summary>
 <textarea class="editor" aria-label="Code de la démonstration" rows="17" spellcheck="false">const cities = ['Lyon', 'Nantes', 'Nice']
@@ -92,8 +91,7 @@ ReactDOM.createRoot(document.getElementById('root')).render(&lt;CitySearch /&gt;
 </article>
 <article id="slide-2" class="slide-card" aria-labelledby="titre-1" hidden>
 <p class="question-kicker">Une recherche en direct<span class="pill">02 / 08</span></p>
-<div class="prose"><h2 id="titre-1">Pourquoi un champ peut-il rester bloqué ?</h2><p>Vous tapez « N ». La lettre apparaît puis disparaît. En donnant <code>value={query}</code> au champ, vous avez demandé à React d’y afficher exactement le contenu de <code>query</code>. Si cette valeur reste vide, React remet le champ à vide.</p>
-<p>Pour que la lettre reste visible, transmettez la nouvelle saisie à React au moment où le navigateur la signale.</p>
+<div class="prose"><h2 id="titre-1">Contrôler la valeur d’un champ</h2><p>Quand vous passez <code>value={query}</code> à un champ, React veille à ce qu’il affiche toujours la valeur de <code>query</code>. Pour permettre la saisie, mettez à jour cet état dans <code>onChange</code>.</p>
 <pre><code class="language-jsx">&lt;label htmlFor=<span class="hljs-string">&quot;search&quot;</span>&gt;<span class="hljs-title class_">Chercher</span> une ville&lt;/label&gt;
 <span class="language-xml"><span class="hljs-tag">&lt;<span class="hljs-name">input</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;search&quot;</span> <span class="hljs-attr">value</span>=<span class="hljs-string">{query}</span>
        <span class="hljs-attr">onChange</span>=<span class="hljs-string">{event</span> =&gt;</span> setQuery(event.target.value)} /&gt;</span>
@@ -109,8 +107,7 @@ ReactDOM.createRoot(document.getElementById('root')).render(&lt;CitySearch /&gt;
 </article>
 <article id="slide-3" class="slide-card" aria-labelledby="titre-2" hidden>
 <p class="question-kicker">Une recherche en direct<span class="pill">03 / 08</span></p>
-<div class="prose"><h2 id="titre-2">Rechercher à chaque frappe ou à la confirmation ?</h2><p>Vous cherchez « Nice » puis vous commencez à écrire « Nantes ». Les résultats doivent-ils changer dès le premier « N » ou rester ceux de Nice jusqu’à la validation ?</p>
-<p>Pour une recherche instantanée, un seul texte suffit. Avec un bouton de confirmation, deux textes peuvent être valides au même moment. La saisie en cours appartient au formulaire. La dernière recherche confirmée détermine les résultats.</p>
+<div class="prose"><h2 id="titre-2">Distinguer la saisie de la recherche confirmée</h2><p>Pour une recherche instantanée, filtrez la liste à partir de la saisie. Si l’utilisateur doit valider sa recherche, gardez aussi la dernière valeur confirmée. Pendant qu’il remplace « Nice » par « Nantes », le formulaire peut ainsi afficher « Nantes » et la liste montrer encore les résultats de « Nice ».</p>
 <pre><code class="language-jsx"><span class="hljs-keyword">function</span> <span class="hljs-title function_">SearchForm</span>(<span class="hljs-params">{ onConfirm }</span>) {
   <span class="hljs-keyword">const</span> [draft, setDraft] = <span class="hljs-title function_">useState</span>(<span class="hljs-string">&#x27;&#x27;</span>)
 

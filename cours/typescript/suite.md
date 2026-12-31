@@ -1,6 +1,6 @@
 # 11 | Les types utilitaires | Dériver les données d’une fiche publique ou d’un formulaire depuis un seul modèle.
-## Quel sous-ensemble afficher ?
-L’étiquette d’un produit affiche son titre et son prix. Le formulaire de création demande ces mêmes informations, car le serveur attribue l’identifiant. Si vous ajoutez une description au modèle, laquelle de ces deux vues doit la recevoir ?
+## Dériver un type à partir d’un objet
+Les types utilitaires de TypeScript vous permettent d’adapter un modèle existant à un nouvel usage. Pour un produit, l’étiquette affiche le titre et le prix. Le formulaire de création accepte toutes les propriétés sauf l’identifiant attribué par le serveur.
 
 ```ts
 type Product = { id: number; title: string; price: number }
@@ -33,7 +33,7 @@ type Summary = ReturnType<typeof summarize>
 
 # 12 | Composants génériques | Conserver le type de l’objet sélectionné dans une interface réutilisable.
 ## Un même composant pour plusieurs données
-Une bibliothèque propose de choisir un livre, puis une ville de retrait. Dans les deux cas, le bouton affiche un libellé et transmet l’objet choisi au clic. Comment le réutiliser sans lui apprendre ce qu’est un livre ou une ville ?
+Un composant générique peut recevoir un livre ou une ville sans perdre le type de l’objet choisi. Le parent décide comment produire son libellé et comment traiter le clic.
 
 ```tsx
 type ChoiceProps<T> = {
@@ -49,8 +49,8 @@ function Choice<T>({ item, label, onPick }: ChoiceProps<T>) {
 
 Le composant ignore la structure de `item`. Le parent fournit une fonction de présentation. Le même `T` relie la donnée, son libellé et la fonction appelée au clic.
 
-## Qui choisit T ?
-Le bouton ci-dessous affiche « Dune ». Au clic, la console doit afficher 800. Comment TypeScript sait-il que `book.pages` est un nombre alors que vous n’avez écrit aucun type dans le JSX ?
+## Déduire le type depuis une prop
+Le bouton ci-dessous affiche « Dune ». Au clic, la console affiche le nombre de pages. La prop `item` suffit à préciser le type de `book` dans les deux fonctions.
 
 ```tsx
 <Choice
@@ -106,7 +106,11 @@ Deux clics envoient la même action. Le reducer reçoit d’abord 0, puis 5. Le 
 
 # 14 | Zustand et TypeScript | Partager une préférence entre deux composants sans perdre le type des actions.
 ## Décrire les données et les actions
-Un bouton permet de passer en vue compacte. Le résumé doit aussitôt afficher le mode choisi. Pour les relier, le store expose une préférence et une action pour l’inverser.
+Le type d’un store Zustand décrit à la fois ses données et les actions disponibles. Ici, le bouton change la préférence d’affichage et le résumé lit la valeur choisie.
+
+```bash
+npm install zustand@5
+```
 
 ```ts
 import { create } from 'zustand'
@@ -144,8 +148,16 @@ Le bouton lit uniquement la fonction `toggle`. C’est elle qui lit la préfére
 [Guide TypeScript de Zustand](https://zustand.docs.pmnd.rs/learn/guides/beginner-typescript)
 
 # 15 | TanStack Query et TypeScript | Déduire le type des données d’une requête et représenter l’attente.
-## Où déclarer le type des données ?
-L’API doit renvoyer `["Ada", "Lin"]`. Que se passe-t-il si elle renvoie `["Ada", 42]` ? Vérifions la liste dans la fonction qui interroge le serveur. Les composants qui l’utilisent pourront alors se fier au résultat.
+## Déduire le type d’une requête
+TanStack Query déduit le type des données à partir de la fonction de lecture. En vérifiant la réponse avec Zod dans cette fonction, vous pouvez détecter une liste invalide comme `["Ada", 42]` avant de l’afficher.
+
+Dans votre projet Vite TypeScript, installez les deux paquets.
+
+```bash
+npm install zod@4 @tanstack/react-query@5
+```
+
+Pour essayer cet exemple sans serveur distant, créez `public/names.json` avec le contenu `["Ada", "Lin"]`. Ajoutez la fonction suivante à `src/App.tsx`.
 
 ```ts
 import { z } from 'zod'
@@ -153,7 +165,7 @@ import { z } from 'zod'
 const Names = z.array(z.string())
 
 async function getNames(): Promise<string[]> {
-  const response = await fetch('/api/names')
+  const response = await fetch('/names.json')
   if (!response.ok) throw new Error('Lecture impossible')
   return Names.parse(await response.json())
 }
@@ -161,10 +173,12 @@ async function getNames(): Promise<string[]> {
 
 Une fonction qui vérifie sa réponse donne une base fiable à `useQuery`. La clé de requête identifie les données mises en cache. Si un filtre modifie le résultat, incluez-le dans cette clé.
 
-## Quand peut-on lire data ?
-À l’ouverture de la page, la première réponse se fait encore attendre. Un appel immédiat à `query.data.join(', ')` risque donc d’échouer. Écartons d’abord les situations où nous ne pouvons pas afficher les noms.
+## Afficher les données après la vérification
+Au premier rendu, `query.data` peut encore valoir `undefined`. Traitez le chargement et l’erreur avant de lire la liste. Complétez `src/App.tsx` avec le composant suivant.
 
 ```tsx
+import { QueryClient, QueryClientProvider, useQuery } from '@tanstack/react-query'
+
 function NamesList() {
   const query = useQuery({ queryKey: ['names'], queryFn: getNames })
   if (query.isPending) return <p>Chargement…</p>
@@ -177,16 +191,27 @@ Après ces deux retours, `query.data` est un tableau de chaînes. Le composant d
 
 ```tsx
 const client = new QueryClient()
-const page = <QueryClientProvider client={client}>
-  <NamesList />
-</QueryClientProvider>
+export default function App() {
+  return <QueryClientProvider client={client}>
+    <NamesList />
+  </QueryClientProvider>
+}
 ```
 
 [TypeScript avec TanStack Query](https://tanstack.com/query/latest/docs/framework/react/typescript)
 
+Les trois blocs des deux fiches remplacent le contenu du fichier. La page affiche « Ada, Lin ». Remplacez `"Lin"` par `42` dans le JSON puis rechargez pour vérifier le traitement de l’erreur.
+
 # 16 | Une route Express en TypeScript | Vérifier les paramètres d’une requête et préciser le contenu d’une réponse.
 ## Un paramètre d’URL arrive sous forme de texte
-Vous ouvrez `/pages/3`. Pour calculer la page suivante, vous ajoutez 1 au paramètre reçu. Sans conversion, vous obtiendriez `'31'`. Convertissons le texte, puis vérifions que le résultat représente un numéro de page valide.
+Express lit les paramètres du chemin sous forme de chaînes. Le paramètre de `/pages/3` vaut donc `'3'`. Avant de calculer le numéro suivant, convertissez cette valeur et vérifiez que le résultat est un entier positif.
+
+Dans le projet du serveur, installez Express et ses types.
+
+```bash
+npm install express@5
+npm install -D typescript @types/express@5 @types/node
+```
 
 ```ts
 import type { Request, Response } from 'express'
@@ -205,7 +230,7 @@ function readPage(req: Request<{ page: string }>, res: Response<Result>) {
 
 Dans `app.get('/pages/:page', readPage)`, Express fournit du texte même pour `/pages/3`. Le type du paramètre décrit la donnée reçue. Le code vérifie ensuite sa valeur.
 
-## Comment choisir le statut ?
+## Choisir un statut HTTP
 La fonction précédente vérifie la forme du numéro. Elle accepte 99 même si le document ne compte que dix pages. Pour distinguer un numéro invalide d’une page absente, il reste à chercher la page dans le document.
 
 | Demande | Décision |

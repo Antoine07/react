@@ -13,18 +13,18 @@
 <div class="toolbar-actions"><button class="text-button" id="print">Imprimer / PDF ↗</button><button class="text-button mobile-only" id="toggle-outline" aria-expanded="false" aria-controls="outline">Sommaire ☰</button></div></div>
 <div class="progress-line"><span id="position" role="status" aria-live="polite">Slide 1 sur 7</span><span id="progress-label"></span></div><progress id="progress" max="7" value="1" aria-label="Progression du chapitre"></progress>
 <div class="learning-layout"><aside class="sidebar" id="outline"><p class="sidebar-title">DANS CE CHAPITRE</p><nav class="slide-list" aria-label="Sommaire des slides">
-<a class="slide-link" href="#1" data-slide-link="1"><small>01</small><span>Que se passe-t-il si on ouvre directement /dashboard ?</span></a>
+<a class="slide-link" href="#1" data-slide-link="1"><small>01</small><span>Vérifier la session à l’ouverture du tableau de bord</span></a>
 <a class="slide-link" href="#2" data-slide-link="2"><small>02</small><span>GET /api/me · Qui est connecté ?</span></a>
 <a class="slide-link" href="#3" data-slide-link="3"><small>03</small><span>beforeLoad · Vérifier avant d’afficher</span></a>
-<a class="slide-link" href="#4" data-slide-link="4"><small>04</small><span>useRouteContext · D’où vient l’e-mail ?</span></a>
-<a class="slide-link" href="#5" data-slide-link="5"><small>05</small><span>useNavigate ou redirect ?</span></a>
-<a class="slide-link" href="#6" data-slide-link="6"><small>06</small><span>Et si le jeton expire pendant la lecture ?</span></a>
+<a class="slide-link" href="#4" data-slide-link="4"><small>04</small><span>Lire l’identité avec useRouteContext</span></a>
+<a class="slide-link" href="#5" data-slide-link="5"><small>05</small><span>Naviguer après un clic ou rediriger depuis une route</span></a>
+<a class="slide-link" href="#6" data-slide-link="6"><small>06</small><span>Traiter l’expiration pendant la consultation</span></a>
 <a class="slide-link" href="#7" data-slide-link="7"><span>Exercice 21C · Protéger la page du profil</span></a></nav>
 <p class="keyboard-note"><kbd>←</kbd> <kbd>→</kbd> Naviguer · <kbd>F</kbd> Plein écran</p><a class="source-link" href="projet.html">Projet fil rouge ↗</a><a class="source-link" href="ressources.html">Exemples et ressources ↗</a></aside>
 <div class="content-column"><div id="slides">
 <article id="slide-1" class="slide-card" aria-labelledby="titre-0" >
 <p class="question-kicker">3 · JWT et TanStack Router<span class="pill">01 / 07</span></p>
-<div class="prose"><h2 id="titre-0">Que se passe-t-il si on ouvre directement /dashboard ?</h2><p>Camille ajoute <code>/dashboard</code> à ses favoris et ouvre le lien le lendemain. Elle arrive directement sur cette adresse. Aucune fonction du bouton « Connexion » n’a été exécutée. Où placer la vérification pour qu’elle fonctionne aussi dans ce cas ?</p>
+<div class="prose"><h2 id="titre-0">Vérifier la session à l’ouverture du tableau de bord</h2><p>Un visiteur peut ouvrir <code>/dashboard</code> depuis un favori ou en rechargeant la page. Pour couvrir ces deux situations, vérifiez la session au moment où le routeur s’apprête à afficher la page.</p>
 <div class="table-wrap"><table>
 <thead>
 <tr>
@@ -47,8 +47,11 @@
 </tr>
 </tbody>
 </table></div>
-<p>Le navigateur possède déjà le mécanisme de cookie. Le routeur va demander au serveur qui est connecté avant d’afficher le tableau de bord.</p>
-<p><a href="exemples/jwt-tanstack-minimal.zip">Télécharger JWT avec TanStack Router</a> · Arrêtez le premier projet JWT avant de démarrer celui-ci. Les deux utilisent les ports 5174 et 3001. Lancez <code>npm ci</code> puis <code>npm run dev</code> dans le dossier décompressé et ouvrez <code>http://localhost:5174</code>.</p>
+<p><a href="exemples/jwt-tanstack-minimal.zip">Téléchargez le projet JWT avec TanStack Router</a>. Arrêtez le projet précédent avec <code>Ctrl + C</code> pour libérer les ports 5174 et 3001. Dans le dossier décompressé, lancez les commandes suivantes.</p>
+<pre><code class="language-bash">npm ci
+npm run dev
+</code></pre>
+<p>Ouvrez <code>http://localhost:5174/dashboard</code> avant et après connexion. Le serveur vérifie toujours le JWT contenu dans le cookie. TanStack Router utilise sa réponse pour choisir la page.</p>
 </div>
 </article>
 <article id="slide-2" class="slide-card" aria-labelledby="titre-1" hidden>
@@ -115,8 +118,7 @@
 </article>
 <article id="slide-4" class="slide-card" aria-labelledby="titre-3" hidden>
 <p class="question-kicker">3 · JWT et TanStack Router<span class="pill">04 / 07</span></p>
-<div class="prose"><h2 id="titre-3">useRouteContext · D’où vient l’e-mail ?</h2><p>La vérification vient de réussir. <code>beforeLoad</code> a déjà reçu l’e-mail de Camille. Faut-il redemander <code>/api/me</code> pour écrire le message de bienvenue ?</p>
-<p>En renvoyant <code>{ email }</code>, <code>beforeLoad</code> met cette valeur à la disposition de la page dans le <strong>contexte de la route</strong>. Le composant peut la lire directement.</p>
+<div class="prose"><h2 id="titre-3">Lire l’identité avec useRouteContext</h2><p>En renvoyant <code>{ email }</code>, <code>beforeLoad</code> met cette valeur à la disposition de la page dans le <strong>contexte de la route</strong>. Le composant peut la lire directement.</p>
 <pre><code class="language-jsx"><span class="hljs-keyword">function</span> <span class="hljs-title function_">Dashboard</span>(<span class="hljs-params"></span>) {
   <span class="hljs-keyword">const</span> { email } = dashboardRoute.<span class="hljs-title function_">useRouteContext</span>()
   <span class="hljs-keyword">return</span> <span class="language-xml"><span class="hljs-tag">&lt;<span class="hljs-name">h1</span>&gt;</span>Bienvenue {email}<span class="hljs-tag">&lt;/<span class="hljs-name">h1</span>&gt;</span></span>
@@ -133,8 +135,7 @@
 </article>
 <article id="slide-5" class="slide-card" aria-labelledby="titre-4" hidden>
 <p class="question-kicker">3 · JWT et TanStack Router<span class="pill">05 / 07</span></p>
-<div class="prose"><h2 id="titre-4">useNavigate ou redirect ?</h2><p>Deux actions peuvent conduire au même formulaire de connexion. Une personne clique sur « Se déconnecter », ou une vérification refuse l’accès à une route privée. Comment choisir entre <code>navigate</code> et <code>redirect</code> ?</p>
-<p>Regardez <strong>où la décision est prise</strong>. Dans un composant, le gestionnaire d’un événement peut demander une navigation après une réponse réussie. Par exemple, <code>Login</code> ouvre le tableau de bord après confirmation des identifiants.</p>
+<div class="prose"><h2 id="titre-4">Naviguer après un clic ou rediriger depuis une route</h2><p>Dans un composant, <code>useNavigate</code> fournit la fonction qui déclenche la navigation après une action de l’utilisateur. Le gestionnaire de <code>Login</code> l’appelle une fois que le serveur a accepté les identifiants.</p>
 <pre><code class="language-jsx"><span class="hljs-keyword">const</span> navigate = <span class="hljs-title function_">useNavigate</span>()
 
 <span class="hljs-keyword">async</span> <span class="hljs-keyword">function</span> <span class="hljs-title function_">login</span>(<span class="hljs-params">event</span>) {
@@ -175,7 +176,7 @@
 </article>
 <article id="slide-6" class="slide-card" aria-labelledby="titre-5" hidden>
 <p class="question-kicker">3 · JWT et TanStack Router<span class="pill">06 / 07</span></p>
-<div class="prose"><h2 id="titre-5">Et si le jeton expire pendant la lecture ?</h2><p>Camille ouvre le tableau de bord au moment de sa connexion. Elle s’absente quinze minutes puis clique sur « Lire les données privées ». Son JWT a expiré entre-temps. Pourtant, la page est toujours là.</p>
+<div class="prose"><h2 id="titre-5">Traiter l’expiration pendant la consultation</h2><p>Un tableau de bord peut rester ouvert après l’expiration du JWT. Si vous cliquez sur « Lire les données privées » plus de quinze minutes après la connexion, la page est encore visible mais le serveur refuse la lecture.</p>
 <p><code>beforeLoad</code> a vérifié la session à l’entrée de la route. Le clic ne change aucune adresse. C’est la réponse de la nouvelle requête qui indique si la lecture est encore autorisée.</p>
 <pre><code class="language-js"><span class="hljs-keyword">const</span> response = <span class="hljs-keyword">await</span> <span class="hljs-title function_">fetch</span>(<span class="hljs-string">&#x27;/api/private&#x27;</span>)
 <span class="hljs-keyword">if</span> (response.<span class="hljs-property">status</span> === <span class="hljs-number">401</span>) {

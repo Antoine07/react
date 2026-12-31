@@ -1,68 +1,121 @@
-## Combien reste-t-il de places ?
-La page annonce trois places libres. Vous en réservez une. Pendant ce temps, quelqu’un d’autre peut aussi réserver. Pouvez-vous connaître le nombre exact de places restantes en retranchant simplement un à ce que vous voyez ?
+## Configurer TanStack Query
+**TanStack Query** vous aide à charger, conserver et actualiser les données d’un serveur. Une copie de la dernière réponse reste disponible dans un **cache** que plusieurs composants peuvent consulter.
 
-@atelier booking 315 Réserver une place et observer les lectures
+Dans cet exemple, le serveur conserve le nombre de places libres d’un atelier. Plusieurs personnes peuvent réserver en même temps. Après chaque réservation, l’application redemande le nombre de places au serveur.
 
-| Action | Places | Numéro de lecture |
-|---|---:|---:|
-| Ouvrir la démo | 3 | 1 |
-| Réserver | 2 | 2 |
-| Simuler un refus | 2 | 2 |
+### Installer la bibliothèque
 
-Dans cette démo, le serveur est simulé et vous êtes seul à réserver. Après confirmation, la page relit le nombre de places. La deuxième lecture renvoie **2**. Un refus laisse le nombre de places et le numéro de lecture inchangés.
-
-## useQuery · Lire le nombre de places
-Chaque fois que le composant s’affiche, il a besoin du nombre de places. Doit-il interroger le serveur à chaque rendu ? Avec `useQuery`, il peut retrouver la dernière réponse dans une mémoire partagée, le **cache**.
-
-```jsx
-const list = useQuery({
-  queryKey: ['places'],
-  queryFn: readPlaces,
-  staleTime: 60000,
-  refetchOnWindowFocus: false
-})
+```bash
+npm install @tanstack/react-query@5
 ```
 
-- `queryKey` donne un nom à cette donnée.
-- `queryFn` indique comment la lire. Le résultat arrive dans `list.data`.
-- `staleTime` permet ici de réutiliser la réponse pendant une minute.
+### Mettre le cache à disposition des composants
 
-Au premier chargement, `list.isPending` permet de montrer un message d’attente. Pendant une actualisation, les anciennes données peuvent rester visibles.
+`QueryClient` gère le cache. Créez-le une seule fois en dehors des composants. `QueryClientProvider` donne accès à ce client aux composants qu’il entoure.
 
-<details><summary>Où se trouve le cache ?</summary>
+Dans **`src/App.jsx`**, commencez par afficher une version simple de l’atelier.
 
 ```jsx
-import { QueryClient, QueryClientProvider, useQuery } from '@tanstack/react-query'
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 
 const client = new QueryClient()
 
-function Bookings() {
-  return <QueryClientProvider client={client}><Workshop /></QueryClientProvider>
+function Workshop() {
+  return <h1>Atelier React</h1>
+}
+
+export default function App() {
+  return (
+    <QueryClientProvider client={client}>
+      <Workshop />
+    </QueryClientProvider>
+  )
 }
 ```
 
-On crée le client en dehors du composant pour conserver le cache entre les rendus.
+### Observer les requêtes
 
-</details>
+@atelier booking 315 Réserver une place et observer les lectures
+
+La démonstration utilise un serveur simulé. La première lecture indique trois places. Réservez une place. La deuxième lecture indique deux places. Un refus laisse le numéro de lecture et les places inchangés.
+
+[Premiers pas avec TanStack Query](https://tanstack.com/query/latest/docs/framework/react/quick-start)
+
+## useQuery · Lire le nombre de places
+`useQuery` lit les données d’une requête et tient le composant informé de son état. Pour tester cet exemple sans API, vous pouvez simuler une réponse asynchrone dans le même fichier.
+
+Ajoutez cet import et ces déclarations en haut de **`src/App.jsx`**.
+
+```jsx
+import { useQuery } from '@tanstack/react-query'
+
+let places = 3
+
+async function readPlaces() {
+  return places
+}
+```
+
+Remplacez ensuite la fonction `Workshop`. Conservez `App` et son fournisseur.
+
+```jsx
+function Workshop() {
+  const list = useQuery({
+    queryKey: ['places'],
+    queryFn: readPlaces,
+    staleTime: 60000
+  })
+
+  if (list.isPending) return <p>Chargement…</p>
+  if (list.isError) return <p>Lecture impossible</p>
+  return <p>Places libres · {list.data}</p>
+}
+```
+
+- `queryKey` identifie la donnée dans le cache. Deux composants qui lisent les mêmes places utilisent la même clé.
+- `queryFn` indique comment obtenir cette donnée. TanStack Query place la réponse dans `list.data`.
+- `staleTime` indique pendant combien de temps la réponse est considérée comme à jour. Ici, 60 000 millisecondes correspondent à une minute.
+
+Avec `npm run dev`, vous devez voir « Places libres · 3 ». Une fois la minute écoulée, le retour sur la page peut déclencher une nouvelle lecture. Ce délai ne programme aucune lecture périodique.
 
 ## useMutation · Réserver puis actualiser
-La dernière lecture indique encore trois places. Vous venez pourtant d’en réserver une. Comment prévenir toutes les vues qui affichent ce nombre ?
-
-On appelle **mutation** une demande de modification envoyée au serveur. Lorsqu’elle réussit, on peut signaler à TanStack Query que la réponse précédente est périmée.
+Une **mutation** demande au serveur de modifier une donnée. Après confirmation, `invalidateQueries` signale que les résultats associés à une clé peuvent avoir changé. Les composants qui utilisent cette requête peuvent alors recevoir une réponse actualisée.
 
 @schema cache
 
+Ajoutez ce code en haut de `src/App.jsx`. La fonction `bookPlace` simule une réservation. Elle refuse la demande lorsque toutes les places sont prises.
+
 ```jsx
-const cache = useQueryClient()
-const booking = useMutation({
-  mutationFn: bookPlace,
-  onSuccess: () => cache.invalidateQueries({ queryKey: ['places'] })
-})
+import { useMutation, useQueryClient } from '@tanstack/react-query'
+
+async function bookPlace() {
+  if (places === 0) throw new Error('Atelier complet')
+  places -= 1
+}
 ```
 
-`bookPlace` envoie la demande. En cas de succès, `invalidateQueries` marque la réponse précédente comme périmée. La vue ouverte relit le nombre de places et affiche **2**.
+Ajoutez le composant suivant au même fichier. Il utilise la même clé `['places']` que `Workshop`.
 
-Si la demande est refusée, `onSuccess` ne s’exécute pas. `booking.isError` permet d’afficher le refus.
+```jsx
+function BookingButton() {
+  const cache = useQueryClient()
+  const booking = useMutation({
+    mutationFn: bookPlace,
+    onSuccess: () => cache.invalidateQueries({ queryKey: ['places'] })
+  })
+
+  return <>
+    <button disabled={booking.isPending} onClick={() => booking.mutate()}>
+      Réserver
+    </button>
+    {booking.isError && <p role="alert">{booking.error.message}</p>}
+  </>
+}
+```
+
+Dans `App`, placez `<BookingButton />` juste après `<Workshop />`, à l’intérieur du fournisseur. Cliquez sur « Réserver ». La lecture suivante affiche deux places. À la quatrième tentative, « Atelier complet » apparaît et le compteur reste à zéro.
+
+Ici, recharger la page réinitialise la variable `places`. Dans [l’atelier complet](exemples/ateliers.zip), `src/Bookings.jsx` permet aussi de suivre le numéro de chaque lecture et de simuler un refus.
 
 ## @exercice 36
 

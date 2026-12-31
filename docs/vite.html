@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#f7f8f2"><title>Passer à Vite · Le labo React</title>
+<meta name="theme-color" content="#f7f8f2"><title>Créer une application React avec Vite · Le labo React</title>
 <link rel="stylesheet" href="assets/site.css"><link rel="stylesheet" href="assets/slides.css"><link rel="stylesheet" href="assets/labo.css">
 
 <noscript><style>.slide-card[hidden]{display:block!important}.slide-card{margin-bottom:24px}.card-controls,.deck-toolbar,.edit-actions,.editor,.qcm-submit{display:none!important}.print-answer{display:block!important}</style></noscript></head>
@@ -8,78 +8,155 @@
 <header class="site-header"><a class="brand" href="index.html"><span class="brand-icon" aria-hidden="true">r.</span> Le labo React <span class="brand-course">/ CODA</span></a>
 <nav class="header-actions" aria-label="Navigation principale"><a class="back-link" href="index.html#j1">← Le parcours</a><button class="icon-button" id="fullscreen" title="Plein écran (F)" aria-label="Passer en plein écran">⤢</button></nav></header>
 <main class="learning-main" id="contenu">
-<div class="page-heading"><div><p class="eyebrow">Jour 1 / Fondamentaux · Outillage</p><h1>Passer à Vite</h1><p>Répartir le compteur et son affichage dans deux fichiers.</p></div><span class="chapter-count">5 slides</span></div>
+<div class="page-heading"><div><p class="eyebrow">Jour 1 / Fondamentaux · Outillage</p><h1>Créer une application React avec Vite</h1><p>Créez un projet, importez un composant et préparez votre application pour la production.</p></div><span class="chapter-count">5 slides</span></div>
 <div class="deck-toolbar"><div class="mode-switch" role="group" aria-label="Mode d’affichage"><button id="mode-slides" aria-pressed="true">Slides</button><button id="mode-reading" aria-pressed="false">Lecture continue</button></div>
 <div class="toolbar-actions"><button class="text-button" id="print">Imprimer / PDF ↗</button><button class="text-button mobile-only" id="toggle-outline" aria-expanded="false" aria-controls="outline">Sommaire ☰</button></div></div>
 <div class="progress-line"><span id="position" role="status" aria-live="polite">Slide 1 sur 5</span><span id="progress-label"></span></div><progress id="progress" max="5" value="1" aria-label="Progression du chapitre"></progress>
 <div class="learning-layout"><aside class="sidebar" id="outline"><p class="sidebar-title">DANS CE CHAPITRE</p><nav class="slide-list" aria-label="Sommaire des slides">
-<a class="slide-link" href="#1" data-slide-link="1"><small>01</small><span>Pourquoi utiliser Vite ?</span></a>
-<a class="slide-link" href="#2" data-slide-link="2"><small>02</small><span>Lancer un projet Vite</span></a>
-<a class="slide-link" href="#3" data-slide-link="3"><small>03</small><span>Exporter le compteur</span></a>
-<a class="slide-link" href="#4" data-slide-link="4"><small>04</small><span>Afficher le composant depuis main.jsx</span></a>
+<a class="slide-link" href="#1" data-slide-link="1"><small>01</small><span>Créer et démarrer un projet</span></a>
+<a class="slide-link" href="#2" data-slide-link="2"><small>02</small><span>Modifier votre premier composant</span></a>
+<a class="slide-link" href="#3" data-slide-link="3"><small>03</small><span>Importer et exporter un composant</span></a>
+<a class="slide-link" href="#4" data-slide-link="4"><small>04</small><span>Préparer l’application pour la production</span></a>
 <a class="slide-link" href="#5" data-slide-link="5"><span>Exercice 07 · Organiser une liste de tâches avec Vite</span></a></nav>
 <p class="keyboard-note"><kbd>←</kbd> <kbd>→</kbd> Naviguer · <kbd>F</kbd> Plein écran</p><a class="source-link" href="projet.html">Projet fil rouge ↗</a><a class="source-link" href="ressources.html">Exemples et ressources ↗</a></aside>
 <div class="content-column"><div id="slides">
 <article id="slide-1" class="slide-card" aria-labelledby="titre-0" >
-<p class="question-kicker">Passer à Vite<span class="pill">01 / 05</span></p>
-<div class="prose"><h2 id="titre-0">Pourquoi utiliser Vite ?</h2><p>Votre page contient maintenant plusieurs composants. Pour retrouver rapidement le code du compteur, vous aimeriez l’ouvrir dans son propre fichier et l’utiliser dans plusieurs écrans. Vous avez aussi besoin d’un outil pour transformer le JSX et résoudre les imports comme <code>'react'</code>.</p>
+<p class="question-kicker">Créer une application React avec Vite<span class="pill">01 / 05</span></p>
+<div class="prose"><h2 id="titre-0">Créer et démarrer un projet</h2><p>Jusqu’ici, vous avez écrit votre code React dans un fichier HTML. <strong>Vite</strong> fournit un serveur de développement qui transforme le JSX en JavaScript et actualise la page lorsque vous modifiez vos fichiers. Il peut aussi préparer votre application pour sa mise en ligne.</p>
+<h3>Vous allez apprendre</h3>
 <ul>
-<li><code>Counter.jsx</code> décrit le compteur.</li>
-<li><code>main.jsx</code> importe le compteur et l’affiche.</li>
-<li><strong>Vite</strong> transforme le JSX et actualise la page quand un fichier change.</li>
-<li><strong>npm</strong> installe les bibliothèques utilisées par le projet.</li>
+<li>À créer un projet React avec npm et Vite.</li>
+<li>À définir un composant dans son propre fichier et à l’importer.</li>
+<li>À générer et à vérifier la version de production.</li>
 </ul>
-<p>Le compteur fonctionne toujours avec <code>useState</code>.</p>
-</div>
-</article>
-<article id="slide-2" class="slide-card" aria-labelledby="titre-1" hidden>
-<p class="question-kicker">Passer à Vite<span class="pill">02 / 05</span></p>
-<div class="prose"><h2 id="titre-1">Lancer un projet Vite</h2><p>Vous recevez un projet contenant <code>package.json</code>. Ce fichier décrit les dépendances et les commandes disponibles. Ouvrez un terminal dans son dossier. À la première utilisation, il faut installer les dépendances, puis démarrer le serveur de développement.</p>
-<pre><code class="language-bash">npm install
-npm run dev
+<h3>Créer votre application</h3>
+<p>Les exemples utilisent <a href="https://nodejs.org/fr/download">Node.js</a> 24 et npm. Pour connaître les versions installées, ouvrez un terminal et exécutez ces commandes.</p>
+<pre><code class="language-bash">node -v
+npm -v
 </code></pre>
-<p>La première commande installe les dépendances. La seconde affiche l’adresse locale du projet.</p>
-<details><summary>Créer un projet indépendant avec Node.js 24</summary>
-<pre><code class="language-bash">npm create vite@latest suivi -- --template react
-<span class="hljs-built_in">cd</span> suivi
+<p>Depuis le dossier où vous rangez vos projets, créez une application React en JavaScript avec le modèle <code>react</code>.</p>
+<pre><code class="language-bash">npm create vite@latest my-app -- --template react --no-interactive
+<span class="hljs-built_in">cd</span> my-app
 npm install
 npm run dev
 </code></pre>
-<p><a href="https://vite.dev/guide/">Guide de Vite</a></p>
-</details></div>
+<p>La première commande crée le dossier <code>my-app</code>. <code>cd</code> vous place dans ce dossier. <code>npm install</code> installe les dépendances décrites dans <code>package.json</code>, puis <code>npm run dev</code> démarre le serveur.</p>
+<p>Ouvrez l’adresse indiquée à côté de <strong>Local</strong> dans le terminal, généralement <code>http://localhost:5173</code>. La page d’accueil du modèle React apparaît. Laissez le serveur fonctionner pendant que vous modifiez le code.</p>
+<p><strong>Pour reprendre un projet existant</strong>, ouvrez le dossier contenant <code>package.json</code>. Si les dépendances sont déjà installées, <code>npm run dev</code> suffit.</p>
+<p><a href="https://vite.dev/guide/">Bien démarrer avec Vite</a></p>
+</div>
 </article>
-<article id="slide-3" class="slide-card" aria-labelledby="titre-2" hidden>
-<p class="question-kicker">Passer à Vite<span class="pill">03 / 05</span></p>
-<div class="prose"><h2 id="titre-2">Exporter le compteur</h2><p>Le compteur doit pouvoir être utilisé depuis un autre fichier. Dans <code>src/Counter.jsx</code>, on fait entrer le Hook <code>useState</code> avec <code>import</code> et on rend le composant disponible avec <code>export default</code>.</p>
-<pre><code class="language-jsx"><span class="hljs-keyword">import</span> { useState } <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;react&#x27;</span>
-
-<span class="hljs-keyword">export</span> <span class="hljs-keyword">default</span> <span class="hljs-keyword">function</span> <span class="hljs-title function_">Counter</span>(<span class="hljs-params">{ name }</span>) {
-  <span class="hljs-keyword">const</span> [count, setCount] = <span class="hljs-title function_">useState</span>(<span class="hljs-number">0</span>)
-  <span class="hljs-keyword">return</span> <span class="language-xml"><span class="hljs-tag">&lt;<span class="hljs-name">section</span>&gt;</span>
-    <span class="hljs-tag">&lt;<span class="hljs-name">strong</span>&gt;</span>{name}<span class="hljs-tag">&lt;/<span class="hljs-name">strong</span>&gt;</span>
-    <span class="hljs-tag">&lt;<span class="hljs-name">output</span>&gt;</span>{count}<span class="hljs-tag">&lt;/<span class="hljs-name">output</span>&gt;</span>
-    <span class="hljs-tag">&lt;<span class="hljs-name">button</span> <span class="hljs-attr">disabled</span>=<span class="hljs-string">{count</span> &gt;</span>= 5}
-            onClick={() =&gt; setCount(previousCount =&gt; previousCount + 1)}&gt;+1<span class="hljs-tag">&lt;/<span class="hljs-name">button</span>&gt;</span>
-  <span class="hljs-tag">&lt;/<span class="hljs-name">section</span>&gt;</span></span>
+<article id="slide-2" class="slide-card" aria-labelledby="titre-1" hidden>
+<p class="question-kicker">Créer une application React avec Vite<span class="pill">02 / 05</span></p>
+<div class="prose"><h2 id="titre-1">Modifier votre premier composant</h2><p>Ouvrez le dossier <code>my-app</code> dans votre éditeur. Voici les fichiers qui nous intéressent pour commencer.</p>
+<pre><code class="language-text">my-app/
+├── index.html
+├── package.json
+├── vite.config.js
+└── src/
+    ├── main.jsx
+    └── App.jsx
+</code></pre>
+<p>Le navigateur ouvre <code>index.html</code> et charge <code>src/main.jsx</code>. Dans ce fichier, <code>createRoot</code> initialise React sur l’élément <code>#root</code> et <code>render</code> affiche le composant <code>App</code>.</p>
+<p>Remplacez le contenu de <strong><code>src/App.jsx</code></strong> par ce code.</p>
+<pre><code class="language-jsx"><span class="hljs-keyword">export</span> <span class="hljs-keyword">default</span> <span class="hljs-keyword">function</span> <span class="hljs-title function_">App</span>(<span class="hljs-params"></span>) {
+  <span class="hljs-keyword">return</span> <span class="language-xml"><span class="hljs-tag">&lt;<span class="hljs-name">h1</span>&gt;</span>Bonjour React !<span class="hljs-tag">&lt;/<span class="hljs-name">h1</span>&gt;</span></span>
 }
 </code></pre>
-<p><code>import { useState }</code> permet d’écrire <code>useState(0)</code> au lieu de <code>React.useState(0)</code>. Avec <code>export default</code>, un autre fichier pourra importer <code>Counter</code>.</p>
+<p>Enregistrez le fichier. La page d’accueil du modèle laisse place à « Bonjour React ! ». Modifiez le titre et enregistrez à nouveau pour voir le résultat dans le navigateur.</p>
+<h3>Où sont passés les scripts du premier exemple ?</h3>
+<p>Les paquets <code>react</code> et <code>react-dom</code> figurent dans <code>package.json</code>. Vite retrouve les modules installés par npm et transforme les fichiers JSX. Le fichier <code>index.html</code> du modèle contient déjà le point d’entrée de l’application. Vous n’avez plus à y ajouter les scripts du premier exemple.</p>
+<p><code>vite.config.js</code> contient les options de Vite, dont l’activation du plugin React. Vous pouvez garder la configuration du modèle pour ce chapitre.</p>
+</div>
+</article>
+<article id="slide-3" class="slide-card" aria-labelledby="titre-2" hidden>
+<p class="question-kicker">Créer une application React avec Vite<span class="pill">03 / 05</span></p>
+<div class="prose"><h2 id="titre-2">Importer et exporter un composant</h2><p>Un composant React est une fonction JavaScript. Pour le réutiliser dans un autre fichier, exportez-le depuis le fichier qui le définit, puis importez-le là où vous voulez l’afficher.</p>
+<p>Créez <strong><code>src/Counter.jsx</code></strong> à côté de <code>App.jsx</code>.</p>
+<pre><code class="language-jsx"><span class="hljs-keyword">import</span> { useState } <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;react&#x27;</span>
+
+<span class="hljs-keyword">export</span> <span class="hljs-keyword">default</span> <span class="hljs-keyword">function</span> <span class="hljs-title function_">Counter</span>(<span class="hljs-params"></span>) {
+  <span class="hljs-keyword">const</span> [count, setCount] = <span class="hljs-title function_">useState</span>(<span class="hljs-number">0</span>)
+
+  <span class="hljs-keyword">return</span> (
+    <span class="language-xml"><span class="hljs-tag">&lt;<span class="hljs-name">button</span> <span class="hljs-attr">onClick</span>=<span class="hljs-string">{()</span> =&gt;</span> setCount(count + 1)}&gt;
+      Compteur · {count}
+    <span class="hljs-tag">&lt;/<span class="hljs-name">button</span>&gt;</span></span>
+  )
+}
+</code></pre>
+<p>Remplacez maintenant le contenu de <strong><code>src/App.jsx</code></strong>.</p>
+<pre><code class="language-jsx"><span class="hljs-keyword">import</span> <span class="hljs-title class_">Counter</span> <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;./Counter.jsx&#x27;</span>
+
+<span class="hljs-keyword">export</span> <span class="hljs-keyword">default</span> <span class="hljs-keyword">function</span> <span class="hljs-title function_">App</span>(<span class="hljs-params"></span>) {
+  <span class="hljs-keyword">return</span> (
+    <span class="language-xml"><span class="hljs-tag">&lt;&gt;</span>
+      <span class="hljs-tag">&lt;<span class="hljs-name">h1</span>&gt;</span>Mes compteurs<span class="hljs-tag">&lt;/<span class="hljs-name">h1</span>&gt;</span>
+      <span class="hljs-tag">&lt;<span class="hljs-name">Counter</span> /&gt;</span>
+      <span class="hljs-tag">&lt;<span class="hljs-name">Counter</span> /&gt;</span>
+    <span class="hljs-tag">&lt;/&gt;</span></span>
+  )
+}
+</code></pre>
+<p>Enregistrez les deux fichiers et cliquez deux fois sur le premier bouton. Il affiche <strong>Compteur · 2</strong> et le second affiche toujours <strong>Compteur · 0</strong>. Chaque utilisation du composant possède son propre état.</p>
+<h3>Les deux formes d’import</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Export dans le module</th>
+<th>Import correspondant</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Export par défaut de <code>Counter</code></td>
+<td><code>import Counter from './Counter.jsx'</code></td>
+</tr>
+<tr>
+<td>Export nommé de <code>useState</code></td>
+<td><code>import { useState } from 'react'</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Dans <code>main.jsx</code>, l’instruction <code>import App from './App.jsx'</code> suit la même règle. <code>./</code> désigne le dossier du fichier courant. Les accolades dépendent du type d’export. Un fichier peut avoir plusieurs exports nommés et un seul export par défaut.</p>
+<p><a href="https://fr.react.dev/learn/importing-and-exporting-components">Importer et exporter des composants</a></p>
 </div>
 </article>
 <article id="slide-4" class="slide-card" aria-labelledby="titre-3" hidden>
-<p class="question-kicker">Passer à Vite<span class="pill">04 / 05</span></p>
-<div class="prose"><h2 id="titre-3">Afficher le composant depuis main.jsx</h2><p>Le composant est prêt, mais le définir ne l’affiche pas. Suivez le point de départ de l’application. Le navigateur ouvre <code>index.html</code>, y trouve le conteneur <code>&lt;div id=&quot;root&quot;&gt;&lt;/div&gt;</code> et charge le module <code>/src/main.jsx</code>. C’est dans ce module que nous allons placer les deux compteurs.</p>
-<pre><code class="language-jsx"><span class="hljs-keyword">import</span> { createRoot } <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;react-dom/client&#x27;</span>
-<span class="hljs-keyword">import</span> <span class="hljs-title class_">Counter</span> <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;./Counter.jsx&#x27;</span>
-
-<span class="hljs-title function_">createRoot</span>(<span class="hljs-variable language_">document</span>.<span class="hljs-title function_">getElementById</span>(<span class="hljs-string">&#x27;root&#x27;</span>)).<span class="hljs-title function_">render</span>(<span class="language-xml"><span class="hljs-tag">&lt;&gt;</span>
-  <span class="hljs-tag">&lt;<span class="hljs-name">Counter</span> <span class="hljs-attr">name</span>=<span class="hljs-string">&quot;Ada&quot;</span> /&gt;</span>
-  <span class="hljs-tag">&lt;<span class="hljs-name">Counter</span> <span class="hljs-attr">name</span>=<span class="hljs-string">&quot;Lin&quot;</span> /&gt;</span>
-<span class="hljs-tag">&lt;/&gt;</span></span>)
+<p class="question-kicker">Créer une application React avec Vite<span class="pill">04 / 05</span></p>
+<div class="prose"><h2 id="titre-3">Préparer l’application pour la production</h2><p>Pendant le développement, Vite transforme les fichiers au fur et à mesure que le navigateur les demande. Pour publier l’application, vous pouvez générer à l’avance les fichiers HTML, CSS et JavaScript dont elle a besoin.</p>
+<p>Arrêtez le serveur avec <code>Ctrl + C</code>. Dans le dossier <code>my-app</code>, exécutez la commande suivante.</p>
+<pre><code class="language-bash">npm run build
 </code></pre>
-<p><code>Counter</code> vient du fichier voisin <code>./Counter.jsx</code>. Chaque compteur démarre à zéro et garde son propre score.</p>
-<p>Ici, <code>#root</code> est vide au départ. Le navigateur crée les deux compteurs.</p>
-<p><a href="https://fr.react.dev/learn/importing-and-exporting-components">Importer et exporter des composants</a></p>
+<p>Vite place le résultat dans le dossier <strong><code>dist/</code></strong>. Pour vérifier cette version sur votre poste, lancez le serveur de prévisualisation.</p>
+<pre><code class="language-bash">npm run preview
+</code></pre>
+<p>Ouvrez l’adresse affichée dans le terminal, généralement <code>http://localhost:4173</code>. Vérifiez que vous retrouvez les deux compteurs et que chacun fonctionne indépendamment.</p>
+<p>Si vous modifiez <code>App.jsx</code>, relancez <code>npm run build</code> pour actualiser <code>dist/</code>. Le serveur de prévisualisation sert les fichiers déjà générés.</p>
+<h3>À retenir</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Commande</th>
+<th>Quand l’utiliser</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>npm run dev</code></td>
+<td>Pendant que vous écrivez le code</td>
+</tr>
+<tr>
+<td><code>npm run build</code></td>
+<td>Pour générer les fichiers à publier</td>
+</tr>
+<tr>
+<td><code>npm run preview</code></td>
+<td>Pour tester localement la dernière compilation</td>
+</tr>
+</tbody>
+</table></div>
+<p><a href="https://vite.dev/guide/static-deploy.html">Préparer un site statique avec Vite</a></p>
 </div>
 </article>
 <article id="slide-5" class="slide-card exercise" aria-labelledby="titre-4" hidden>

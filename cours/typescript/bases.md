@@ -1,6 +1,8 @@
 # 01 | Pourquoi TypeScript ? | Comprendre pourquoi une addition peut produire « 1020 » et repérer le problème avant d’ouvrir la page.
-## Combien font 10 et 20 ?
-Vous vendez dix places le matin et vingt l’après-midi. L’écran affiche **1020 places**. Avant de modifier le calcul, regardez la valeur du deuxième argument. Que changent les guillemets ?
+## Repérer une erreur de type
+**TypeScript** ajoute à JavaScript une vérification des types avant l’exécution du programme. Vous pouvez ainsi détecter qu’une fonction reçoit du texte alors qu’elle attend un nombre.
+
+Prenons une billetterie. Vous avez vendu dix places le matin et vingt l’après-midi. En JavaScript, l’addition suivante produit pourtant le texte `"1020"`.
 
 ```js
 function add(a, b) {
@@ -13,7 +15,7 @@ add(10, "20") // "1020"
 Le deuxième argument vient de la propriété `value` d’un champ HTML. Elle fournit du texte, même si vous tapez des chiffres. Avec `"20"` à droite du `+`, JavaScript transforme aussi 10 en texte et assemble `"10"` et `"20"`. L’opération réussit, mais le total est faux.
 
 ## Décrire ce que la fonction accepte
-Pourriez-vous repérer l’erreur au moment d’écrire `add(10, "20")` ? Précisez que `add` attend deux nombres. TypeScript peut alors vérifier chaque appel avant d’exécuter le programme. C’est la **vérification statique**.
+Pour décrire les valeurs acceptées par `add`, ajoutez des annotations de type aux paramètres de la fonction. TypeScript utilise ces informations pour vérifier les appels. C’est la **vérification statique**.
 
 En TypeScript, `: number` après un paramètre indique qu’il faut fournir un nombre. Après la parenthèse, il précise le type du résultat.
 
@@ -43,7 +45,7 @@ function totalSeats(text: string) {
 `totalSeats('20')` renvoie **30**. Un champ vide donne un message d’erreur. Sans le contrôle du texte, `Number('')` aurait donné 0.
 
 ## TypeScript peut aussi déduire un type
-Faut-il ajouter `: number` partout ? Regardez ce qui se passe si vous donnez d’abord la valeur 10 à une variable.
+TypeScript peut déduire le type d’une variable à partir de sa valeur initiale. Cette déduction s’appelle **l’inférence**.
 
 ```ts
 let seats = 10
@@ -51,30 +53,55 @@ seats = 20
 seats = "vingt" // Erreur
 ```
 
-TypeScript observe la valeur initiale. Il déduit que `seats` doit rester un nombre. Cette déduction s’appelle **l’inférence**.
+La valeur initiale `10` suffit pour que TypeScript accepte `20` et signale une erreur sur `"vingt"`.
 
 @flow Inférence | Valeur initiale~10 | Type déduit~number | Nouvelle valeur~20 accepté
 
 Laissez TypeScript déduire les types évidents. Précisez les paramètres d’une fonction quand leur type ne peut pas être déduit du contexte.
 
-## Que reçoit le navigateur ?
-Votre éditeur souligne `add(10, "20")` en rouge. Pourtant, Vite affiche la page. Comment ces deux choses sont-elles possibles ?
+## Créer et vérifier un projet TypeScript
+Vite transforme le TypeScript en JavaScript pour le navigateur. Pendant le développement, cette transformation peut réussir même si votre code contient une erreur de type.
 
 @flow Du fichier source à la page | Fichier .ts~const n: number = 2 | Vite retire les types~const n = 2 | Navigateur~Exécute le JavaScript
 
-Le fichier `.ts` contient du TypeScript. On utilise `.tsx` lorsqu’il contient aussi du JSX.
+### Créer un projet avec Vite
 
-- `tsconfig.json` regroupe les règles du projet. `strict: true` active notamment le contrôle des valeurs absentes.
-- `tsc --noEmit` vérifie les types sans écrire de fichiers JavaScript.
-- Vite transforme les fichiers TypeScript en JavaScript. Cette transformation s’appelle la **transpilation**. Une page visible peut encore contenir des erreurs de type.
+Le modèle `react-ts` configure TypeScript et JSX. Les fichiers `.ts` contiennent du TypeScript et les fichiers `.tsx` peuvent aussi contenir du JSX.
 
-Une panne réseau ou une réponse inattendue survient **à l’exécution**. Il faudra la traiter dans le programme.
+```bash
+npm create vite@latest my-ts-app -- --template react-ts --no-interactive
+cd my-ts-app
+npm install
+npm run dev
+```
 
-[TypeScript et Vite](https://vite.dev/guide/features.html#typescript) · [Les bases de TypeScript](https://www.typescriptlang.org/docs/handbook/2/basic-types.html)
+### Lancer la vérification des types
+
+Créez **`src/seats.ts`** avec cette erreur volontaire.
+
+```ts
+export const seats: number = "20"
+```
+
+Ouvrez un second terminal dans `my-ts-app` et vérifiez les fichiers de l’application avec le compilateur TypeScript.
+
+```bash
+npx tsc --noEmit -p tsconfig.app.json
+```
+
+Le compilateur indique que `string` est incompatible avec `number`. Retirez les guillemets autour de `20` et relancez la commande. Si tout est correct, elle se termine sans afficher d’erreur. Le fichier est vérifié même si vous ne l’avez pas importé dans l’interface.
+
+### Lire la configuration
+
+Dans le modèle Vite, `tsconfig.json` référence les configurations de l’application et des outils. `-p tsconfig.app.json` sélectionne celle qui inclut `src`. `--noEmit` demande une vérification sans générer de fichiers JavaScript.
+
+L’option `"strict": true` active les vérifications strictes, notamment celles des valeurs absentes. Pour vérifier le projet entier et générer la version de production, le script `npm run build` du modèle exécute `tsc -b` puis `vite build`.
+
+[TypeScript et Vite](https://vite.dev/guide/features.html#typescript) · [Options du compilateur TypeScript](https://www.typescriptlang.org/docs/handbook/compiler-options.html)
 
 # 02 | Données et fonctions | Préciser ce qu’une fonction reçoit, ce qu’elle renvoie et les cas où une valeur manque.
 ## Une valeur, une liste ou une paire ?
-Pour calculer la recette, une liste de prix suffit. Pour imprimer un billet, vous avez aussi besoin du libellé du tarif. Comment associer « Adulte » et 12 € en conservant leur ordre ?
+Un tableau convient à une suite de valeurs du même type, comme les prix d’une billetterie. Un tuple permet de décrire séparément chaque position, par exemple le nom d’un tarif suivi de son prix.
 
 ```ts
 const title = 'Balade à vélo'   // string
@@ -103,8 +130,8 @@ La valeur par défaut `1` permet de déduire `number`. Le `?` autorise l’absen
 
 Une fonction qui affiche ce libellé sans fournir de résultat utile à son appelant peut avoir le type de retour `void`.
 
-## Et s’il manque une valeur ?
-Un tarif gratuit et un tarif introuvable doivent-ils afficher le même message ? Cherchons une place à 0 € dans une liste qui n’en contient aucune.
+## Distinguer une valeur absente d’un tarif gratuit
+Un tarif de 0 € est un prix valide. Dans une liste de tarifs, `find` peut renvoyer ce nombre ou signaler qu’il n’a trouvé aucune correspondance.
 
 ```ts
 const prices = [12, 8]
@@ -123,8 +150,8 @@ function formatPrice(price: number | undefined): string {
 
 `formatPrice(free)` affiche « Tarif inconnu » et `formatPrice(0)` affiche « 0.00 € ». Avec `if (!price)`, les deux appels auraient affiché « Tarif inconnu ».
 
-## Que faire d’une donnée inconnue ?
-Vous recevez un titre depuis un fichier. Vous aimeriez retirer les espaces inutiles avec `trim()`. Que se passe-t-il si le fichier contient le nombre 42 à la place du titre ?
+## Vérifier une valeur de type unknown
+Utilisez `unknown` lorsque vous recevez une valeur dont vous ignorez le type. Avant de lui appliquer une méthode comme `trim()`, vérifiez qu’il s’agit d’une chaîne de caractères.
 
 ```ts
 function normalize(value: unknown): string {
@@ -176,7 +203,7 @@ type Enrollment = Member & Contact
 `type` permet aussi de nommer des combinaisons. `CourseName` accepte **l’un ou l’autre** des deux titres. `Enrollment` demande **à la fois** les propriétés de `Member` et celles de `Contact`.
 
 ## Deux objets peuvent convenir à la même fonction
-Faut-il créer une deuxième fonction pour afficher le nom d’une intervenante qui possède aussi une ville ? Regardez ce que la fonction lit réellement.
+TypeScript vérifie la présence des propriétés dont une fonction a besoin. Deux objets de formes différentes peuvent ainsi être utilisés par la même fonction dès lors qu’ils possèdent la propriété `name` attendue.
 
 ```ts
 function displayName(person: { name: string }) {
@@ -208,7 +235,7 @@ canEdit('visitor') // Erreur de type
 
 `|` se lit « ou ». Chaque chaîne écrite entre guillemets représente une valeur précise, appelée **type littéral**. Le contrôle porte sur les appels connus de TypeScript.
 
-## Comment préciser le type dans une branche ?
+## Préciser un type avec une condition
 Pour envoyer une confirmation, vous recevez soit une adresse e-mail, soit un numéro de téléphone. Avant de lire `email`, il faut savoir si cette propriété existe.
 
 ```ts
@@ -223,7 +250,7 @@ function destination(contact: Recipient) {
 Le test `in` vérifie la présence d’une propriété. Dans la première branche, le type possible se réduit à la forme avec `email`. C’est le **narrowing**. Le test `typeof value === 'string'` joue le même rôle pour une valeur primitive.
 
 ## Une seule situation à la fois
-Imaginez deux indicateurs, `isLoading` et `isAuthenticated`. S’ils valent tous les deux `true`, faut-il afficher « Vérification… » ou l’e-mail ? Pour notre écran, nous voulons choisir une seule situation à la fois.
+Une **union discriminée** permet de représenter les différentes situations d’un écran avec une seule propriété commune. Une session peut être en cours de vérification, anonyme ou authentifiée.
 
 ```ts
 type Session =
@@ -234,10 +261,10 @@ type Session =
 
 @branches Trois états possibles pour la session | loading~Vérification… | anonymous~Se connecter | authenticated~Afficher l’e-mail
 
-Chaque variante possède une propriété `status` qui l’identifie. Cette **union discriminée** réserve `email` à la session connectée.
+`status` identifie la variante. Seule la variante `'authenticated'` contient une adresse e-mail.
 
 ## Lire seulement les données disponibles
-Une personne anonyme n’a pas d’e-mail à afficher. Comment écrire le message de bienvenue pour que TypeScript sache à quel moment l’adresse est disponible ?
+Après un retour conditionnel, TypeScript écarte les cas déjà traités. Vous pouvez vous servir de cette propriété pour afficher un message adapté à la session.
 
 ```ts
 function greeting(session: Session) {

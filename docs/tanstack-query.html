@@ -13,7 +13,7 @@
 <div class="toolbar-actions"><button class="text-button" id="print">Imprimer / PDF ↗</button><button class="text-button mobile-only" id="toggle-outline" aria-expanded="false" aria-controls="outline">Sommaire ☰</button></div></div>
 <div class="progress-line"><span id="position" role="status" aria-live="polite">Slide 1 sur 6</span><span id="progress-label"></span></div><progress id="progress" max="6" value="1" aria-label="Progression du chapitre"></progress>
 <div class="learning-layout"><aside class="sidebar" id="outline"><p class="sidebar-title">DANS CE CHAPITRE</p><nav class="slide-list" aria-label="Sommaire des slides">
-<a class="slide-link" href="#1" data-slide-link="1"><small>01</small><span>Combien reste-t-il de places ?</span></a>
+<a class="slide-link" href="#1" data-slide-link="1"><small>01</small><span>Configurer TanStack Query</span></a>
 <a class="slide-link" href="#2" data-slide-link="2"><small>02</small><span>useQuery · Lire le nombre de places</span></a>
 <a class="slide-link" href="#3" data-slide-link="3"><small>03</small><span>useMutation · Réserver puis actualiser</span></a>
 <a class="slide-link" href="#4" data-slide-link="4"><span>Exercice 36 · Actualiser la progression avec TanStack Query</span></a>
@@ -23,78 +23,99 @@
 <div class="content-column"><div id="slides">
 <article id="slide-1" class="slide-card" aria-labelledby="titre-0" >
 <p class="question-kicker">TanStack Query · Actualiser les données<span class="pill">01 / 06</span></p>
-<div class="prose"><h2 id="titre-0">Combien reste-t-il de places ?</h2><p>La page annonce trois places libres. Vous en réservez une. Pendant ce temps, quelqu’un d’autre peut aussi réserver. Pouvez-vous connaître le nombre exact de places restantes en retranchant simplement un à ce que vous voyez ?</p>
+<div class="prose"><h2 id="titre-0">Configurer TanStack Query</h2><p><strong>TanStack Query</strong> vous aide à charger, conserver et actualiser les données d’un serveur. Une copie de la dernière réponse reste disponible dans un <strong>cache</strong> que plusieurs composants peuvent consulter.</p>
+<p>Dans cet exemple, le serveur conserve le nombre de places libres d’un atelier. Plusieurs personnes peuvent réserver en même temps. Après chaque réservation, l’application redemande le nombre de places au serveur.</p>
+<h3>Installer la bibliothèque</h3>
+<pre><code class="language-bash">npm install @tanstack/react-query@5
+</code></pre>
+<h3>Mettre le cache à disposition des composants</h3>
+<p><code>QueryClient</code> gère le cache. Créez-le une seule fois en dehors des composants. <code>QueryClientProvider</code> donne accès à ce client aux composants qu’il entoure.</p>
+<p>Dans <strong><code>src/App.jsx</code></strong>, commencez par afficher une version simple de l’atelier.</p>
+<pre><code class="language-jsx"><span class="hljs-keyword">import</span> { <span class="hljs-title class_">QueryClient</span>, <span class="hljs-title class_">QueryClientProvider</span> } <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;@tanstack/react-query&#x27;</span>
+
+<span class="hljs-keyword">const</span> client = <span class="hljs-keyword">new</span> <span class="hljs-title class_">QueryClient</span>()
+
+<span class="hljs-keyword">function</span> <span class="hljs-title function_">Workshop</span>(<span class="hljs-params"></span>) {
+  <span class="hljs-keyword">return</span> <span class="language-xml"><span class="hljs-tag">&lt;<span class="hljs-name">h1</span>&gt;</span>Atelier React<span class="hljs-tag">&lt;/<span class="hljs-name">h1</span>&gt;</span></span>
+}
+
+<span class="hljs-keyword">export</span> <span class="hljs-keyword">default</span> <span class="hljs-keyword">function</span> <span class="hljs-title function_">App</span>(<span class="hljs-params"></span>) {
+  <span class="hljs-keyword">return</span> (
+    <span class="language-xml"><span class="hljs-tag">&lt;<span class="hljs-name">QueryClientProvider</span> <span class="hljs-attr">client</span>=<span class="hljs-string">{client}</span>&gt;</span>
+      <span class="hljs-tag">&lt;<span class="hljs-name">Workshop</span> /&gt;</span>
+    <span class="hljs-tag">&lt;/<span class="hljs-name">QueryClientProvider</span>&gt;</span></span>
+  )
+}
+</code></pre>
+<h3>Observer les requêtes</h3>
 <iframe title="Réserver une place et observer les lectures" src="exemples/ateliers/index.html?demo=booking" style="height:315px"></iframe><a class="source" href="exemples/ateliers/index.html?demo=booking" target="_blank" rel="noopener">Ouvrir l’atelier seul ↗</a>
-<div class="table-wrap"><table>
-<thead>
-<tr>
-<th>Action</th>
-<th style="text-align:right">Places</th>
-<th style="text-align:right">Numéro de lecture</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Ouvrir la démo</td>
-<td style="text-align:right">3</td>
-<td style="text-align:right">1</td>
-</tr>
-<tr>
-<td>Réserver</td>
-<td style="text-align:right">2</td>
-<td style="text-align:right">2</td>
-</tr>
-<tr>
-<td>Simuler un refus</td>
-<td style="text-align:right">2</td>
-<td style="text-align:right">2</td>
-</tr>
-</tbody>
-</table></div>
-<p>Dans cette démo, le serveur est simulé et vous êtes seul à réserver. Après confirmation, la page relit le nombre de places. La deuxième lecture renvoie <strong>2</strong>. Un refus laisse le nombre de places et le numéro de lecture inchangés.</p>
+<p>La démonstration utilise un serveur simulé. La première lecture indique trois places. Réservez une place. La deuxième lecture indique deux places. Un refus laisse le numéro de lecture et les places inchangés.</p>
+<p><a href="https://tanstack.com/query/latest/docs/framework/react/quick-start">Premiers pas avec TanStack Query</a></p>
 </div>
 </article>
 <article id="slide-2" class="slide-card" aria-labelledby="titre-1" hidden>
 <p class="question-kicker">TanStack Query · Actualiser les données<span class="pill">02 / 06</span></p>
-<div class="prose"><h2 id="titre-1">useQuery · Lire le nombre de places</h2><p>Chaque fois que le composant s’affiche, il a besoin du nombre de places. Doit-il interroger le serveur à chaque rendu ? Avec <code>useQuery</code>, il peut retrouver la dernière réponse dans une mémoire partagée, le <strong>cache</strong>.</p>
-<pre><code class="language-jsx"><span class="hljs-keyword">const</span> list = <span class="hljs-title function_">useQuery</span>({
-  <span class="hljs-attr">queryKey</span>: [<span class="hljs-string">&#x27;places&#x27;</span>],
-  <span class="hljs-attr">queryFn</span>: readPlaces,
-  <span class="hljs-attr">staleTime</span>: <span class="hljs-number">60000</span>,
-  <span class="hljs-attr">refetchOnWindowFocus</span>: <span class="hljs-literal">false</span>
-})
-</code></pre>
-<ul>
-<li><code>queryKey</code> donne un nom à cette donnée.</li>
-<li><code>queryFn</code> indique comment la lire. Le résultat arrive dans <code>list.data</code>.</li>
-<li><code>staleTime</code> permet ici de réutiliser la réponse pendant une minute.</li>
-</ul>
-<p>Au premier chargement, <code>list.isPending</code> permet de montrer un message d’attente. Pendant une actualisation, les anciennes données peuvent rester visibles.</p>
-<details><summary>Où se trouve le cache ?</summary>
-<pre><code class="language-jsx"><span class="hljs-keyword">import</span> { <span class="hljs-title class_">QueryClient</span>, <span class="hljs-title class_">QueryClientProvider</span>, useQuery } <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;@tanstack/react-query&#x27;</span>
+<div class="prose"><h2 id="titre-1">useQuery · Lire le nombre de places</h2><p><code>useQuery</code> lit les données d’une requête et tient le composant informé de son état. Pour tester cet exemple sans API, vous pouvez simuler une réponse asynchrone dans le même fichier.</p>
+<p>Ajoutez cet import et ces déclarations en haut de <strong><code>src/App.jsx</code></strong>.</p>
+<pre><code class="language-jsx"><span class="hljs-keyword">import</span> { useQuery } <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;@tanstack/react-query&#x27;</span>
 
-<span class="hljs-keyword">const</span> client = <span class="hljs-keyword">new</span> <span class="hljs-title class_">QueryClient</span>()
+<span class="hljs-keyword">let</span> places = <span class="hljs-number">3</span>
 
-<span class="hljs-keyword">function</span> <span class="hljs-title function_">Bookings</span>(<span class="hljs-params"></span>) {
-  <span class="hljs-keyword">return</span> <span class="language-xml"><span class="hljs-tag">&lt;<span class="hljs-name">QueryClientProvider</span> <span class="hljs-attr">client</span>=<span class="hljs-string">{client}</span>&gt;</span><span class="hljs-tag">&lt;<span class="hljs-name">Workshop</span> /&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">QueryClientProvider</span>&gt;</span></span>
+<span class="hljs-keyword">async</span> <span class="hljs-keyword">function</span> <span class="hljs-title function_">readPlaces</span>(<span class="hljs-params"></span>) {
+  <span class="hljs-keyword">return</span> places
 }
 </code></pre>
-<p>On crée le client en dehors du composant pour conserver le cache entre les rendus.</p>
-</details></div>
+<p>Remplacez ensuite la fonction <code>Workshop</code>. Conservez <code>App</code> et son fournisseur.</p>
+<pre><code class="language-jsx"><span class="hljs-keyword">function</span> <span class="hljs-title function_">Workshop</span>(<span class="hljs-params"></span>) {
+  <span class="hljs-keyword">const</span> list = <span class="hljs-title function_">useQuery</span>({
+    <span class="hljs-attr">queryKey</span>: [<span class="hljs-string">&#x27;places&#x27;</span>],
+    <span class="hljs-attr">queryFn</span>: readPlaces,
+    <span class="hljs-attr">staleTime</span>: <span class="hljs-number">60000</span>
+  })
+
+  <span class="hljs-keyword">if</span> (list.<span class="hljs-property">isPending</span>) <span class="hljs-keyword">return</span> <span class="language-xml"><span class="hljs-tag">&lt;<span class="hljs-name">p</span>&gt;</span>Chargement…<span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span></span>
+  <span class="hljs-keyword">if</span> (list.<span class="hljs-property">isError</span>) <span class="hljs-keyword">return</span> <span class="language-xml"><span class="hljs-tag">&lt;<span class="hljs-name">p</span>&gt;</span>Lecture impossible<span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span></span>
+  <span class="hljs-keyword">return</span> <span class="language-xml"><span class="hljs-tag">&lt;<span class="hljs-name">p</span>&gt;</span>Places libres · {list.data}<span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span></span>
+}
+</code></pre>
+<ul>
+<li><code>queryKey</code> identifie la donnée dans le cache. Deux composants qui lisent les mêmes places utilisent la même clé.</li>
+<li><code>queryFn</code> indique comment obtenir cette donnée. TanStack Query place la réponse dans <code>list.data</code>.</li>
+<li><code>staleTime</code> indique pendant combien de temps la réponse est considérée comme à jour. Ici, 60 000 millisecondes correspondent à une minute.</li>
+</ul>
+<p>Avec <code>npm run dev</code>, vous devez voir « Places libres · 3 ». Une fois la minute écoulée, le retour sur la page peut déclencher une nouvelle lecture. Ce délai ne programme aucune lecture périodique.</p>
+</div>
 </article>
 <article id="slide-3" class="slide-card" aria-labelledby="titre-2" hidden>
 <p class="question-kicker">TanStack Query · Actualiser les données<span class="pill">03 / 06</span></p>
-<div class="prose"><h2 id="titre-2">useMutation · Réserver puis actualiser</h2><p>La dernière lecture indique encore trois places. Vous venez pourtant d’en réserver une. Comment prévenir toutes les vues qui affichent ce nombre ?</p>
-<p>On appelle <strong>mutation</strong> une demande de modification envoyée au serveur. Lorsqu’elle réussit, on peut signaler à TanStack Query que la réponse précédente est périmée.</p>
+<div class="prose"><h2 id="titre-2">useMutation · Réserver puis actualiser</h2><p>Une <strong>mutation</strong> demande au serveur de modifier une donnée. Après confirmation, <code>invalidateQueries</code> signale que les résultats associés à une clé peuvent avoir changé. Les composants qui utilisent cette requête peuvent alors recevoir une réponse actualisée.</p>
 <figure class="dg" data-diagram="cache"><figcaption>Comment la page apprend-elle qu’une place a été réservée ?</figcaption><div class="dg-flow"><div class="dg-node event"><b>Serveur</b><span>Places · <strong data-out="server">3</strong></span></div><svg class="dg-link" width="32" height="22" aria-hidden="true" viewBox="0 0 32 22"><path d="M3 11H28M21 4L28 11L21 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="dg-node state"><b>Cache</b><span>Places · <strong data-out="cached">3</strong></span></div><svg class="dg-link" width="32" height="22" aria-hidden="true" viewBox="0 0 32 22"><path d="M3 11H28M21 4L28 11L21 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="dg-node component"><b>Composant</b><span>Places · <strong data-out="cached">3</strong></span></div></div><div class="dg-controls"><button type="button" data-do="step">Réserver une place</button>Lectures · <strong data-out="reads">1</strong></div><div class="dg-status" role="status">Première lecture. Le cache reçoit trois places et la page les affiche.</div></figure>
-<pre><code class="language-jsx"><span class="hljs-keyword">const</span> cache = <span class="hljs-title function_">useQueryClient</span>()
-<span class="hljs-keyword">const</span> booking = <span class="hljs-title function_">useMutation</span>({
-  <span class="hljs-attr">mutationFn</span>: bookPlace,
-  <span class="hljs-attr">onSuccess</span>: <span class="hljs-function">() =&gt;</span> cache.<span class="hljs-title function_">invalidateQueries</span>({ <span class="hljs-attr">queryKey</span>: [<span class="hljs-string">&#x27;places&#x27;</span>] })
-})
+<p>Ajoutez ce code en haut de <code>src/App.jsx</code>. La fonction <code>bookPlace</code> simule une réservation. Elle refuse la demande lorsque toutes les places sont prises.</p>
+<pre><code class="language-jsx"><span class="hljs-keyword">import</span> { useMutation, useQueryClient } <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;@tanstack/react-query&#x27;</span>
+
+<span class="hljs-keyword">async</span> <span class="hljs-keyword">function</span> <span class="hljs-title function_">bookPlace</span>(<span class="hljs-params"></span>) {
+  <span class="hljs-keyword">if</span> (places === <span class="hljs-number">0</span>) <span class="hljs-keyword">throw</span> <span class="hljs-keyword">new</span> <span class="hljs-title class_">Error</span>(<span class="hljs-string">&#x27;Atelier complet&#x27;</span>)
+  places -= <span class="hljs-number">1</span>
+}
 </code></pre>
-<p><code>bookPlace</code> envoie la demande. En cas de succès, <code>invalidateQueries</code> marque la réponse précédente comme périmée. La vue ouverte relit le nombre de places et affiche <strong>2</strong>.</p>
-<p>Si la demande est refusée, <code>onSuccess</code> ne s’exécute pas. <code>booking.isError</code> permet d’afficher le refus.</p>
+<p>Ajoutez le composant suivant au même fichier. Il utilise la même clé <code>['places']</code> que <code>Workshop</code>.</p>
+<pre><code class="language-jsx"><span class="hljs-keyword">function</span> <span class="hljs-title function_">BookingButton</span>(<span class="hljs-params"></span>) {
+  <span class="hljs-keyword">const</span> cache = <span class="hljs-title function_">useQueryClient</span>()
+  <span class="hljs-keyword">const</span> booking = <span class="hljs-title function_">useMutation</span>({
+    <span class="hljs-attr">mutationFn</span>: bookPlace,
+    <span class="hljs-attr">onSuccess</span>: <span class="hljs-function">() =&gt;</span> cache.<span class="hljs-title function_">invalidateQueries</span>({ <span class="hljs-attr">queryKey</span>: [<span class="hljs-string">&#x27;places&#x27;</span>] })
+  })
+
+  <span class="hljs-keyword">return</span> <span class="language-xml"><span class="hljs-tag">&lt;&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">button</span> <span class="hljs-attr">disabled</span>=<span class="hljs-string">{booking.isPending}</span> <span class="hljs-attr">onClick</span>=<span class="hljs-string">{()</span> =&gt;</span> booking.mutate()}&gt;
+      Réserver
+    <span class="hljs-tag">&lt;/<span class="hljs-name">button</span>&gt;</span>
+    {booking.isError &amp;&amp; <span class="hljs-tag">&lt;<span class="hljs-name">p</span> <span class="hljs-attr">role</span>=<span class="hljs-string">&quot;alert&quot;</span>&gt;</span>{booking.error.message}<span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span>}
+  <span class="hljs-tag">&lt;/&gt;</span></span>
+}
+</code></pre>
+<p>Dans <code>App</code>, placez <code>&lt;BookingButton /&gt;</code> juste après <code>&lt;Workshop /&gt;</code>, à l’intérieur du fournisseur. Cliquez sur « Réserver ». La lecture suivante affiche deux places. À la quatrième tentative, « Atelier complet » apparaît et le compteur reste à zéro.</p>
+<p>Ici, recharger la page réinitialise la variable <code>places</code>. Dans <a href="exemples/ateliers.zip">l’atelier complet</a>, <code>src/Bookings.jsx</code> permet aussi de suivre le numéro de chaque lecture et de simuler un refus.</p>
 </div>
 </article>
 <article id="slide-4" class="slide-card exercise" aria-labelledby="titre-3" hidden>

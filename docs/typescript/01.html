@@ -17,16 +17,17 @@
 <div class="toolbar-actions"><button class="text-button" id="print">Imprimer / PDF ↗</button><button class="text-button mobile-only" id="toggle-outline" aria-expanded="false" aria-controls="outline">Sommaire ☰</button></div></div>
 <div class="progress-line"><span id="position" role="status" aria-live="polite">Slide 1 sur 5</span><span id="progress-label"></span></div><progress id="progress" max="5" value="1" aria-label="Progression du chapitre"></progress>
 <div class="learning-layout"><aside class="sidebar" id="outline"><p class="sidebar-title">DANS CE CHAPITRE</p><nav class="slide-list" aria-label="Sommaire des slides">
-<a class="slide-link" href="#1" data-slide-link="1"><small>01</small><span>Combien font 10 et 20 ?</span></a>
+<a class="slide-link" href="#1" data-slide-link="1"><small>01</small><span>Repérer une erreur de type</span></a>
 <a class="slide-link" href="#2" data-slide-link="2"><small>02</small><span>Décrire ce que la fonction accepte</span></a>
 <a class="slide-link" href="#3" data-slide-link="3"><small>03</small><span>TypeScript peut aussi déduire un type</span></a>
-<a class="slide-link" href="#4" data-slide-link="4"><small>04</small><span>Que reçoit le navigateur ?</span></a>
+<a class="slide-link" href="#4" data-slide-link="4"><small>04</small><span>Créer et vérifier un projet TypeScript</span></a>
 <a class="slide-link" href="#5" data-slide-link="5"><span>Exercice 01 · Calculer le total d’une commande</span></a></nav>
 <p class="keyboard-note"><kbd>←</kbd> <kbd>→</kbd> Naviguer · <kbd>F</kbd> Plein écran</p><a class="source-link" href="10.html">Projet JWT ↗</a><a class="source-link" href="index.html#exercices">Tous les exercices ↗</a></aside>
 <div class="content-column"><div id="slides">
 <article id="slide-1" class="slide-card" aria-labelledby="titre-0" >
 <p class="question-kicker">Pourquoi TypeScript ?<span class="pill">01 / 05</span></p>
-<div class="prose"><h2 id="titre-0">Combien font 10 et 20 ?</h2><p>Vous vendez dix places le matin et vingt l’après-midi. L’écran affiche <strong>1020 places</strong>. Avant de modifier le calcul, regardez la valeur du deuxième argument. Que changent les guillemets ?</p>
+<div class="prose"><h2 id="titre-0">Repérer une erreur de type</h2><p><strong>TypeScript</strong> ajoute à JavaScript une vérification des types avant l’exécution du programme. Vous pouvez ainsi détecter qu’une fonction reçoit du texte alors qu’elle attend un nombre.</p>
+<p>Prenons une billetterie. Vous avez vendu dix places le matin et vingt l’après-midi. En JavaScript, l’addition suivante produit pourtant le texte <code>&quot;1020&quot;</code>.</p>
 <pre><code class="language-js"><span class="hljs-keyword">function</span> <span class="hljs-title function_">add</span>(<span class="hljs-params">a, b</span>) {
   <span class="hljs-keyword">return</span> a + b
 }
@@ -38,7 +39,7 @@
 </article>
 <article id="slide-2" class="slide-card" aria-labelledby="titre-1" hidden>
 <p class="question-kicker">Pourquoi TypeScript ?<span class="pill">02 / 05</span></p>
-<div class="prose"><h2 id="titre-1">Décrire ce que la fonction accepte</h2><p>Pourriez-vous repérer l’erreur au moment d’écrire <code>add(10, &quot;20&quot;)</code> ? Précisez que <code>add</code> attend deux nombres. TypeScript peut alors vérifier chaque appel avant d’exécuter le programme. C’est la <strong>vérification statique</strong>.</p>
+<div class="prose"><h2 id="titre-1">Décrire ce que la fonction accepte</h2><p>Pour décrire les valeurs acceptées par <code>add</code>, ajoutez des annotations de type aux paramètres de la fonction. TypeScript utilise ces informations pour vérifier les appels. C’est la <strong>vérification statique</strong>.</p>
 <p>En TypeScript, <code>: number</code> après un paramètre indique qu’il faut fournir un nombre. Après la parenthèse, il précise le type du résultat.</p>
 <pre><code class="language-ts"><span class="hljs-keyword">function</span> <span class="hljs-title function_">add</span>(<span class="hljs-params"><span class="hljs-attr">a</span>: <span class="hljs-built_in">number</span>, <span class="hljs-attr">b</span>: <span class="hljs-built_in">number</span></span>): <span class="hljs-built_in">number</span> {
   <span class="hljs-keyword">return</span> a + b
@@ -62,28 +63,39 @@
 </article>
 <article id="slide-3" class="slide-card" aria-labelledby="titre-2" hidden>
 <p class="question-kicker">Pourquoi TypeScript ?<span class="pill">03 / 05</span></p>
-<div class="prose"><h2 id="titre-2">TypeScript peut aussi déduire un type</h2><p>Faut-il ajouter <code>: number</code> partout ? Regardez ce qui se passe si vous donnez d’abord la valeur 10 à une variable.</p>
+<div class="prose"><h2 id="titre-2">TypeScript peut aussi déduire un type</h2><p>TypeScript peut déduire le type d’une variable à partir de sa valeur initiale. Cette déduction s’appelle <strong>l’inférence</strong>.</p>
 <pre><code class="language-ts"><span class="hljs-keyword">let</span> seats = <span class="hljs-number">10</span>
 seats = <span class="hljs-number">20</span>
 seats = <span class="hljs-string">&quot;vingt&quot;</span> <span class="hljs-comment">// Erreur</span>
 </code></pre>
-<p>TypeScript observe la valeur initiale. Il déduit que <code>seats</code> doit rester un nombre. Cette déduction s’appelle <strong>l’inférence</strong>.</p>
+<p>La valeur initiale <code>10</code> suffit pour que TypeScript accepte <code>20</code> et signale une erreur sur <code>&quot;vingt&quot;</code>.</p>
 <figure class="route-map"><figcaption>Inférence</figcaption><div class="route-flow"><span>Valeur initiale<strong>10</strong></span><i aria-hidden="true">→</i><span>Type déduit<strong>number</strong></span><i aria-hidden="true">→</i><span>Nouvelle valeur<strong>20 accepté</strong></span></div></figure>
 <p>Laissez TypeScript déduire les types évidents. Précisez les paramètres d’une fonction quand leur type ne peut pas être déduit du contexte.</p>
 </div>
 </article>
 <article id="slide-4" class="slide-card" aria-labelledby="titre-3" hidden>
 <p class="question-kicker">Pourquoi TypeScript ?<span class="pill">04 / 05</span></p>
-<div class="prose"><h2 id="titre-3">Que reçoit le navigateur ?</h2><p>Votre éditeur souligne <code>add(10, &quot;20&quot;)</code> en rouge. Pourtant, Vite affiche la page. Comment ces deux choses sont-elles possibles ?</p>
+<div class="prose"><h2 id="titre-3">Créer et vérifier un projet TypeScript</h2><p>Vite transforme le TypeScript en JavaScript pour le navigateur. Pendant le développement, cette transformation peut réussir même si votre code contient une erreur de type.</p>
 <figure class="route-map"><figcaption>Du fichier source à la page</figcaption><div class="route-flow"><span>Fichier .ts<strong>const n: number = 2</strong></span><i aria-hidden="true">→</i><span>Vite retire les types<strong>const n = 2</strong></span><i aria-hidden="true">→</i><span>Navigateur<strong>Exécute le JavaScript</strong></span></div></figure>
-<p>Le fichier <code>.ts</code> contient du TypeScript. On utilise <code>.tsx</code> lorsqu’il contient aussi du JSX.</p>
-<ul>
-<li><code>tsconfig.json</code> regroupe les règles du projet. <code>strict: true</code> active notamment le contrôle des valeurs absentes.</li>
-<li><code>tsc --noEmit</code> vérifie les types sans écrire de fichiers JavaScript.</li>
-<li>Vite transforme les fichiers TypeScript en JavaScript. Cette transformation s’appelle la <strong>transpilation</strong>. Une page visible peut encore contenir des erreurs de type.</li>
-</ul>
-<p>Une panne réseau ou une réponse inattendue survient <strong>à l’exécution</strong>. Il faudra la traiter dans le programme.</p>
-<p><a href="https://vite.dev/guide/features.html#typescript">TypeScript et Vite</a> · <a href="https://www.typescriptlang.org/docs/handbook/2/basic-types.html">Les bases de TypeScript</a></p>
+<h3>Créer un projet avec Vite</h3>
+<p>Le modèle <code>react-ts</code> configure TypeScript et JSX. Les fichiers <code>.ts</code> contiennent du TypeScript et les fichiers <code>.tsx</code> peuvent aussi contenir du JSX.</p>
+<pre><code class="language-bash">npm create vite@latest my-ts-app -- --template react-ts --no-interactive
+<span class="hljs-built_in">cd</span> my-ts-app
+npm install
+npm run dev
+</code></pre>
+<h3>Lancer la vérification des types</h3>
+<p>Créez <strong><code>src/seats.ts</code></strong> avec cette erreur volontaire.</p>
+<pre><code class="language-ts"><span class="hljs-keyword">export</span> <span class="hljs-keyword">const</span> <span class="hljs-attr">seats</span>: <span class="hljs-built_in">number</span> = <span class="hljs-string">&quot;20&quot;</span>
+</code></pre>
+<p>Ouvrez un second terminal dans <code>my-ts-app</code> et vérifiez les fichiers de l’application avec le compilateur TypeScript.</p>
+<pre><code class="language-bash">npx tsc --noEmit -p tsconfig.app.json
+</code></pre>
+<p>Le compilateur indique que <code>string</code> est incompatible avec <code>number</code>. Retirez les guillemets autour de <code>20</code> et relancez la commande. Si tout est correct, elle se termine sans afficher d’erreur. Le fichier est vérifié même si vous ne l’avez pas importé dans l’interface.</p>
+<h3>Lire la configuration</h3>
+<p>Dans le modèle Vite, <code>tsconfig.json</code> référence les configurations de l’application et des outils. <code>-p tsconfig.app.json</code> sélectionne celle qui inclut <code>src</code>. <code>--noEmit</code> demande une vérification sans générer de fichiers JavaScript.</p>
+<p>L’option <code>&quot;strict&quot;: true</code> active les vérifications strictes, notamment celles des valeurs absentes. Pour vérifier le projet entier et générer la version de production, le script <code>npm run build</code> du modèle exécute <code>tsc -b</code> puis <code>vite build</code>.</p>
+<p><a href="https://vite.dev/guide/features.html#typescript">TypeScript et Vite</a> · <a href="https://www.typescriptlang.org/docs/handbook/compiler-options.html">Options du compilateur TypeScript</a></p>
 </div>
 </article>
 <article id="slide-5" class="slide-card exercise" aria-labelledby="titre-4" hidden>

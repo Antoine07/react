@@ -13,7 +13,7 @@
 <div class="toolbar-actions"><button class="text-button" id="print">Imprimer / PDF ↗</button><button class="text-button mobile-only" id="toggle-outline" aria-expanded="false" aria-controls="outline">Sommaire ☰</button></div></div>
 <div class="progress-line"><span id="position" role="status" aria-live="polite">Slide 1 sur 4</span><span id="progress-label"></span></div><progress id="progress" max="4" value="1" aria-label="Progression du chapitre"></progress>
 <div class="learning-layout"><aside class="sidebar" id="outline"><p class="sidebar-title">DANS CE CHAPITRE</p><nav class="slide-list" aria-label="Sommaire des slides">
-<a class="slide-link" href="#1" data-slide-link="1"><small>01</small><span>Qui doit garder les scores ?</span></a>
+<a class="slide-link" href="#1" data-slide-link="1"><small>01</small><span>Partager l’état entre plusieurs composants</span></a>
 <a class="slide-link" href="#2" data-slide-link="2"><small>02</small><span>map et key · Une carte par étudiant</span></a>
 <a class="slide-link" href="#3" data-slide-link="3"><small>03</small><span>Mettre à jour une carte et le total</span></a>
 <a class="slide-link" href="#4" data-slide-link="4"><span>Atelier 08 · Afficher les scores et le total de la classe</span></a></nav>
@@ -21,11 +21,11 @@
 <div class="content-column"><div id="slides">
 <article id="slide-1" class="slide-card" aria-labelledby="titre-0" >
 <p class="question-kicker">Le tableau de bord de la classe<span class="pill">01 / 04</span></p>
-<div class="prose"><h2 id="titre-0">Qui doit garder les scores ?</h2><p>Jusqu’ici, chaque carte pouvait conserver son score pour elle. Ajoutons un total au-dessus des cartes. Si Ada a 2 points et Lin 0, le total vaut 2. Si Lin gagne un point, il faut afficher 1 sur sa carte et 3 dans le total. Où mettre les scores pour que ces deux affichages restent cohérents ?</p>
+<div class="prose"><h2 id="titre-0">Partager l’état entre plusieurs composants</h2><p>Les cartes d’Ada et de Lin affichent chacune un score. Le tableau de bord affiche aussi leur total. Pour qu’une validation mette à jour les deux affichages, ils doivent tous les deux avoir accès aux scores.</p>
 <p>Le parent <code>App</code> affiche les deux cartes et le total. C’est lui qui garde les scores. On dit qu’on <strong>remonte l’état</strong> jusqu’au parent commun.</p>
 <figure class="dg" data-diagram="props"><figcaption>Les props descendent du parent vers les cartes</figcaption><div class="dg-tree"><div class="dg-node state"><b>App · état de la classe</b><span>Ada <strong data-out="ada">2</strong> · Lin <strong data-out="lin">0</strong> · Total <strong data-out="total">2</strong></span></div><div class="dg-fork dg-down"><div><div class="dg-node component"><b>Counter</b><span><span class="dg-code">name = "Ada"<br>value = <strong data-out="ada">2</strong><br>increment = fonction</span></span></div><div class="dg-controls"><button type="button" data-do="ada">+1 pour Ada</button></div></div><div><div class="dg-node component"><b>Counter</b><span><span class="dg-code">name = "Lin"<br>value = <strong data-out="lin">0</strong><br>increment = fonction</span></span></div><div class="dg-controls"><button type="button" data-do="lin">+1 pour Lin</button></div></div></div></div><div class="dg-status" role="status">Cliquez pour Lin. Sa carte appelle la fonction reçue. App met à jour le score et fournit les nouvelles props.</div></figure>
 <p><code>App</code> transmet à chaque carte son score et une fonction. Les props vont du parent vers les enfants. C’est le sens <em>top-down</em>.</p>
-<p>Au clic, la carte appelle la fonction reçue. <code>App</code> change le score de Lin et recalcule le total. On lit maintenant <strong>Ada 2, Lin 1, total 3</strong>.</p>
+<p>Au départ, Ada a 2 points et Lin 0. Un clic sur la carte de Lin appelle la fonction reçue. <code>App</code> modifie le score de Lin et recalcule le total. On lit maintenant <strong>Ada 2, Lin 1, total 3</strong>.</p>
 <p><a href="https://fr.react.dev/learn/sharing-state-between-components">Partager l’état entre composants</a></p>
 </div>
 </article>

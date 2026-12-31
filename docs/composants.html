@@ -13,17 +13,17 @@
 <div class="toolbar-actions"><button class="text-button" id="print">Imprimer / PDF ↗</button><button class="text-button mobile-only" id="toggle-outline" aria-expanded="false" aria-controls="outline">Sommaire ☰</button></div></div>
 <div class="progress-line"><span id="position" role="status" aria-live="polite">Slide 1 sur 5</span><span id="progress-label"></span></div><progress id="progress" max="5" value="1" aria-label="Progression du chapitre"></progress>
 <div class="learning-layout"><aside class="sidebar" id="outline"><p class="sidebar-title">DANS CE CHAPITRE</p><nav class="slide-list" aria-label="Sommaire des slides">
-<a class="slide-link" href="#1" data-slide-link="1"><small>01</small><span>Composants et props · Une fonction, deux messages</span></a>
-<a class="slide-link" href="#2" data-slide-link="2"><small>02</small><span>Une fonction peut-elle être une prop ?</span></a>
+<a class="slide-link" href="#1" data-slide-link="1"><small>01</small><span>Définir un composant et lui transmettre des props</span></a>
+<a class="slide-link" href="#2" data-slide-link="2"><small>02</small><span>Transmettre une fonction à un composant</span></a>
 <a class="slide-link" href="#3" data-slide-link="3"><small>03</small><span>Pourquoi un clic modifie-t-il les deux compteurs ?</span></a>
-<a class="slide-link" href="#4" data-slide-link="4"><small>04</small><span>children · Un menu, deux plats</span></a>
+<a class="slide-link" href="#4" data-slide-link="4"><small>04</small><span>Imbriquer du contenu avec children</span></a>
 <a class="slide-link" href="#5" data-slide-link="5"><span>Exercice 04 · Afficher deux articles avec le même composant</span></a></nav>
 <p class="keyboard-note"><kbd>←</kbd> <kbd>→</kbd> Naviguer · <kbd>F</kbd> Plein écran</p><a class="source-link" href="projet.html">Projet fil rouge ↗</a><a class="source-link" href="ressources.html">Exemples et ressources ↗</a></aside>
 <div class="content-column"><div id="slides">
 <article id="slide-1" class="slide-card" aria-labelledby="titre-0" >
 <p class="question-kicker">Composants et props<span class="pill">01 / 05</span></p>
-<div class="prose"><h2 id="titre-0">Composants et props · Une fonction, deux messages</h2><p>La page doit saluer Ada et Lin. Vous pourriez écrire deux titres presque identiques. Si vous décidez ensuite d’ajouter une icône à chaque titre, vous devrez penser à les modifier tous les deux.</p>
-<p>Écrivons une seule fois la présentation dans une fonction <code>Welcome</code>. Cette fonction qui renvoie du JSX est un <strong>composant</strong>. À chaque utilisation, le parent <code>App</code> lui indique un prénom. Cette information transmise au composant s’appelle une <strong>prop</strong>.</p>
+<div class="prose"><h2 id="titre-0">Définir un composant et lui transmettre des props</h2><p>Un <strong>composant React</strong> est une partie de l’interface que vous pouvez réutiliser. Pour créer un composant, écrivez une fonction JavaScript dont le nom commence par une majuscule et qui renvoie le contenu à afficher.</p>
+<p>Le composant <code>Welcome</code> affiche un titre. Son parent, <code>App</code>, l’utilise deux fois en lui transmettant chaque fois un prénom différent. Les informations qu’un parent transmet à un composant s’appellent les <strong>props</strong>.</p>
 <pre><code class="language-jsx"><span class="hljs-keyword">function</span> <span class="hljs-title function_">Welcome</span>(<span class="hljs-params">{ name }</span>) {
   <span class="hljs-keyword">return</span> <span class="language-xml"><span class="hljs-tag">&lt;<span class="hljs-name">h2</span>&gt;</span>Bonjour {name}<span class="hljs-tag">&lt;/<span class="hljs-name">h2</span>&gt;</span></span>
 }
@@ -45,8 +45,8 @@
 </article>
 <article id="slide-2" class="slide-card" aria-labelledby="titre-1" hidden>
 <p class="question-kicker">Composants et props<span class="pill">02 / 05</span></p>
-<div class="prose"><h2 id="titre-1">Une fonction peut-elle être une prop ?</h2><p>Une carte affiche le nom d’Ada et son score. Elle contient aussi un bouton « +1 ». La carte sait quand vous cliquez. Son parent sait comment enregistrer le point. Comment les faire travailler ensemble ?</p>
-<p>Une prop peut contenir une fonction. Ici, le parent confie sa fonction <code>validateExercise</code> à la carte sous le nom <code>increment</code>.</p>
+<div class="prose"><h2 id="titre-1">Transmettre une fonction à un composant</h2><p>Vous pouvez passer des fonctions dans les props, tout comme des chaînes ou des nombres. C’est utile quand une carte contient le bouton « +1 » et que son parent gère les scores.</p>
+<p>Le parent transmet sa fonction <code>validateExercise</code> à la carte sous le nom <code>increment</code>.</p>
 <pre><code class="language-jsx">&lt;<span class="hljs-title class_">Counter</span> name=<span class="hljs-string">&quot;Ada&quot;</span> value={<span class="hljs-number">2</span>} increment={validateExercise} /&gt;
 </code></pre>
 <pre><code class="language-jsx"><span class="hljs-keyword">function</span> <span class="hljs-title function_">Counter</span>(<span class="hljs-params">{ name, value, increment }</span>) {
@@ -65,7 +65,7 @@
 </article>
 <article id="slide-3" class="slide-card" aria-labelledby="titre-2" hidden>
 <p class="question-kicker">Composants et props<span class="pill">03 / 05</span></p>
-<div class="prose"><h2 id="titre-2">Pourquoi un clic modifie-t-il les deux compteurs ?</h2><p>Avant de cliquer, faites une prédiction. Si vous donnez un point à Ada, quel score affichera Lin ? Cliquez sur « +1 » dans la carte d’Ada, puis cherchez dans le JSX ce qui est propre à chaque carte et ce qu’elles partagent.</p>
+<div class="prose"><h2 id="titre-2">Pourquoi un clic modifie-t-il les deux compteurs ?</h2><p>Les deux cartes ci-dessous reçoivent des prénoms différents. Elles reçoivent aussi la même prop <code>value={count}</code>. Cliquez sur « +1 » dans l’une des cartes pour voir l’effet de ce partage.</p>
 <div data-lab><iframe title="Compteur · Étape 4" src="exemples/04.html" class="double"></iframe>
 <details><summary>Modifier le code et tester</summary>
 <textarea class="editor" aria-label="Code de la démonstration" rows="17" spellcheck="false">const root = ReactDOM.createRoot(document.getElementById('root'))
@@ -115,8 +115,8 @@ renderCounter()</textarea>
 </article>
 <article id="slide-4" class="slide-card" aria-labelledby="titre-3" hidden>
 <p class="question-kicker">Composants et props<span class="pill">04 / 05</span></p>
-<div class="prose"><h2 id="titre-3">children · Un menu, deux plats</h2><p>Sur un menu, les plats ont tous la même présentation. Le nom et le prix tiennent sur une ligne, puis vient une description qui peut varier en longueur. Comment laisser celui qui compose le menu écrire librement cette description ?</p>
-<p>Le composant <code>Dish</code> reçoit le contenu placé entre ses balises dans une prop particulière, <code>children</code>. Le restaurant fixe aussi un prix de 8 € pour les plats sans prix indiqué.</p>
+<div class="prose"><h2 id="titre-3">Imbriquer du contenu avec children</h2><p>Quand vous placez du JSX entre les balises d’un composant, React le lui transmet dans la prop <code>children</code>. Vous pouvez ainsi réutiliser la présentation d’un plat tout en laissant au parent le choix de sa description.</p>
+<p>Ici, <code>Dish</code> affiche le nom et le prix au-dessus de la description. Le prix par défaut est de 8 €.</p>
 <div data-lab><iframe title="Deux plats sur une carte" src="exemples/menu.html" class="double"></iframe>
 <details><summary>Modifier le code et tester</summary>
 <textarea class="editor" aria-label="Code de la démonstration" rows="15" spellcheck="false">function Dish({ name, price = 8, children }) {

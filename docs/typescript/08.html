@@ -17,7 +17,7 @@
 <div class="toolbar-actions"><button class="text-button" id="print">Imprimer / PDF ↗</button><button class="text-button mobile-only" id="toggle-outline" aria-expanded="false" aria-controls="outline">Sommaire ☰</button></div></div>
 <div class="progress-line"><span id="position" role="status" aria-live="polite">Slide 1 sur 4</span><span id="progress-label"></span></div><progress id="progress" max="4" value="1" aria-label="Progression du chapitre"></progress>
 <div class="learning-layout"><aside class="sidebar" id="outline"><p class="sidebar-title">DANS CE CHAPITRE</p><nav class="slide-list" aria-label="Sommaire des slides">
-<a class="slide-link" href="#1" data-slide-link="1"><small>01</small><span>Pourquoi les chevrons ?</span></a>
+<a class="slide-link" href="#1" data-slide-link="1"><small>01</small><span>Relier le type des arguments à celui du résultat</span></a>
 <a class="slide-link" href="#2" data-slide-link="2"><small>02</small><span>Limiter les valeurs acceptées</span></a>
 <a class="slide-link" href="#3" data-slide-link="3"><small>03</small><span>Lire une clé existante</span></a>
 <a class="slide-link" href="#4" data-slide-link="4"><span>Exercice 08 · Chercher par identifiant</span></a></nav>
@@ -25,7 +25,7 @@
 <div class="content-column"><div id="slides">
 <article id="slide-1" class="slide-card" aria-labelledby="titre-0" >
 <p class="question-kicker">Comprendre les génériques<span class="pill">01 / 04</span></p>
-<div class="prose"><h2 id="titre-0">Pourquoi les chevrons ?</h2><p>Vous voulez récupérer la première ville d’une liste, puis le premier score d’une autre. La logique est identique. Comment écrire une seule fonction qui conserve la différence entre une ville et un score ?</p>
+<div class="prose"><h2 id="titre-0">Relier le type des arguments à celui du résultat</h2><p>Une fonction <strong>générique</strong> accepte plusieurs types tout en préservant la relation entre ses arguments et son résultat. Par exemple, <code>first</code> renvoie une ville pour une liste de villes et un nombre pour une liste de scores, si la liste contient au moins un élément.</p>
 <pre><code class="language-ts"><span class="hljs-keyword">function</span> first&lt;T&gt;(<span class="hljs-attr">items</span>: T[]): T | <span class="hljs-literal">undefined</span> {
   <span class="hljs-keyword">return</span> items[<span class="hljs-number">0</span>]
 }

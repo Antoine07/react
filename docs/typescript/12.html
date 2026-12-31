@@ -18,13 +18,13 @@
 <div class="progress-line"><span id="position" role="status" aria-live="polite">Slide 1 sur 3</span><span id="progress-label"></span></div><progress id="progress" max="3" value="1" aria-label="Progression du chapitre"></progress>
 <div class="learning-layout"><aside class="sidebar" id="outline"><p class="sidebar-title">DANS CE CHAPITRE</p><nav class="slide-list" aria-label="Sommaire des slides">
 <a class="slide-link" href="#1" data-slide-link="1"><small>01</small><span>Un même composant pour plusieurs données</span></a>
-<a class="slide-link" href="#2" data-slide-link="2"><small>02</small><span>Qui choisit T ?</span></a>
+<a class="slide-link" href="#2" data-slide-link="2"><small>02</small><span>Déduire le type depuis une prop</span></a>
 <a class="slide-link" href="#3" data-slide-link="3"><span>Exercice 12 · Réutiliser une liste</span></a></nav>
 <p class="keyboard-note"><kbd>←</kbd> <kbd>→</kbd> Naviguer · <kbd>F</kbd> Plein écran</p><a class="source-link" href="10.html">Projet JWT ↗</a><a class="source-link" href="index.html#exercices">Tous les exercices ↗</a></aside>
 <div class="content-column"><div id="slides">
 <article id="slide-1" class="slide-card" aria-labelledby="titre-0" >
 <p class="question-kicker">Composants génériques<span class="pill">01 / 03</span></p>
-<div class="prose"><h2 id="titre-0">Un même composant pour plusieurs données</h2><p>Une bibliothèque propose de choisir un livre, puis une ville de retrait. Dans les deux cas, le bouton affiche un libellé et transmet l’objet choisi au clic. Comment le réutiliser sans lui apprendre ce qu’est un livre ou une ville ?</p>
+<div class="prose"><h2 id="titre-0">Un même composant pour plusieurs données</h2><p>Un composant générique peut recevoir un livre ou une ville sans perdre le type de l’objet choisi. Le parent décide comment produire son libellé et comment traiter le clic.</p>
 <pre><code class="language-tsx"><span class="hljs-keyword">type</span> <span class="hljs-title class_">ChoiceProps</span>&lt;T&gt; = {
   <span class="hljs-attr">item</span>: T
   <span class="hljs-attr">label</span>: <span class="hljs-function">(<span class="hljs-params"><span class="hljs-attr">item</span>: T</span>) =&gt;</span> <span class="hljs-built_in">string</span>
@@ -40,7 +40,7 @@
 </article>
 <article id="slide-2" class="slide-card" aria-labelledby="titre-1" hidden>
 <p class="question-kicker">Composants génériques<span class="pill">02 / 03</span></p>
-<div class="prose"><h2 id="titre-1">Qui choisit T ?</h2><p>Le bouton ci-dessous affiche « Dune ». Au clic, la console doit afficher 800. Comment TypeScript sait-il que <code>book.pages</code> est un nombre alors que vous n’avez écrit aucun type dans le JSX ?</p>
+<div class="prose"><h2 id="titre-1">Déduire le type depuis une prop</h2><p>Le bouton ci-dessous affiche « Dune ». Au clic, la console affiche le nombre de pages. La prop <code>item</code> suffit à préciser le type de <code>book</code> dans les deux fonctions.</p>
 <pre><code class="language-tsx">&lt;<span class="hljs-title class_">Choice</span>
   item={{ <span class="hljs-attr">title</span>: <span class="hljs-string">&#x27;Dune&#x27;</span>, <span class="hljs-attr">pages</span>: <span class="hljs-number">800</span> }}
   label={<span class="hljs-function"><span class="hljs-params">book</span> =&gt;</span> book.<span class="hljs-property">title</span>}

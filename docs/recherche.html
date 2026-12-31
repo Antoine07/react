@@ -13,15 +13,14 @@
 <div class="toolbar-actions"><button class="text-button" id="print">Imprimer / PDF ↗</button><button class="text-button mobile-only" id="toggle-outline" aria-expanded="false" aria-controls="outline">Sommaire ☰</button></div></div>
 <div class="progress-line"><span id="position" role="status" aria-live="polite">Slide 1 sur 3</span><span id="progress-label"></span></div><progress id="progress" max="3" value="1" aria-label="Progression du chapitre"></progress>
 <div class="learning-layout"><aside class="sidebar" id="outline"><p class="sidebar-title">DANS CE CHAPITRE</p><nav class="slide-list" aria-label="Sommaire des slides">
-<a class="slide-link" href="#1" data-slide-link="1"><small>01</small><span>Pourquoi ma recherche disparaît-elle au retour ?</span></a>
+<a class="slide-link" href="#1" data-slide-link="1"><small>01</small><span>Conserver la recherche en changeant de page</span></a>
 <a class="slide-link" href="#2" data-slide-link="2"><span>Atelier 20 · Retrouver sa recherche au retour d’une fiche</span></a>
 <a class="slide-link" href="#3" data-slide-link="3"><small>03</small><span>Vérifier la navigation en binôme</span></a></nav>
 <p class="keyboard-note"><kbd>←</kbd> <kbd>→</kbd> Naviguer · <kbd>F</kbd> Plein écran</p><a class="source-link" href="projet.html">Projet fil rouge ↗</a><a class="source-link" href="ressources.html">Exemples et ressources ↗</a></aside>
 <div class="content-column"><div id="slides">
 <article id="slide-1" class="slide-card" aria-labelledby="titre-0" >
 <p class="question-kicker">Retrouver un étudiant<span class="pill">01 / 03</span></p>
-<div class="prose"><h2 id="titre-0">Pourquoi ma recherche disparaît-elle au retour ?</h2><p>Après une recherche sur « Lin », vous ouvrez sa fiche. En revenant à la liste, vous retrouvez tous les étudiants et le champ est vide. Pourtant, aucune ligne du code n’a demandé d’effacer le texte. Qu’est-il arrivé à <code>query</code> ?</p>
-<p>Si le composant <code>StudentList</code> garde la recherche, React l’oublie quand il retire la liste pour afficher la fiche.</p>
+<div class="prose"><h2 id="titre-0">Conserver la recherche en changeant de page</h2><p>React conserve l’état d’un composant tant qu’il reste à la même position dans l’arbre. Si <code>StudentList</code> garde la recherche, cette saisie disparaît dès que la fiche de l’étudiant remplace la liste.</p>
 <p>Remontez <code>query</code> dans le parent qui reste à l’écran pendant le passage d’une route à l’autre. Quand la liste revient, elle reçoit la saisie conservée par ce parent.</p>
 <p>Cette solution préserve le texte pendant la navigation dans l’application. Si la recherche doit aussi survivre à un rechargement ou être partagée par un lien, vous pourrez <a href="tanstack-router.html#1">l’inscrire dans l’adresse</a>.</p>
 <div class="table-wrap"><table>

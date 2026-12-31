@@ -59,7 +59,7 @@
 </article>
 <article id="slide-3" class="slide-card" aria-labelledby="titre-2" hidden>
 <p class="question-kicker">Décrire un objet<span class="pill">03 / 04</span></p>
-<div class="prose"><h2 id="titre-2">Deux objets peuvent convenir à la même fonction</h2><p>Faut-il créer une deuxième fonction pour afficher le nom d’une intervenante qui possède aussi une ville ? Regardez ce que la fonction lit réellement.</p>
+<div class="prose"><h2 id="titre-2">Deux objets peuvent convenir à la même fonction</h2><p>TypeScript vérifie la présence des propriétés dont une fonction a besoin. Deux objets de formes différentes peuvent ainsi être utilisés par la même fonction dès lors qu’ils possèdent la propriété <code>name</code> attendue.</p>
 <pre><code class="language-ts"><span class="hljs-keyword">function</span> <span class="hljs-title function_">displayName</span>(<span class="hljs-params"><span class="hljs-attr">person</span>: { name: <span class="hljs-built_in">string</span> }</span>) {
   <span class="hljs-keyword">return</span> person.<span class="hljs-property">name</span>.<span class="hljs-title function_">toUpperCase</span>()
 }

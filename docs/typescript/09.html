@@ -17,15 +17,15 @@
 <div class="toolbar-actions"><button class="text-button" id="print">Imprimer / PDF ↗</button><button class="text-button mobile-only" id="toggle-outline" aria-expanded="false" aria-controls="outline">Sommaire ☰</button></div></div>
 <div class="progress-line"><span id="position" role="status" aria-live="polite">Slide 1 sur 4</span><span id="progress-label"></span></div><progress id="progress" max="4" value="1" aria-label="Progression du chapitre"></progress>
 <div class="learning-layout"><aside class="sidebar" id="outline"><p class="sidebar-title">DANS CE CHAPITRE</p><nav class="slide-list" aria-label="Sommaire des slides">
-<a class="slide-link" href="#1" data-slide-link="1"><small>01</small><span>Que promet une fonction async ?</span></a>
+<a class="slide-link" href="#1" data-slide-link="1"><small>01</small><span>Décrire le résultat d’une fonction asynchrone</span></a>
 <a class="slide-link" href="#2" data-slide-link="2"><small>02</small><span>Vérifier les données à l’arrivée</span></a>
-<a class="slide-link" href="#3" data-slide-link="3"><small>03</small><span>Quel message afficher ?</span></a>
+<a class="slide-link" href="#3" data-slide-link="3"><small>03</small><span>Distinguer une liste vide d’un échec de lecture</span></a>
 <a class="slide-link" href="#4" data-slide-link="4"><span>Exercice 09 · Vérifier la liste de la promotion</span></a></nav>
 <p class="keyboard-note"><kbd>←</kbd> <kbd>→</kbd> Naviguer · <kbd>F</kbd> Plein écran</p><a class="source-link" href="10.html">Projet JWT ↗</a><a class="source-link" href="index.html#exercices">Tous les exercices ↗</a></aside>
 <div class="content-column"><div id="slides">
 <article id="slide-1" class="slide-card" aria-labelledby="titre-0" >
 <p class="question-kicker">Lire et vérifier une API<span class="pill">01 / 04</span></p>
-<div class="prose"><h2 id="titre-0">Que promet une fonction async ?</h2><p>La bibliothèque affiche les titres en majuscules. Le serveur annonce un succès HTTP. Pouvez-vous déjà appeler <code>toUpperCase()</code> sur chaque titre ? Voici une première version à examiner.</p>
+<div class="prose"><h2 id="titre-0">Décrire le résultat d’une fonction asynchrone</h2><p>Le type de retour d’une fonction <code>async</code> décrit la valeur produite lorsque la promesse réussit. La première version de <code>getBooks</code> ci-dessous illustre une limite de cette annotation.</p>
 <pre><code class="language-ts"><span class="hljs-keyword">type</span> <span class="hljs-title class_">Book</span> = { <span class="hljs-attr">title</span>: <span class="hljs-built_in">string</span> }
 
 <span class="hljs-keyword">async</span> <span class="hljs-keyword">function</span> <span class="hljs-title function_">getBooks</span>(<span class="hljs-params"></span>): <span class="hljs-title class_">Promise</span>&lt;<span class="hljs-title class_">Book</span>[]&gt; {
@@ -40,7 +40,9 @@
 </article>
 <article id="slide-2" class="slide-card" aria-labelledby="titre-1" hidden>
 <p class="question-kicker">Lire et vérifier une API<span class="pill">02 / 04</span></p>
-<div class="prose"><h2 id="titre-1">Vérifier les données à l’arrivée</h2><p>Reprenons <code>[{ &quot;title&quot;: 42 }]</code>. Le JSON est lisible, mais le titre ne convient pas. Gardons la réponse en <code>unknown</code> jusqu’à ce que Zod ait vérifié chacun des livres.</p>
+<div class="prose"><h2 id="titre-1">Vérifier les données à l’arrivée</h2><p>Considérez les données extérieures comme inconnues jusqu’à leur validation. Par exemple, <code>[{ &quot;title&quot;: 42 }]</code> est un JSON valide, mais le titre ne permet pas d’appeler <code>toUpperCase()</code>. Pour vérifier sa forme, installez Zod si nécessaire.</p>
+<pre><code class="language-bash">npm install zod@4
+</code></pre>
 <figure class="route-map"><figcaption>De l’API à React</figcaption><div class="route-flow"><span>Réponse JSON<strong>unknown</strong></span><i aria-hidden="true">→</i><span>Schéma Zod<strong>Vérifie chaque livre</strong></span><i aria-hidden="true">→</i><span>Composant<strong>Book[] ou erreur</strong></span></div></figure>
 <pre><code class="language-ts"><span class="hljs-keyword">import</span> { z } <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;zod&#x27;</span>
 
@@ -59,7 +61,7 @@
 </article>
 <article id="slide-3" class="slide-card" aria-labelledby="titre-2" hidden>
 <p class="question-kicker">Lire et vérifier une API<span class="pill">03 / 04</span></p>
-<div class="prose"><h2 id="titre-2">Quel message afficher ?</h2><p>Deux personnes voient une étagère vide. La première a reçu <code>[]</code>, la seconde une réponse HTTP 503. Seule la première sait que la bibliothèque est vide. Quel message aiderait la seconde ?</p>
+<div class="prose"><h2 id="titre-2">Distinguer une liste vide d’un échec de lecture</h2><p>Une réponse <code>[]</code> indique que la bibliothèque est vide. Une réponse HTTP 503 indique que le service est indisponible. Gardez cette distinction dans les messages présentés à l’utilisateur.</p>
 <div class="table-wrap"><table>
 <thead>
 <tr>

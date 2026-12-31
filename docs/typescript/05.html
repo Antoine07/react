@@ -17,7 +17,7 @@
 <div class="toolbar-actions"><button class="text-button" id="print">Imprimer / PDF ↗</button><button class="text-button mobile-only" id="toggle-outline" aria-expanded="false" aria-controls="outline">Sommaire ☰</button></div></div>
 <div class="progress-line"><span id="position" role="status" aria-live="polite">Slide 1 sur 4</span><span id="progress-label"></span></div><progress id="progress" max="4" value="1" aria-label="Progression du chapitre"></progress>
 <div class="learning-layout"><aside class="sidebar" id="outline"><p class="sidebar-title">DANS CE CHAPITRE</p><nav class="slide-list" aria-label="Sommaire des slides">
-<a class="slide-link" href="#1" data-slide-link="1"><small>01</small><span>Qu’est-ce qui change dans un composant ?</span></a>
+<a class="slide-link" href="#1" data-slide-link="1"><small>01</small><span>Décrire les props d’un composant</span></a>
 <a class="slide-link" href="#2" data-slide-link="2"><small>02</small><span>Une fonction parmi les props</span></a>
 <a class="slide-link" href="#3" data-slide-link="3"><small>03</small><span>Accueillir du contenu avec children</span></a>
 <a class="slide-link" href="#4" data-slide-link="4"><span>Exercice 05 · Ouvrir une fiche</span></a></nav>
@@ -25,8 +25,8 @@
 <div class="content-column"><div id="slides">
 <article id="slide-1" class="slide-card" aria-labelledby="titre-0" >
 <p class="question-kicker">Du JSX au TSX<span class="pill">01 / 04</span></p>
-<div class="prose"><h2 id="titre-0">Qu’est-ce qui change dans un composant ?</h2><p><code>&lt;Badge label=&quot;Places&quot; count=&quot;3&quot; /&gt;</code> et <code>&lt;Badge label=&quot;Places&quot; count={3} /&gt;</code> affichent tous les deux « Places · 3 ». Pourtant, une seule version transmet un nombre. Comment détecter la différence avant de faire un calcul ?</p>
-<p>Dans un fichier <code>.tsx</code>, le composant reste une fonction. Décrivons ce qu’il reçoit.</p>
+<div class="prose"><h2 id="titre-0">Décrire les props d’un composant</h2><p>Dans un fichier <code>.tsx</code>, le composant reste une fonction JavaScript. Pour typer ses props, décrivez l’objet qu’il reçoit en paramètre.</p>
+<p>Dans le <a href="01.html#4">projet Vite TypeScript</a>, remplacez le contenu de <strong><code>src/App.tsx</code></strong> par cet exemple.</p>
 <pre><code class="language-tsx"><span class="hljs-keyword">type</span> <span class="hljs-title class_">BadgeProps</span> = {
   <span class="hljs-attr">label</span>: <span class="hljs-built_in">string</span>
   <span class="hljs-attr">count</span>?: <span class="hljs-built_in">number</span>
@@ -36,16 +36,21 @@
   <span class="hljs-keyword">return</span> <span class="language-xml"><span class="hljs-tag">&lt;<span class="hljs-name">p</span>&gt;</span>{label} · {count}<span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span></span>
 }
 
-&lt;<span class="hljs-title class_">Badge</span> label=<span class="hljs-string">&quot;Places&quot;</span> count={<span class="hljs-number">3</span>} /&gt;
+<span class="hljs-keyword">export</span> <span class="hljs-keyword">default</span> <span class="hljs-keyword">function</span> <span class="hljs-title function_">App</span>(<span class="hljs-params"></span>) {
+  <span class="hljs-keyword">return</span> <span class="language-xml"><span class="hljs-tag">&lt;<span class="hljs-name">Badge</span> <span class="hljs-attr">label</span>=<span class="hljs-string">&quot;Places&quot;</span> <span class="hljs-attr">count</span>=<span class="hljs-string">{3}</span> /&gt;</span></span>
+}
 </code></pre>
 <p><code>BadgeProps</code> exige un libellé et autorise l’absence de <code>count</code>. Avec <code>&lt;Badge label=&quot;Places&quot; /&gt;</code>, la valeur par défaut s’applique et vous lisez « Places · 0 ».</p>
 <p>TypeScript signale <code>count=&quot;3&quot;</code> car les guillemets transmettent une chaîne. Les accolades de <code>count={3}</code> transmettent le nombre.</p>
-<p>Pour créer un nouveau projet avec JSX et TypeScript déjà configurés, utilisez <code>npm create vite@latest my-app -- --template react-ts</code>.</p>
+<p>Essayez les deux écritures et lancez la vérification dans le dossier du projet.</p>
+<pre><code class="language-bash">npx tsc --noEmit -p tsconfig.app.json
+</code></pre>
+<p>L’affichage est identique dans les deux cas. La vérification vous indique quelle version permet de faire un calcul avec <code>count</code>.</p>
 </div>
 </article>
 <article id="slide-2" class="slide-card" aria-labelledby="titre-1" hidden>
 <p class="question-kicker">Du JSX au TSX<span class="pill">02 / 04</span></p>
-<div class="prose"><h2 id="titre-1">Une fonction parmi les props</h2><p>Le bouton affiche le titre d’un livre. Le parent décide quoi faire au clic. Comment préciser dans les props que <code>onOpen</code> doit être une fonction que le bouton peut appeler sans argument ?</p>
+<div class="prose"><h2 id="titre-1">Une fonction parmi les props</h2><p>Une prop peut aussi recevoir une fonction. Le type de cette prop décrit les arguments que le composant lui transmettra. Ici, <code>Book</code> appelle <code>onOpen</code> sans argument.</p>
 <figure class="route-map"><figcaption>Un clic dans une fiche</figcaption><div class="route-flow"><span>Parent<strong>Choisit le titre et la fonction</strong></span><i aria-hidden="true">→</i><span>Props<strong>title et onOpen</strong></span><i aria-hidden="true">→</i><span>Enfant<strong>Appelle onOpen au clic</strong></span></div></figure>
 <pre><code class="language-tsx"><span class="hljs-keyword">type</span> <span class="hljs-title class_">BookProps</span> = {
   <span class="hljs-attr">title</span>: <span class="hljs-built_in">string</span>
@@ -65,7 +70,7 @@
 </article>
 <article id="slide-3" class="slide-card" aria-labelledby="titre-2" hidden>
 <p class="question-kicker">Du JSX au TSX<span class="pill">03 / 04</span></p>
-<div class="prose"><h2 id="titre-2">Accueillir du contenu avec children</h2><p>Le même panneau doit parfois contenir une phrase et parfois un titre en gras. Un type <code>string</code> interdirait la seconde utilisation. React fournit un type pour le contenu qu’il sait afficher.</p>
+<div class="prose"><h2 id="titre-2">Accueillir du contenu avec children</h2><p>Le contenu de <code>children</code> peut être du texte, une balise ou un ensemble d’éléments. Le type <code>ReactNode</code> décrit les valeurs que React sait afficher.</p>
 <pre><code class="language-tsx"><span class="hljs-keyword">import</span> <span class="hljs-keyword">type</span> { <span class="hljs-title class_">ReactNode</span> } <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;react&#x27;</span>
 
 <span class="hljs-keyword">type</span> <span class="hljs-title class_">PanelProps</span> = { <span class="hljs-attr">children</span>: <span class="hljs-title class_">ReactNode</span> }

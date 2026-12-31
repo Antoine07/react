@@ -13,28 +13,33 @@
 <div class="toolbar-actions"><button class="text-button" id="print">Imprimer / PDF ↗</button><button class="text-button mobile-only" id="toggle-outline" aria-expanded="false" aria-controls="outline">Sommaire ☰</button></div></div>
 <div class="progress-line"><span id="position" role="status" aria-live="polite">Slide 1 sur 5</span><span id="progress-label"></span></div><progress id="progress" max="5" value="1" aria-label="Progression du chapitre"></progress>
 <div class="learning-layout"><aside class="sidebar" id="outline"><p class="sidebar-title">DANS CE CHAPITRE</p><nav class="slide-list" aria-label="Sommaire des slides">
-<a class="slide-link" href="#1" data-slide-link="1"><small>01</small><span>JSX · Afficher une valeur</span></a>
+<a class="slide-link" href="#1" data-slide-link="1"><small>01</small><span>Écrire du balisage avec JSX</span></a>
 <a class="slide-link" href="#2" data-slide-link="2"><small>02</small><span>Démarrer avec JSX dans index.html</span></a>
-<a class="slide-link" href="#3" data-slide-link="3"><small>03</small><span>onClick · Attendre le clic</span></a>
+<a class="slide-link" href="#3" data-slide-link="3"><small>03</small><span>Réagir à un clic avec onClick</span></a>
 <a class="slide-link" href="#4" data-slide-link="4"><small>04</small><span>Afficher le score ou le nombre restant</span></a>
 <a class="slide-link" href="#5" data-slide-link="5"><span>Exercice 03 · Réserver des places de cinéma en JSX</span></a></nav>
 <p class="keyboard-note"><kbd>←</kbd> <kbd>→</kbd> Naviguer · <kbd>F</kbd> Plein écran</p><a class="source-link" href="projet.html">Projet fil rouge ↗</a><a class="source-link" href="ressources.html">Exemples et ressources ↗</a></aside>
 <div class="content-column"><div id="slides">
 <article id="slide-1" class="slide-card" aria-labelledby="titre-0" >
 <p class="question-kicker">Introduction au JSX<span class="pill">01 / 05</span></p>
-<div class="prose"><h2 id="titre-0">JSX · Afficher une valeur</h2><p>Relisez la description d’un compteur avec <code>createElement</code>. Plus on ajoute d’éléments, plus il faut suivre les parenthèses pour comprendre lequel contient les autres. <strong>JSX</strong> permet d’écrire cette structure avec des balises directement dans le JavaScript.</p>
-<p>Dans le compteur, « sur 5 » reste fixe. Le score, lui, vient d’une variable. On utilise des accolades pour insérer la valeur d’une expression JavaScript au milieu du texte.</p>
+<div class="prose"><h2 id="titre-0">Écrire du balisage avec JSX</h2><p><strong>JSX</strong> est une extension de la syntaxe JavaScript qui permet d’écrire des balises dans votre code. Vous pouvez ainsi voir quels éléments sont imbriqués les uns dans les autres.</p>
+<p>Les accolades permettent d’insérer une expression JavaScript dans une balise. Ici, <code>count</code> fournit le score et le texte « sur 5 » reste fixe.</p>
 <pre><code class="language-jsx"><span class="hljs-keyword">const</span> count = <span class="hljs-number">2</span>
 <span class="hljs-keyword">const</span> view = <span class="language-xml"><span class="hljs-tag">&lt;<span class="hljs-name">output</span>&gt;</span>{count} sur 5<span class="hljs-tag">&lt;/<span class="hljs-name">output</span>&gt;</span></span>
 </code></pre>
-<p>Avec <code>root.render(view)</code>, la page affiche <strong>2 sur 5</strong>. Sans accolades, <code>&lt;output&gt;count sur 5&lt;/output&gt;</code> afficherait <strong>count sur 5</strong>.</p>
+<p>Avec <code>root.render(view)</code>, la page affiche <strong>2 sur 5</strong>. Sans les accolades, le mot « count » apparaîtrait à l’écran.</p>
+<h3>Comment le navigateur lit-il le JSX ?</h3>
+<p>Un outil transforme les balises JSX en appels de fonctions JavaScript avant leur exécution. Voici une écriture équivalente avec la fonction que vous connaissez déjà.</p>
+<pre><code class="language-js"><span class="hljs-keyword">const</span> view = <span class="hljs-title class_">React</span>.<span class="hljs-title function_">createElement</span>(<span class="hljs-string">&#x27;output&#x27;</span>, <span class="hljs-literal">null</span>, count, <span class="hljs-string">&#x27; sur 5&#x27;</span>)
+</code></pre>
+<p>Les outils modernes peuvent utiliser une autre fonction fournie par React. Dans les deux cas, vous obtenez une description de l’élément à afficher.</p>
 <figure class="dg" data-diagram="jsx"><figcaption>Une valeur, trois représentations</figcaption><div class="dg-flow"><div class="dg-node component"><b>JSX</b><span>&lt;output&gt;{count}&lt;/output&gt;</span></div><svg class="dg-link" width="32" height="22" aria-hidden="true" viewBox="0 0 32 22"><path d="M3 11H28M21 4L28 11L21 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="dg-node props"><b>Description React</b><span>type · output<br>enfant · <strong data-out="n">2</strong></span></div><svg class="dg-link" width="32" height="22" aria-hidden="true" viewBox="0 0 32 22"><path d="M3 11H28M21 4L28 11L21 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="dg-node dom"><b>DOM</b><span>&lt;output&gt;<strong data-out="n">2</strong>&lt;/output&gt;</span></div></div><div class="dg-controls"><button type="button" data-do="change">Changer count</button>count = <strong data-out="n">2</strong></div><div class="dg-status" role="status">Au rendu, React lit le nombre entre accolades. Le navigateur affiche ce nombre.</div></figure>
 <p><a href="https://fr.react.dev/learn/javascript-in-jsx-with-curly-braces">Utiliser les accolades en JSX</a></p>
 </div>
 </article>
 <article id="slide-2" class="slide-card" aria-labelledby="titre-1" hidden>
 <p class="question-kicker">Introduction au JSX<span class="pill">02 / 05</span></p>
-<div class="prose"><h2 id="titre-1">Démarrer avec JSX dans index.html</h2><p>Si vous copiez <code>&lt;output&gt;{count}&lt;/output&gt;</code> dans un script JavaScript ordinaire, le navigateur s’arrête sur le premier <code>&lt;</code>. Il faut d’abord transformer le JSX en JavaScript. Ici, <strong>Babel</strong> effectue cette transformation dans le navigateur. Ouvrez le fichier avec une connexion Internet.</p>
+<div class="prose"><h2 id="titre-1">Démarrer avec JSX dans index.html</h2><p>Pour essayer JSX dans un fichier HTML, vous pouvez demander à <strong>Babel</strong> de transformer le contenu du script <code>type=&quot;text/babel&quot;</code> directement dans le navigateur. Enregistrez cet exemple dans <code>index.html</code> et ouvrez-le avec une connexion Internet.</p>
 <pre><code class="language-html"><span class="hljs-meta">&lt;!doctype <span class="hljs-keyword">html</span>&gt;</span>
 <span class="hljs-tag">&lt;<span class="hljs-name">html</span> <span class="hljs-attr">lang</span>=<span class="hljs-string">&quot;fr&quot;</span>&gt;</span>
 <span class="hljs-tag">&lt;<span class="hljs-name">head</span>&gt;</span>
@@ -64,8 +69,7 @@
 <span class="hljs-tag">&lt;/<span class="hljs-name">html</span>&gt;</span>
 </code></pre>
 <p><strong>Résultat attendu</strong> — La page affiche « 2 sur 5 ». Remplacez <code>{count}</code> par <code>{count + 1}</code>. La page affiche « 3 sur 5 » et la variable reste à 2.</p>
-<p>Le JSX <code>&lt;output&gt;{count} sur 5&lt;/output&gt;</code> donne le même résultat que <code>React.createElement('output', null, count, ' sur 5')</code>.</p>
-<p><code>importmap</code> indique au navigateur où trouver le module utilisé par Babel. Avec Vite, la transformation du JSX est déjà configurée.</p>
+<p><code>importmap</code> indique au navigateur où trouver <code>react/jsx-runtime</code>, le module utilisé par le code généré. Plus loin, <a href="vite.html">Vite</a> effectuera cette transformation avant d’envoyer le JavaScript au navigateur.</p>
 <details><summary>Travailler hors connexion</summary>
 <p>Dans <a href="exemples/compteurs.zip">l’archive des exemples</a>, le fichier <code>03.html</code> utilise les bibliothèques locales du dossier <code>lib</code>. Voici son principe.</p>
 <pre><code class="language-html"><span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;root&quot;</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
@@ -81,7 +85,7 @@
 </article>
 <article id="slide-3" class="slide-card" aria-labelledby="titre-2" hidden>
 <p class="question-kicker">Introduction au JSX<span class="pill">03 / 05</span></p>
-<div class="prose"><h2 id="titre-2">onClick · Attendre le clic</h2><p>Pour afficher le bouton, React doit connaître la fonction à appeler <strong>plus tard</strong>, quand vous cliquerez. Les parenthèses ont donc de l’importance. Supposons que la fonction <code>increment</code> ajoute un point au score.</p>
+<div class="prose"><h2 id="titre-2">Réagir à un clic avec onClick</h2><p>Pour réagir à un événement, transmettez une fonction à la prop correspondante. Ici, React appellera <code>increment</code> lorsque vous cliquerez sur le bouton.</p>
 <pre><code class="language-jsx">&lt;button onClick={increment} disabled={count &gt;= <span class="hljs-number">5</span>}&gt;+<span class="hljs-number">1</span>&lt;/button&gt;
 </code></pre>
 <ul>
@@ -94,7 +98,7 @@
 </article>
 <article id="slide-4" class="slide-card" aria-labelledby="titre-3" hidden>
 <p class="question-kicker">Introduction au JSX<span class="pill">04 / 05</span></p>
-<div class="prose"><h2 id="titre-3">Afficher le score ou le nombre restant</h2><p>Au lieu de « 2 points obtenus », vous voulez afficher « 3 points restants ». Faut-il changer la manière de compter les clics ? Comparez <code>{count}</code> et <code>{5 - count}</code> dans le texte du compteur.</p>
+<div class="prose"><h2 id="titre-3">Afficher le score ou le nombre restant</h2><p>Les accolades acceptent aussi des calculs. Pour afficher le nombre de points restants, remplacez <code>{count}</code> par <code>{5 - count}</code> dans le texte du compteur. Le gestionnaire du clic reste identique.</p>
 <div data-lab><iframe title="Compteur · Étape 3" src="exemples/03.html" class=""></iframe>
 <details><summary>Modifier le code et tester</summary>
 <textarea class="editor" aria-label="Code de la démonstration" rows="15" spellcheck="false">const root = ReactDOM.createRoot(document.getElementById('root'))

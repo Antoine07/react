@@ -1,5 +1,5 @@
-## Qui peut ouvrir le tableau de bord ?
-Un professeur envoie le lien de la fiche de Lin à un collègue. Le lien arrive aussi chez un visiteur. Si les deux ouvrent exactement la même adresse, comment décider qui pourra lire les scores ?
+## Contrôler l’accès à une fiche
+Une route privée peut conduire à plusieurs écrans selon la session du visiteur. Pour consulter une fiche, la personne doit être connectée et disposer du droit de lecture des scores.
 
 <figure class="route-map">
 <figcaption>Une adresse, trois résultats possibles</figcaption>
@@ -14,7 +14,7 @@ TanStack Router décide quelle page présenter. L’API vérifie les droits à c
 [Routes protégées et contrôle côté serveur](https://tanstack.com/router/latest/docs/framework/react/guide/authenticated-routes)
 
 ## Outlet · Garder le menu quand la page change
-Vous passez de l’accueil à « Mon compte ». Le contenu change, mais le menu appartient aux deux pages. Où l’écrire pour éviter de le répéter dans chaque composant ?
+Les routes imbriquées permettent de partager une partie de l’interface entre plusieurs pages. Placez le menu dans le composant parent et utilisez `Outlet` pour afficher la page enfant sélectionnée.
 
 ```text
 /connexion
@@ -55,7 +55,7 @@ Le chemin `profil` complète celui du parent. Dans l’arbre, `dashboardRoute.ad
 **Si seul le menu apparaît**, vérifiez la présence de `<Outlet />` et le rattachement de la page enfant à son parent.
 
 ## beforeLoad · Contrôler l’entrée dans un espace privé
-Une personne a enregistré `/dashboard/profil` dans ses favoris. Elle peut donc ouvrir son profil sans passer par l’accueil. Pour couvrir tous les chemins d’accès, placez la vérification sur leur parent commun, `/dashboard`.
+TanStack Router exécute `beforeLoad` sur la route parente avant de charger ses enfants. En plaçant la vérification de session sur `/dashboard`, vous couvrez aussi l’accès direct à `/dashboard/profil` depuis un favori.
 
 ```jsx
 import { createRoute, redirect } from '@tanstack/react-router'
@@ -103,8 +103,8 @@ Masquer le lien « Étudiants » ne suffit pas. Même si la requête arrive dire
 
 ## @exercice 40
 
-## Comment calculer les statistiques ?
-Ada a validé 2 exercices sur 5 et Lin 1 sur 5. Au total, le groupe a validé **3 exercices sur 10, soit 30 %**. Vous tapez « Lin ». Sa progression individuelle est de 20 %. Quel pourcentage doit rester dans le bilan du groupe ?
+## Calculer la progression de la promotion
+La progression du groupe correspond au nombre d’exercices validés divisé par le nombre d’exercices possibles. Avec deux étudiants et cinq exercices par personne, trois validations représentent **30 %**. Le calcul porte sur la promotion entière, même si une seule carte est visible.
 
 <figure class="route-map">
 <figcaption>Tableau de bord du professeur</figcaption>
@@ -121,8 +121,8 @@ const percent = capacity ? Math.round(100 * total / capacity) : 0
 
 La recherche change les lignes visibles. Les statistiques utilisent toujours la liste complète. Si le groupe est vide, le taux vaut 0 %.
 
-## Déconnexion · Que deviennent les données ?
-Le professeur se déconnecte. Un visiteur prend sa place sur le même navigateur et clique sur « Précédent ». Même si l’API refuse toute nouvelle lecture, une ancienne réponse peut encore se trouver dans le cache. Comment éviter d’afficher les scores des étudiants ?
+## Effacer les données privées à la déconnexion
+Une réponse à une requête privée peut rester dans le cache après la déconnexion. Pour éviter qu’un autre utilisateur du même navigateur retrouve ces données, annulez les lectures en cours puis retirez les réponses privées.
 
 | Moment | Comportement attendu |
 |---|---|

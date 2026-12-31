@@ -17,16 +17,16 @@
 <a class="slide-link" href="#2" data-slide-link="2"><small>02</small><span>Préparer Vitest et le navigateur simulé</span></a>
 <a class="slide-link" href="#3" data-slide-link="3"><small>03</small><span>Tester une règle de prix sans afficher la page</span></a>
 <a class="slide-link" href="#4" data-slide-link="4"><span>Exercice 31 · Tester une adresse e-mail invalide</span></a>
-<a class="slide-link" href="#5" data-slide-link="5"><small>05</small><span>Un clic appelle-t-il la fonction du parent ?</span></a>
+<a class="slide-link" href="#5" data-slide-link="5"><small>05</small><span>Vérifier l’appel d’une fonction au clic</span></a>
 <a class="slide-link" href="#6" data-slide-link="6"><span>Exercice 32 · Tester la limite de cinq validations</span></a>
 <a class="slide-link" href="#7" data-slide-link="7"><small>07</small><span>Attendre le résultat d’un clic</span></a>
-<a class="slide-link" href="#8" data-slide-link="8"><small>08</small><span>Pourquoi un test peut-il réussir trop tôt ?</span></a></nav>
+<a class="slide-link" href="#8" data-slide-link="8"><small>08</small><span>Éviter un test qui réussit avant le chargement</span></a></nav>
 <p class="keyboard-note"><kbd>←</kbd> <kbd>→</kbd> Naviguer · <kbd>F</kbd> Plein écran</p><a class="source-link" href="projet.html">Projet fil rouge ↗</a><a class="source-link" href="ressources.html">Exemples et ressources ↗</a></aside>
 <div class="content-column"><div id="slides">
 <article id="slide-1" class="slide-card" aria-labelledby="titre-0" >
 <p class="question-kicker">Tester les règles et l’interface<span class="pill">01 / 08</span></p>
-<div class="prose"><h2 id="titre-0">Choisir le comportement à vérifier</h2><p>Ada a terminé ses cinq exercices. Une sixième validation doit être impossible. Comment le vérifier après chaque modification du code ?</p>
-<p>Un <strong>test automatisé</strong> décrit une situation de départ, une action et le résultat attendu. À 5 / 5, le bouton doit être désactivé. Un test de l’interface permet de le vérifier. Pour savoir si le serveur refuse aussi une sixième validation envoyée directement, testez l’API.</p>
+<div class="prose"><h2 id="titre-0">Choisir le comportement à vérifier</h2><p>Un <strong>test automatisé</strong> décrit une situation de départ, une action et le résultat attendu. Vous pouvez l’exécuter après chaque modification pour détecter les changements involontaires.</p>
+<p>Prenons la règle des cinq exercices. Un test de l’interface vérifie que le bouton est désactivé à 5 / 5. Un test de l’API vérifie que le serveur refuse une sixième validation, même si la demande lui parvient directement.</p>
 <div class="table-wrap"><table>
 <thead>
 <tr>
@@ -69,12 +69,14 @@
 npm pkg <span class="hljs-built_in">set</span> scripts.test=<span class="hljs-string">&quot;vitest run&quot;</span>
 </code></pre>
 <p>Dans l’objet passé à <code>defineConfig</code> de <code>vite.config.js</code>, conservez vos plugins et ajoutez <code>test: { environment: 'jsdom' }</code>. Le fichier fourni avec l’API inclut déjà cette option.</p>
-<p>Lancez <code>npm test</code>. Vitest trouve les fichiers <code>*.test.js</code> et <code>*.test.jsx</code>. Pour vérifier la mise en page, ouvrez aussi l’application dans un navigateur.</p>
+<p>Vitest recherche les fichiers <code>*.test.js</code> et <code>*.test.jsx</code>. Créez votre premier fichier de test avant de lancer la commande, sinon Vitest indiquera qu’il n’a trouvé aucun test.</p>
+<p><a href="https://vitest.dev/guide/">Configurer Vitest</a></p>
 </div>
 </article>
 <article id="slide-3" class="slide-card" aria-labelledby="titre-2" hidden>
 <p class="question-kicker">Tester les règles et l’interface<span class="pill">03 / 08</span></p>
-<div class="prose"><h2 id="titre-2">Tester une règle de prix sans afficher la page</h2><p>Si tous les livres de votre test coûtent moins de 20 €, le test réussit avec <code>&lt;</code> comme avec <code>&lt;=</code>. Comment faire apparaître la différence ? Ajoutez Fondation à <strong>20 € exactement</strong>. Seul Dune, à 12 €, doit rester.</p>
+<div class="prose"><h2 id="titre-2">Tester une règle de prix sans afficher la page</h2><p>Pour vérifier une règle de prix, choisissez une valeur à la limite du tarif autorisé. Si chaque livre coûte moins de 20 €, le test réussit aussi bien avec <code>&lt;</code> qu’avec <code>&lt;=</code>. Un livre à 20 € permet de distinguer les deux cas.</p>
+<p>Créez le fichier <strong><code>src/prices.test.js</code></strong>.</p>
 <pre><code class="language-js"><span class="hljs-keyword">import</span> { expect, test } <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;vitest&#x27;</span>
 
 <span class="hljs-keyword">function</span> <span class="hljs-title function_">belowPrice</span>(<span class="hljs-params">books, limit</span>) {
@@ -90,7 +92,10 @@ npm pkg <span class="hljs-built_in">set</span> scripts.test=<span class="hljs-st
   <span class="hljs-title function_">expect</span>(books).<span class="hljs-title function_">toHaveLength</span>(<span class="hljs-number">2</span>)
 })
 </code></pre>
-<p><code>expect</code> reçoit le résultat à vérifier. <code>toEqual</code> compare son contenu à la liste attendue. La seconde vérification confirme que la liste de départ contient encore deux livres.</p>
+<p>Exécutez le test depuis le dossier contenant <code>package.json</code>.</p>
+<pre><code class="language-bash">npm <span class="hljs-built_in">test</span>
+</code></pre>
+<p>Vitest indique que le test a réussi. <code>toEqual</code> compare le résultat à la liste attendue, qui contient uniquement Dune. <code>toHaveLength(2)</code> vérifie que la liste de départ contient encore deux livres.</p>
 <p><strong>Essayez</strong> — Remplacez <code>&lt;</code> par <code>&lt;=</code>. Le test échoue car le résultat contient maintenant Fondation.</p>
 </div>
 </article>
@@ -103,7 +108,8 @@ npm pkg <span class="hljs-built_in">set</span> scripts.test=<span class="hljs-st
 </article>
 <article id="slide-5" class="slide-card" aria-labelledby="titre-4" hidden>
 <p class="question-kicker">Tester les règles et l’interface<span class="pill">05 / 08</span></p>
-<div class="prose"><h2 id="titre-4">Un clic appelle-t-il la fonction du parent ?</h2><p>Ada a quatre points. Sa carte reçoit son score et une fonction <code>increment</code>. Au clic, la carte demande au parent d’ajouter un point. Comment vérifier cette demande sans construire toute la page ?</p>
+<div class="prose"><h2 id="titre-4">Vérifier l’appel d’une fonction au clic</h2><p>Pour tester une carte indépendamment de son parent, vous pouvez lui transmettre une fonction qui enregistre ses appels. Dans ce test du tableau de bord, Ada a quatre points. Un clic doit appeler <code>increment</code> exactement une fois.</p>
+<p>L’exemple suppose que <code>src/features/students/Counter.jsx</code> exporte le composant par défaut. Placez le test dans <code>src/Counter.test.jsx</code>.</p>
 <pre><code class="language-jsx"><span class="hljs-keyword">import</span> { afterEach, expect, test, vi } <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;vitest&#x27;</span>
 <span class="hljs-keyword">import</span> { render, screen, cleanup } <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;@testing-library/react&#x27;</span>
 <span class="hljs-keyword">import</span> userEvent <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;@testing-library/user-event&#x27;</span>
@@ -164,7 +170,7 @@ npm pkg <span class="hljs-built_in">set</span> scripts.test=<span class="hljs-st
 </article>
 <article id="slide-8" class="slide-card" aria-labelledby="titre-7" hidden>
 <p class="question-kicker">Tester les règles et l’interface<span class="pill">08 / 08</span></p>
-<div class="prose"><h2 id="titre-7">Pourquoi un test peut-il réussir trop tôt ?</h2><p>Imaginez que la page reste bloquée sur « Chargement… ». Un test qui demande seulement « Ada a-t-elle disparu ? » répondrait oui. Il réussirait même si la recherche était en panne.</p>
+<div class="prose"><h2 id="titre-7">Éviter un test qui réussit avant le chargement</h2><p>Une vérification d’absence peut réussir pour une mauvaise raison. Si la page reste bloquée sur « Chargement… », le nom d’Ada est déjà absent. Pour tester le filtre, commencez par vérifier qu’Ada figure dans la liste.</p>
 <pre><code class="language-jsx"><span class="hljs-keyword">await</span> screen.<span class="hljs-title function_">findByText</span>(<span class="hljs-string">&#x27;Ada&#x27;</span>)
 <span class="hljs-keyword">await</span> user.<span class="hljs-title function_">type</span>(screen.<span class="hljs-title function_">getByLabelText</span>(<span class="hljs-string">&#x27;Chercher un étudiant&#x27;</span>), <span class="hljs-string">&#x27;LIN&#x27;</span>)
 <span class="hljs-title function_">expect</span>(screen.<span class="hljs-title function_">queryByText</span>(<span class="hljs-string">&#x27;Ada&#x27;</span>)).<span class="hljs-title function_">toBeNull</span>()

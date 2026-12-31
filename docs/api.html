@@ -13,23 +13,22 @@
 <div class="toolbar-actions"><button class="text-button" id="print">Imprimer / PDF ↗</button><button class="text-button mobile-only" id="toggle-outline" aria-expanded="false" aria-controls="outline">Sommaire ☰</button></div></div>
 <div class="progress-line"><span id="position" role="status" aria-live="polite">Slide 1 sur 6</span><span id="progress-label"></span></div><progress id="progress" max="6" value="1" aria-label="Progression du chapitre"></progress>
 <div class="learning-layout"><aside class="sidebar" id="outline"><p class="sidebar-title">DANS CE CHAPITRE</p><nav class="slide-list" aria-label="Sommaire des slides">
-<a class="slide-link" href="#1" data-slide-link="1"><small>01</small><span>Comment une adresse choisit-elle la page ?</span></a>
-<a class="slide-link" href="#2" data-slide-link="2"><small>02</small><span>useParams · Quel article afficher ?</span></a>
+<a class="slide-link" href="#1" data-slide-link="1"><small>01</small><span>Associer une adresse à une page avec React Router</span></a>
+<a class="slide-link" href="#2" data-slide-link="2"><small>02</small><span>Lire un paramètre du chemin avec useParams</span></a>
 <a class="slide-link" href="#3" data-slide-link="3"><small>03</small><span>fetch · Charger les titres du blog</span></a>
-<a class="slide-link" href="#4" data-slide-link="4"><small>04</small><span>useEffect · Quelle réponse doit rester à l’écran ?</span></a>
-<a class="slide-link" href="#5" data-slide-link="5"><small>05</small><span>La liste est-elle vide ou encore en cours de chargement ?</span></a>
+<a class="slide-link" href="#4" data-slide-link="4"><small>04</small><span>Ignorer une réponse devenue inutile</span></a>
+<a class="slide-link" href="#5" data-slide-link="5"><small>05</small><span>Afficher le chargement, les erreurs et la liste vide</span></a>
 <a class="slide-link" href="#6" data-slide-link="6"><span>Exercice 19 · Charger un article de blog</span></a></nav>
 <p class="keyboard-note"><kbd>←</kbd> <kbd>→</kbd> Naviguer · <kbd>F</kbd> Plein écran</p><a class="source-link" href="projet.html">Projet fil rouge ↗</a><a class="source-link" href="ressources.html">Exemples et ressources ↗</a></aside>
 <div class="content-column"><div id="slides">
 <article id="slide-1" class="slide-card" aria-labelledby="titre-0" >
 <p class="question-kicker">Un blog avec React Router<span class="pill">01 / 06</span></p>
-<div class="prose"><h2 id="titre-0">Comment une adresse choisit-elle la page ?</h2><p>Vous venez de lire « Le marché du port » et vous envoyez le lien à une amie. Elle ouvre le blog pour la première fois. Si le choix de l’article existe seulement dans votre <code>useState</code>, comment son navigateur saura-t-il quel article ouvrir ?</p>
-<p>Donnons à chaque article une adresse. React Router lit le chemin dans l’adresse et choisit le composant à afficher. La règle qui associe les deux s’appelle une <strong>route</strong>.</p>
+<div class="prose"><h2 id="titre-0">Associer une adresse à une page avec React Router</h2><p>Un <strong>routeur</strong> choisit le composant à afficher en fonction de l’adresse du navigateur. Une <strong>route</strong> associe un chemin à ce composant. Dans un blog, chaque article peut ainsi avoir sa propre adresse, que vous pouvez partager ou enregistrer.</p>
 <div class="table-wrap"><table>
 <thead>
 <tr>
-<th>Adresse</th>
-<th>Page</th>
+<th>Chemin</th>
+<th>Page affichée</th>
 </tr>
 </thead>
 <tbody>
@@ -51,28 +50,51 @@
 </tr>
 </tbody>
 </table></div>
-<p>Les deux articles utilisent le même composant. Dans <code>/articles/:id</code>, seule la partie <code>:id</code> change.</p>
-<details><summary>Voir les routes du blog</summary>
-<p><code>BrowserRouter</code> entoure <code>App</code>. Une fois les données reçues, <code>App</code> affiche <code>Pages</code>.</p>
-<pre><code class="language-jsx"><span class="hljs-keyword">import</span> { <span class="hljs-title class_">Routes</span>, <span class="hljs-title class_">Route</span>, <span class="hljs-title class_">Link</span>, useParams } <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;react-router&#x27;</span>
+<h3>Installer React Router</h3>
+<p>Dans un <a href="vite.html">projet Vite</a>, installez React Router depuis le dossier contenant <code>package.json</code>.</p>
+<pre><code class="language-bash">npm install react-router@7
+</code></pre>
+<h3>Afficher une première page</h3>
+<p>Remplacez le contenu de <strong><code>src/App.jsx</code></strong> par cet exemple. Conservez le fichier <code>main.jsx</code> du modèle Vite.</p>
+<pre><code class="language-jsx"><span class="hljs-keyword">import</span> { <span class="hljs-title class_">BrowserRouter</span>, <span class="hljs-title class_">Link</span>, <span class="hljs-title class_">Route</span>, <span class="hljs-title class_">Routes</span>, useParams } <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;react-router&#x27;</span>
 
-<span class="hljs-keyword">function</span> <span class="hljs-title function_">Pages</span>(<span class="hljs-params">{ posts }</span>) {
-  <span class="hljs-keyword">return</span> <span class="language-xml"><span class="hljs-tag">&lt;<span class="hljs-name">Routes</span>&gt;</span>
-    <span class="hljs-tag">&lt;<span class="hljs-name">Route</span> <span class="hljs-attr">path</span>=<span class="hljs-string">&quot;/&quot;</span> <span class="hljs-attr">element</span>=<span class="hljs-string">{</span>&lt;<span class="hljs-attr">PostList</span> <span class="hljs-attr">posts</span>=<span class="hljs-string">{posts}</span> /&gt;</span>} /&gt;
-    <span class="hljs-tag">&lt;<span class="hljs-name">Route</span> <span class="hljs-attr">path</span>=<span class="hljs-string">&quot;/articles/:id&quot;</span> <span class="hljs-attr">element</span>=<span class="hljs-string">{</span>&lt;<span class="hljs-attr">PostPage</span> <span class="hljs-attr">posts</span>=<span class="hljs-string">{posts}</span> /&gt;</span>} /&gt;
-    <span class="hljs-tag">&lt;<span class="hljs-name">Route</span> <span class="hljs-attr">path</span>=<span class="hljs-string">&quot;*&quot;</span> <span class="hljs-attr">element</span>=<span class="hljs-string">{</span>&lt;<span class="hljs-attr">p</span>&gt;</span>Page introuvable<span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span>} /&gt;
-  <span class="hljs-tag">&lt;/<span class="hljs-name">Routes</span>&gt;</span></span>
+<span class="hljs-keyword">function</span> <span class="hljs-title function_">PostPage</span>(<span class="hljs-params"></span>) {
+  <span class="hljs-keyword">const</span> { id } = <span class="hljs-title function_">useParams</span>()
+  <span class="hljs-keyword">return</span> <span class="language-xml"><span class="hljs-tag">&lt;&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">h1</span>&gt;</span>Article · {id}<span class="hljs-tag">&lt;/<span class="hljs-name">h1</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">Link</span> <span class="hljs-attr">to</span>=<span class="hljs-string">&quot;/&quot;</span>&gt;</span>Retour à la liste<span class="hljs-tag">&lt;/<span class="hljs-name">Link</span>&gt;</span>
+  <span class="hljs-tag">&lt;/&gt;</span></span>
+}
+
+<span class="hljs-keyword">export</span> <span class="hljs-keyword">default</span> <span class="hljs-keyword">function</span> <span class="hljs-title function_">App</span>(<span class="hljs-params"></span>) {
+  <span class="hljs-keyword">return</span> (
+    <span class="language-xml"><span class="hljs-tag">&lt;<span class="hljs-name">BrowserRouter</span>&gt;</span>
+      <span class="hljs-tag">&lt;<span class="hljs-name">Routes</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">Route</span> <span class="hljs-attr">path</span>=<span class="hljs-string">&quot;/&quot;</span> <span class="hljs-attr">element</span>=<span class="hljs-string">{</span>
+          &lt;<span class="hljs-attr">Link</span> <span class="hljs-attr">to</span>=<span class="hljs-string">&quot;/articles/port&quot;</span>&gt;</span>Le marché du port<span class="hljs-tag">&lt;/<span class="hljs-name">Link</span>&gt;</span>
+        } /&gt;
+        <span class="hljs-tag">&lt;<span class="hljs-name">Route</span> <span class="hljs-attr">path</span>=<span class="hljs-string">&quot;/articles/:id&quot;</span> <span class="hljs-attr">element</span>=<span class="hljs-string">{</span>&lt;<span class="hljs-attr">PostPage</span> /&gt;</span>} /&gt;
+        <span class="hljs-tag">&lt;<span class="hljs-name">Route</span> <span class="hljs-attr">path</span>=<span class="hljs-string">&quot;*&quot;</span> <span class="hljs-attr">element</span>=<span class="hljs-string">{</span>&lt;<span class="hljs-attr">p</span>&gt;</span>Page introuvable<span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span>} /&gt;
+      <span class="hljs-tag">&lt;/<span class="hljs-name">Routes</span>&gt;</span>
+    <span class="hljs-tag">&lt;/<span class="hljs-name">BrowserRouter</span>&gt;</span></span>
+  )
 }
 </code></pre>
-<p><code>*</code> correspond aux adresses qui ne suivent aucune autre route.</p>
-</details>
-<p><a href="https://reactrouter.com/start/declarative/routing">Les routes dans React Router</a></p>
+<p>Lancez <code>npm run dev</code> et cliquez sur « Le marché du port ». Le chemin devient <code>/articles/port</code> et la page affiche « Article · port ». Utilisez le bouton Précédent du navigateur pour revenir à l’accueil.</p>
+<p><code>BrowserRouter</code> suit les changements d’adresse. <code>Routes</code> sélectionne la route qui correspond au chemin courant. <code>Link</code> permet de changer de page sans recharger tout le document. La route <code>*</code> couvre les adresses inconnues.</p>
+<p><a href="https://reactrouter.com/start/declarative/installation">Installation de React Router</a> · <a href="https://reactrouter.com/start/declarative/routing">Définir des routes</a></p>
 </div>
 </article>
 <article id="slide-2" class="slide-card" aria-labelledby="titre-1" hidden>
 <p class="question-kicker">Un blog avec React Router<span class="pill">02 / 06</span></p>
-<div class="prose"><h2 id="titre-1">useParams · Quel article afficher ?</h2><p>Les articles sur le port et le vélo ont la même présentation. Nous pouvons donc utiliser un seul composant <code>PostPage</code>. Il lui manque une information pour savoir quel texte afficher.</p>
-<p>Dans la route <code>/articles/:id</code>, <code>:id</code> donne un nom à la partie variable du chemin. Pour <code>/articles/port</code>, <code>useParams()</code> fournit <code>{ id: 'port' }</code>. Il reste à chercher cette valeur dans le tableau des articles.</p>
+<div class="prose"><h2 id="titre-1">Lire un paramètre du chemin avec useParams</h2><p>Dans <code>/articles/:id</code>, <code>:id</code> représente la partie variable du chemin. Pour <code>/articles/port</code>, le Hook <code>useParams()</code> renvoie <code>{ id: 'port' }</code>.</p>
+<p>Vous pouvez utiliser cet identifiant pour retrouver le contenu de l’article. Déclarez le tableau suivant dans <code>App.jsx</code>, après les imports.</p>
+<pre><code class="language-js"><span class="hljs-keyword">const</span> posts = [
+  { <span class="hljs-attr">id</span>: <span class="hljs-string">&#x27;port&#x27;</span>, <span class="hljs-attr">title</span>: <span class="hljs-string">&#x27;Le marché du port&#x27;</span>, <span class="hljs-attr">body</span>: <span class="hljs-string">&#x27;Ouvert le samedi.&#x27;</span> },
+  { <span class="hljs-attr">id</span>: <span class="hljs-string">&#x27;velo&#x27;</span>, <span class="hljs-attr">title</span>: <span class="hljs-string">&#x27;Une balade à vélo&#x27;</span>, <span class="hljs-attr">body</span>: <span class="hljs-string">&#x27;Départ à 9 h.&#x27;</span> }
+]
+</code></pre>
+<p>Passez le tableau à la route avec <code>element={&lt;PostPage posts={posts} /&gt;}</code>, puis remplacez <code>PostPage</code> par cette version.</p>
 <pre><code class="language-jsx"><span class="hljs-keyword">function</span> <span class="hljs-title function_">PostPage</span>(<span class="hljs-params">{ posts }</span>) {
   <span class="hljs-keyword">const</span> { id } = <span class="hljs-title function_">useParams</span>()
   <span class="hljs-keyword">const</span> post = posts.<span class="hljs-title function_">find</span>(<span class="hljs-function"><span class="hljs-params">post</span> =&gt;</span> post.<span class="hljs-property">id</span> === id)
@@ -90,14 +112,16 @@
 </article>
 <article id="slide-3" class="slide-card" aria-labelledby="titre-2" hidden>
 <p class="question-kicker">Un blog avec React Router<span class="pill">03 / 06</span></p>
-<div class="prose"><h2 id="titre-2">fetch · Charger les titres du blog</h2><p>Le chemin de la page nous donne un identifiant. Pour afficher le titre et le texte de l’article, il nous faut aussi les données du blog. Dans cet exemple, elles se trouvent dans <a href="exemples/posts.json">un fichier JSON</a> servi par le site. Dans un projet Vite indépendant, placez ce fichier dans <code>public/</code>.</p>
+<div class="prose"><h2 id="titre-2">fetch · Charger les titres du blog</h2><p>Pour charger les articles depuis le serveur, enregistrez <a href="exemples/posts.json">le fichier des articles</a> sous <code>public/posts.json</code>. Vite rend ce fichier accessible à l’adresse <code>/posts.json</code>.</p>
+<p>Voici les opérations à effectuer dans une fonction asynchrone.</p>
 <pre><code class="language-js"><span class="hljs-keyword">const</span> response = <span class="hljs-keyword">await</span> <span class="hljs-title function_">fetch</span>(<span class="hljs-string">&#x27;/posts.json&#x27;</span>)
 <span class="hljs-keyword">if</span> (!response.<span class="hljs-property">ok</span>) <span class="hljs-keyword">throw</span> <span class="hljs-keyword">new</span> <span class="hljs-title class_">Error</span>(<span class="hljs-string">&#x27;Lecture impossible&#x27;</span>)
 <span class="hljs-keyword">const</span> posts = <span class="hljs-keyword">await</span> response.<span class="hljs-title function_">json</span>()
 <span class="hljs-keyword">const</span> titles = posts.<span class="hljs-title function_">map</span>(<span class="hljs-function"><span class="hljs-params">post</span> =&gt;</span> post.<span class="hljs-property">title</span>)
 </code></pre>
 <p><strong>Pourquoi deux <code>await</code> ?</strong> Le premier attend que le serveur commence à répondre. À ce stade, vous connaissez le statut. Un fichier introuvable peut produire une réponse <code>404</code>, d’où le test de <code>response.ok</code>. Le second attend la lecture du corps et sa conversion en données JavaScript. C’est seulement alors que <code>map</code> peut extraire les titres.</p>
-<details><summary>Transformer les titres en liens</summary>
+<h3>Transformer les titres en liens</h3>
+<p>Dans <code>App.jsx</code>, ajoutez le composant suivant. Remplacez ensuite la route d’accueil entière par <code>&lt;Route path=&quot;/&quot; element={&lt;PostList posts={posts} /&gt;} /&gt;</code>.</p>
 <pre><code class="language-jsx"><span class="hljs-keyword">function</span> <span class="hljs-title function_">PostList</span>(<span class="hljs-params">{ posts }</span>) {
   <span class="hljs-keyword">return</span> <span class="language-xml"><span class="hljs-tag">&lt;<span class="hljs-name">ul</span>&gt;</span>{posts.map(post =&gt;
     <span class="hljs-tag">&lt;<span class="hljs-name">li</span> <span class="hljs-attr">key</span>=<span class="hljs-string">{post.id}</span>&gt;</span>
@@ -106,15 +130,14 @@
   )}<span class="hljs-tag">&lt;/<span class="hljs-name">ul</span>&gt;</span></span>
 }
 </code></pre>
-<p>Le premier lien ouvre <code>/articles/port</code>, le second <code>/articles/velo</code>.</p>
-</details>
+<p>Le premier lien ouvre <code>/articles/port</code>, le second <code>/articles/velo</code>. Le composant accepte le même tableau, que les articles soient écrits dans le fichier ou chargés avec <code>fetch</code>.</p>
 <p><a href="https://developer.mozilla.org/fr/docs/Web/API/Fetch_API/Using_Fetch">Utiliser fetch</a></p>
 </div>
 </article>
 <article id="slide-4" class="slide-card" aria-labelledby="titre-3" hidden>
 <p class="question-kicker">Un blog avec React Router<span class="pill">04 / 06</span></p>
-<div class="prose"><h2 id="titre-3">useEffect · Quelle réponse doit rester à l’écran ?</h2><p>Vous ouvrez « Port », puis vous changez d’avis et choisissez « Vélo ». La demande pour le vélo, partie en dernier, se termine en premier. Quand le texte du port arrive enfin, faut-il l’afficher ?</p>
-<p><strong>Le dernier choix du lecteur doit l’emporter.</strong> Pour reproduire la situation, cliquez sur « Port » puis aussitôt sur « Vélo ».</p>
+<div class="prose"><h2 id="titre-3">Ignorer une réponse devenue inutile</h2><p>Deux requêtes peuvent se terminer dans un ordre différent de celui de leur envoi. Lorsqu’un utilisateur choisit un autre article, le nettoyage de l’effet précédent permet d’éviter qu’une ancienne réponse remplace le nouvel article.</p>
+<p>Cliquez sur « Port » puis aussitôt sur « Vélo ». Le texte de la balade doit rester affiché.</p>
 <div data-lab><iframe title="Retrouver le dernier article demandé" src="exemples/groups.html" class="double"></iframe>
 <details><summary>Modifier le code et tester</summary>
 <textarea class="editor" aria-label="Code de la démonstration" rows="17" spellcheck="false">// Le délai simule la réponse du serveur.
@@ -171,8 +194,8 @@ ReactDOM.createRoot(document.getElementById('root')).render(&lt;Post /&gt;)</tex
 <pre><code class="language-jsx"><span class="hljs-keyword">return</span> <span class="hljs-function">() =&gt;</span> <span class="hljs-built_in">clearTimeout</span>(timerId)
 </code></pre>
 <p>Sans cette ligne, « Le marché du port » remplacerait « Une balade à vélo » alors que le lecteur vient de choisir le vélo.</p>
-<details><summary>Annuler une vraie requête avec AbortController</summary>
-<p>Pour une liste chargée à l’ouverture, on peut interrompre <code>fetch</code> quand React retire le composant. La fonction de lecture vérifie la réponse.</p>
+<h3>Charger la liste avec AbortController</h3>
+<p>Pour remplacer le tableau écrit à la main, ajoutez <code>import { useEffect, useState } from 'react'</code> en tête de <code>App.jsx</code>. Remplacez la déclaration du tableau <code>posts</code> par cette fonction.</p>
 <pre><code class="language-js"><span class="hljs-keyword">async</span> <span class="hljs-keyword">function</span> <span class="hljs-title function_">fetchPosts</span>(<span class="hljs-params">signal</span>) {
   <span class="hljs-keyword">const</span> response = <span class="hljs-keyword">await</span> <span class="hljs-title function_">fetch</span>(<span class="hljs-string">&#x27;/posts.json&#x27;</span>, { signal })
   <span class="hljs-keyword">if</span> (!response.<span class="hljs-property">ok</span>) <span class="hljs-keyword">throw</span> <span class="hljs-keyword">new</span> <span class="hljs-title class_">Error</span>(<span class="hljs-string">&#x27;HTTP &#x27;</span> + response.<span class="hljs-property">status</span>)
@@ -181,7 +204,7 @@ ReactDOM.createRoot(document.getElementById('root')).render(&lt;Post /&gt;)</tex
   <span class="hljs-keyword">return</span> list
 }
 </code></pre>
-<p>Dans le composant, <code>request.abort()</code> interrompt la lecture. Le test <code>!request.signal.aborted</code> évite d’afficher un résultat ou une erreur après l’annulation.</p>
+<p>Au début de <code>App</code>, avant le <code>return</code> qui contient <code>BrowserRouter</code>, ajoutez cet état et cet effet.</p>
 <pre><code class="language-jsx"><span class="hljs-keyword">const</span> [state, setState] = <span class="hljs-title function_">useState</span>({ <span class="hljs-attr">status</span>: <span class="hljs-string">&#x27;loading&#x27;</span> })
 <span class="hljs-title function_">useEffect</span>(<span class="hljs-function">() =&gt;</span> {
   <span class="hljs-keyword">const</span> request = <span class="hljs-keyword">new</span> <span class="hljs-title class_">AbortController</span>()
@@ -196,15 +219,19 @@ ReactDOM.createRoot(document.getElementById('root')).render(&lt;Post /&gt;)</tex
   <span class="hljs-keyword">return</span> <span class="hljs-function">() =&gt;</span> request.<span class="hljs-title function_">abort</span>()
 }, [])
 </code></pre>
-<p>Ici, l’adresse est fixe. Si l’adresse dépend de l’article, il faut aussi déclarer son identifiant dans les dépendances de l’effet.</p>
-</details>
+<p>Complétez <code>App</code> avec les vérifications de la fiche suivante avant de relancer le blog. <code>request.abort()</code> interrompt la lecture quand React retire le composant. Le test <code>!request.signal.aborted</code> permet d’ignorer les résultats d’une requête annulée.</p>
 <p><a href="https://fr.react.dev/reference/react/useEffect">Charger des données avec un effet</a></p>
 </div>
 </article>
 <article id="slide-5" class="slide-card" aria-labelledby="titre-4" hidden>
 <p class="question-kicker">Un blog avec React Router<span class="pill">05 / 06</span></p>
-<div class="prose"><h2 id="titre-4">La liste est-elle vide ou encore en cours de chargement ?</h2><p>Vous ouvrez le blog. Pendant un instant, aucun titre n’apparaît. Est-ce parce que personne n’a encore publié d’article ou parce que le serveur n’a pas répondu ?</p>
-<p>Un tableau initialisé à <code>[]</code> ne permet pas de trancher. Gardez aussi l’état de la requête. Vous pourrez alors choisir un message qui correspond à ce que vous savez réellement.</p>
+<div class="prose"><h2 id="titre-4">Afficher le chargement, les erreurs et la liste vide</h2><p>Une liste vide peut être une réponse valide. Conservez l’état de la requête pour la distinguer d’un chargement en cours ou d’un échec.</p>
+<p>Dans <code>App</code>, placez ces lignes après le Hook <code>useEffect</code> et avant le <code>return</code> qui affiche le routeur.</p>
+<pre><code class="language-jsx"><span class="hljs-keyword">if</span> (state.<span class="hljs-property">status</span> === <span class="hljs-string">&#x27;loading&#x27;</span>) <span class="hljs-keyword">return</span> <span class="language-xml"><span class="hljs-tag">&lt;<span class="hljs-name">p</span>&gt;</span>Chargement…<span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span></span>
+<span class="hljs-keyword">if</span> (state.<span class="hljs-property">status</span> === <span class="hljs-string">&#x27;error&#x27;</span>) <span class="hljs-keyword">return</span> <span class="language-xml"><span class="hljs-tag">&lt;<span class="hljs-name">p</span>&gt;</span>Données indisponibles<span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span></span>
+<span class="hljs-keyword">const</span> posts = state.<span class="hljs-property">posts</span>
+<span class="hljs-keyword">if</span> (posts.<span class="hljs-property">length</span> === <span class="hljs-number">0</span>) <span class="hljs-keyword">return</span> <span class="language-xml"><span class="hljs-tag">&lt;<span class="hljs-name">p</span>&gt;</span>Aucun article publié<span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span></span>
+</code></pre>
 <div class="table-wrap"><table>
 <thead>
 <tr>

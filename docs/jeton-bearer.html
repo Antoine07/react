@@ -16,14 +16,14 @@
 <a class="slide-link" href="#1" data-slide-link="1"><small>01</small><span>Du cookie de démonstration au projet de la promotion</span></a>
 <a class="slide-link" href="#2" data-slide-link="2"><small>02</small><span>Installer le service local</span></a>
 <a class="slide-link" href="#3" data-slide-link="3"><small>03</small><span>Lire la réponse du serveur pour chaque requête</span></a>
-<a class="slide-link" href="#4" data-slide-link="4"><small>04</small><span>JWT · Pourquoi vérifier la signature ?</span></a>
+<a class="slide-link" href="#4" data-slide-link="4"><small>04</small><span>Vérifier la signature et les droits du compte</span></a>
 <a class="slide-link" href="#5" data-slide-link="5"><small>05</small><span>Lire la vérification côté serveur</span></a>
 <a class="slide-link" href="#6" data-slide-link="6"><span>Exercice 22 · Distinguer une erreur de connexion d’un accès refusé</span></a></nav>
 <p class="keyboard-note"><kbd>←</kbd> <kbd>→</kbd> Naviguer · <kbd>F</kbd> Plein écran</p><a class="source-link" href="projet.html">Projet fil rouge ↗</a><a class="source-link" href="ressources.html">Exemples et ressources ↗</a></aside>
 <div class="content-column"><div id="slides">
 <article id="slide-1" class="slide-card" aria-labelledby="titre-0" >
 <p class="question-kicker">Projet · Contrôler les droits de la promotion<span class="pill">01 / 06</span></p>
-<div class="prose"><h2 id="titre-0">Du cookie de démonstration au projet de la promotion</h2><p>Le visiteur et le professeur peuvent tous les deux se connecter. Doivent-ils pour autant accéder aux mêmes scores ? Le projet de la promotion ajoute une décision après la vérification de l’identité. Le serveur doit aussi vérifier ce que ce compte a le droit de faire.</p>
+<div class="prose"><h2 id="titre-0">Du cookie de démonstration au projet de la promotion</h2><p>Un professeur et un visiteur peuvent tous les deux se connecter. Seul le professeur peut consulter les scores. Avant de renvoyer les données, le serveur vérifie l’identité du compte et ses droits.</p>
 <p>Les exercices 22 à 24 utilisent une API indépendante. Le client conserve son jeton en mémoire et l’ajoute à chaque demande privée. Voici les différences à garder en tête en passant d’un projet à l’autre.</p>
 <div class="table-wrap"><table>
 <thead>
@@ -114,8 +114,7 @@ npm run dev
 </article>
 <article id="slide-4" class="slide-card" aria-labelledby="titre-3" hidden>
 <p class="question-kicker">Projet · Contrôler les droits de la promotion<span class="pill">04 / 06</span></p>
-<div class="prose"><h2 id="titre-3">JWT · Pourquoi vérifier la signature ?</h2><p>Le JWT du projet contient un champ <code>role</code>. Le lire permet de voir ce qui est annoncé dans le jeton. Comment savoir si ce rôle vient bien du serveur qui a autorisé la connexion ?</p>
-<p>Le contenu du jeton est lisible. Avant de se fier au rôle annoncé, le serveur vérifie la signature et les conditions de validité du jeton.</p>
+<div class="prose"><h2 id="titre-3">Vérifier la signature et les droits du compte</h2><p>Le JWT du projet contient un champ <code>role</code>. Avant de se fier au rôle indiqué, le serveur vérifie la signature et les conditions de validité du jeton.</p>
 <div class="table-wrap"><table>
 <thead>
 <tr>

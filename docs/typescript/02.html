@@ -19,14 +19,14 @@
 <div class="learning-layout"><aside class="sidebar" id="outline"><p class="sidebar-title">DANS CE CHAPITRE</p><nav class="slide-list" aria-label="Sommaire des slides">
 <a class="slide-link" href="#1" data-slide-link="1"><small>01</small><span>Une valeur, une liste ou une paire ?</span></a>
 <a class="slide-link" href="#2" data-slide-link="2"><small>02</small><span>Quand un argument est facultatif</span></a>
-<a class="slide-link" href="#3" data-slide-link="3"><small>03</small><span>Et s’il manque une valeur ?</span></a>
-<a class="slide-link" href="#4" data-slide-link="4"><small>04</small><span>Que faire d’une donnée inconnue ?</span></a>
+<a class="slide-link" href="#3" data-slide-link="3"><small>03</small><span>Distinguer une valeur absente d’un tarif gratuit</span></a>
+<a class="slide-link" href="#4" data-slide-link="4"><small>04</small><span>Vérifier une valeur de type unknown</span></a>
 <a class="slide-link" href="#5" data-slide-link="5"><span>Exercice 02 · Annoncer le résultat d’un étudiant</span></a></nav>
 <p class="keyboard-note"><kbd>←</kbd> <kbd>→</kbd> Naviguer · <kbd>F</kbd> Plein écran</p><a class="source-link" href="10.html">Projet JWT ↗</a><a class="source-link" href="index.html#exercices">Tous les exercices ↗</a></aside>
 <div class="content-column"><div id="slides">
 <article id="slide-1" class="slide-card" aria-labelledby="titre-0" >
 <p class="question-kicker">Données et fonctions<span class="pill">01 / 05</span></p>
-<div class="prose"><h2 id="titre-0">Une valeur, une liste ou une paire ?</h2><p>Pour calculer la recette, une liste de prix suffit. Pour imprimer un billet, vous avez aussi besoin du libellé du tarif. Comment associer « Adulte » et 12 € en conservant leur ordre ?</p>
+<div class="prose"><h2 id="titre-0">Une valeur, une liste ou une paire ?</h2><p>Un tableau convient à une suite de valeurs du même type, comme les prix d’une billetterie. Un tuple permet de décrire séparément chaque position, par exemple le nom d’un tarif suivi de son prix.</p>
 <pre><code class="language-ts"><span class="hljs-keyword">const</span> title = <span class="hljs-string">&#x27;Balade à vélo&#x27;</span>   <span class="hljs-comment">// string</span>
 <span class="hljs-keyword">const</span> price = <span class="hljs-number">12</span>                <span class="hljs-comment">// number</span>
 <span class="hljs-keyword">const</span> available = <span class="hljs-literal">true</span>          <span class="hljs-comment">// boolean</span>
@@ -53,7 +53,7 @@
 </article>
 <article id="slide-3" class="slide-card" aria-labelledby="titre-2" hidden>
 <p class="question-kicker">Données et fonctions<span class="pill">03 / 05</span></p>
-<div class="prose"><h2 id="titre-2">Et s’il manque une valeur ?</h2><p>Un tarif gratuit et un tarif introuvable doivent-ils afficher le même message ? Cherchons une place à 0 € dans une liste qui n’en contient aucune.</p>
+<div class="prose"><h2 id="titre-2">Distinguer une valeur absente d’un tarif gratuit</h2><p>Un tarif de 0 € est un prix valide. Dans une liste de tarifs, <code>find</code> peut renvoyer ce nombre ou signaler qu’il n’a trouvé aucune correspondance.</p>
 <pre><code class="language-ts"><span class="hljs-keyword">const</span> prices = [<span class="hljs-number">12</span>, <span class="hljs-number">8</span>]
 <span class="hljs-keyword">const</span> free = prices.<span class="hljs-title function_">find</span>(<span class="hljs-function"><span class="hljs-params">price</span> =&gt;</span> price === <span class="hljs-number">0</span>)
 <span class="hljs-keyword">const</span> <span class="hljs-attr">selected</span>: <span class="hljs-built_in">number</span> | <span class="hljs-literal">null</span> = <span class="hljs-literal">null</span>
@@ -69,7 +69,7 @@
 </article>
 <article id="slide-4" class="slide-card" aria-labelledby="titre-3" hidden>
 <p class="question-kicker">Données et fonctions<span class="pill">04 / 05</span></p>
-<div class="prose"><h2 id="titre-3">Que faire d’une donnée inconnue ?</h2><p>Vous recevez un titre depuis un fichier. Vous aimeriez retirer les espaces inutiles avec <code>trim()</code>. Que se passe-t-il si le fichier contient le nombre 42 à la place du titre ?</p>
+<div class="prose"><h2 id="titre-3">Vérifier une valeur de type unknown</h2><p>Utilisez <code>unknown</code> lorsque vous recevez une valeur dont vous ignorez le type. Avant de lui appliquer une méthode comme <code>trim()</code>, vérifiez qu’il s’agit d’une chaîne de caractères.</p>
 <pre><code class="language-ts"><span class="hljs-keyword">function</span> <span class="hljs-title function_">normalize</span>(<span class="hljs-params"><span class="hljs-attr">value</span>: <span class="hljs-built_in">unknown</span></span>): <span class="hljs-built_in">string</span> {
   <span class="hljs-keyword">if</span> (<span class="hljs-keyword">typeof</span> value !== <span class="hljs-string">&#x27;string&#x27;</span>) <span class="hljs-keyword">return</span> <span class="hljs-string">&#x27;Sans titre&#x27;</span>
   <span class="hljs-keyword">return</span> value.<span class="hljs-title function_">trim</span>()

@@ -18,7 +18,7 @@
 <div class="progress-line"><span id="position" role="status" aria-live="polite">Slide 1 sur 5</span><span id="progress-label"></span></div><progress id="progress" max="5" value="1" aria-label="Progression du chapitre"></progress>
 <div class="learning-layout"><aside class="sidebar" id="outline"><p class="sidebar-title">DANS CE CHAPITRE</p><nav class="slide-list" aria-label="Sommaire des slides">
 <a class="slide-link" href="#1" data-slide-link="1"><small>01</small><span>Limiter les valeurs autorisées</span></a>
-<a class="slide-link" href="#2" data-slide-link="2"><small>02</small><span>Comment préciser le type dans une branche ?</span></a>
+<a class="slide-link" href="#2" data-slide-link="2"><small>02</small><span>Préciser un type avec une condition</span></a>
 <a class="slide-link" href="#3" data-slide-link="3"><small>03</small><span>Une seule situation à la fois</span></a>
 <a class="slide-link" href="#4" data-slide-link="4"><small>04</small><span>Lire seulement les données disponibles</span></a>
 <a class="slide-link" href="#5" data-slide-link="5"><span>Exercice 04 · Annoncer l’état d’une requête</span></a></nav>
@@ -41,7 +41,7 @@
 </article>
 <article id="slide-2" class="slide-card" aria-labelledby="titre-1" hidden>
 <p class="question-kicker">Unions et narrowing<span class="pill">02 / 05</span></p>
-<div class="prose"><h2 id="titre-1">Comment préciser le type dans une branche ?</h2><p>Pour envoyer une confirmation, vous recevez soit une adresse e-mail, soit un numéro de téléphone. Avant de lire <code>email</code>, il faut savoir si cette propriété existe.</p>
+<div class="prose"><h2 id="titre-1">Préciser un type avec une condition</h2><p>Pour envoyer une confirmation, vous recevez soit une adresse e-mail, soit un numéro de téléphone. Avant de lire <code>email</code>, il faut savoir si cette propriété existe.</p>
 <pre><code class="language-ts"><span class="hljs-keyword">type</span> <span class="hljs-title class_">Recipient</span> = { <span class="hljs-attr">email</span>: <span class="hljs-built_in">string</span> } | { <span class="hljs-attr">phone</span>: <span class="hljs-built_in">string</span> }
 
 <span class="hljs-keyword">function</span> <span class="hljs-title function_">destination</span>(<span class="hljs-params"><span class="hljs-attr">contact</span>: <span class="hljs-title class_">Recipient</span></span>) {
@@ -54,19 +54,19 @@
 </article>
 <article id="slide-3" class="slide-card" aria-labelledby="titre-2" hidden>
 <p class="question-kicker">Unions et narrowing<span class="pill">03 / 05</span></p>
-<div class="prose"><h2 id="titre-2">Une seule situation à la fois</h2><p>Imaginez deux indicateurs, <code>isLoading</code> et <code>isAuthenticated</code>. S’ils valent tous les deux <code>true</code>, faut-il afficher « Vérification… » ou l’e-mail ? Pour notre écran, nous voulons choisir une seule situation à la fois.</p>
+<div class="prose"><h2 id="titre-2">Une seule situation à la fois</h2><p>Une <strong>union discriminée</strong> permet de représenter les différentes situations d’un écran avec une seule propriété commune. Une session peut être en cours de vérification, anonyme ou authentifiée.</p>
 <pre><code class="language-ts"><span class="hljs-keyword">type</span> <span class="hljs-title class_">Session</span> =
   | { <span class="hljs-attr">status</span>: <span class="hljs-string">&#x27;loading&#x27;</span> }
   | { <span class="hljs-attr">status</span>: <span class="hljs-string">&#x27;anonymous&#x27;</span> }
   | { <span class="hljs-attr">status</span>: <span class="hljs-string">&#x27;authenticated&#x27;</span>; <span class="hljs-attr">email</span>: <span class="hljs-built_in">string</span> }
 </code></pre>
 <figure class="route-map"><figcaption>Trois états possibles pour la session</figcaption><div class="route-parts"><span>loading<strong>Vérification…</strong></span><span>anonymous<strong>Se connecter</strong></span><span>authenticated<strong>Afficher l’e-mail</strong></span></div></figure>
-<p>Chaque variante possède une propriété <code>status</code> qui l’identifie. Cette <strong>union discriminée</strong> réserve <code>email</code> à la session connectée.</p>
+<p><code>status</code> identifie la variante. Seule la variante <code>'authenticated'</code> contient une adresse e-mail.</p>
 </div>
 </article>
 <article id="slide-4" class="slide-card" aria-labelledby="titre-3" hidden>
 <p class="question-kicker">Unions et narrowing<span class="pill">04 / 05</span></p>
-<div class="prose"><h2 id="titre-3">Lire seulement les données disponibles</h2><p>Une personne anonyme n’a pas d’e-mail à afficher. Comment écrire le message de bienvenue pour que TypeScript sache à quel moment l’adresse est disponible ?</p>
+<div class="prose"><h2 id="titre-3">Lire seulement les données disponibles</h2><p>Après un retour conditionnel, TypeScript écarte les cas déjà traités. Vous pouvez vous servir de cette propriété pour afficher un message adapté à la session.</p>
 <pre><code class="language-ts"><span class="hljs-keyword">function</span> <span class="hljs-title function_">greeting</span>(<span class="hljs-params"><span class="hljs-attr">session</span>: <span class="hljs-title class_">Session</span></span>) {
   <span class="hljs-keyword">if</span> (session.<span class="hljs-property">status</span> === <span class="hljs-string">&#x27;loading&#x27;</span>) <span class="hljs-keyword">return</span> <span class="hljs-string">&#x27;Vérification…&#x27;</span>
   <span class="hljs-keyword">if</span> (session.<span class="hljs-property">status</span> === <span class="hljs-string">&#x27;anonymous&#x27;</span>) <span class="hljs-keyword">return</span> <span class="hljs-string">&#x27;Se connecter&#x27;</span>

@@ -1,20 +1,26 @@
-## Qui doit retenir la sélection ?
-Vous cliquez sur la carte de Lin. Une coche apparaît sur sa carte et le bandeau affiche « Lin ». Depuis le bandeau, vous effacez la sélection. Comment la carte apprend-elle qu’elle doit retirer sa coche ?
+## Partager un état avec Zustand
+**Zustand** est une bibliothèque de gestion d’état. Elle permet à plusieurs composants de lire et de modifier une même donnée, même si ces composants sont éloignés dans l’arbre React.
 
-Si chaque composant garde sa propre copie du prénom, les deux copies peuvent se contredire. Où placeriez-vous un seul `useState` accessible aux deux cartes et au bandeau ?
+Prenons une liste d’étudiants. Une carte permet de choisir une personne et un bandeau affiche son nom. Les deux composants doivent rester synchronisés quand vous effacez la sélection depuis le bandeau.
 
-<details><summary>Vérifier mon raisonnement</summary>
+### Choisir où conserver la sélection
 
-Le parent commun peut conserver `selectedName`. Il transmet le nom et les fonctions de modification par les props. Pour trois composants proches, cette solution suffit.
+Si le bandeau et les cartes ont un parent commun proche, vous pouvez [remonter l’état](dashboard.html) dans ce parent. Lorsque plusieurs composants intermédiaires doivent transmettre la sélection, vous pouvez aussi utiliser [le contexte](contexte.html) ou un **store** Zustand.
 
-Si plusieurs composants intermédiaires transmettent le même choix, le contexte devient utile. Avec Zustand, chaque vue peut aussi lire directement la valeur qui l’intéresse dans un store partagé.
+Un store regroupe les données et les actions qui permettent de les modifier. Chaque composant choisit les données auxquelles il s’abonne.
 
-</details>
+### Installer Zustand
 
-Si la solution avec le parent reste difficile à expliquer, reprenez [les compteurs indépendants](etat.html#3) puis [le partage avec un contexte](contexte.html). Vous pouvez revenir ici après la soutenance.
+Dans un projet React avec Vite, exécutez la commande suivante.
 
-## Une sélection, trois composants
-Imaginons maintenant que le bandeau soit dans l’en-tête du site et les cartes au fond d’une liste. Avec Zustand, les trois composants peuvent consulter une même sélection. L’objet qui conserve le prénom et les actions pour le changer s’appelle un **store**.
+```bash
+npm install zustand@5
+```
+
+Vous pouvez aussi retrouver l’exemple complet dans `src/StudentChoice.jsx` de [l’archive des ateliers](exemples/ateliers.zip).
+
+## Créer un store
+La sélection contient un prénom et deux actions. `selectStudent` enregistre le prénom choisi. `clearSelection` le remplace par une chaîne vide.
 
 @schema store
 
@@ -22,7 +28,7 @@ Cliquez sur **Ada**, puis sur **Lin**. Observez la coche sur la carte et le text
 
 @atelier choice 255 Sélection partagée entre deux cartes et un bandeau
 
-Ouvrez `src/StudentChoice.jsx` dans [l’archive des ateliers](exemples/ateliers.zip). Zustand 5 y est déjà installé.
+Dans un projet Vite, placez ce code au début de **`src/App.jsx`**, en dehors des composants.
 
 ```jsx
 import { create } from 'zustand'
@@ -36,10 +42,8 @@ const useSelection = create(set => ({
 
 Le fichier crée le store une seule fois, en dehors des composants. `create` renvoie un Hook. `selectedName` est la donnée partagée. Les deux fonctions sont les actions qui la modifient avec `set`.
 
-## Suivre un clic sur Lin
-Quand vous cliquez sur Lin, la carte appelle `selectStudent('Lin')`. Le store remplace le prénom sélectionné. Comment chaque carte sait-elle si elle doit afficher une coche ?
-
-Dans `StudentChoice.jsx`, la fonction passée à `useSelection` choisit ce que le composant lit dans le store. On l’appelle un **sélecteur**.
+## Lire la sélection depuis deux composants
+La fonction que vous passez à `useSelection` s’appelle un **sélecteur**. Elle précise la partie du store dont le composant a besoin. Ajoutez cette carte à la suite du store dans `src/App.jsx`.
 
 ```jsx
 function StudentCard({ name }) {
@@ -51,7 +55,28 @@ function StudentCard({ name }) {
 }
 ```
 
-La carte de Lin lit un booléen, `state.selectedName === 'Lin'`. Le bandeau lit le prénom complet. Ces deux sélecteurs consultent le même store.
+Chaque carte lit un booléen pour savoir si elle doit afficher une coche. Le bandeau, lui, lit le prénom complet. Complétez le fichier avec les deux composants suivants.
+
+```jsx
+function Summary() {
+  const name = useSelection(state => state.selectedName)
+  const clear = useSelection(state => state.clearSelection)
+  return <>
+    <p>Sélection · {name || 'aucune'}</p>
+    <button onClick={clear}>Effacer la sélection</button>
+  </>
+}
+
+export default function App() {
+  return <>
+    <StudentCard name="Ada" />
+    <StudentCard name="Lin" />
+    <Summary />
+  </>
+}
+```
+
+Lancez `npm run dev`. Le tableau indique le résultat du sélecteur de chaque carte et le texte du bandeau.
 
 | Action | Carte Ada | Carte Lin | Bandeau |
 |---|---|---|---|
@@ -59,14 +84,14 @@ La carte de Lin lit un booléen, `state.selectedName === 'Lin'`. Le bandeau lit 
 | Cliquer sur Lin | faux | vrai | Lin |
 | Effacer | faux | faux | aucune |
 
-Après l’effacement, le sélecteur d’Ada donne encore `false`. Ce changement du store ne déclenche donc pas à lui seul un nouveau rendu de sa carte. Son parent pourrait toujours la refaire rendre.
+Après l’effacement, le sélecteur d’Ada donne encore `false`. Ce changement du store ne déclenche donc pas à lui seul un nouveau rendu de sa carte. Un rendu de son parent peut toutefois entraîner un nouveau rendu de la carte.
 
 **À vous** — Comment conserver plusieurs favoris simultanément ? Un tableau d’identifiants permet de retrouver les personnes dans la liste d’origine, même si leurs noms changent.
 
 ## @exercice 35
 
-## Pourquoi le compteur de favoris reste-t-il bloqué ?
-Vous ajoutez Lin aux favoris. Le tableau contient bien son identifiant, mais le compteur reste à zéro. Le sélecteur `state => state.ids` a-t-il reçu un autre tableau ?
+## Mettre à jour un tableau dans le store
+Lorsque vous ajoutez une personne aux favoris, le composant qui lit `state.ids` doit recevoir un nouveau tableau pour détecter le changement.
 
 `state.ids.push(id)` modifie le tableau sur place. Pour le sélecteur, la référence reste la même. Avec `set(state => ({ ids: [...state.ids, id] }))`, le store fournit un nouveau tableau.
 

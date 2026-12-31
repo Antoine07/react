@@ -17,7 +17,7 @@
 <div class="toolbar-actions"><button class="text-button" id="print">Imprimer / PDF ↗</button><button class="text-button mobile-only" id="toggle-outline" aria-expanded="false" aria-controls="outline">Sommaire ☰</button></div></div>
 <div class="progress-line"><span id="position" role="status" aria-live="polite">Slide 1 sur 4</span><span id="progress-label"></span></div><progress id="progress" max="4" value="1" aria-label="Progression du chapitre"></progress>
 <div class="learning-layout"><aside class="sidebar" id="outline"><p class="sidebar-title">DANS CE CHAPITRE</p><nav class="slide-list" aria-label="Sommaire des slides">
-<a class="slide-link" href="#1" data-slide-link="1"><small>01</small><span>Quel élément a changé ?</span></a>
+<a class="slide-link" href="#1" data-slide-link="1"><small>01</small><span>Typer un événement de saisie</span></a>
 <a class="slide-link" href="#2" data-slide-link="2"><small>02</small><span>Soumettre un formulaire</span></a>
 <a class="slide-link" href="#3" data-slide-link="3"><small>03</small><span>Une chaîne peut être vide</span></a>
 <a class="slide-link" href="#4" data-slide-link="4"><span>Exercice 07 · Valider une inscription</span></a></nav>
@@ -25,7 +25,7 @@
 <div class="content-column"><div id="slides">
 <article id="slide-1" class="slide-card" aria-labelledby="titre-0" >
 <p class="question-kicker">Formulaires et événements<span class="pill">01 / 04</span></p>
-<div class="prose"><h2 id="titre-0">Quel élément a changé ?</h2><p>Vous tapez « Lyon ». React appelle <code>updateCity</code> à chaque modification. Si vous déplacez cette fonction en dehors du JSX, comment lui indiquer que l’événement vient d’un champ de saisie ?</p>
+<div class="prose"><h2 id="titre-0">Typer un événement de saisie</h2><p>Pour un gestionnaire déclaré séparément, <code>ChangeEvent&lt;HTMLInputElement&gt;</code> précise que la modification provient d’un élément <code>input</code>. TypeScript peut alors vérifier les propriétés du champ.</p>
 <pre><code class="language-tsx"><span class="hljs-keyword">import</span> { useState, <span class="hljs-keyword">type</span> <span class="hljs-title class_">ChangeEvent</span> } <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;react&#x27;</span>
 
 <span class="hljs-keyword">function</span> <span class="hljs-title function_">CityField</span>(<span class="hljs-params"></span>) {
@@ -63,7 +63,9 @@
 </article>
 <article id="slide-3" class="slide-card" aria-labelledby="titre-2" hidden>
 <p class="question-kicker">Formulaires et événements<span class="pill">03 / 04</span></p>
-<div class="prose"><h2 id="titre-2">Une chaîne peut être vide</h2><p>Vous saisissez un espace. La valeur est bien de type <code>string</code>. Est-ce pour autant un nom de ville ? Décidons d’exiger au moins deux caractères après avoir supprimé les espaces au début et à la fin.</p>
+<div class="prose"><h2 id="titre-2">Une chaîne peut être vide</h2><p>Une chaîne de caractères peut être vide ou contenir uniquement des espaces. Pour exiger au moins deux caractères après nettoyage, vérifiez la saisie avec un schéma Zod.</p>
+<pre><code class="language-bash">npm install zod@4
+</code></pre>
 <pre><code class="language-ts"><span class="hljs-keyword">import</span> { z } <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;zod&#x27;</span>
 
 <span class="hljs-keyword">const</span> <span class="hljs-title class_">CitySchema</span> = z.<span class="hljs-title function_">object</span>({

@@ -13,16 +13,16 @@
 <div class="toolbar-actions"><button class="text-button" id="print">Imprimer / PDF ↗</button><button class="text-button mobile-only" id="toggle-outline" aria-expanded="false" aria-controls="outline">Sommaire ☰</button></div></div>
 <div class="progress-line"><span id="position" role="status" aria-live="polite">Slide 1 sur 5</span><span id="progress-label"></span></div><progress id="progress" max="5" value="1" aria-label="Progression du chapitre"></progress>
 <div class="learning-layout"><aside class="sidebar" id="outline"><p class="sidebar-title">DANS CE CHAPITRE</p><nav class="slide-list" aria-label="Sommaire des slides">
-<a class="slide-link" href="#1" data-slide-link="1"><small>01</small><span>Quel fichier faut-il modifier ?</span></a>
+<a class="slide-link" href="#1" data-slide-link="1"><small>01</small><span>Séparer l’affichage, les calculs et les requêtes</span></a>
 <a class="slide-link" href="#2" data-slide-link="2"><small>02</small><span>Ranger les fichiers par fonctionnalité</span></a>
 <a class="slide-link" href="#3" data-slide-link="3"><small>03</small><span>Quelles valeurs faut-il garder dans l’état ?</span></a>
-<a class="slide-link" href="#4" data-slide-link="4"><small>04</small><span>Une fonction de calcul peut-elle fonctionner sans écran ?</span></a>
+<a class="slide-link" href="#4" data-slide-link="4"><small>04</small><span>Extraire une fonction pure</span></a>
 <a class="slide-link" href="#5" data-slide-link="5"><span>Exercice 25 · Rechercher un livre sans React</span></a></nav>
 <p class="keyboard-note"><kbd>←</kbd> <kbd>→</kbd> Naviguer · <kbd>F</kbd> Plein écran</p><a class="source-link" href="projet.html">Projet fil rouge ↗</a><a class="source-link" href="ressources.html">Exemples et ressources ↗</a></aside>
 <div class="content-column"><div id="slides">
 <article id="slide-1" class="slide-card" aria-labelledby="titre-0" >
 <p class="question-kicker">Organiser le code<span class="pill">01 / 05</span></p>
-<div class="prose"><h2 id="titre-0">Quel fichier faut-il modifier ?</h2><p>On vous demande de renommer le bouton « +1 » en « Valider ». Vous ouvrez <code>Counter.jsx</code>, puis vous changez son texte. Le lendemain, la limite passe de cinq exercices à dix. Suffit-il de modifier le même fichier ?</p>
+<div class="prose"><h2 id="titre-0">Séparer l’affichage, les calculs et les requêtes</h2><p>Un composant peut afficher un bouton, calculer un score et envoyer une requête. À mesure que l’application grandit, vous pouvez extraire les calculs et les requêtes dans des fonctions distinctes. Chaque modification devient alors plus facile à localiser et à tester.</p>
 <div class="table-wrap"><table>
 <thead>
 <tr>
@@ -45,12 +45,11 @@
 </tr>
 </tbody>
 </table></div>
-<p>Séparer ces rôles permet de retrouver rapidement le code à modifier.</p>
 </div>
 </article>
 <article id="slide-2" class="slide-card" aria-labelledby="titre-1" hidden>
 <p class="question-kicker">Organiser le code<span class="pill">02 / 05</span></p>
-<div class="prose"><h2 id="titre-1">Ranger les fichiers par fonctionnalité</h2><p>Imaginez que vous deviez retrouver tout ce qui concerne les étudiants. Une façon de vous simplifier la tâche consiste à ranger côte à côte la liste, ses cartes et les règles de calcul.</p>
+<div class="prose"><h2 id="titre-1">Ranger les fichiers par fonctionnalité</h2><p>Une organisation par fonctionnalité rassemble les fichiers que vous modifiez souvent ensemble. Ici, la liste des étudiants, les cartes et leurs règles de calcul partagent un dossier.</p>
 <pre><code class="language-text">src/
   main.jsx
   app/App.jsx
@@ -72,8 +71,7 @@
 </article>
 <article id="slide-3" class="slide-card" aria-labelledby="titre-2" hidden>
 <p class="question-kicker">Organiser le code<span class="pill">03 / 05</span></p>
-<div class="prose"><h2 id="titre-2">Quelles valeurs faut-il garder dans l’état ?</h2><p>Ada a deux points et Lin en a un. Vous tapez « Lin ». Une seule carte reste visible. Le total de la classe doit-il passer de <strong>3</strong> à <strong>1</strong> ?</p>
-<p>La recherche change ce que vous voyez. Les points d’Ada comptent toujours. Pour obtenir les deux résultats, partez de la liste complète.</p>
+<div class="prose"><h2 id="titre-2">Quelles valeurs faut-il garder dans l’état ?</h2><p>Un état bien choisi contient juste assez d’informations pour décrire l’interface. Par exemple, la liste des étudiants et le texte de la recherche suffisent pour calculer les cartes visibles et le total de la classe.</p>
 <div class="table-wrap"><table>
 <thead>
 <tr>
@@ -106,7 +104,7 @@
 </article>
 <article id="slide-4" class="slide-card" aria-labelledby="titre-3" hidden>
 <p class="question-kicker">Organiser le code<span class="pill">04 / 05</span></p>
-<div class="prose"><h2 id="titre-3">Une fonction de calcul peut-elle fonctionner sans écran ?</h2><p>« Afficher les livres à moins de 20 € » semble simple. Que faire d’un livre à 20 € exactement ? Pour trancher cette question, on peut isoler la règle et l’essayer sur deux livres.</p>
+<div class="prose"><h2 id="titre-3">Extraire une fonction pure</h2><p>Une <strong>fonction pure</strong> renvoie le même résultat pour les mêmes arguments et ne modifie rien en dehors d’elle. Pour tester une règle de prix, vous pouvez donc l’appeler avec quelques livres, indépendamment de React.</p>
 <pre><code class="language-js"><span class="hljs-keyword">const</span> books = [
   { <span class="hljs-attr">title</span>: <span class="hljs-string">&#x27;Dune&#x27;</span>, <span class="hljs-attr">price</span>: <span class="hljs-number">12</span> },
   { <span class="hljs-attr">title</span>: <span class="hljs-string">&#x27;Fondation&#x27;</span>, <span class="hljs-attr">price</span>: <span class="hljs-number">20</span> }
@@ -119,7 +117,7 @@
 <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-title function_">belowPrice</span>(books, <span class="hljs-number">20</span>)) <span class="hljs-comment">// [{ title: &#x27;Dune&#x27;, price: 12 }]</span>
 <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(books.<span class="hljs-property">length</span>)          <span class="hljs-comment">// 2</span>
 </code></pre>
-<p>La fonction utilise seulement ses arguments et laisse la liste intacte. On dit qu’elle est <strong>pure</strong>. Le composant pourra afficher le résultat.</p>
+<p><code>filter</code> produit un nouveau tableau qui contient uniquement Dune. Le composant peut afficher ce résultat tout en conservant les deux livres de départ.</p>
 <p><strong>Erreur fréquente</strong> — Avec <code>&lt;=</code>, Fondation apparaît aussi. Un exemple au prix exact de 20 € permet de repérer l’erreur.</p>
 <details><summary>Où ranger le code qui contacte un serveur ?</summary>
 Placez le code commun dans `services/http.js`. Le paramètre nommé `path` est un chemin relatif à l’API du projet.

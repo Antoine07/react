@@ -8,21 +8,22 @@
 <header class="site-header"><a class="brand" href="index.html"><span class="brand-icon" aria-hidden="true">r.</span> Le labo React <span class="brand-course">/ CODA</span></a>
 <nav class="header-actions" aria-label="Navigation principale"><a class="back-link" href="index.html#j1">← Le parcours</a><button class="icon-button" id="fullscreen" title="Plein écran (F)" aria-label="Passer en plein écran">⤢</button></nav></header>
 <main class="learning-main" id="contenu">
-<div class="page-heading"><div><p class="eyebrow">Jour 1 / Fondamentaux · Événements</p><h1>JavaScript et le DOM</h1><p>Pourquoi le nombre affiché reste-t-il à zéro après un clic ?</p></div><span class="chapter-count">5 slides</span></div>
+<div class="page-heading"><div><p class="eyebrow">Jour 1 / Fondamentaux · Événements</p><h1>JavaScript et le DOM</h1><p>Utilisez le DOM pour mettre à jour le score et désactiver le bouton au cinquième clic.</p></div><span class="chapter-count">5 slides</span></div>
 <div class="deck-toolbar"><div class="mode-switch" role="group" aria-label="Mode d’affichage"><button id="mode-slides" aria-pressed="true">Slides</button><button id="mode-reading" aria-pressed="false">Lecture continue</button></div>
 <div class="toolbar-actions"><button class="text-button" id="print">Imprimer / PDF ↗</button><button class="text-button mobile-only" id="toggle-outline" aria-expanded="false" aria-controls="outline">Sommaire ☰</button></div></div>
 <div class="progress-line"><span id="position" role="status" aria-live="polite">Slide 1 sur 5</span><span id="progress-label"></span></div><progress id="progress" max="5" value="1" aria-label="Progression du chapitre"></progress>
 <div class="learning-layout"><aside class="sidebar" id="outline"><p class="sidebar-title">DANS CE CHAPITRE</p><nav class="slide-list" aria-label="Sommaire des slides">
-<a class="slide-link" href="#1" data-slide-link="1"><small>01</small><span>Pourquoi modifier une variable ne change-t-il pas la page ?</span></a>
-<a class="slide-link" href="#2" data-slide-link="2"><small>02</small><span>Le DOM · Où écrire le nouveau nombre ?</span></a>
+<a class="slide-link" href="#1" data-slide-link="1"><small>01</small><span>Modifier la page après un clic</span></a>
+<a class="slide-link" href="#2" data-slide-link="2"><small>02</small><span>Retrouver un élément dans le DOM</span></a>
 <a class="slide-link" href="#3" data-slide-link="3"><small>03</small><span>Mettre à jour le nombre et le bouton ensemble</span></a>
-<a class="slide-link" href="#4" data-slide-link="4"><small>04</small><span>Pourquoi le compteur s’arrête-t-il à cinq ?</span></a>
+<a class="slide-link" href="#4" data-slide-link="4"><small>04</small><span>Limiter le compteur à cinq</span></a>
 <a class="slide-link" href="#5" data-slide-link="5"><span>Exercice 01 · Créer un compteur en JavaScript</span></a></nav>
 <p class="keyboard-note"><kbd>←</kbd> <kbd>→</kbd> Naviguer · <kbd>F</kbd> Plein écran</p><a class="source-link" href="projet.html">Projet fil rouge ↗</a><a class="source-link" href="ressources.html">Exemples et ressources ↗</a></aside>
 <div class="content-column"><div id="slides">
 <article id="slide-1" class="slide-card" aria-labelledby="titre-0" >
 <p class="question-kicker">JavaScript et le DOM<span class="pill">01 / 05</span></p>
-<div class="prose"><h2 id="titre-0">Pourquoi modifier une variable ne change-t-il pas la page ?</h2><p>Vous voulez compter les clics sur un bouton. Pour vérifier votre programme, vous affichez le nombre à deux endroits, dans la page et dans la console du navigateur. Après deux clics, la console indique bien 2. Pourquoi la page indique-t-elle toujours 0 ?</p>
+<div class="prose"><h2 id="titre-0">Modifier la page après un clic</h2><p>Le navigateur utilise le <strong>DOM</strong> pour représenter les éléments d’une page. Pour modifier ce que voit l’utilisateur, vous pouvez agir sur ces éléments depuis JavaScript.</p>
+<p>Ce premier compteur illustre la différence entre une valeur dans le programme et le texte de la page. Copiez le code dans <code>index.html</code>, ouvrez le fichier dans votre navigateur, puis cliquez deux fois sur « +1 » en observant la console.</p>
 <pre><code class="language-html"><span class="hljs-tag">&lt;<span class="hljs-name">output</span>&gt;</span>0<span class="hljs-tag">&lt;/<span class="hljs-name">output</span>&gt;</span>
 <span class="hljs-tag">&lt;<span class="hljs-name">button</span>&gt;</span>+1<span class="hljs-tag">&lt;/<span class="hljs-name">button</span>&gt;</span>
 <span class="hljs-tag">&lt;<span class="hljs-name">script</span>&gt;</span><span class="language-javascript">
@@ -33,12 +34,12 @@
   }
 </span><span class="hljs-tag">&lt;/<span class="hljs-name">script</span>&gt;</span>
 </code></pre>
-<p>Le premier <code>0</code> est du texte dans le HTML. L’autre est la valeur initiale de <code>count</code> dans le programme. Ils se ressemblent, mais aucun lien ne les unit. À chaque clic, seule la variable change. Comment écrire sa nouvelle valeur dans la page ?</p>
+<p>La console affiche 1 puis 2. La page affiche toujours 0. Le gestionnaire du clic modifie <code>count</code>, mais aucune instruction ne copie sa valeur dans <code>&lt;output&gt;</code>.</p>
 </div>
 </article>
 <article id="slide-2" class="slide-card" aria-labelledby="titre-1" hidden>
 <p class="question-kicker">JavaScript et le DOM<span class="pill">02 / 05</span></p>
-<div class="prose"><h2 id="titre-1">Le DOM · Où écrire le nouveau nombre ?</h2><p>Pour changer ce que vous voyez, il faut retrouver l’élément qui affiche le nombre. Quand il lit le HTML, le navigateur construit une représentation de la page en mémoire. C’est le <strong>DOM</strong> (<em>Document Object Model</em>). Vous pouvez le parcourir comme un arbre. Ici, le bouton et le compteur ont le même parent, <code>body</code>.</p>
+<div class="prose"><h2 id="titre-1">Retrouver un élément dans le DOM</h2><p>Le DOM (<em>Document Object Model</em>) organise les éléments de la page en arbre. Dans cet exemple, <code>output</code> et <code>button</code> sont deux enfants de <code>body</code>.</p>
 <figure class="dg" data-diagram="dom"><figcaption>Pourquoi la page affiche-t-elle encore 0 ?</figcaption><div class="dg-row"><div class="dg-column"><span class="dg-label">Mémoire JavaScript</span><div class="dg-node state"><b>count</b><span><strong data-out="count">2</strong></span></div></div><div class="dg-column"><span class="dg-label">Extrait du DOM</span><div class="dg-tree"><div class="dg-node dom"><b>&lt;body&gt;</b></div><div class="dg-fork"><div><div class="dg-node dom"><b>&lt;output&gt;</b><span><strong data-out="shown">0</strong></span></div></div><div><div class="dg-node dom"><b>&lt;button&gt;</b><span>+1</span></div></div></div></div></div></div><div class="dg-controls">À l’écran<strong data-out="shown">0</strong><button type="button" data-do="add">+1</button><button type="button" data-do="write">output.textContent = count</button></div><div class="dg-status" role="status">Après deux clics, la variable vaut 2. Mettez le texte à jour, puis cliquez encore sur « +1 ».</div></figure>
 <pre><code class="language-js"><span class="hljs-keyword">const</span> output = <span class="hljs-variable language_">document</span>.<span class="hljs-title function_">querySelector</span>(<span class="hljs-string">&#x27;output&#x27;</span>)
 output.<span class="hljs-property">textContent</span> = count
@@ -48,8 +49,8 @@ output.<span class="hljs-property">textContent</span> = count
 </article>
 <article id="slide-3" class="slide-card" aria-labelledby="titre-2" hidden>
 <p class="question-kicker">JavaScript et le DOM<span class="pill">03 / 05</span></p>
-<div class="prose"><h2 id="titre-2">Mettre à jour le nombre et le bouton ensemble</h2><p>Le compteur s’arrête à cinq. Tant qu’il vaut 4, vous pouvez encore cliquer. Au clic suivant, il faut à la fois afficher 5 et désactiver le bouton. Que risquez-vous d’oublier si vous ajoutez ensuite une remise à zéro ?</p>
-<p>Gardez les balises du compteur et remplacez le contenu du script. Regroupons les deux écritures dans une fonction. Chaque fois que le score change, <code>renderCounter</code> remet le nombre et le bouton en accord.</p>
+<div class="prose"><h2 id="titre-2">Mettre à jour le nombre et le bouton ensemble</h2><p>Le compteur s’arrête à cinq. Un même nombre détermine à la fois le texte à afficher et la possibilité de cliquer. Regroupez ces deux opérations dans <code>renderCounter</code> pour les appliquer à chaque changement de score.</p>
+<p>Conservez les balises du compteur et remplacez le contenu du script par le code suivant.</p>
 <pre><code class="language-js"><span class="hljs-keyword">let</span> count = <span class="hljs-number">0</span>
 <span class="hljs-keyword">const</span> button = <span class="hljs-variable language_">document</span>.<span class="hljs-title function_">querySelector</span>(<span class="hljs-string">&#x27;button&#x27;</span>)
 <span class="hljs-keyword">const</span> output = <span class="hljs-variable language_">document</span>.<span class="hljs-title function_">querySelector</span>(<span class="hljs-string">&#x27;output&#x27;</span>)
@@ -68,7 +69,7 @@ button.<span class="hljs-title function_">addEventListener</span>(<span class="h
 </article>
 <article id="slide-4" class="slide-card" aria-labelledby="titre-3" hidden>
 <p class="question-kicker">JavaScript et le DOM<span class="pill">04 / 05</span></p>
-<div class="prose"><h2 id="titre-3">Pourquoi le compteur s’arrête-t-il à cinq ?</h2><p>Cliquez cinq fois. Le bouton devient gris et le compteur reste à 5.</p>
+<div class="prose"><h2 id="titre-3">Limiter le compteur à cinq</h2><p>Cliquez cinq fois. Le bouton devient gris et le compteur reste à 5.</p>
 <div data-lab><iframe title="Compteur · Étape 1" src="exemples/01.html" class=""></iframe>
 <details><summary>Modifier le code et tester</summary>
 <textarea class="editor" aria-label="Code de la démonstration" rows="12" spellcheck="false">let count = 0
