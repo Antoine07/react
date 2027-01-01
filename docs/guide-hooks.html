@@ -8,26 +8,27 @@
 <header class="site-header"><a class="brand" href="index.html"><span class="brand-icon" aria-hidden="true">r.</span> Le labo React <span class="brand-course">/ CODA</span></a>
 <nav class="header-actions" aria-label="Navigation principale"><a class="back-link" href="index.html#j2">← Le parcours</a><button class="icon-button" id="fullscreen" title="Plein écran (F)" aria-label="Passer en plein écran">⤢</button></nav></header>
 <main class="learning-main" id="contenu">
-<div class="page-heading"><div><p class="eyebrow">Jour 2 / Interactions · État, DOM et effets</p><h1>Quatre Hooks en pratique</h1><p>Utilisez useState, useRef, useEffect et useMemo pour répondre à quatre besoins différents.</p></div><span class="chapter-count">11 slides</span></div>
+<div class="page-heading"><div><p class="eyebrow">Jour 2 / Interactions · État, DOM et effets</p><h1>Quatre Hooks en pratique</h1><p>Utilisez useState, useRef, useEffect et useMemo pour répondre à quatre besoins différents.</p></div><span class="chapter-count">12 slides</span></div>
 <div class="deck-toolbar"><div class="mode-switch" role="group" aria-label="Mode d’affichage"><button id="mode-slides" aria-pressed="true">Slides</button><button id="mode-reading" aria-pressed="false">Lecture continue</button></div>
 <div class="toolbar-actions"><button class="text-button" id="print">Imprimer / PDF ↗</button><button class="text-button mobile-only" id="toggle-outline" aria-expanded="false" aria-controls="outline">Sommaire ☰</button></div></div>
-<div class="progress-line"><span id="position" role="status" aria-live="polite">Slide 1 sur 11</span><span id="progress-label"></span></div><progress id="progress" max="11" value="1" aria-label="Progression du chapitre"></progress>
+<div class="progress-line"><span id="position" role="status" aria-live="polite">Slide 1 sur 12</span><span id="progress-label"></span></div><progress id="progress" max="12" value="1" aria-label="Progression du chapitre"></progress>
 <div class="learning-layout"><aside class="sidebar" id="outline"><p class="sidebar-title">DANS CE CHAPITRE</p><nav class="slide-list" aria-label="Sommaire des slides">
 <a class="slide-link" href="#1" data-slide-link="1"><small>01</small><span>Choisir un Hook en fonction du besoin</span></a>
 <a class="slide-link" href="#2" data-slide-link="2"><small>02</small><span>useState · Conserver la saisie</span></a>
 <a class="slide-link" href="#3" data-slide-link="3"><small>03</small><span>Calculer les résultats pendant le rendu</span></a>
-<a class="slide-link" href="#4" data-slide-link="4"><small>04</small><span>useRef · Replacer le curseur dans un champ</span></a>
+<a class="slide-link" href="#4" data-slide-link="4"><small>04</small><span>useRef · Cibler un champ ou conserver une valeur</span></a>
 <a class="slide-link" href="#5" data-slide-link="5"><span>Exercice 09 · Placer le curseur dans le premier champ vide</span></a>
-<a class="slide-link" href="#6" data-slide-link="6"><small>06</small><span>useEffect · Démarrer et arrêter un minuteur</span></a>
-<a class="slide-link" href="#7" data-slide-link="7"><span>Exercice 10 · Créer un compte à rebours</span></a>
-<a class="slide-link" href="#8" data-slide-link="8"><small>08</small><span>useMemo · Réutiliser le résultat d’un calcul</span></a>
-<a class="slide-link" href="#9" data-slide-link="9"><span>Exercice 11 · Éviter un tri inutile avec useMemo</span></a>
-<a class="slide-link" href="#10" data-slide-link="10"><span>Exercice 12 · Choisir entre calcul, clic et effet</span></a>
-<a class="slide-link" href="#11" data-slide-link="11"><small>11</small><span>Récapitulatif · Quel Hook choisir ?</span></a></nav>
+<a class="slide-link" href="#6" data-slide-link="6"><span>Exercice 09A · Compter les recherches avec useRef</span></a>
+<a class="slide-link" href="#7" data-slide-link="7"><small>07</small><span>useEffect · Démarrer et arrêter un minuteur</span></a>
+<a class="slide-link" href="#8" data-slide-link="8"><span>Exercice 10 · Créer un compte à rebours</span></a>
+<a class="slide-link" href="#9" data-slide-link="9"><small>09</small><span>useMemo · Réutiliser le résultat d’un calcul</span></a>
+<a class="slide-link" href="#10" data-slide-link="10"><span>Exercice 11 · Éviter un tri inutile avec useMemo</span></a>
+<a class="slide-link" href="#11" data-slide-link="11"><span>Exercice 12 · Choisir entre calcul, clic et effet</span></a>
+<a class="slide-link" href="#12" data-slide-link="12"><small>12</small><span>Récapitulatif · Quel Hook choisir ?</span></a></nav>
 <p class="keyboard-note"><kbd>←</kbd> <kbd>→</kbd> Naviguer · <kbd>F</kbd> Plein écran</p><a class="source-link" href="projet.html">Projet fil rouge ↗</a><a class="source-link" href="ressources.html">Exemples et ressources ↗</a></aside>
 <div class="content-column"><div id="slides">
 <article id="slide-1" class="slide-card" aria-labelledby="titre-0" >
-<p class="question-kicker">Quatre Hooks en pratique<span class="pill">01 / 11</span></p>
+<p class="question-kicker">Quatre Hooks en pratique<span class="pill">01 / 12</span></p>
 <div class="prose"><h2 id="titre-0">Choisir un Hook en fonction du besoin</h2><p>Un champ de recherche peut afficher le texte saisi, reprendre le focus après un clic et indiquer le nombre de résultats. Ces opérations n’ont pas toutes besoin d’un Hook.</p>
 <div class="table-wrap"><table>
 <thead>
@@ -51,11 +52,11 @@
 </tr>
 <tr>
 <td>Synchroniser un minuteur avec le bouton Pause</td>
-<td><a href="guide-hooks.html#6">useEffect</a></td>
+<td><a href="guide-hooks.html#7">useEffect</a></td>
 </tr>
 <tr>
 <td>Réutiliser le résultat d’un tri coûteux</td>
-<td><a href="guide-hooks.html#8">useMemo</a></td>
+<td><a href="guide-hooks.html#9">useMemo</a></td>
 </tr>
 </tbody>
 </table></div>
@@ -67,7 +68,7 @@
 </div>
 </article>
 <article id="slide-2" class="slide-card" aria-labelledby="titre-1" hidden>
-<p class="question-kicker">Quatre Hooks en pratique<span class="pill">02 / 11</span></p>
+<p class="question-kicker">Quatre Hooks en pratique<span class="pill">02 / 12</span></p>
 <div class="prose"><h2 id="titre-1">useState · Conserver la saisie</h2><p><code>useState</code> associe une valeur d’état à un composant. Il renvoie la valeur disponible pour le rendu en cours et une fonction qui permet de demander sa mise à jour.</p>
 <pre><code class="language-jsx"><span class="hljs-keyword">const</span> [query, setQuery] = <span class="hljs-title class_">React</span>.<span class="hljs-title function_">useState</span>(<span class="hljs-string">&#x27;&#x27;</span>)
 </code></pre>
@@ -148,7 +149,7 @@ ReactDOM.createRoot(document.getElementById('root')).render(&lt;CitySearch /&gt;
 </div>
 </article>
 <article id="slide-3" class="slide-card" aria-labelledby="titre-2" hidden>
-<p class="question-kicker">Quatre Hooks en pratique<span class="pill">03 / 11</span></p>
+<p class="question-kicker">Quatre Hooks en pratique<span class="pill">03 / 12</span></p>
 <div class="prose"><h2 id="titre-2">Calculer les résultats pendant le rendu</h2><p>Le texte saisi peut changer indépendamment de la liste des villes. En revanche, la liste visible et le nombre de résultats se déduisent entièrement de ces deux données.</p>
 <p>Dans le composant de <a href="guide-hooks.html#2">la recherche</a>, le tableau <code>cities</code> contient Lyon, Nantes et Nice. Juste après l’appel à <code>useState</code>, le composant effectue ce calcul.</p>
 <pre><code class="language-jsx"><span class="hljs-keyword">const</span> searchTerm = query.<span class="hljs-title function_">trim</span>().<span class="hljs-title function_">toLowerCase</span>()
@@ -174,8 +175,8 @@ ReactDOM.createRoot(document.getElementById('root')).render(&lt;CitySearch /&gt;
 </div>
 </article>
 <article id="slide-4" class="slide-card" aria-labelledby="titre-3" hidden>
-<p class="question-kicker">Quatre Hooks en pratique<span class="pill">04 / 11</span></p>
-<div class="prose"><h2 id="titre-3">useRef · Replacer le curseur dans un champ</h2><p>Le bouton « Effacer » réalise deux opérations. Il vide le texte affiché et rend le focus au champ pour que vous puissiez écrire de nouveau. La première opération utilise l’état. La seconde nécessite un accès à l’élément du DOM.</p>
+<p class="question-kicker">Quatre Hooks en pratique<span class="pill">04 / 12</span></p>
+<div class="prose"><h2 id="titre-3">useRef · Cibler un champ ou conserver une valeur</h2><p>Le bouton « Effacer » réalise deux opérations. Il vide le texte affiché et rend le focus au champ pour que vous puissiez écrire de nouveau. La première opération utilise l’état. La seconde nécessite un accès à l’élément du DOM.</p>
 <h3>Relier une référence au champ</h3>
 <p><code>useRef</code> renvoie un objet que React conserve entre les rendus. Sa propriété <code>current</code> vaut initialement <code>null</code>.</p>
 <pre><code class="language-jsx"><span class="hljs-keyword">const</span> inputId = <span class="hljs-title class_">React</span>.<span class="hljs-title function_">useId</span>()
@@ -236,7 +237,9 @@ ReactDOM.createRoot(document.getElementById('root')).render(
 <script src="exemples/lib/jsx.js"></script>
 </template>
 <a class="source" href="exemples/fields.html" target="_blank" rel="noopener">Ouvrir l’exemple seul ↗</a></div>
-<p>Modifier <code>current</code> ne déclenche aucun rendu. Utilisez l’état pour le texte que React doit afficher et la référence pour accéder au champ.</p>
+<h3>Conserver une valeur entre deux clics</h3>
+<p>Une référence peut aussi contenir un nombre. Avec <code>useRef(0)</code>, sa propriété <code>current</code> vaut initialement <code>0</code>. React conserve le même objet entre les rendus du composant. Modifier <code>current</code> ne déclenche pas de nouveau rendu.</p>
+<p>Dans une recherche, la saisie détermine ce que le champ affiche. Elle appartient donc à l’état. Le nombre de recherches peut rester dans une référence si vous le consultez uniquement dans la console au clic. Pour afficher un compteur qui se met à jour à chaque clic, utilisez plutôt <code>useState</code>.</p>
 <details><summary>Que devient la référence si le champ disparaît ?</summary>
 <figure class="dg" data-diagram="ref"><figcaption>Quel champ la référence désigne-t-elle ?</figcaption><div class="dg-flow"><div class="dg-node state"><b>useRef</b><span>inputRef.current</span></div><svg class="dg-link" width="32" height="22" aria-hidden="true" viewBox="0 0 32 22"><path d="M3 11H28M21 4L28 11L21 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="dg-node dom"><b>Élément du DOM</b><span>&lt;input&gt;</span></div><svg class="dg-link" width="32" height="22" aria-hidden="true" viewBox="0 0 32 22"><path d="M3 11H28M21 4L28 11L21 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="dg-node dom"><b>Champ visible</b><span><input aria-label="Prénom de démonstration" value="Ada"></span></div></div><div class="dg-controls"><button type="button" data-do="focus">Placer le curseur</button><button type="button" data-do="toggle">Retirer le champ</button></div><div class="dg-status" role="status">Donnez le focus au champ puis retirez-le. Le composant reste présent.</div></figure>
 <p>Quand React retire le champ, <code>inputRef.current</code> redevient <code>null</code>. Si le bouton reste accessible sans le champ, <code>inputRef.current?.focus()</code> évite d’appeler la méthode sur une valeur absente.</p>
@@ -245,18 +248,27 @@ ReactDOM.createRoot(document.getElementById('root')).render(
 <p>Chaque instance de <code>SearchField</code> reçoit un identifiant unique. Elle utilise le même identifiant pour le <code>htmlFor</code> de l’étiquette et le <code>id</code> du champ. Cliquer sur « Groupe B » active ainsi le champ du groupe B.</p>
 <p><a href="https://fr.react.dev/reference/react/useId">Créer des identifiants avec useId</a></p>
 </details>
-<p><a href="https://fr.react.dev/reference/react/useRef">Accéder au DOM avec useRef</a></p>
+<p><a href="https://fr.react.dev/reference/react/useRef">Conserver une valeur avec useRef</a></p>
 </div>
 </article>
 <article id="slide-5" class="slide-card exercise" aria-labelledby="titre-4" hidden>
-<p class="question-kicker">Pratique<span class="pill">Diapo 05 / 11</span></p>
+<p class="question-kicker">Pratique<span class="pill">Diapo 05 / 12</span></p>
 <div class="prose"><h2 id="titre-4">Exercice 09 · Placer le curseur dans le premier champ vide</h2><p>Créez un formulaire de livraison avec deux champs, « Rue » et « Ville », et un bouton « Valider ». Utilisez <code>useRef</code> pour placer le curseur dans le premier champ vide à la validation.</p>
 <p><strong>Essai</strong> — Validez sans rien remplir. Le curseur arrive dans « Rue ». Renseignez la rue et validez de nouveau. Le curseur passe dans « Ville ». Une fois les deux champs remplis, affichez « Adresse complète ».</p>
 </div>
 </article>
-<article id="slide-6" class="slide-card" aria-labelledby="titre-5" hidden>
-<p class="question-kicker">Quatre Hooks en pratique<span class="pill">06 / 11</span></p>
-<div class="prose"><h2 id="titre-5">useEffect · Démarrer et arrêter un minuteur</h2><p>Un <strong>effet</strong> synchronise un composant avec un système extérieur à React. Le chronomètre utilise un minuteur du navigateur. Une fois créé, le minuteur continue à fonctionner jusqu’à ce qu’on l’arrête.</p>
+<article id="slide-6" class="slide-card exercise" aria-labelledby="titre-5" hidden>
+<p class="question-kicker">Application<span class="pill">Diapo 06 / 12</span></p>
+<div class="prose"><h2 id="titre-5">Exercice 09A · Compter les recherches avec useRef</h2><p>Créez un champ de recherche et un bouton « Rechercher ». Conservez la saisie avec <code>useState</code> et le nombre de recherches avec <code>useRef</code>. À chaque clic, affichez dans la console le texte saisi et le nombre total de recherches.</p>
+<p><strong>Essai</strong> — Tapez « React » et cliquez deux fois. La console indique 1 puis 2. Remplacez « React » par « Vite ». La saisie seule ne produit aucun message. Au clic suivant, la console affiche les deux lignes suivantes.</p>
+<pre><code class="language-text">Recherche : Vite
+Nombre de recherches : 3
+</code></pre>
+</div>
+</article>
+<article id="slide-7" class="slide-card" aria-labelledby="titre-6" hidden>
+<p class="question-kicker">Quatre Hooks en pratique<span class="pill">07 / 12</span></p>
+<div class="prose"><h2 id="titre-6">useEffect · Démarrer et arrêter un minuteur</h2><p>Un <strong>effet</strong> synchronise un composant avec un système extérieur à React. Le chronomètre utilise un minuteur du navigateur. Une fois créé, le minuteur continue à fonctionner jusqu’à ce qu’on l’arrête.</p>
 <p>Dans le composant <code>Stopwatch</code>, <code>seconds</code> contient le temps écoulé et <code>running</code> indique si le chronomètre doit fonctionner. Un clic sur « Démarrer » change <code>running</code>. Le navigateur se charge ensuite de déclencher les mises à jour successives du temps.</p>
 <div data-lab><iframe title="Chronomètre de l’exercice" src="exemples/timer.html" class="double"></iframe>
 <details><summary>Modifier le code et tester</summary>
@@ -396,19 +408,19 @@ ReactDOM.createRoot(document.getElementById('root')).render(&lt;App /&gt;)</text
 </code></pre>
 <p>Ici, l’effet n’utilise aucune valeur réactive susceptible de changer entre les rendus. Le tableau vide <code>[]</code> convient. Masquer l’horloge retire <code>Clock</code> de la page et arrête son minuteur. Réaffichez-la pour lire l’heure actuelle.</p>
 </details>
-<p><a href="https://fr.react.dev/reference/react/useEffect">Synchroniser un composant avec useEffect</a></p>
+<p><a href="https://fr.react.dev/reference/react/useEffect">Synchroniser un composant avec useEffect</a> · <a href="patterns.html#4">Annuler une recherche de villes</a></p>
 </div>
 </article>
-<article id="slide-7" class="slide-card exercise" aria-labelledby="titre-6" hidden>
-<p class="question-kicker">Application<span class="pill">Diapo 07 / 11</span></p>
-<div class="prose"><h2 id="titre-6">Exercice 10 · Créer un compte à rebours</h2><p>Avec <code>useEffect</code>, créez un compte à rebours de 30 secondes avec les commandes « Démarrer », « Pause », « Reprendre » et « Recommencer ».</p>
+<article id="slide-8" class="slide-card exercise" aria-labelledby="titre-7" hidden>
+<p class="question-kicker">Application<span class="pill">Diapo 08 / 12</span></p>
+<div class="prose"><h2 id="titre-7">Exercice 10 · Créer un compte à rebours</h2><p>Avec <code>useEffect</code>, créez un compte à rebours de 30 secondes avec les commandes « Démarrer », « Pause », « Reprendre » et « Recommencer ».</p>
 <p>À zéro, le décompte s’arrête et affiche « Temps écoulé ». « Recommencer » revient à 30 secondes, en pause.</p>
 <p><strong>Essai</strong> — Après plusieurs pauses, le décompte doit toujours avancer d’une seconde à la fois. Il ne descend jamais sous zéro.</p>
 </div>
 </article>
-<article id="slide-8" class="slide-card" aria-labelledby="titre-7" hidden>
-<p class="question-kicker">Quatre Hooks en pratique<span class="pill">08 / 11</span></p>
-<div class="prose"><h2 id="titre-7">useMemo · Réutiliser le résultat d’un calcul</h2><p><code>useMemo</code> permet de réutiliser le résultat d’un calcul pur entre deux rendus. Cette optimisation est utile si le calcul ralentit l’interface et que ses données changent peu.</p>
+<article id="slide-9" class="slide-card" aria-labelledby="titre-8" hidden>
+<p class="question-kicker">Quatre Hooks en pratique<span class="pill">09 / 12</span></p>
+<div class="prose"><h2 id="titre-8">useMemo · Réutiliser le résultat d’un calcul</h2><p><code>useMemo</code> permet de réutiliser le résultat d’un calcul pur entre deux rendus. Cette optimisation est utile si le calcul ralentit l’interface et que ses données changent peu.</p>
 <p>Le catalogue contient 20 000 cours. <code>searchCourses(query)</code> filtre les titres et les trie. Une nouvelle saisie modifie les résultats. Un changement de thème modifie uniquement les couleurs.</p>
 <h3>Observer le calcul</h3>
 <p>Dans cette démonstration, le composant commence par exécuter <code>const results = searchCourses(query)</code> à chaque rendu. Ouvrez la console, tapez « SQL », puis changez de thème. La liste contient toujours 5 000 cours, mais « Calcul du filtre » apparaît de nouveau.</p>
@@ -471,15 +483,15 @@ ReactDOM.createRoot(document.getElementById('root')).render(&lt;Catalog /&gt;)</
 <p><a href="https://fr.react.dev/reference/react/useMemo">Réutiliser un calcul avec useMemo</a></p>
 </div>
 </article>
-<article id="slide-9" class="slide-card exercise" aria-labelledby="titre-8" hidden>
-<p class="question-kicker">Application<span class="pill">Diapo 09 / 11</span></p>
-<div class="prose"><h2 id="titre-8">Exercice 11 · Éviter un tri inutile avec useMemo</h2><p>Dans le catalogue fourni, changer de thème relance le filtre et le tri. Utilisez <code>useMemo</code> pour éviter ce travail quand la recherche reste identique.</p>
+<article id="slide-10" class="slide-card exercise" aria-labelledby="titre-9" hidden>
+<p class="question-kicker">Application<span class="pill">Diapo 10 / 12</span></p>
+<div class="prose"><h2 id="titre-9">Exercice 11 · Éviter un tri inutile avec useMemo</h2><p>Dans le catalogue fourni, changer de thème relance le filtre et le tri. Utilisez <code>useMemo</code> pour éviter ce travail quand la recherche reste identique.</p>
 <p><strong>Essai</strong> — Cherchez « Souris ». La page affiche 5 000 résultats. Changez deux fois de thème. Le compteur « Calcul du filtre » dans la console doit rester stable. Cherchez ensuite « XYZ » et vérifiez que la liste est vide.</p>
 </div>
 </article>
-<article id="slide-10" class="slide-card exercise" aria-labelledby="titre-9" hidden>
-<p class="question-kicker">Analyse<span class="pill">Diapo 10 / 11</span></p>
-<div class="prose"><h2 id="titre-9">Exercice 12 · Choisir entre calcul, clic et effet</h2><p>Une salle de cinéma affiche ses séances. Pour chaque besoin, choisissez entre un calcul pendant le rendu, une action au clic et un effet. Justifiez votre choix en une phrase.</p>
+<article id="slide-11" class="slide-card exercise" aria-labelledby="titre-10" hidden>
+<p class="question-kicker">Analyse<span class="pill">Diapo 11 / 12</span></p>
+<div class="prose"><h2 id="titre-10">Exercice 12 · Choisir entre calcul, clic et effet</h2><p>Une salle de cinéma affiche ses séances. Pour chaque besoin, choisissez entre un calcul pendant le rendu, une action au clic et un effet. Justifiez votre choix en une phrase.</p>
 <ul>
 <li>Afficher le nombre de places libres à partir de la capacité et des réservations.</li>
 <li>Imprimer un billet quand on clique sur « Imprimer ».</li>
@@ -488,9 +500,9 @@ ReactDOM.createRoot(document.getElementById('root')).render(&lt;Catalog /&gt;)</
 <p>Proposez un essai pour vérifier chaque comportement.</p>
 </div>
 </article>
-<article id="slide-11" class="slide-card" aria-labelledby="titre-10" hidden>
-<p class="question-kicker">Quatre Hooks en pratique<span class="pill">11 / 11</span></p>
-<div class="prose"><h2 id="titre-10">Récapitulatif · Quel Hook choisir ?</h2><p>Distinguez le travail nécessaire pour produire l’affichage, ce qui doit arriver lors d’une action précise et ce qui doit rester synchronisé avec un système extérieur.</p>
+<article id="slide-12" class="slide-card" aria-labelledby="titre-11" hidden>
+<p class="question-kicker">Quatre Hooks en pratique<span class="pill">12 / 12</span></p>
+<div class="prose"><h2 id="titre-11">Récapitulatif · Quel Hook choisir ?</h2><p>Distinguez le travail nécessaire pour produire l’affichage, ce qui doit arriver lors d’une action précise et ce qui doit rester synchronisé avec un système extérieur.</p>
 <div class="table-wrap"><table class="hook-guide"><thead><tr><th>Hook</th>
 <th>Quand l’utiliser</th>
 <th>Exemple</th>
@@ -504,16 +516,16 @@ ReactDOM.createRoot(document.getElementById('root')).render(&lt;Catalog /&gt;)</
 </tr>
 <tr>
 <td><a href="guide-hooks.html#4"><code>useRef</code></a></td>
-<td>Retrouver un élément du DOM</td>
-<td>Champ à cibler</td>
+<td>Garder une valeur sans déclencher de rendu</td>
+<td>Champ à cibler ou <a href="guide-hooks.html#6">nombre de recherches</a></td>
 </tr>
 <tr>
-<td><a href="guide-hooks.html#6"><code>useEffect</code></a></td>
+<td><a href="guide-hooks.html#7"><code>useEffect</code></a></td>
 <td>Synchroniser un système extérieur avec l’état</td>
 <td>Minuteur du navigateur</td>
 </tr>
 <tr>
-<td><a href="guide-hooks.html#8"><code>useMemo</code></a></td>
+<td><a href="guide-hooks.html#9"><code>useMemo</code></a></td>
 <td>Éviter de répéter un calcul coûteux</td>
 <td>Tri du catalogue</td>
 </tr>
@@ -536,7 +548,7 @@ ReactDOM.createRoot(document.getElementById('root')).render(&lt;Catalog /&gt;)</
 <tr>
 <td><code>useReducer</code></td>
 <td>Passer du chargement à un succès ou un refus</td>
-<td><a href="patterns.html#4">Actions du tableau</a></td>
+<td><a href="patterns.html#6">Actions du tableau</a></td>
 </tr>
 <tr>
 <td><code>useCallback</code></td>

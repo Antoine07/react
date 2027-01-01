@@ -149,7 +149,7 @@ Dans un fichier HTML du cours, `React.useState` accède à une propriété de l�
 - [`useFormState`](https://react.dev/blog/2024/12/05/react-19) est l’ancien nom déprécié de `useActionState`. Utilisez ce dernier dans les nouveaux exemples.
 - `use` lit une promesse ou un contexte. Cette API peut être appelée sous condition dans un composant ou un Hook. Les règles habituelles des Hooks restent valables pour `useState`, `useEffect` et les autres.
 - `useParams` vient de React Router. [Lire une URL](api.html#2).
-- `useStudents` appartient au projet. [Créer ses propres Hooks](patterns.html#2).
+- `useStudents` appartient au projet. [Créer ses propres Hooks](patterns.html#1).
 
 [Hooks de React](https://react.dev/reference/react/hooks) · [Hooks de React DOM](https://react.dev/reference/react-dom/hooks) · [API use](https://react.dev/reference/react/use) · [React 19.2](https://react.dev/blog/2025/10/01/react-19-2)
 

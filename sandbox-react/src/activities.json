@@ -73,7 +73,15 @@
   },
   {
     "day": 2,
-    "chapter": "guide-hooks.html#7",
+    "chapter": "guide-hooks.html#6",
+    "id": "09A",
+    "topic": "useRef",
+    "url": "/exercices/09A/",
+    "level": "Application"
+  },
+  {
+    "day": 2,
+    "chapter": "guide-hooks.html#8",
     "id": "10",
     "topic": "useEffect",
     "url": "/exercices/10/",
@@ -81,7 +89,7 @@
   },
   {
     "day": 2,
-    "chapter": "guide-hooks.html#9",
+    "chapter": "guide-hooks.html#10",
     "id": "11",
     "topic": "useMemo",
     "url": "/exercices/11/",
@@ -89,7 +97,7 @@
   },
   {
     "day": 2,
-    "chapter": "guide-hooks.html#10",
+    "chapter": "guide-hooks.html#11",
     "id": "12",
     "topic": "Choix du Hook",
     "url": null,
@@ -146,7 +154,7 @@
   },
   {
     "day": 3,
-    "chapter": "api.html#6",
+    "chapter": "api.html#8",
     "id": "19",
     "topic": "Chargement",
     "url": "/exercices/19/articles/port",
@@ -251,6 +259,14 @@
   {
     "day": 4,
     "chapter": "patterns.html#5",
+    "id": "26A",
+    "topic": "useEffect et AbortController",
+    "url": "/exercices/26A/",
+    "level": "Exercice guidé"
+  },
+  {
+    "day": 4,
+    "chapter": "patterns.html#7",
     "id": "27",
     "topic": "useReducer",
     "url": null,

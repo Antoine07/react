@@ -27,12 +27,12 @@ Commencez par une prédiction individuelle, puis faites manipuler l’exemple en
 | Jour | Question à poser | Vérification |
 |---|---|---|
 | 1 | Que se passe-t-il quand une prop manque ? | Retirez un prix dans [le menu](composants.html#4). Dans [l’exercice 04](composants.html#5), ajoutez une signature au second article. |
-| 2 | Que doit arrêter React quand on met le chronomètre en pause ? | Modifier le [chronomètre](guide-hooks.html#6) puis vérifier que le [compte à rebours](guide-hooks.html#7) reprend sans accélérer. |
+| 2 | Que doit arrêter React quand on met le chronomètre en pause ? | Modifier le [chronomètre](guide-hooks.html#7) puis vérifier que le [compte à rebours](guide-hooks.html#8) reprend sans accélérer. |
 | 3 | Quel titre reste visible si le premier article arrive en dernier ? | Reproduire le décalage [entre les deux articles](api.html#4) et expliquer le rôle du nettoyage. |
-| 4 | Après deux ajouts et un retrait, quelles données faut-il garder ? | Dans [le panier](patterns.html#4), calculer le total puis [modifier une quantité](patterns.html#5) en préservant les autres articles. |
+| 4 | Après deux ajouts et un retrait, quelles données faut-il garder ? | Dans [le panier](patterns.html#6), calculer le total puis [modifier une quantité](patterns.html#7) en préservant les autres articles. |
 | 5 | Comment prouver qu’une sixième validation est impossible dans l’interface ? | Comparer les tests [à quatre et à cinq validations](tests.html#6). |
 
-Les [46 activités](ressources.html#exercices) se font indépendamment. Laissez le groupe chercher avant de proposer un indice. Les cinq QCM permettent de repérer les notions à reprendre.
+Les [48 activités](ressources.html#exercices) se font indépendamment. Laissez le groupe chercher avant de proposer un indice. Les cinq QCM permettent de repérer les notions à reprendre.
 
 ## Jour 3 · Navigation et authentification
 

@@ -1,4 +1,4 @@
-# Sandbox React · 5 jours, 39 activités et 7 exercices facultatifs
+# Sandbox React · 5 jours, 41 activités et 7 exercices facultatifs
 
 Le dossier `sandbox-react` contient tout le nécessaire pour travailler indépendamment du support de cours. La sandbox est réservée aux exercices. Les consignes sont en français. Le code utilise des noms de variables et de fonctions en anglais.
 
@@ -57,6 +57,8 @@ Les applications 21B, 21C et 21D ont chacune leur API Express sous `/exercices/2
 En 21D, le JWT expire après 30 secondes. Le serveur conserve la session de renouvellement en mémoire pendant sept jours au maximum. L’exercice 21E se traite sur papier ou dans `reponses.md`. Les ports 8080 et 8081 concernent le projet Docker autonome.
 
 ## API pédagogique
+
+Pour le [26A](http://localhost:5173/#26A), `GET /api/cities?q=Ly` renvoie `["Lyon", "Lys-lez-Lannoy"]` sans connexion préalable. La réponse pour « L » est volontairement plus lente que celle pour « Lyon ».
 
 Le service Vite héberge aussi `/api`. Les comptes fictifs `prof` et `visiteur` utilisent le code `atelier`. Seul `prof` peut consulter et modifier les progressions. Le jeton expire au bout de cinq minutes. Un rechargement complet de l’application demande de se reconnecter.
 

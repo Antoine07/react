@@ -1,6 +1,25 @@
 // @vitest-environment node
-import { expect, test } from 'vitest'
+import { expect, test, vi } from 'vitest'
 import { api } from './api.js'
+
+test('les résultats de Lyon arrivent avant ceux de L, sans authentification', async () => {
+  vi.useFakeTimers()
+  try {
+    const order = []
+    const search = query => callApi('cities?q=' + query).then(response => {
+      order.push(query)
+      return response
+    })
+    const first = search('L')
+    const last = search('lyon')
+    await vi.runAllTimersAsync()
+    expect(order).toEqual(['lyon', 'L'])
+    expect(await last).toEqual({ status: 200, data: ['Lyon'] })
+    expect((await first).data).toContain('Lille')
+  } finally {
+    vi.useRealTimers()
+  }
+})
 
 async function callApi(url, token, body) {
   const req = Object.assign(body ? [JSON.stringify(body)] : [], {

@@ -8,21 +8,23 @@
 <header class="site-header"><a class="brand" href="index.html"><span class="brand-icon" aria-hidden="true">r.</span> Le labo React <span class="brand-course">/ CODA</span></a>
 <nav class="header-actions" aria-label="Navigation principale"><a class="back-link" href="index.html#j3">← Le parcours</a><button class="icon-button" id="fullscreen" title="Plein écran (F)" aria-label="Passer en plein écran">⤢</button></nav></header>
 <main class="learning-main" id="contenu">
-<div class="page-heading"><div><p class="eyebrow">Jour 3 / Routes et accès · Navigation et API</p><h1>Un blog avec React Router</h1><p>Ouvrir un article par son adresse et gérer l’attente, les erreurs et la liste vide.</p></div><span class="chapter-count">6 slides</span></div>
+<div class="page-heading"><div><p class="eyebrow">Jour 3 / Routes et accès · Navigation et API</p><h1>Un blog avec React Router</h1><p>Ouvrir un article par son adresse et gérer l’attente, les erreurs et la liste vide.</p></div><span class="chapter-count">8 slides</span></div>
 <div class="deck-toolbar"><div class="mode-switch" role="group" aria-label="Mode d’affichage"><button id="mode-slides" aria-pressed="true">Slides</button><button id="mode-reading" aria-pressed="false">Lecture continue</button></div>
 <div class="toolbar-actions"><button class="text-button" id="print">Imprimer / PDF ↗</button><button class="text-button mobile-only" id="toggle-outline" aria-expanded="false" aria-controls="outline">Sommaire ☰</button></div></div>
-<div class="progress-line"><span id="position" role="status" aria-live="polite">Slide 1 sur 6</span><span id="progress-label"></span></div><progress id="progress" max="6" value="1" aria-label="Progression du chapitre"></progress>
+<div class="progress-line"><span id="position" role="status" aria-live="polite">Slide 1 sur 8</span><span id="progress-label"></span></div><progress id="progress" max="8" value="1" aria-label="Progression du chapitre"></progress>
 <div class="learning-layout"><aside class="sidebar" id="outline"><p class="sidebar-title">DANS CE CHAPITRE</p><nav class="slide-list" aria-label="Sommaire des slides">
 <a class="slide-link" href="#1" data-slide-link="1"><small>01</small><span>Associer une adresse à une page avec React Router</span></a>
 <a class="slide-link" href="#2" data-slide-link="2"><small>02</small><span>Lire un paramètre du chemin avec useParams</span></a>
 <a class="slide-link" href="#3" data-slide-link="3"><small>03</small><span>fetch · Charger les titres du blog</span></a>
 <a class="slide-link" href="#4" data-slide-link="4"><small>04</small><span>Ignorer une réponse devenue inutile</span></a>
-<a class="slide-link" href="#5" data-slide-link="5"><small>05</small><span>Afficher le chargement, les erreurs et la liste vide</span></a>
-<a class="slide-link" href="#6" data-slide-link="6"><span>Exercice 19 · Charger un article de blog</span></a></nav>
+<a class="slide-link" href="#5" data-slide-link="5"><small>05</small><span>Annuler une requête avec AbortController</span></a>
+<a class="slide-link" href="#6" data-slide-link="6"><small>06</small><span>Charger les articles avec useEffect</span></a>
+<a class="slide-link" href="#7" data-slide-link="7"><small>07</small><span>Afficher le chargement, les erreurs et la liste vide</span></a>
+<a class="slide-link" href="#8" data-slide-link="8"><span>Exercice 19 · Charger un article de blog</span></a></nav>
 <p class="keyboard-note"><kbd>←</kbd> <kbd>→</kbd> Naviguer · <kbd>F</kbd> Plein écran</p><a class="source-link" href="projet.html">Projet fil rouge ↗</a><a class="source-link" href="ressources.html">Exemples et ressources ↗</a></aside>
 <div class="content-column"><div id="slides">
 <article id="slide-1" class="slide-card" aria-labelledby="titre-0" >
-<p class="question-kicker">Un blog avec React Router<span class="pill">01 / 06</span></p>
+<p class="question-kicker">Un blog avec React Router<span class="pill">01 / 08</span></p>
 <div class="prose"><h2 id="titre-0">Associer une adresse à une page avec React Router</h2><p>Un <strong>routeur</strong> choisit le composant à afficher en fonction de l’adresse du navigateur. Une <strong>route</strong> associe un chemin à ce composant. Dans un blog, chaque article peut ainsi avoir sa propre adresse, que vous pouvez partager ou enregistrer.</p>
 <div class="table-wrap"><table>
 <thead>
@@ -86,7 +88,7 @@
 </div>
 </article>
 <article id="slide-2" class="slide-card" aria-labelledby="titre-1" hidden>
-<p class="question-kicker">Un blog avec React Router<span class="pill">02 / 06</span></p>
+<p class="question-kicker">Un blog avec React Router<span class="pill">02 / 08</span></p>
 <div class="prose"><h2 id="titre-1">Lire un paramètre du chemin avec useParams</h2><p>Dans <code>/articles/:id</code>, <code>:id</code> représente la partie variable du chemin. Pour <code>/articles/port</code>, le Hook <code>useParams()</code> renvoie <code>{ id: 'port' }</code>.</p>
 <p>Vous pouvez utiliser cet identifiant pour retrouver le contenu de l’article. Déclarez le tableau suivant dans <code>App.jsx</code>, après les imports.</p>
 <pre><code class="language-js"><span class="hljs-keyword">const</span> posts = [
@@ -111,7 +113,7 @@
 </div>
 </article>
 <article id="slide-3" class="slide-card" aria-labelledby="titre-2" hidden>
-<p class="question-kicker">Un blog avec React Router<span class="pill">03 / 06</span></p>
+<p class="question-kicker">Un blog avec React Router<span class="pill">03 / 08</span></p>
 <div class="prose"><h2 id="titre-2">fetch · Charger les titres du blog</h2><p>Pour charger les articles depuis le serveur, enregistrez <a href="exemples/posts.json">le fichier des articles</a> sous <code>public/posts.json</code>. Vite rend ce fichier accessible à l’adresse <code>/posts.json</code>.</p>
 <p>Voici les opérations à effectuer dans une fonction asynchrone.</p>
 <pre><code class="language-js"><span class="hljs-keyword">const</span> response = <span class="hljs-keyword">await</span> <span class="hljs-title function_">fetch</span>(<span class="hljs-string">&#x27;/posts.json&#x27;</span>)
@@ -135,7 +137,7 @@
 </div>
 </article>
 <article id="slide-4" class="slide-card" aria-labelledby="titre-3" hidden>
-<p class="question-kicker">Un blog avec React Router<span class="pill">04 / 06</span></p>
+<p class="question-kicker">Un blog avec React Router<span class="pill">04 / 08</span></p>
 <div class="prose"><h2 id="titre-3">Ignorer une réponse devenue inutile</h2><p>Deux requêtes peuvent se terminer dans un ordre différent de celui de leur envoi. Lorsqu’un utilisateur choisit un autre article, le nettoyage de l’effet précédent permet d’éviter qu’une ancienne réponse remplace le nouvel article.</p>
 <p>Cliquez sur « Port » puis aussitôt sur « Vélo ». Le texte de la balade doit rester affiché.</p>
 <div data-lab><iframe title="Retrouver le dernier article demandé" src="exemples/groups.html" class="double"></iframe>
@@ -194,8 +196,33 @@ ReactDOM.createRoot(document.getElementById('root')).render(&lt;Post /&gt;)</tex
 <pre><code class="language-jsx"><span class="hljs-keyword">return</span> <span class="hljs-function">() =&gt;</span> <span class="hljs-built_in">clearTimeout</span>(timerId)
 </code></pre>
 <p>Sans cette ligne, « Le marché du port » remplacerait « Une balade à vélo » alors que le lecteur vient de choisir le vélo.</p>
-<h3>Charger la liste avec AbortController</h3>
-<p>Pour remplacer le tableau écrit à la main, ajoutez <code>import { useEffect, useState } from 'react'</code> en tête de <code>App.jsx</code>. Remplacez la déclaration du tableau <code>posts</code> par cette fonction.</p>
+</div>
+</article>
+<article id="slide-5" class="slide-card" aria-labelledby="titre-4" hidden>
+<p class="question-kicker">Un blog avec React Router<span class="pill">05 / 08</span></p>
+<div class="prose"><h2 id="titre-4">Annuler une requête avec AbortController</h2><p>Vous lancez le chargement des articles, puis vous quittez la page. Comment interrompre le téléchargement en cours ?</p>
+<p><code>AbortController</code> est une API native du navigateur. Vous pouvez l’utiliser en JavaScript, même en dehors de React. Passez son <code>signal</code> à <code>fetch</code> pour pouvoir annuler la requête.</p>
+<pre><code class="language-js"><span class="hljs-keyword">const</span> controller = <span class="hljs-keyword">new</span> <span class="hljs-title class_">AbortController</span>()
+
+<span class="hljs-title function_">fetch</span>(<span class="hljs-string">&#x27;/posts.json&#x27;</span>, { <span class="hljs-attr">signal</span>: controller.<span class="hljs-property">signal</span> })
+  .<span class="hljs-title function_">then</span>(<span class="hljs-function"><span class="hljs-params">response</span> =&gt;</span> {
+    <span class="hljs-keyword">if</span> (!response.<span class="hljs-property">ok</span>) <span class="hljs-keyword">throw</span> <span class="hljs-keyword">new</span> <span class="hljs-title class_">Error</span>(<span class="hljs-string">&#x27;HTTP &#x27;</span> + response.<span class="hljs-property">status</span>)
+    <span class="hljs-keyword">return</span> response.<span class="hljs-title function_">json</span>()
+  })
+  .<span class="hljs-title function_">then</span>(<span class="hljs-function"><span class="hljs-params">posts</span> =&gt;</span> <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(posts))
+  .<span class="hljs-title function_">catch</span>(<span class="hljs-function"><span class="hljs-params">error</span> =&gt;</span> <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(error.<span class="hljs-property">name</span>))
+
+controller.<span class="hljs-title function_">abort</span>()
+</code></pre>
+<p>Ici, la dernière ligne annule immédiatement la requête. La console affiche <code>AbortError</code>. Retirez cette ligne et relancez le code pour voir la liste des articles.</p>
+<h3>Quand annuler dans React ?</h3>
+<p>Dans le blog, on veut laisser la requête se terminer tant que la page reste affichée. C’est donc la fonction de nettoyage de l’effet qui appellera <code>abort()</code>.</p>
+<p><a href="https://developer.mozilla.org/fr/docs/Web/API/AbortController/abort">Annuler une requête avec abort() sur MDN</a></p>
+</div>
+</article>
+<article id="slide-6" class="slide-card" aria-labelledby="titre-5" hidden>
+<p class="question-kicker">Un blog avec React Router<span class="pill">06 / 08</span></p>
+<div class="prose"><h2 id="titre-5">Charger les articles avec useEffect</h2><p>Pour remplacer le tableau écrit à la main, ajoutez <code>import { useEffect, useState } from 'react'</code> en tête de <code>App.jsx</code>. Remplacez la déclaration du tableau <code>posts</code> par cette fonction.</p>
 <pre><code class="language-js"><span class="hljs-keyword">async</span> <span class="hljs-keyword">function</span> <span class="hljs-title function_">fetchPosts</span>(<span class="hljs-params">signal</span>) {
   <span class="hljs-keyword">const</span> response = <span class="hljs-keyword">await</span> <span class="hljs-title function_">fetch</span>(<span class="hljs-string">&#x27;/posts.json&#x27;</span>, { signal })
   <span class="hljs-keyword">if</span> (!response.<span class="hljs-property">ok</span>) <span class="hljs-keyword">throw</span> <span class="hljs-keyword">new</span> <span class="hljs-title class_">Error</span>(<span class="hljs-string">&#x27;HTTP &#x27;</span> + response.<span class="hljs-property">status</span>)
@@ -223,9 +250,9 @@ ReactDOM.createRoot(document.getElementById('root')).render(&lt;Post /&gt;)</tex
 <p><a href="https://fr.react.dev/reference/react/useEffect">Charger des données avec un effet</a></p>
 </div>
 </article>
-<article id="slide-5" class="slide-card" aria-labelledby="titre-4" hidden>
-<p class="question-kicker">Un blog avec React Router<span class="pill">05 / 06</span></p>
-<div class="prose"><h2 id="titre-4">Afficher le chargement, les erreurs et la liste vide</h2><p>Une liste vide peut être une réponse valide. Conservez l’état de la requête pour la distinguer d’un chargement en cours ou d’un échec.</p>
+<article id="slide-7" class="slide-card" aria-labelledby="titre-6" hidden>
+<p class="question-kicker">Un blog avec React Router<span class="pill">07 / 08</span></p>
+<div class="prose"><h2 id="titre-6">Afficher le chargement, les erreurs et la liste vide</h2><p>Une liste vide peut être une réponse valide. Conservez l’état de la requête pour la distinguer d’un chargement en cours ou d’un échec.</p>
 <p>Dans <code>App</code>, placez ces lignes après le Hook <code>useEffect</code> et avant le <code>return</code> qui affiche le routeur.</p>
 <pre><code class="language-jsx"><span class="hljs-keyword">if</span> (state.<span class="hljs-property">status</span> === <span class="hljs-string">&#x27;loading&#x27;</span>) <span class="hljs-keyword">return</span> <span class="language-xml"><span class="hljs-tag">&lt;<span class="hljs-name">p</span>&gt;</span>Chargement…<span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span></span>
 <span class="hljs-keyword">if</span> (state.<span class="hljs-property">status</span> === <span class="hljs-string">&#x27;error&#x27;</span>) <span class="hljs-keyword">return</span> <span class="language-xml"><span class="hljs-tag">&lt;<span class="hljs-name">p</span>&gt;</span>Données indisponibles<span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span></span>
@@ -262,9 +289,9 @@ ReactDOM.createRoot(document.getElementById('root')).render(&lt;Post /&gt;)</tex
 <p><strong>À distinguer</strong> — Une liste vide <code>[]</code> est une réponse valide. Un fichier incomplet comme <code>[</code> empêche <code>response.json()</code> de lire les données.</p>
 </div>
 </article>
-<article id="slide-6" class="slide-card exercise" aria-labelledby="titre-5" hidden>
-<p class="question-kicker">Débogage<span class="pill">Diapo 06 / 06</span></p>
-<div class="prose"><h2 id="titre-5">Exercice 19 · Charger un article de blog</h2><p>En ouvrant un article, on lit « Article introuvable » avant de voir son contenu. Affichez « Chargement… » pendant l’attente et traitez les différents résultats de la lecture.</p>
+<article id="slide-8" class="slide-card exercise" aria-labelledby="titre-7" hidden>
+<p class="question-kicker">Débogage<span class="pill">Diapo 08 / 08</span></p>
+<div class="prose"><h2 id="titre-7">Exercice 19 · Charger un article de blog</h2><p>En ouvrant un article, on lit « Article introuvable » avant de voir son contenu. Affichez « Chargement… » pendant l’attente et traitez les différents résultats de la lecture.</p>
 <p><strong>Essais</strong> — Rechargez la page dans chaque cas. Restaurez le fichier JSON après les essais.</p>
 <div class="table-wrap"><table>
 <thead>

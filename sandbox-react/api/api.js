@@ -20,6 +20,18 @@ export async function api(req, res, next) {
     res.end(JSON.stringify(data))
   }
   try {
+    if (path === '/api/cities' && req.method === 'GET') {
+      const params = new URL(req.url, 'http://localhost').searchParams
+      const query = (params.get('q') ?? '').trim().toLowerCase()
+      const cities = ['Lille', 'Lorient', 'Lyon', 'Lys-lez-Lannoy', 'Nantes', 'Nice', 'Paris']
+      const matches = cities.filter(city => city.toLowerCase().startsWith(query))
+
+      // Les recherches courtes arrivent en dernier pour reproduire une réponse obsolète.
+      const delay = [0, 1800, 1200, 600][query.length] ?? 100
+      await new Promise(resolve => setTimeout(resolve, delay))
+      if (res.destroyed) return
+      return send(200, query ? matches : [])
+    }
     if (path === '/api/books' && req.method === 'GET') {
       const genre = new URL(req.url, 'http://localhost').searchParams.get('genre')
       return send(200, genre ? books.filter(book => book.genre === genre) : books)
