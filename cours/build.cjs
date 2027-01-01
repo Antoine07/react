@@ -103,7 +103,8 @@ const extensions = [
   ['tanstack-query', 'TanStack Query · Actualiser les données', 'Afficher les places restantes après une réservation.', 'Données distantes'],
   ['tanstack-router', 'TanStack Router · Navigation et filtres', 'Partager les filtres du catalogue et ouvrir la fiche d’un concert.', 'Navigation'],
   ['dashboard-securise', 'Un tableau de bord sécurisé', 'Protéger les pages avec TanStack Router et contrôler les droits avec l’API.', 'Accès privés'],
-  ['ssr', 'Rendu côté serveur et hydratation', 'Afficher le HTML du compteur et activer les interactions avec React.', 'SSR']
+  ['ssr', 'Rendu côté serveur et hydratation', 'Afficher le HTML du compteur et activer les interactions avec React.', 'SSR'],
+  ['deploiement', 'Déployer une application React sur Vercel', 'Publiez un projet Vite depuis GitHub, mettez-le à jour et testez une route de TanStack Router.', 'TP · Vercel']
 ].map(([slug,title,desc,kind])=>({slug,title,desc,kind,optional:true,items:slides(fs.readFileSync(slug+'.md','utf8'))}))
 const other = [['approfondir','Hooks · Pour aller plus loin','Démonstrations facultatives et repères de version. Retournez au guide pour les exercices essentiels.'],['projet','Projet fil rouge','Un tableau de bord pour suivre les exercices de la promotion.'],['ressources','Exemples et ressources','Pour démarrer, réviser ou retrouver les fichiers du projet.']].map(([slug,title,desc])=>({slug,title,desc,kind:'CODA',items:slides(fs.readFileSync(slug+'.md','utf8'))}))
 const exerciseIndex = days.map(([name], dayIndex) => {
@@ -148,7 +149,8 @@ ${i===n-1?`<div class="chapter-end"><a class="button primary" href="${next.slug}
 function card(c){
   const tp=c.kind.startsWith('TP'), quiz=c.kind==='QCM'
   const tasks=c.items.filter(item=>item.practice).map(item=>item.title.split(' · ')[0])
-  const label=tasks.length>1 ? 'Exercices '+tasks[0].split(' ').at(-1)+' à '+tasks.at(-1).split(' ').at(-1) : tasks[0] || (quiz ? 'QCM J'+c.day : 'Démonstration')
+  const workshops=c.items.filter(item=>/^\d+ · /.test(item.title)).length
+  const label=tp && !tasks.length && workshops ? workshops+' ateliers' : tasks.length>1 ? 'Exercices '+tasks[0].split(' ').at(-1)+' à '+tasks.at(-1).split(' ').at(-1) : tasks[0] || (quiz ? 'QCM J'+c.day : 'Démonstration')
   return `<a href="${c.slug}.html" class="path-card ${tp?'problem-card':quiz?'quiz-card':'course-card'}"><span class="card-top"><span class="step-number">${esc(label)}</span><span class="pill">${c.kind}</span></span><h3>${c.title}</h3><p>${c.desc}</p><span class="card-bottom">${c.items.length} slides <span>${tp?'Passer au TP':quiz?'Se tester':'Ouvrir le cours'} ↗</span></span></a>`
 }
 write('index.html',page('React · 3ᵉ année',`<main class="home" id="contenu"><section class="hero"><div>

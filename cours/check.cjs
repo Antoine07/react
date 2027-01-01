@@ -699,14 +699,15 @@ async function verify() {
       diagrams.add(figure.dataset.diagram)
     }
     if(file==='index.html'){
-      assert.equal(all('.path-card').length,39)
+      assert.equal(all('.path-card').length,40)
       assert.deepEqual(all('#j2 .path-card').slice(0,2).map(a=>a.getAttribute('href')), ['regles-hooks.html','guide-hooks.html'])
       assert.equal(all('#installation').length,1)
       assert.equal($('#installation h2').textContent,'Installation')
       assert.equal(all('a[href*="localhost:5173"]').length,1)
       assert($('#installation a[href="http://localhost:5173/"]'))
       assert.match($('#installation').textContent,/docker compose up --build/)
-      assert.deepEqual(all('#suite .path-card').map(a=>a.getAttribute('href')), ['zustand.html','tanstack-query.html','tanstack-router.html','dashboard-securise.html','ssr.html'])
+      assert.deepEqual(all('#suite .path-card').map(a=>a.getAttribute('href')), ['zustand.html','tanstack-query.html','tanstack-router.html','dashboard-securise.html','ssr.html','deploiement.html'])
+      assert.equal($('#suite a[href="deploiement.html"] .step-number').textContent, '3 ateliers')
       assert.equal($('#suite a[href="ssr.html"] .step-number').textContent, 'Démonstration')
       for(let i=0;i<6;i++) $('[data-plus]').click()
       assert.equal($('output').textContent,'5')
@@ -764,6 +765,17 @@ async function verify() {
       if (file === 'ssr.html') {
         assert.match($('#slide-1').textContent, /rendu côté serveur/i)
         await checkHydration($('#slide-2 iframe'))
+        assert($('.chapter-end a[href="deploiement.html"]'))
+      }
+      if (file === 'deploiement.html') {
+        assert.equal(all('.prose figure.route-map').length, 2)
+        assert.equal(all('.prose iframe, .prose button, .prose textarea, [data-lab], [data-diagram]').length, 0)
+        assert.match($('#slide-2').textContent, /npm run build\s+npm run preview/)
+        assert.match($('#slide-5').textContent, /git push/)
+        assert.match($('#slide-6 .language-jsx').textContent, /path: '\/dashboard'/)
+        const config = JSON.parse($('#slide-7 .language-json').textContent)
+        assert.deepEqual(config.rewrites, [{ source: '/(.*)', destination: '/index.html' }])
+        assert($('.chapter-end a[href="index.html"]'))
       }
       if (file === 'jsx.html') {
         const html = $('#slide-2 .prose > pre code').textContent

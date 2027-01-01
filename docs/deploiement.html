@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f7f8f2"><title>Déployer une application React sur Vercel · Le labo React</title>
+<link rel="stylesheet" href="assets/site.css"><link rel="stylesheet" href="assets/slides.css"><link rel="stylesheet" href="assets/labo.css">
+
+<link rel="stylesheet" href="assets/routes.css"><noscript><style>.slide-card[hidden]{display:block!important}.slide-card{margin-bottom:24px}.card-controls,.deck-toolbar,.edit-actions,.editor,.qcm-submit{display:none!important}.print-answer{display:block!important}</style></noscript></head>
+<body class="deck-page"><a class="skip-link" href="#contenu">Aller au contenu</a>
+<header class="site-header"><a class="brand" href="index.html"><span class="brand-icon" aria-hidden="true">r.</span> Le labo React <span class="brand-course">/ CODA</span></a>
+<nav class="header-actions" aria-label="Navigation principale"><a class="back-link" href="index.html#suite">← Le parcours</a><button class="icon-button" id="fullscreen" title="Plein écran (F)" aria-label="Passer en plein écran">⤢</button></nav></header>
+<main class="learning-main" id="contenu">
+<div class="page-heading"><div><p class="eyebrow">Approfondissement facultatif · TP · Vercel</p><h1>Déployer une application React sur Vercel</h1><p>Publiez un projet Vite depuis GitHub, mettez-le à jour et testez une route de TanStack Router.</p></div><span class="chapter-count">8 slides</span></div>
+<div class="deck-toolbar"><div class="mode-switch" role="group" aria-label="Mode d’affichage"><button id="mode-slides" aria-pressed="true">Slides</button><button id="mode-reading" aria-pressed="false">Lecture continue</button></div>
+<div class="toolbar-actions"><button class="text-button" id="print">Imprimer / PDF ↗</button><button class="text-button mobile-only" id="toggle-outline" aria-expanded="false" aria-controls="outline">Sommaire ☰</button></div></div>
+<div class="progress-line"><span id="position" role="status" aria-live="polite">Slide 1 sur 8</span><span id="progress-label"></span></div><progress id="progress" max="8" value="1" aria-label="Progression du chapitre"></progress>
+<div class="learning-layout"><aside class="sidebar" id="outline"><p class="sidebar-title">DANS CE CHAPITRE</p><nav class="slide-list" aria-label="Sommaire des slides">
+<a class="slide-link" href="#1" data-slide-link="1"><small>01</small><span>Comment passer de localhost à une adresse publique ?</span></a>
+<a class="slide-link" href="#2" data-slide-link="2"><small>02</small><span>1 · Préparer la page d’accueil</span></a>
+<a class="slide-link" href="#3" data-slide-link="3"><small>03</small><span>Envoyer les sources sur GitHub</span></a>
+<a class="slide-link" href="#4" data-slide-link="4"><small>04</small><span>Publier le site sur Vercel</span></a>
+<a class="slide-link" href="#5" data-slide-link="5"><small>05</small><span>2 · Mettre le site à jour avec git push</span></a>
+<a class="slide-link" href="#6" data-slide-link="6"><small>06</small><span>3 · Ajouter une page avec TanStack Router</span></a>
+<a class="slide-link" href="#7" data-slide-link="7"><small>07</small><span>Pourquoi la route fonctionne-t-elle au clic mais pas au rechargement ?</span></a>
+<a class="slide-link" href="#8" data-slide-link="8"><small>08</small><span>Vérifier le déploiement</span></a></nav>
+<p class="keyboard-note"><kbd>←</kbd> <kbd>→</kbd> Naviguer · <kbd>F</kbd> Plein écran</p><a class="source-link" href="projet.html">Projet fil rouge ↗</a><a class="source-link" href="ressources.html">Exemples et ressources ↗</a></aside>
+<div class="content-column"><div id="slides">
+<article id="slide-1" class="slide-card" aria-labelledby="titre-0" >
+<p class="question-kicker">Déployer une application React sur Vercel<span class="pill">01 / 08</span></p>
+<div class="prose"><h2 id="titre-0">Comment passer de localhost à une adresse publique ?</h2><p>Vous envoyez l’adresse <code>http://localhost:5173</code> à une autre personne. En l’ouvrant, son navigateur cherche un serveur sur <strong>son propre ordinateur</strong>. Pour qu’elle puisse consulter votre application, vous allez la publier sur Vercel.</p>
+<figure class="route-map">
+<figcaption>Du code React à la page affichée</figcaption>
+<div class="route-flow"><span>Ordinateur<strong>Code React</strong></span><i aria-hidden="true">→</i><span>GitHub<strong>Dépôt Git</strong></span><i aria-hidden="true">→</i><span>Vercel<strong>Build Vite</strong></span><i aria-hidden="true">→</i><span>Navigateur<strong>Site en HTTPS</strong></span></div>
+</figure>
+<p>GitHub conserve les versions de votre code. Vercel récupère une version, exécute la commande de compilation et publie les fichiers produits par Vite. C’est le <strong>déploiement</strong>.</p>
+<p>Les trois ateliers se font dans le même projet React en JavaScript.</p>
+<ul>
+<li><a href="deploiement.html#2">1 · Publier une page</a> et l’ouvrir depuis un autre appareil.</li>
+<li><a href="deploiement.html#5">2 · Publier une modification</a> avec <code>git push</code>.</li>
+<li><a href="deploiement.html#6">3 · Ouvrir directement une route</a> avec TanStack Router.</li>
+</ul>
+<p>Vous aurez besoin de Node.js, de npm, de Git et d’un compte GitHub personnel. Pour ce projet personnel et non commercial, vous pouvez utiliser <a href="https://vercel.com/docs/plans/hobby">l’offre gratuite Hobby de Vercel</a>.</p>
+<p><strong>Périmètre du TP.</strong> Vous déployez uniquement l’interface React. La page <code>/dashboard</code> sera publique et contiendra des données fictives. Le serveur Express et l’authentification par JWT feront l’objet d’un déploiement distinct.</p>
+</div>
+</article>
+<article id="slide-2" class="slide-card" aria-labelledby="titre-1" hidden>
+<p class="question-kicker">Déployer une application React sur Vercel<span class="pill">02 / 08</span></p>
+<div class="prose"><h2 id="titre-1">1 · Préparer la page d’accueil</h2><p>Dans un dossier de travail situé en dehors de tout dépôt Git, créez un projet Vite.</p>
+<pre><code class="language-bash">npm create vite@latest mon-react -- --template react --no-interactive
+<span class="hljs-built_in">cd</span> mon-react
+npm install
+npm run dev
+</code></pre>
+<p>Remplacez le contenu de <code>src/App.jsx</code> par ce composant.</p>
+<pre><code class="language-jsx"><span class="hljs-keyword">export</span> <span class="hljs-keyword">default</span> <span class="hljs-keyword">function</span> <span class="hljs-title function_">App</span>(<span class="hljs-params"></span>) {
+  <span class="hljs-keyword">return</span> <span class="language-xml"><span class="hljs-tag">&lt;<span class="hljs-name">h1</span>&gt;</span>Mes exercices React<span class="hljs-tag">&lt;/<span class="hljs-name">h1</span>&gt;</span></span>
+}
+</code></pre>
+<p>Ouvrez l’adresse indiquée dans le terminal. Quand le titre apparaît, arrêtez le serveur avec <code>Ctrl+C</code>.</p>
+<h3>Vérifier la version à publier</h3>
+<pre><code class="language-bash">npm run build
+npm run preview
+</code></pre>
+<p>La première commande crée <code>dist/</code>. Ce dossier contient <code>index.html</code> et les fichiers que le navigateur chargera en production. La seconde commande sert ces fichiers sur votre ordinateur.</p>
+<p><strong>Essai</strong> — Ouvrez la nouvelle adresse indiquée par Vite. Vous devez retrouver « Mes exercices React ». Arrêtez la prévisualisation avec <code>Ctrl+C</code>. Si le build échoue, corrigez la première erreur du terminal avant de continuer.</p>
+<p><a href="https://vite.dev/guide/">Créer un projet Vite</a> · <a href="https://vite.dev/guide/static-deploy.html">Tester le build en local</a></p>
+</div>
+</article>
+<article id="slide-3" class="slide-card" aria-labelledby="titre-2" hidden>
+<p class="question-kicker">Déployer une application React sur Vercel<span class="pill">03 / 08</span></p>
+<div class="prose"><h2 id="titre-2">Envoyer les sources sur GitHub</h2><p>Sur <a href="https://github.com/new">GitHub</a>, créez un dépôt personnel nommé <code>mon-react</code>, public ou privé. Laissez les options README, licence et <code>.gitignore</code> désactivées pour que le dépôt distant soit vide. Cliquez sur <strong>Create repository</strong>.</p>
+<p>Dans le dossier <code>mon-react</code>, préparez le premier commit.</p>
+<pre><code class="language-bash">git init
+git add .
+git status
+</code></pre>
+<p>Vous devez retrouver <code>src/</code>, <code>index.html</code>, <code>package.json</code> et <code>package-lock.json</code> parmi les fichiers à enregistrer. Le fichier <code>.gitignore</code> du modèle Vite exclut <code>node_modules/</code> et <code>dist/</code>. Vérifiez aussi qu’aucun fichier contenant un secret ne sera envoyé.</p>
+<p>Remplacez <code>VOTRE_COMPTE</code> par votre identifiant GitHub dans la commande ci-dessous.</p>
+<pre><code class="language-bash">git commit -m <span class="hljs-string">&quot;Crée la page d’accueil&quot;</span>
+git branch -M main
+git remote add origin https://github.com/VOTRE_COMPTE/mon-react.git
+git push -u origin main
+</code></pre>
+<p><strong>Essai</strong> — Actualisez la page du dépôt GitHub. Ouvrez <code>src/App.jsx</code> sur la branche <code>main</code> et retrouvez le titre de la page. Vercel utilisera ces sources pour reconstruire <code>dist/</code>.</p>
+<p><a href="https://docs.github.com/en/migrations/importing-source-code/using-the-command-line-to-import-source-code/adding-locally-hosted-code-to-github">Ajouter un projet local à GitHub</a></p>
+</div>
+</article>
+<article id="slide-4" class="slide-card" aria-labelledby="titre-3" hidden>
+<p class="question-kicker">Déployer une application React sur Vercel<span class="pill">04 / 08</span></p>
+<div class="prose"><h2 id="titre-3">Publier le site sur Vercel</h2><p>Ouvrez <a href="https://vercel.com/new">Nouveau projet sur Vercel</a>. Connectez-vous avec GitHub et choisissez votre espace personnel Hobby. Si Vercel vous demande quels dépôts il peut lire, sélectionnez uniquement <code>mon-react</code>.</p>
+<p>Repérez <code>mon-react</code> dans la liste et cliquez sur <strong>Import</strong>. Vercel détecte généralement Vite. Vérifiez les réglages proposés avant de les modifier.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Réglage</th>
+<th>Pour ce projet</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Project Name</td>
+<td><code>mon-react</code> ou un nom disponible</td>
+</tr>
+<tr>
+<td>Framework Preset</td>
+<td>Vite</td>
+</tr>
+<tr>
+<td>Root Directory</td>
+<td><code>./</code>, là où se trouve <code>package.json</code></td>
+</tr>
+<tr>
+<td>Install Command</td>
+<td>Automatique</td>
+</tr>
+<tr>
+<td>Build Command</td>
+<td><code>npm run build</code></td>
+</tr>
+<tr>
+<td>Output Directory</td>
+<td><code>dist</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Cliquez sur <strong>Deploy</strong>. Quand le déploiement est prêt, ouvrez le domaine de production indiqué par Vercel et conservez cette adresse HTTPS.</p>
+<p><strong>Essai</strong> — Fermez le terminal et ouvrez cette adresse sur un téléphone. Le titre « Mes exercices React » doit rester visible. Votre ordinateur peut maintenant être éteint.</p>
+<p><a href="https://vercel.com/docs/git">Importer un dépôt Git</a> · <a href="https://vercel.com/docs/builds/configure-a-build">Configurer le build</a></p>
+</div>
+</article>
+<article id="slide-5" class="slide-card" aria-labelledby="titre-4" hidden>
+<p class="question-kicker">Déployer une application React sur Vercel<span class="pill">05 / 08</span></p>
+<div class="prose"><h2 id="titre-4">2 · Mettre le site à jour avec git push</h2><p>Dans <code>src/App.jsx</code>, remplacez « Mes exercices React » par « Mon carnet React ». Enregistrez le fichier et actualisez le site en ligne. <strong>Pourquoi l’ancien titre est-il encore visible ?</strong></p>
+<p>Vercel suit la branche de production du dépôt GitHub, ici <code>main</code>. Votre modification existe pour le moment sur votre ordinateur.</p>
+<pre><code class="language-bash">npm run build
+git add src/App.jsx
+git commit -m <span class="hljs-string">&quot;Renomme le carnet React&quot;</span>
+git push
+</code></pre>
+<p>Dans <strong>Deployments</strong>, repérez le déploiement associé à ce commit. Quand il est prêt, actualisez la même adresse de production. Elle doit afficher « Mon carnet React ».</p>
+<figure class="route-map">
+<figcaption>Quelle adresse faut-il partager ?</figcaption>
+<div class="route-flow"><span>Branche main<strong>git push</strong></span><i aria-hidden="true">→</i><span>Vercel<strong>Nouveau build</strong></span><i aria-hidden="true">→</i><span>Production<strong>Même domaine</strong></span></div>
+</figure>
+<p>Un envoi sur une autre branche crée par défaut une <strong>prévisualisation</strong> avec sa propre adresse. Vous pouvez vérifier les changements avant de les intégrer à <code>main</code>.</p>
+<p><strong>À vous</strong> — Ajoutez une phrase sous le titre. Publiez-la sans retourner dans les réglages du projet. Retrouvez ensuite le commit correspondant dans <strong>Deployments</strong>.</p>
+<p><a href="https://vercel.com/docs/deployments/environments">Déploiements de production et de prévisualisation</a></p>
+</div>
+</article>
+<article id="slide-6" class="slide-card" aria-labelledby="titre-5" hidden>
+<p class="question-kicker">Déployer une application React sur Vercel<span class="pill">06 / 08</span></p>
+<div class="prose"><h2 id="titre-5">3 · Ajouter une page avec TanStack Router</h2><p>Vous allez ajouter la page <code>/dashboard</code> et conserver <code>App</code> pour l’accueil.</p>
+<pre><code class="language-bash">npm install @tanstack/react-router
+</code></pre>
+<p>Remplacez le contenu de <code>src/main.jsx</code> par ce code.</p>
+<pre><code class="language-jsx"><span class="hljs-keyword">import</span> { createRoot } <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;react-dom/client&#x27;</span>
+<span class="hljs-keyword">import</span> {
+  createRootRoute, createRoute, createRouter,
+  <span class="hljs-title class_">Link</span>, <span class="hljs-title class_">Outlet</span>, <span class="hljs-title class_">RouterProvider</span>
+} <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;@tanstack/react-router&#x27;</span>
+<span class="hljs-keyword">import</span> <span class="hljs-title class_">App</span> <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;./App.jsx&#x27;</span>
+
+<span class="hljs-keyword">function</span> <span class="hljs-title function_">Layout</span>(<span class="hljs-params"></span>) {
+  <span class="hljs-keyword">return</span> (
+    <span class="language-xml"><span class="hljs-tag">&lt;&gt;</span>
+      <span class="hljs-tag">&lt;<span class="hljs-name">nav</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">Link</span> <span class="hljs-attr">to</span>=<span class="hljs-string">&quot;/&quot;</span>&gt;</span>Accueil<span class="hljs-tag">&lt;/<span class="hljs-name">Link</span>&gt;</span>{&#x27; &#x27;}
+        <span class="hljs-tag">&lt;<span class="hljs-name">Link</span> <span class="hljs-attr">to</span>=<span class="hljs-string">&quot;/dashboard&quot;</span>&gt;</span>Tableau de bord<span class="hljs-tag">&lt;/<span class="hljs-name">Link</span>&gt;</span>
+      <span class="hljs-tag">&lt;/<span class="hljs-name">nav</span>&gt;</span>
+      <span class="hljs-tag">&lt;<span class="hljs-name">Outlet</span> /&gt;</span>
+    <span class="hljs-tag">&lt;/&gt;</span></span>
+  )
+}
+
+<span class="hljs-keyword">const</span> rootRoute = <span class="hljs-title function_">createRootRoute</span>({ <span class="hljs-attr">component</span>: <span class="hljs-title class_">Layout</span> })
+<span class="hljs-keyword">const</span> homeRoute = <span class="hljs-title function_">createRoute</span>({
+  <span class="hljs-attr">getParentRoute</span>: <span class="hljs-function">() =&gt;</span> rootRoute,
+  <span class="hljs-attr">path</span>: <span class="hljs-string">&#x27;/&#x27;</span>,
+  <span class="hljs-attr">component</span>: <span class="hljs-title class_">App</span>
+})
+<span class="hljs-keyword">const</span> dashboardRoute = <span class="hljs-title function_">createRoute</span>({
+  <span class="hljs-attr">getParentRoute</span>: <span class="hljs-function">() =&gt;</span> rootRoute,
+  <span class="hljs-attr">path</span>: <span class="hljs-string">&#x27;/dashboard&#x27;</span>,
+  <span class="hljs-attr">component</span>: <span class="hljs-function">() =&gt;</span> <span class="language-xml"><span class="hljs-tag">&lt;<span class="hljs-name">h1</span>&gt;</span>Tableau de bord<span class="hljs-tag">&lt;/<span class="hljs-name">h1</span>&gt;</span></span>
+})
+
+<span class="hljs-keyword">const</span> routeTree = rootRoute.<span class="hljs-title function_">addChildren</span>([homeRoute, dashboardRoute])
+<span class="hljs-keyword">const</span> router = <span class="hljs-title function_">createRouter</span>({ routeTree })
+
+<span class="hljs-title function_">createRoot</span>(<span class="hljs-variable language_">document</span>.<span class="hljs-title function_">getElementById</span>(<span class="hljs-string">&#x27;root&#x27;</span>)).<span class="hljs-title function_">render</span>(
+  <span class="language-xml"><span class="hljs-tag">&lt;<span class="hljs-name">RouterProvider</span> <span class="hljs-attr">router</span>=<span class="hljs-string">{router}</span> /&gt;</span></span>
+)
+</code></pre>
+<p>Publiez la nouvelle version.</p>
+<pre><code class="language-bash">npm run build
+git add src/main.jsx package.json package-lock.json
+git commit -m <span class="hljs-string">&quot;Ajoute la route du tableau de bord&quot;</span>
+git push
+</code></pre>
+<p><strong>Essai</strong> — Sur le site déployé, cliquez sur « Tableau de bord ». Copiez l’adresse et ouvrez-la dans un nouvel onglet. Pourquoi ce second accès peut-il renvoyer une erreur 404 ?</p>
+<p><a href="https://tanstack.com/router/latest/docs/framework/react/routing/code-based-routing">Déclarer des routes en JavaScript</a></p>
+</div>
+</article>
+<article id="slide-7" class="slide-card" aria-labelledby="titre-6" hidden>
+<p class="question-kicker">Déployer une application React sur Vercel<span class="pill">07 / 08</span></p>
+<div class="prose"><h2 id="titre-6">Pourquoi la route fonctionne-t-elle au clic mais pas au rechargement ?</h2><div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Action</th>
+<th>Qui reçoit la demande en premier ?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cliquer sur le lien « Tableau de bord »</td>
+<td>TanStack Router est déjà chargé dans le navigateur. Il affiche la page.</td>
+</tr>
+<tr>
+<td>Ouvrir directement <code>/dashboard</code> ou actualiser la page</td>
+<td>Le navigateur demande <code>/dashboard</code> à Vercel. React n’a pas encore démarré.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Vite a créé <code>dist/index.html</code>. Il n’a créé aucun fichier <code>dist/dashboard/index.html</code>. Pour cette application à page unique, demandez à Vercel de servir <code>index.html</code> pour les routes de l’application.</p>
+<p>Créez <code>vercel.json</code> à côté de <code>package.json</code>.</p>
+<pre><code class="language-json"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;rewrites&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span>
+    <span class="hljs-punctuation">{</span> <span class="hljs-attr">&quot;source&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;/(.*)&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;destination&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;/index.html&quot;</span> <span class="hljs-punctuation">}</span>
+  <span class="hljs-punctuation">]</span>
+<span class="hljs-punctuation">}</span>
+</code></pre>
+<p>Cette <strong>réécriture</strong> conserve <code>/dashboard</code> dans la barre d’adresse. Une fois le JavaScript chargé, TanStack Router lit cette adresse et affiche le tableau de bord.</p>
+<pre><code class="language-bash">git add vercel.json
+git commit -m <span class="hljs-string">&quot;Permet l’accès direct aux routes React&quot;</span>
+git push
+</code></pre>
+<p><strong>Essai</strong> — Attendez la fin du déploiement, puis ouvrez directement <code>/dashboard</code>. Actualisez la page. Le tableau de bord doit rester visible et l’adresse doit toujours se terminer par <code>/dashboard</code>.</p>
+<p><a href="https://vercel.com/docs/frameworks/frontend/vite">Vite sur Vercel · Accès direct aux routes</a></p>
+</div>
+</article>
+<article id="slide-8" class="slide-card" aria-labelledby="titre-7" hidden>
+<p class="question-kicker">Déployer une application React sur Vercel<span class="pill">08 / 08</span></p>
+<div class="prose"><h2 id="titre-7">Vérifier le déploiement</h2><p><strong>À remettre</strong> — Fournissez le lien du dépôt GitHub, l’adresse de production et l’adresse complète du tableau de bord. Pour un dépôt privé, assurez-vous que la personne qui corrige peut le consulter.</p>
+<h3>Trois vérifications</h3>
+<ul>
+<li>Ouvrez l’accueil depuis un autre appareil. Le titre et la phrase ajoutée sont visibles.</li>
+<li>Retrouvez dans Vercel le commit GitHub qui a publié la dernière version.</li>
+<li>Collez l’adresse du tableau de bord dans un nouvel onglet, puis actualisez la page. Vous arrivez toujours sur le tableau de bord.</li>
+</ul>
+<h3>Si le résultat diffère</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Symptôme</th>
+<th>Vérification</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Vercel ne trouve pas <code>package.json</code>.</td>
+<td>Vérifiez le dossier choisi dans <strong>Root Directory</strong>.</td>
+</tr>
+<tr>
+<td>Le build échoue.</td>
+<td>Ouvrez les logs du déploiement, repérez la première erreur et reproduisez-la avec <code>npm run build</code>.</td>
+</tr>
+<tr>
+<td>Le site affiche encore l’ancien titre.</td>
+<td>Comparez le dernier commit de <code>main</code> au déploiement de production et vérifiez le domaine ouvert.</td>
+</tr>
+<tr>
+<td>Seul le rechargement renvoie une 404.</td>
+<td>Vérifiez la présence de <code>vercel.json</code> sur GitHub à la racine du projet déployé.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Pour aller plus loin.</strong> Si votre application appelle <code>localhost</code>, chaque visiteur contactera sa propre machine. Il faudra héberger l’API séparément et utiliser son adresse HTTPS. Les <a href="https://vite.dev/guide/env-and-mode">variables Vite préfixées par <code>VITE_</code></a> sont lisibles dans le navigateur. La clé de signature d’un JWT doit rester sur le serveur.</p>
+</div>
+<div class="chapter-end"><a class="button primary" href="index.html">Le parcours →</a></div></article>
+</div><nav class="card-controls" aria-label="Navigation des slides"><button class="button" id="previous" disabled>← Précédente</button><span class="page-number" id="page-number"></span><button class="button primary" id="next">Suivante →</button></nav>
+</div></div></main>
+<footer class="site-footer"><span>Le labo React / CODA</span><a href="index.html#suite">Retour au parcours ↑</a></footer>
+
+<script defer src="assets/slides.js"></script></body></html>

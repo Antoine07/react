@@ -52,7 +52,7 @@ Les corrigés des exercices sont conservés à part. Seule la sandbox étudiante
 
 ## Approfondissements facultatifs après la soutenance
 
-Les cinq chapitres sont hors barème. L’exercice 29 du jour 4 peut servir d’introduction au cache avant TanStack Query.
+Les six chapitres sont hors barème. L’exercice 29 du jour 4 peut servir d’introduction au cache avant TanStack Query.
 
 - Pour découvrir un outil, choisissez une démonstration et demandez une prédiction avant chaque clic.
 - Si le groupe sait déjà placer un état dans un parent, ouvrez [Zustand](zustand.html) et faites l’exercice 35 sur les favoris.
@@ -61,6 +61,7 @@ Les cinq chapitres sont hors barème. L’exercice 29 du jour 4 peut servir d’
 - [TanStack Router](tanstack-router.html) aborde les adresses partageables, puis la lecture d’un catalogue avec Query.
 - [Le tableau de bord sécurisé](dashboard-securise.html) reprend les rôles du jour 3 et introduit les routes parentes protégées. Les exercices 39 à 41 fournissent le formulaire de connexion.
 - Pour introduire le [rendu côté serveur](ssr.html), comparez le HTML reçu par le navigateur, puis testez le [compteur avant et après hydratation](ssr.html#2).
+- Terminez par [Déployer une application React sur Vercel](deploiement.html). Les trois ateliers se font dans le même dépôt personnel, créé en dehors du dépôt du cours. Vérifiez le [domaine de production](deploiement.html#5) et [l’accès direct au tableau de bord](deploiement.html#7). Ce TP porte uniquement sur le frontend.
 
 ## Après les cinq jours de React
 

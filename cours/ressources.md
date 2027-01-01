@@ -56,6 +56,7 @@ Pour le complément CORS, suivez le README de l’archive Docker. React utilise 
 - [TanStack Router · exercices 37 et 38](tanstack-router.html) pour filtrer un catalogue et partager la recherche.
 - [Tableau de bord sécurisé · exercices 39 à 41](dashboard-securise.html) pour gérer la session, les droits et les données privées.
 - [Rendu côté serveur et hydratation](ssr.html) pour [tester le compteur avant et après hydratation](ssr.html#2).
+- [Déployer React sur Vercel](deploiement.html) en trois ateliers · [Publier le site](deploiement.html#2) · [Le mettre à jour](deploiement.html#5) · [Tester une route directe](deploiement.html#6).
 
 ## Questions de révision
 Répondez de mémoire en dessinant le trajet d’une validation, puis confrontez votre réponse aux bilans.

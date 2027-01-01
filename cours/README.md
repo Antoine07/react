@@ -6,6 +6,8 @@ Les exemples 18 à 22 couvrent le code masqué (`visibility.jsx`), les deux éta
 
 Le chapitre facultatif [Rendu côté serveur et hydratation](../docs/ssr.html) suit le tableau de bord sécurisé. La [deuxième fiche](../docs/ssr.html#2) compare `createRoot` et `hydrateRoot`. `hydratation.cjs` utilise `renderToString` au moment de la génération. Le bouton « Activer React » appelle `hydrateRoot` dans le navigateur avec le même composant. Le fichier fonctionne hors ligne avec `lib/react19.js`.
 
+Le dernier chapitre React, [Déployer une application React sur Vercel](../docs/deploiement.html), est généré depuis `deploiement.md`. Ses trois ateliers utilisent un seul projet Vite autonome. Le dépôt GitHub appartient à l’étudiant. Les deux schémas sont statiques.
+
 ## Jour 3 · Navigation et JWT
 
 Le parcours de navigation et d’authentification du jour 3 utilise cinq projets autonomes dans `departs/`. Après le mini-blog et les deux premiers projets JWT, `jwt-refresh-minimal` introduit le renouvellement avec le proxy Vite. Le complément `jwt-docker-cors` reprend cette application sur deux origines. `python3 supports.py` en génère les archives à partir des seuls fichiers de démonstration. La compilation complète les prépare aussi. Les énoncés 21A à 21E partagent la numérotation des dossiers de travail. Le projet Bearer des activités 22 à 24 reste indépendant.
