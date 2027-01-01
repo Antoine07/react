@@ -407,8 +407,8 @@ function privateExample(number) {
 
 async function checkPractice(page, path) {
   const wait = () => new Promise(resolve => setTimeout(resolve, 30))
-  const timer = page.querySelector('#slide-7 [data-lab]')
-  const catalog = page.querySelector('#slide-9 [data-lab]')
+  const timer = page.querySelector('#slide-9 [data-lab]')
+  const catalog = page.querySelector('#slide-11 [data-lab]')
   const preview = async (lab, code) => {
     lab.querySelector('textarea').value = code
     lab.querySelector('[data-run]').click()
@@ -456,7 +456,7 @@ async function checkPractice(page, path) {
     } finally { w.close() }
   }
   const original = catalog.querySelector('textarea').value
-  const solution = page.querySelector('#slide-9 pre code').textContent.trim()
+  const solution = page.querySelector('#slide-11 pre code').textContent.trim()
   for (const mode of ['simple', 'memo', 'broken']) {
     const code = mode === 'simple' ? original : original.replace('const results = searchCourses(query)', mode === 'memo' ? solution : solution.replace('[query]', '[]'))
     const w = await preview(catalog, code)
@@ -820,13 +820,15 @@ async function verify() {
         const doc=await load(path,frame.srcdoc)
         assert(doc.document.querySelector('button'),file)
         if (file === 'guide-hooks.html') {
-          assert($('#slide-3 a[href="regles-hooks.html#3"]'))
+          assert.match($('#slide-3 pre code').textContent, /const ada = useCounter\(\)/)
+          assert.match($('#slide-4').textContent, /useToggle/)
+          assert($('#slide-5 a[href="regles-hooks.html#3"]'))
           assert.equal(all('[data-counter-source]').length, 0)
-          const hooks = all('#slide-12 .hook-guide tbody tr td:first-child code').map(el=>el.textContent)
+          const hooks = all('#slide-14 .hook-guide tbody tr td:first-child code').map(el=>el.textContent)
           const expected = 'useState useReducer useOptimistic useContext useRef useImperativeHandle useEffect useLayoutEffect useEffectEvent useInsertionEffect useMemo useCallback useTransition useDeferredValue useId useSyncExternalStore useDebugValue useActionState useFormStatus'.split(' ')
           assert.deepEqual(hooks.sort(),expected.sort())
           await checkSearch(doc, false)
-          await checkGuideExamples(path, w.document, [[5,4]])
+          await checkGuideExamples(path, w.document, [[5,6]])
           await checkPractice(w.document, path)
           await runExample(path, $('iframe[src="exemples/clock.html"]').closest('[data-lab]'), checkClock)
         } else if (file === 'regles-hooks.html') {
@@ -843,8 +845,11 @@ async function verify() {
           await runExample(path, primary, w => checkArticles(w, true),
             code => code.replace('return () => clearTimeout(timerId)', ''))
         } else if (file === 'patterns.html') {
-          assert.match($('#slide-1 pre code').textContent, /const ada = useCounter\(\)/)
-          assert.match($('#slide-4 pre code').textContent, /return \(\) => controller\.abort\(\)/)
+          assert($('#slide-1 a[href="guide-hooks.html#3"]'))
+          assert($('#slide-1 a[href="patterns.html#6"]'))
+          const [usage, effect] = all('#slide-4 pre code')
+          assert.match(usage.textContent, /const cities = useCities\(query\)/)
+          assert.match(effect.textContent, /return \(\) => controller\.abort\(\)/)
           await checkCart(doc)
           await runExample(path, primary, w => checkCart(w, true),
             code => code.replace('return quantity + 1', 'return Math.min(3, quantity + 1)'))
@@ -901,7 +906,7 @@ async function verify() {
     const source = fs.readFileSync(resolve(docs, 'exemples', name), 'utf8')
     assert.doesNotMatch(source, /class\s+\w+\s+extends\s+(?:React\.)?(?:Pure)?Component\b/, name)
   }
-  assert.equal(index.size,48)
+  assert.equal(index.size,49)
   assert.deepEqual(index,exercises)
   if(errors.length)throw errors[0]
   assert.equal(diagrams.size,13)

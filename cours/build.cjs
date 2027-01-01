@@ -122,7 +122,7 @@ other.find(deck => deck.slug === 'ressources').items.push({
 const decks=chapters.concat(other,extensions)
 for(const [idx,c] of decks.entries()){
   const {slug,title,day,kind,desc,items}=c
-  const n=items.length, next=slug==='qcm-5'?other.find(d=>d.slug==='projet'):slug==='approfondir'?{slug:'guide-hooks',title:'Retour aux quatre Hooks'}:decks[idx+1]||{slug:'index',title:'Le parcours'}
+  const n=items.length, next=slug==='qcm-5'?other.find(d=>d.slug==='projet'):slug==='approfondir'?{slug:'guide-hooks',title:'Retour aux Hooks en pratique'}:decks[idx+1]||{slug:'index',title:'Le parcours'}
   if(!n||!desc)throw new Error(slug)
   const label=c.optional?'Approfondissement facultatif · '+kind:day?'Jour '+day+' / '+days[day-1][0]+' · '+kind:'React / 3ᵉ année'
   write(slug+'.html',page(title,deckBody(c,next,label),c))

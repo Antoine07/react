@@ -65,7 +65,15 @@
   },
   {
     "day": 2,
-    "chapter": "guide-hooks.html#5",
+    "chapter": "guide-hooks.html#4",
+    "id": "08A",
+    "topic": "Hook personnalisé · useToggle",
+    "url": "/exercices/08A/",
+    "level": "Application"
+  },
+  {
+    "day": 2,
+    "chapter": "guide-hooks.html#7",
     "id": "09",
     "topic": "useRef",
     "url": "/exercices/09/",
@@ -73,7 +81,7 @@
   },
   {
     "day": 2,
-    "chapter": "guide-hooks.html#6",
+    "chapter": "guide-hooks.html#8",
     "id": "09A",
     "topic": "useRef",
     "url": "/exercices/09A/",
@@ -81,7 +89,7 @@
   },
   {
     "day": 2,
-    "chapter": "guide-hooks.html#8",
+    "chapter": "guide-hooks.html#10",
     "id": "10",
     "topic": "useEffect",
     "url": "/exercices/10/",
@@ -89,7 +97,7 @@
   },
   {
     "day": 2,
-    "chapter": "guide-hooks.html#10",
+    "chapter": "guide-hooks.html#12",
     "id": "11",
     "topic": "useMemo",
     "url": "/exercices/11/",
@@ -97,7 +105,7 @@
   },
   {
     "day": 2,
-    "chapter": "guide-hooks.html#11",
+    "chapter": "guide-hooks.html#13",
     "id": "12",
     "topic": "Choix du Hook",
     "url": null,
@@ -252,17 +260,19 @@
     "day": 4,
     "chapter": "patterns.html#3",
     "id": "26",
-    "topic": "Hook personnalisé",
+    "topic": "Hook personnalisé · useSearch",
     "url": "/exercices/26/",
-    "level": "Application"
+    "level": "Application",
+    "optional": true
   },
   {
     "day": 4,
     "chapter": "patterns.html#5",
     "id": "26A",
-    "topic": "useEffect et AbortController",
+    "topic": "useCities et AbortController",
     "url": "/exercices/26A/",
-    "level": "Exercice guidé"
+    "level": "Exercice guidé",
+    "optional": true
   },
   {
     "day": 4,

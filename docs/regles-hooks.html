@@ -25,7 +25,7 @@
 <div class="prose"><h2 id="titre-0">Les deux règles d’appel</h2><p>Un <strong>Hook</strong> est une fonction qui permet d’utiliser une fonctionnalité de React dans un composant. Vous avez déjà utilisé <code>useState</code> pour conserver le score d’un compteur.</p>
 <p>Pour <code>useState</code>, <code>useRef</code>, <code>useEffect</code>, <code>useMemo</code> et les Hooks personnalisés, deux règles s’appliquent.</p>
 <ol>
-<li><strong>Appelez les Hooks depuis un composant React ou un Hook personnalisé.</strong> Un Hook personnalisé est une fonction dont le nom commence par <code>use</code>, comme <a href="patterns.html#1"><code>useCounter</code></a>, et qui permet de réutiliser une logique faisant appel à des Hooks.</li>
+<li><strong>Appelez les Hooks depuis un composant React ou un Hook personnalisé.</strong> Un Hook personnalisé est une fonction dont le nom commence par <code>use</code>, comme <a href="guide-hooks.html#3"><code>useCounter</code></a>, et qui permet de réutiliser une logique faisant appel à des Hooks.</li>
 <li><strong>Appelez-les au niveau racine de la fonction</strong>, avant tout retour conditionnel. Un appel au niveau racine se trouve directement dans le corps de la fonction, en dehors des conditions, des boucles et des fonctions imbriquées.</li>
 </ol>
 <h3>Un appel pendant le rendu, une mise à jour au clic</h3>
@@ -325,7 +325,7 @@ root.render(<Counter />)
 </details>
 <p><a href="https://react.dev/reference/eslint-plugin-react-hooks/lints/rules-of-hooks">Référence de la règle ESLint</a></p>
 </div>
-<div class="chapter-end"><a class="button primary" href="guide-hooks.html">Quatre Hooks en pratique →</a></div></article>
+<div class="chapter-end"><a class="button primary" href="guide-hooks.html">Les Hooks en pratique →</a></div></article>
 </div><nav class="card-controls" aria-label="Navigation des slides"><button class="button" id="previous" disabled>← Précédente</button><span class="page-number" id="page-number"></span><button class="button primary" id="next">Suivante →</button></nav>
 </div></div></main>
 <footer class="site-footer"><span>Le labo React / CODA</span><a href="index.html#j2">Retour au parcours ↑</a></footer>

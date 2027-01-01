@@ -8,15 +8,15 @@
 <header class="site-header"><a class="brand" href="index.html"><span class="brand-icon" aria-hidden="true">r.</span> Le labo React <span class="brand-course">/ CODA</span></a>
 <nav class="header-actions" aria-label="Navigation principale"><a class="back-link" href="index.html#j4">← Le parcours</a><button class="icon-button" id="fullscreen" title="Plein écran (F)" aria-label="Passer en plein écran">⤢</button></nav></header>
 <main class="learning-main" id="contenu">
-<div class="page-heading"><div><p class="eyebrow">Jour 4 / Architecture · État</p><h1>Hooks personnalisés et useReducer</h1><p>Créer deux compteurs indépendants, annuler une recherche et gérer un panier.</p></div><span class="chapter-count">8 slides</span></div>
+<div class="page-heading"><div><p class="eyebrow">Jour 4 / Architecture · État</p><h1>Hooks personnalisés et useReducer</h1><p>Filtrer des livres, annuler une recherche de villes et gérer un panier.</p></div><span class="chapter-count">8 slides</span></div>
 <div class="deck-toolbar"><div class="mode-switch" role="group" aria-label="Mode d’affichage"><button id="mode-slides" aria-pressed="true">Slides</button><button id="mode-reading" aria-pressed="false">Lecture continue</button></div>
 <div class="toolbar-actions"><button class="text-button" id="print">Imprimer / PDF ↗</button><button class="text-button mobile-only" id="toggle-outline" aria-expanded="false" aria-controls="outline">Sommaire ☰</button></div></div>
 <div class="progress-line"><span id="position" role="status" aria-live="polite">Slide 1 sur 8</span><span id="progress-label"></span></div><progress id="progress" max="8" value="1" aria-label="Progression du chapitre"></progress>
 <div class="learning-layout"><aside class="sidebar" id="outline"><p class="sidebar-title">DANS CE CHAPITRE</p><nav class="slide-list" aria-label="Sommaire des slides">
-<a class="slide-link" href="#1" data-slide-link="1"><small>01</small><span>Créer un Hook personnalisé avec useCounter</span></a>
-<a class="slide-link" href="#2" data-slide-link="2"><small>02</small><span>Donner à chaque étagère son propre champ de recherche</span></a>
+<a class="slide-link" href="#1" data-slide-link="1"><small>01</small><span>Deux exercices supplémentaires sur les Hooks personnalisés</span></a>
+<a class="slide-link" href="#2" data-slide-link="2"><small>02</small><span>useSearch · Filtrer deux listes indépendamment</span></a>
 <a class="slide-link" href="#3" data-slide-link="3"><span>Exercice 26 · Filtrer deux étagères indépendamment</span></a>
-<a class="slide-link" href="#4" data-slide-link="4"><small>04</small><span>Annuler la recherche précédente avec useEffect</span></a>
+<a class="slide-link" href="#4" data-slide-link="4"><small>04</small><span>useCities · Annuler la recherche précédente avec AbortController</span></a>
 <a class="slide-link" href="#5" data-slide-link="5"><span>Exercice 26A · Annuler une recherche de villes</span></a>
 <a class="slide-link" href="#6" data-slide-link="6"><small>06</small><span>useReducer · Ajouter, retirer ou vider un panier</span></a>
 <a class="slide-link" href="#7" data-slide-link="7"><span>Exercice 27 · Modifier une seule ligne du panier</span></a>
@@ -25,55 +25,38 @@
 <div class="content-column"><div id="slides">
 <article id="slide-1" class="slide-card" aria-labelledby="titre-0" >
 <p class="question-kicker">Hooks personnalisés et useReducer<span class="pill">01 / 08</span></p>
-<div class="prose"><h2 id="titre-0">Créer un Hook personnalisé avec useCounter</h2><p>Ada et Lin ont chacune un bouton pour compter leurs exercices terminés. Quand Ada clique, seul son compteur doit augmenter. Comment écrire la logique du compteur une seule fois ?</p>
-<p>Un <strong>Hook personnalisé</strong> est une fonction qui appelle d’autres Hooks. Son nom commence par <code>use</code> suivi d’une majuscule. Ici, <code>useCounter</code> appelle <code>useState</code> et renvoie la valeur du compteur et la fonction qui l’incrémente.</p>
-<pre><code class="language-jsx"><span class="hljs-keyword">import</span> { useState } <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;react&#x27;</span>
-
-<span class="hljs-keyword">function</span> <span class="hljs-title function_">useCounter</span>(<span class="hljs-params"></span>) {
-  <span class="hljs-keyword">const</span> [count, setCount] = <span class="hljs-title function_">useState</span>(<span class="hljs-number">0</span>)
-
-  <span class="hljs-keyword">function</span> <span class="hljs-title function_">increment</span>(<span class="hljs-params"></span>) {
-    <span class="hljs-title function_">setCount</span>(<span class="hljs-function"><span class="hljs-params">current</span> =&gt;</span> current + <span class="hljs-number">1</span>)
-  }
-
-  <span class="hljs-keyword">return</span> { count, increment }
-}
-
-<span class="hljs-keyword">export</span> <span class="hljs-keyword">default</span> <span class="hljs-keyword">function</span> <span class="hljs-title function_">App</span>(<span class="hljs-params"></span>) {
-  <span class="hljs-keyword">const</span> ada = <span class="hljs-title function_">useCounter</span>()
-  <span class="hljs-keyword">const</span> lin = <span class="hljs-title function_">useCounter</span>()
-
-  <span class="hljs-keyword">return</span> (
-    <span class="language-xml"><span class="hljs-tag">&lt;&gt;</span>
-      <span class="hljs-tag">&lt;<span class="hljs-name">button</span> <span class="hljs-attr">onClick</span>=<span class="hljs-string">{ada.increment}</span>&gt;</span>Ada · {ada.count}<span class="hljs-tag">&lt;/<span class="hljs-name">button</span>&gt;</span>
-      <span class="hljs-tag">&lt;<span class="hljs-name">button</span> <span class="hljs-attr">onClick</span>=<span class="hljs-string">{lin.increment}</span>&gt;</span>Lin · {lin.count}<span class="hljs-tag">&lt;/<span class="hljs-name">button</span>&gt;</span>
-    <span class="hljs-tag">&lt;/&gt;</span></span>
-  )
-}
-</code></pre>
-<p>Après deux clics sur « Ada » et un clic sur « Lin », les boutons affichent <strong>Ada · 2</strong> et <strong>Lin · 1</strong>. Chaque appel à <code>useCounter()</code> possède son propre état. Les deux boutons partagent uniquement la logique du compteur.</p>
-<p><strong>Pourquoi appeler <code>useCounter()</code> en haut de <code>App</code> ?</strong> React doit retrouver les deux appels dans le même ordre à chaque rendu. Au clic, le bouton appelle simplement <code>increment</code>.</p>
-<p><a href="https://fr.react.dev/learn/reusing-logic-with-custom-hooks">Réutiliser de la logique grâce aux Hooks personnalisés</a></p>
+<div class="prose"><h2 id="titre-0">Deux exercices supplémentaires sur les Hooks personnalisés</h2><p>Avec <a href="guide-hooks.html#3"><code>useCounter</code></a>, chaque bouton conserve son propre compteur. Pour une recherche, la question est la même. Quelles données chaque appel du Hook doit-il garder en mémoire ?</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Exercice facultatif</th>
+<th>D’où viennent les données ?</th>
+<th>Rôle du Hook</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="patterns.html#3">26 · Deux étagères</a></td>
+<td>Les livres sont déjà disponibles.</td>
+<td><code>useSearch</code> conserve la saisie et calcule les titres à afficher.</td>
+</tr>
+<tr>
+<td><a href="patterns.html#5">26A · Recherche de villes</a></td>
+<td>Les villes arrivent du serveur.</td>
+<td><code>useCities</code> charge les résultats et annule la requête précédente avec <code>AbortController</code>.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Les deux exercices sont indépendants. Pour poursuivre le cours sur la gestion de l’état, passez au <a href="patterns.html#6">panier avec <code>useReducer</code></a>.</p>
 </div>
 </article>
 <article id="slide-2" class="slide-card" aria-labelledby="titre-1" hidden>
 <p class="question-kicker">Hooks personnalisés et useReducer<span class="pill">02 / 08</span></p>
-<div class="prose"><h2 id="titre-1">Donner à chaque étagère son propre champ de recherche</h2><p>Une librairie affiche deux étagères, « À lire » et « À offrir ». Vous voulez pouvoir chercher « Du » dans la première tout en gardant « Fo » dans la seconde.</p>
-<p>La fonction <code>filterBooks</code> sélectionne les titres qui commencent par le texte saisi. Le Hook <code>useSearch</code> mémorise ce texte et renvoie les livres à afficher.</p>
-<pre><code class="language-jsx"><span class="hljs-keyword">import</span> { useState } <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;react&#x27;</span>
-
-<span class="hljs-keyword">function</span> <span class="hljs-title function_">filterBooks</span>(<span class="hljs-params">books, query</span>) {
-  <span class="hljs-keyword">return</span> books.<span class="hljs-title function_">filter</span>(<span class="hljs-function"><span class="hljs-params">book</span> =&gt;</span> book.<span class="hljs-property">title</span>.<span class="hljs-title function_">startsWith</span>(query))
-}
-
-<span class="hljs-keyword">export</span> <span class="hljs-keyword">function</span> <span class="hljs-title function_">useSearch</span>(<span class="hljs-params">books</span>) {
-  <span class="hljs-keyword">const</span> [query, setQuery] = <span class="hljs-title function_">useState</span>(<span class="hljs-string">&#x27;&#x27;</span>)
-  <span class="hljs-keyword">const</span> visibleBooks = <span class="hljs-title function_">filterBooks</span>(books, query)
-  <span class="hljs-keyword">return</span> { query, setQuery, visibleBooks }
-}
+<div class="prose"><h2 id="titre-1">useSearch · Filtrer deux listes indépendamment</h2><p>Une librairie affiche deux étagères, « À lire » et « À offrir ». Vous voulez pouvoir chercher « Du » dans la première tout en gardant « Fo » dans la seconde.</p>
+<p>Dans le composant <code>Shelf</code>, chaque étagère appelle le même Hook.</p>
+<pre><code class="language-jsx"><span class="hljs-keyword">const</span> { query, setQuery, visibleBooks } = <span class="hljs-title function_">useSearch</span>(books)
 </code></pre>
-<p>À chaque rendu, <code>filterBooks</code> recalcule la liste à partir de <code>books</code> et <code>query</code>. Il suffit donc de conserver <code>query</code> dans l’état.</p>
-<p>Comme pour les compteurs, deux appels à <code>useSearch(books)</code> permettent de conserver deux saisies indépendantes.</p>
+<p>Le champ affiche <code>query</code> et appelle <code>setQuery</code> à chaque modification. La liste affiche les titres de <code>visibleBooks</code>.</p>
 <div class="table-wrap"><table>
 <thead>
 <tr>
@@ -100,17 +83,19 @@
 </tr>
 </tbody>
 </table></div>
+<p><strong>Que faut-il conserver dans l’état ?</strong> Seule la saisie change. À chaque rendu, vous pouvez calculer la liste visible à partir de <code>books</code> et de <code>query</code>. Ce calcul ne nécessite aucun effet.</p>
 </div>
 </article>
 <article id="slide-3" class="slide-card exercise" aria-labelledby="titre-2" hidden>
-<p class="question-kicker">Application<span class="pill">Diapo 03 / 08</span></p>
-<div class="prose"><h2 id="titre-2">Exercice 26 · Filtrer deux étagères indépendamment</h2><p>Affichez deux étagères, « À lire » et « À offrir ». Chacune propose les livres Dune et Fondation et son propre champ de recherche. Utilisez <code>useSearch</code>, qui filtre les titres par leurs premières lettres et distingue les majuscules.</p>
-<p><strong>Essai</strong> — Tapez « Du » dans « À lire » et « Fo » dans « À offrir ». Effacez la première recherche. Les deux livres réapparaissent dans « À lire » et seul Fondation reste dans « À offrir ».</p>
+<p class="question-kicker">Application · Facultatif<span class="pill">Diapo 03 / 08</span></p>
+<div class="prose"><h2 id="titre-2">Exercice 26 · Filtrer deux étagères indépendamment</h2><p>Affichez deux étagères, « À lire » et « À offrir ». Chacune contient Dune et Fondation et dispose de son propre champ de recherche.</p>
+<p>Créez un Hook <code>useSearch(books)</code> qui conserve la saisie et renvoie les livres dont le titre commence par le texte saisi. La fonction <code>filterBooks(books, query)</code> fournie dans <code>model.js</code> distingue les majuscules et les minuscules. Un champ vide affiche tous les livres de son étagère.</p>
+<p><strong>Essai</strong> — Tapez « Du » dans « À lire » et « Fo » dans « À offrir ». Effacez la première recherche. Les deux livres réapparaissent dans « À lire ». Seul Fondation reste visible dans « À offrir ».</p>
 </div>
 </article>
 <article id="slide-4" class="slide-card" aria-labelledby="titre-3" hidden>
 <p class="question-kicker">Hooks personnalisés et useReducer<span class="pill">04 / 08</span></p>
-<div class="prose"><h2 id="titre-3">Annuler la recherche précédente avec useEffect</h2><p>Vous tapez « L », « Ly », « Lyo », puis « Lyon ». Chaque changement du champ déclenche une requête. Si la réponse pour « L » arrive en dernier, <strong>Lille risque de réapparaître alors que le champ affiche « Lyon »</strong>.</p>
+<div class="prose"><h2 id="titre-3">useCities · Annuler la recherche précédente avec AbortController</h2><p>Vous tapez « L », « Ly », « Lyo », puis « Lyon ». Chaque changement du champ déclenche une requête. Si la réponse pour « L » arrive en dernier, <strong>Lille risque de réapparaître alors que le champ affiche « Lyon »</strong>.</p>
 <div class="table-wrap"><table>
 <thead>
 <tr>
@@ -142,6 +127,10 @@
 </tr>
 </tbody>
 </table></div>
+<p>Le composant garde la saisie dans son état et la transmet au Hook. Quand la réponse arrive, <code>useCities</code> met à jour la liste des villes.</p>
+<pre><code class="language-jsx"><span class="hljs-keyword">const</span> [query, setQuery] = <span class="hljs-title function_">useState</span>(<span class="hljs-string">&#x27;&#x27;</span>)
+<span class="hljs-keyword">const</span> cities = <span class="hljs-title function_">useCities</span>(query)
+</code></pre>
 <h3>Où faut-il appeler abort() ?</h3>
 <p>La fonction renvoyée par l’effet sert au <strong>nettoyage</strong>. React l’appelle avant de relancer l’effet quand <code>query</code> change, puis une dernière fois quand le composant disparaît.</p>
 <pre><code class="language-jsx"><span class="hljs-title function_">useEffect</span>(<span class="hljs-function">() =&gt;</span> {
@@ -166,7 +155,7 @@
 </div>
 </article>
 <article id="slide-5" class="slide-card exercise" aria-labelledby="titre-4" hidden>
-<p class="question-kicker">Exercice guidé<span class="pill">Diapo 05 / 08</span></p>
+<p class="question-kicker">Exercice guidé · Facultatif<span class="pill">Diapo 05 / 08</span></p>
 <div class="prose"><h2 id="titre-4">Exercice 26A · Annuler une recherche de villes</h2><p>Le champ affiche les villes dont le nom commence par le texte saisi. Le serveur répond volontairement plus lentement pour « L » que pour « Lyon ».</p>
 <p><strong>Observer.</strong> Tapez « L », puis terminez rapidement « Lyon ». Attendez deux secondes. Pourquoi Lille réapparaît-elle ?</p>
 <p><strong>Extraire.</strong> Créez un Hook <code>useCities(query)</code>. Déplacez-y l’état de la liste et l’effet. Dans <code>App</code>, gardez la saisie et récupérez les résultats avec <code>const cities = useCities(query)</code>.</p>

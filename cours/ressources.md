@@ -13,14 +13,14 @@ Les exemples locaux utilisent React et React DOM 19.3.1 en mode développement. 
 
 ### Exemples à manipuler
 
-[Menu du restaurant](composants.html#4) · [Billetterie](etat.html#8) · [Chronomètre et horloge](guide-hooks.html#7) · [Conversion de distances](formulaires.html#1) · [Articles d’un blog](api.html#4)
+[Menu du restaurant](composants.html#4) · [Billetterie](etat.html#8) · [Chronomètre et horloge](guide-hooks.html#9) · [Conversion de distances](formulaires.html#1) · [Articles d’un blog](api.html#4)
 
-[Règles des Hooks](regles-hooks.html) · [Quatre Hooks en pratique](guide-hooks.html) · [Démo de recherche autonome](exemples/recherche.html)
+[Règles des Hooks](regles-hooks.html) · [Les Hooks en pratique](guide-hooks.html) · [Créer useCounter](guide-hooks.html#3) · [Démo de recherche autonome](exemples/recherche.html)
 
 ### Schémas à manipuler
 
 - [DOM](dom.html#2) · [JSX](jsx.html#1) · [Les deux arbres](composants.html#1) · [Les props](dashboard.html#1)
-- [État local](etat.html#2) · [Du clic au rendu](etat.html#4) · [Référence](guide-hooks.html#4) · [Effet](guide-hooks.html#7) · [Mémorisation](guide-hooks.html#9)
+- [État local](etat.html#2) · [Du clic au rendu](etat.html#4) · [Référence](guide-hooks.html#6) · [Effet](guide-hooks.html#9) · [Mémorisation](guide-hooks.html#11)
 - [Contexte](contexte.html#1) · [Clés de liste](qualite.html#1) · [Zustand](zustand.html#2) · [TanStack Query](tanstack-query.html#3)
 
 ## Fichiers pour la pratique
@@ -43,7 +43,11 @@ Pour les quatre premiers projets, lancez `npm ci` puis `npm run dev` dans le dos
 
 Pour le complément CORS, suivez le README de l’archive Docker. React utilise le port 8080 et l’API le port 8081.
 
-[Choisir un Hook et consulter les autres Hooks](guide-hooks.html#12) · [Démonstrations complémentaires](approfondir.html) · [Exercices et ateliers par numéro](ressources.html#exercices)
+[Choisir un Hook et consulter les autres Hooks](guide-hooks.html#14) · [Démonstrations complémentaires](approfondir.html) · [Exercices et ateliers par numéro](ressources.html#exercices)
+
+### Exercices supplémentaires sur les Hooks personnalisés
+
+[26 · Filtrer deux étagères avec useSearch](patterns.html#3) · [26A · Annuler une recherche avec useCities et AbortController](patterns.html#5)
 
 ### Après les cinq jours · Approfondissements facultatifs
 

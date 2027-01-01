@@ -1,4 +1,4 @@
-# Sandbox React · 5 jours, 41 activités et 7 exercices facultatifs
+# Sandbox React · 5 jours, 42 activités et 7 exercices facultatifs
 
 Le dossier `sandbox-react` contient tout le nécessaire pour travailler indépendamment du support de cours. La sandbox est réservée aux exercices. Les consignes sont en français. Le code utilise des noms de variables et de fonctions en anglais.
 
@@ -33,6 +33,10 @@ Vous pouvez ouvrir directement une fiche par numéro, par exemple [26 · Filtrer
 
 - « Marquer comme terminé » enregistre une progression manuelle dans ce navigateur pour cette adresse et ce port. Cliquez à nouveau pour l’annuler. Les tests vérifient le fonctionnement de départ et les cas déjà écrits. Ils ne corrigent pas automatiquement vos réponses.
 - Pour repartir d’un fichier initial, extrayez une seconde copie de l’archive et récupérez uniquement le fichier concerné. Redémarrer Docker conserve le code modifié.
+
+## Hooks personnalisés
+
+Le [08A](http://localhost:5173/#08A) propose de créer `useToggle`. Deux exercices facultatifs du jour 4 permettent ensuite de pratiquer séparément le filtrage local avec [26 · useSearch](http://localhost:5173/#26) et l’annulation de requêtes avec [26A · useCities et AbortController](http://localhost:5173/#26A).
 
 ## Approfondissements facultatifs
 

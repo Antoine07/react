@@ -8,7 +8,7 @@ const activities = catalog.map((item) =>
   readBrief(item, readFileSync('exercices/' + item.id + '/README.md', 'utf8')),
 )
 
-test('les 41 activités des cinq jours précèdent les sept exercices facultatifs', () => {
+test('les 42 activités des cinq jours précèdent les sept exercices facultatifs', () => {
   expect([...new Set(activities.map((item) => item.day))]).toEqual([1, 2, 3, 4, 5, null])
   expect(activities.filter((item) => item.day === null).map((item) => item.id)).toEqual([
     '35',
@@ -23,8 +23,15 @@ test('les 41 activités des cinq jours précèdent les sept exercices facultatif
     Array.from({ length: 41 }, (_, index) => String(index + 1).padStart(2, '0'))
       .toSpliced(26, 0, '26A')
       .toSpliced(21, 0, '21A', '21B', '21C', '21D', '21E')
-      .toSpliced(9, 0, '09A'),
+      .toSpliced(9, 0, '09A')
+      .toSpliced(8, 0, '08A'),
   )
+})
+
+test('les deux recherches avec des Hooks personnalisés sont facultatives au jour 4', () => {
+  for (const id of ['26', '26A']) {
+    expect(activities.find(item => item.id === id)).toMatchObject({ day: 4, optional: true })
+  }
 })
 
 test.each(activities)('la fiche $id se suffit à elle-même', ({ id, task, files, url, command }) => {
