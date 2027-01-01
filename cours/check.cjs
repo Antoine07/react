@@ -707,7 +707,7 @@ async function verify() {
       assert($('#installation a[href="http://localhost:5173/"]'))
       assert.match($('#installation').textContent,/docker compose up --build/)
       assert.deepEqual(all('#suite .path-card').map(a=>a.getAttribute('href')), ['zustand.html','tanstack-query.html','tanstack-router.html','dashboard-securise.html','ssr.html','deploiement.html'])
-      assert.equal($('#suite a[href="deploiement.html"] .step-number').textContent, '3 ateliers')
+      assert.equal($('#suite a[href="deploiement.html"] .step-number').textContent, '5 ateliers')
       assert.equal($('#suite a[href="ssr.html"] .step-number').textContent, 'Démonstration')
       for(let i=0;i<6;i++) $('[data-plus]').click()
       assert.equal($('output').textContent,'5')
@@ -768,13 +768,25 @@ async function verify() {
         assert($('.chapter-end a[href="deploiement.html"]'))
       }
       if (file === 'deploiement.html') {
-        assert.equal(all('.prose figure.route-map').length, 2)
+        assert.equal(all('.prose figure.route-map').length, 3)
         assert.equal(all('.prose iframe, .prose button, .prose textarea, [data-lab], [data-diagram]').length, 0)
         assert.match($('#slide-2').textContent, /npm run build\s+npm run preview/)
         assert.match($('#slide-5').textContent, /git push/)
         assert.match($('#slide-6 .language-jsx').textContent, /path: '\/dashboard'/)
         const config = JSON.parse($('#slide-7 .language-json').textContent)
         assert.deepEqual(config.rewrites, [{ source: '/(.*)', destination: '/index.html' }])
+        assert.match($('#slide-8 .language-js').textContent, /export default app/)
+        const { rewrites } = JSON.parse($('#slide-10 .language-json').textContent)
+        assert.deepEqual(rewrites, [
+          { source: '/api/:path*', destination: 'https://mon-react-api.vercel.app/api/:path*' },
+          { source: '/login', destination: '/index.html' },
+          { source: '/dashboard', destination: '/index.html' }
+        ])
+        for (const name of ['JWT_SECRET', 'FRONTEND_ORIGIN', 'DEMO_PASSWORD']) {
+          assert($('#slide-11').textContent.includes(name))
+          assert($('#slide-13').textContent.includes(name))
+        }
+        assert($('#slide-12 a[href="exemples/vercel-jwt.zip"]'))
         assert($('.chapter-end a[href="index.html"]'))
       }
       if (file === 'jsx.html') {

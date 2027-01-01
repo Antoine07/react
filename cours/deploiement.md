@@ -1,29 +1,32 @@
-## Comment passer de localhost à une adresse publique ?
-Vous envoyez l’adresse `http://localhost:5173` à une autre personne. En l’ouvrant, son navigateur cherche un serveur sur **son propre ordinateur**. Pour qu’elle puisse consulter votre application, vous allez la publier sur Vercel.
+## Un dépôt GitHub, deux projets Vercel
+Quand vous ouvrez `/dashboard`, le navigateur charge la page React. Pour connaître le nom de la personne connectée, React demande ensuite `/api/me` à Express. Ces deux requêtes ont la même origine dans le navigateur, mais elles ne sont pas traitées par le même programme.
 
 <figure class="route-map">
-<figcaption>Du code React à la page affichée</figcaption>
-<div class="route-flow"><span>Ordinateur<strong>Code React</strong></span><i aria-hidden="true">→</i><span>GitHub<strong>Dépôt Git</strong></span><i aria-hidden="true">→</i><span>Vercel<strong>Build Vite</strong></span><i aria-hidden="true">→</i><span>Navigateur<strong>Site en HTTPS</strong></span></div>
+<figcaption>Du dépôt GitHub aux deux projets Vercel</figcaption>
+<div class="route-url"><b>mon-react/</b></div>
+<div class="route-parts" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr))"><span>frontend/<strong>Vite → fichiers statiques</strong></span><span>backend/<strong>Express → Vercel Function</strong></span></div>
 </figure>
 
-GitHub conserve les versions de votre code. Vercel récupère une version, exécute la commande de compilation et publie les fichiers produits par Vite. C’est le **déploiement**.
+| Atelier | Ce que vous allez vérifier |
+|---|---|
+| [1 · Publier React](deploiement.html#2) | La page est accessible depuis un autre appareil. |
+| [2 · Mettre le site à jour](deploiement.html#5) | Un `git push` publie la nouvelle version. |
+| [3 · Ajouter TanStack Router](deploiement.html#6) | La page `/dashboard` fonctionne après actualisation. |
+| [4 · Déployer Express](deploiement.html#8) | L’adresse `/api/hello` renvoie du JSON. |
+| [5 · Vérifier la connexion](deploiement.html#11) | Express reconnaît le cookie JWT après un redéploiement. |
 
-Les trois ateliers se font dans le même projet React en JavaScript.
+Prévoyez Node.js 24, npm, Git et un compte GitHub personnel. Pour ce TP personnel et non commercial, vous pouvez utiliser [l’offre Hobby de Vercel](https://vercel.com/docs/plans/hobby).
 
-- [1 · Publier une page](deploiement.html#2) et l’ouvrir depuis un autre appareil.
-- [2 · Publier une modification](deploiement.html#5) avec `git push`.
-- [3 · Ouvrir directement une route](deploiement.html#6) avec TanStack Router.
-
-Vous aurez besoin de Node.js, de npm, de Git et d’un compte GitHub personnel. Pour ce projet personnel et non commercial, vous pouvez utiliser [l’offre gratuite Hobby de Vercel](https://vercel.com/docs/plans/hobby).
-
-**Périmètre du TP.** Vous déployez uniquement l’interface React. La page `/dashboard` sera publique et contiendra des données fictives. Le serveur Express et l’authentification par JWT feront l’objet d’un déploiement distinct.
+**Vous avez déjà publié la première version du TP ?** Conservez le dépôt et le projet Vercel existants. Suivez [la mise à jour de l’arborescence](deploiement.html#8) avant d’ajouter Express.
 
 ## 1 · Préparer la page d’accueil
 Dans un dossier de travail situé en dehors de tout dépôt Git, créez un projet Vite.
 
 ```bash
-npm create vite@latest mon-react -- --template react --no-interactive
+mkdir mon-react
 cd mon-react
+npm create vite@latest frontend -- --template react --no-interactive
+cd frontend
 npm install
 npm run dev
 ```
@@ -54,15 +57,16 @@ La première commande crée `dist/`. Ce dossier contient `index.html` et les fic
 ## Envoyer les sources sur GitHub
 Sur [GitHub](https://github.com/new), créez un dépôt personnel nommé `mon-react`, public ou privé. Laissez les options README, licence et `.gitignore` désactivées pour que le dépôt distant soit vide. Cliquez sur **Create repository**.
 
-Dans le dossier `mon-react`, préparez le premier commit.
+Vous êtes dans `mon-react/frontend/`. Remontez d’un niveau pour créer un seul dépôt Git qui contiendra les deux applications.
 
 ```bash
+cd ..
 git init
 git add .
 git status
 ```
 
-Vous devez retrouver `src/`, `index.html`, `package.json` et `package-lock.json` parmi les fichiers à enregistrer. Le fichier `.gitignore` du modèle Vite exclut `node_modules/` et `dist/`. Vérifiez aussi qu’aucun fichier contenant un secret ne sera envoyé.
+Vous devez retrouver `frontend/src/`, `frontend/index.html`, `frontend/package.json` et `frontend/package-lock.json` parmi les fichiers à enregistrer. Le fichier `.gitignore` du modèle Vite exclut `node_modules/` et `dist/`. Vérifiez aussi qu’aucun fichier contenant un secret ne sera envoyé.
 
 Remplacez `VOTRE_COMPTE` par votre identifiant GitHub dans la commande ci-dessous.
 
@@ -73,7 +77,7 @@ git remote add origin https://github.com/VOTRE_COMPTE/mon-react.git
 git push -u origin main
 ```
 
-**Essai** — Actualisez la page du dépôt GitHub. Ouvrez `src/App.jsx` sur la branche `main` et retrouvez le titre de la page. Vercel utilisera ces sources pour reconstruire `dist/`.
+**Essai** — Actualisez la page du dépôt GitHub. Ouvrez `frontend/src/App.jsx` sur la branche `main` et retrouvez le titre de la page. Vercel utilisera ces sources pour reconstruire `dist/`.
 
 [Ajouter un projet local à GitHub](https://docs.github.com/en/migrations/importing-source-code/using-the-command-line-to-import-source-code/adding-locally-hosted-code-to-github)
 
@@ -84,25 +88,26 @@ Repérez `mon-react` dans la liste et cliquez sur **Import**. Vercel détecte g�
 
 | Réglage | Pour ce projet |
 |---|---|
-| Project Name | `mon-react` ou un nom disponible |
+| Project Name | `mon-react-web` ou un nom disponible |
 | Framework Preset | Vite |
-| Root Directory | `./`, là où se trouve `package.json` |
+| Root Directory | `frontend`, là où se trouve `package.json` |
 | Install Command | Automatique |
 | Build Command | `npm run build` |
 | Output Directory | `dist` |
 
 Cliquez sur **Deploy**. Quand le déploiement est prêt, ouvrez le domaine de production indiqué par Vercel et conservez cette adresse HTTPS.
 
-**Essai** — Fermez le terminal et ouvrez cette adresse sur un téléphone. Le titre « Mes exercices React » doit rester visible. Votre ordinateur peut maintenant être éteint.
+**Essai** — Ouvrez cette adresse sur un téléphone, même si Vite est arrêté. Le titre « Mes exercices React » doit rester visible. Votre ordinateur peut maintenant être éteint.
 
 [Importer un dépôt Git](https://vercel.com/docs/git) · [Configurer le build](https://vercel.com/docs/builds/configure-a-build)
 
 ## 2 · Mettre le site à jour avec git push
-Dans `src/App.jsx`, remplacez « Mes exercices React » par « Mon carnet React ». Enregistrez le fichier et actualisez le site en ligne. **Pourquoi l’ancien titre est-il encore visible ?**
+Dans `frontend/src/App.jsx`, remplacez « Mes exercices React » par « Mon carnet React ». Enregistrez le fichier et actualisez le site en ligne. **Pourquoi l’ancien titre est-il encore visible ?**
 
-Vercel suit la branche de production du dépôt GitHub, ici `main`. Votre modification existe pour le moment sur votre ordinateur.
+Vercel suit la branche de production du dépôt GitHub, ici `main`. Votre modification existe pour le moment sur votre ordinateur. Depuis `mon-react/`, envoyez-la sur GitHub.
 
 ```bash
+cd frontend
 npm run build
 git add src/App.jsx
 git commit -m "Renomme le carnet React"
@@ -112,7 +117,7 @@ git push
 Dans **Deployments**, repérez le déploiement associé à ce commit. Quand il est prêt, actualisez la même adresse de production. Elle doit afficher « Mon carnet React ».
 
 <figure class="route-map">
-<figcaption>Quelle adresse faut-il partager ?</figcaption>
+<figcaption>Le domaine de production suit la branche main</figcaption>
 <div class="route-flow"><span>Branche main<strong>git push</strong></span><i aria-hidden="true">→</i><span>Vercel<strong>Nouveau build</strong></span><i aria-hidden="true">→</i><span>Production<strong>Même domaine</strong></span></div>
 </figure>
 
@@ -123,7 +128,7 @@ Un envoi sur une autre branche crée par défaut une **prévisualisation** avec 
 [Déploiements de production et de prévisualisation](https://vercel.com/docs/deployments/environments)
 
 ## 3 · Ajouter une page avec TanStack Router
-Vous allez ajouter la page `/dashboard` et conserver `App` pour l’accueil.
+Depuis `frontend/`, ajoutez une page `/dashboard` et conservez `App` pour l’accueil. Le tableau de bord est public pour ce premier essai. Vous en protégerez les données dans [l’atelier 5](deploiement.html#11).
 
 ```bash
 npm install @tanstack/react-router
@@ -192,7 +197,7 @@ git push
 
 Vite a créé `dist/index.html`. Il n’a créé aucun fichier `dist/dashboard/index.html`. Pour cette application à page unique, demandez à Vercel de servir `index.html` pour les routes de l’application.
 
-Créez `vercel.json` à côté de `package.json`.
+Créez `frontend/vercel.json` à côté de `frontend/package.json`. Pour le moment, le site ne contient que les routes React.
 
 ```json
 {
@@ -214,22 +219,246 @@ git push
 
 [Vite sur Vercel · Accès direct aux routes](https://vercel.com/docs/frameworks/frontend/vite)
 
-## Vérifier le déploiement
-**À remettre** — Fournissez le lien du dépôt GitHub, l’adresse de production et l’adresse complète du tableau de bord. Pour un dépôt privé, assurez-vous que la personne qui corrige peut le consulter.
+## 4 · Créer une API Express
+Dans notre projet, Vite produit le même fichier HTML pour tous les visiteurs. La réponse de `/api/me` dépend du cookie envoyé par chacun. C’est le rôle du serveur Express de le vérifier et de produire une réponse à la demande.
 
-### Trois vérifications
+**Si vous reprenez le TP d’origine** avec Vite à la racine du dépôt, créez `frontend/` et déplacez-y les fichiers du projet Vite, y compris `vercel.json`, les fichiers de configuration et les deux fichiers npm. Gardez `.git` et `.gitignore` à la racine. Laissez de côté `node_modules/` et `dist/`. Dans `frontend/`, lancez `npm ci` puis `npm run build`. Envoyez la réorganisation sur GitHub et réglez **Root Directory** sur `frontend` dans le projet Vercel existant. Redéployez-le et vérifiez l’accueil.
 
-- Ouvrez l’accueil depuis un autre appareil. Le titre et la phrase ajoutée sont visibles.
-- Retrouvez dans Vercel le commit GitHub qui a publié la dernière version.
-- Collez l’adresse du tableau de bord dans un nouvel onglet, puis actualisez la page. Vous arrivez toujours sur le tableau de bord.
+### Ajouter le second dossier
+
+Revenez dans `mon-react/` avec `cd ..` si vous êtes dans `frontend/`. Créez le dossier de l’API.
+
+```bash
+mkdir backend
+cd backend
+npm init -y
+npm pkg set type=module
+npm install express
+```
+
+La commande `npm pkg set type=module` permet d’utiliser `import` et `export`. Créez `backend/index.js`.
+
+```js
+import express from 'express'
+
+const app = express()
+
+app.get('/api/hello', (req, res) => {
+  res.json({ message: 'Bonjour !' })
+})
+
+export default app
+```
+
+**Pourquoi exporter `app` ?** Vercel reconnaît ce fichier comme point d’entrée et exécute l’application Express dans une seule **Vercel Function**. Lorsqu’une requête arrive, Vercel peut réutiliser une instance ou en démarrer une autre. Vous n’avez aucun processus permanent à maintenir. C’est le principe du *serverless*.
+
+[Déployer Express sur Vercel](https://vercel.com/docs/frameworks/backend/express)
+
+## Publier le backend sur Vercel
+Avant de publier Express, créez ou complétez `mon-react/.gitignore` à la racine du dépôt. Ces règles couvrent les deux dossiers.
+
+```text
+node_modules/
+dist/
+.env
+.env.*
+.vercel/
+```
+
+Depuis `backend/`, revenez à la racine du dépôt et publiez l’API.
+
+```bash
+cd ..
+git add .gitignore backend/index.js backend/package.json backend/package-lock.json
+git status
+git commit -m "Ajoute une API Express"
+git push
+```
+
+Dans [Vercel](https://vercel.com/new), importez **une deuxième fois le même dépôt GitHub**. Créez un nouveau projet pour l’API. Conservez les réglages du projet React.
+
+| Réglage | Interface déjà publiée | Nouveau projet API |
+|---|---|---|
+| Project Name | `mon-react-web` | `mon-react-api` |
+| Root Directory | `frontend` | `backend` |
+| Framework Preset | Vite | Express |
+| Build Command | `npm run build` | Automatique |
+| Output Directory | `dist` | Automatique |
+
+Cliquez sur **Deploy**. Copiez le domaine de production du backend. Dans la suite, `mon-react-api.vercel.app` est un exemple à remplacer par votre domaine.
+
+**Essai** — Ouvrez `https://mon-react-api.vercel.app/api/hello`. Vous devez lire `{"message":"Bonjour !"}`. Un test sur `/` peut répondre 404 puisque vous n’avez déclaré que `/api/hello`.
+
+[Importer plusieurs dossiers d’un dépôt dans Vercel](https://vercel.com/docs/monorepos)
+
+## Comment React appelle-t-il Express ?
+Sur le site React, `fetch('/api/hello')` demande au navigateur de contacter **le domaine du frontend**. Il faut donc indiquer à Vercel où transmettre les requêtes commençant par `/api/`.
+
+<figure class="route-map">
+<figcaption>Le navigateur conserve l’adresse du frontend</figcaption>
+<div class="route-flow"><span>React<strong>GET /api/me</strong></span><i aria-hidden="true">→</i><span>Projet web<strong>Réécriture /api</strong></span><i aria-hidden="true">→</i><span>Projet API<strong>Express vérifie le JWT</strong></span></div>
+</figure>
+
+Remplacez tout le contenu de `frontend/vercel.json`. Utilisez le domaine de **production du backend**, sans ajouter de deuxième `https://`.
+
+```json
+{
+  "rewrites": [
+    {
+      "source": "/api/:path*",
+      "destination": "https://mon-react-api.vercel.app/api/:path*"
+    },
+    { "source": "/login", "destination": "/index.html" },
+    { "source": "/dashboard", "destination": "/index.html" }
+  ]
+}
+```
+
+La première règle conserve le préfixe `/api` attendu par Express. Les deux autres servent la page React. Si vous renvoyez toutes les requêtes vers `index.html`, le navigateur risque de recevoir du HTML là où il attend du JSON.
+
+Depuis la racine du dépôt, publiez cette configuration.
+
+```bash
+git add frontend/vercel.json
+git commit -m "Transmet les requêtes API à Express"
+git push
+```
+
+**Essai** — Ouvrez maintenant `/api/hello` sur le domaine du **frontend**. Vous devez retrouver le même JSON. Actualisez ensuite `/dashboard`. Le tableau de bord doit toujours s’ouvrir.
+
+[Réécritures externes de Vercel](https://vercel.com/docs/routing/rewrites) · [Cookies et requêtes de même origine](https://developer.mozilla.org/fr/docs/Web/API/Fetch_API/Using_Fetch)
+
+## 5 · Garder la même clé de signature JWT
+Une première instance d’Express signe le JWT à la connexion. Une deuxième reçoit ensuite `GET /api/me`. Si chaque instance crée sa propre clé avec `randomBytes(32)` au démarrage, la deuxième peut refuser un JWT encore valide.
+
+**Générez la clé une seule fois** dans votre terminal. Cette commande produit 32 octets aléatoires représentés par 64 caractères hexadécimaux.
+
+```bash
+node -e "console.log(require('node:crypto').randomBytes(32).toString('hex'))"
+```
+
+Dans le projet Vercel **du backend**, ouvrez **Settings → Environment Variables**. Ajoutez les trois variables pour l’environnement **Production**.
+
+| Variable | Valeur |
+|---|---|
+| `JWT_SECRET` | Les 64 caractères générés, sans guillemets. |
+| `FRONTEND_ORIGIN` | L’origine HTTPS du frontend, par exemple `https://mon-react-web.vercel.app`, sans chemin ni barre finale. |
+| `DEMO_PASSWORD` | Un mot de passe aléatoire réservé au compte fictif, différent de la clé JWT. |
+
+Le serveur lit la même valeur à chaque démarrage. L’exemple fourni vérifie aussi son format avant de l’utiliser.
+
+```js
+const secret = new TextEncoder().encode(process.env.JWT_SECRET)
+```
+
+Ne placez jamais ces secrets dans Git, dans `vercel.json` ni dans une variable `VITE_`. Vite inclut les valeurs exposées au frontend dans le JavaScript téléchargé par le navigateur.
+
+Les changements de variables s’appliquent aux **nouveaux déploiements**. Le prochain envoi du code de l’API les prendra en compte. Pour une modification ultérieure sans changement de code, choisissez **Redeploy** sur le backend.
+
+[Variables d’environnement sur Vercel](https://vercel.com/docs/environment-variables/managing-environment-variables) · [Variables exposées par Vite](https://vite.dev/guide/env-and-mode)
+
+## Ajouter la connexion au tableau de bord
+Téléchargez les [fichiers de connexion React et Express](exemples/vercel-jwt.zip). L’archive reprend le principe du [tableau de bord avec JWT](jwt-tanstack-router.html). Elle complète le projet des quatre premiers ateliers.
+
+Décompressez l’archive en dehors du dépôt. Copiez les fichiers suivants dans les dossiers indiqués, sans remplacer les dossiers entiers. Conservez `frontend/src/App.jsx` et votre `frontend/vercel.json`.
+
+| Fichier à copier | Rôle |
+|---|---|
+| `backend/index.js` | Conserve `/api/hello` et ajoute la connexion, la vérification du JWT et la déconnexion. |
+| `backend/dev.js` | Démarre Express sur le port 3101 pour les essais locaux. |
+| `frontend/src/main.jsx` | Ajoute `/login` et vérifie `/api/me` avant d’afficher `/dashboard`. |
+| `frontend/vite.config.js` | Transmet `/api` à Express en développement. |
+
+Depuis la racine du dépôt, installez les deux dépendances du backend.
+
+```bash
+cd backend
+npm install cookie-parser jose
+cd ..
+```
+
+### Que devient le cookie ?
+
+Lors de la connexion, Express signe un JWT valable 15 minutes. La réponse passe par le frontend et dépose un cookie `HttpOnly`, limité au chemin `/api`. En production, `Secure` impose HTTPS. Aucun attribut `Domain` ne force le cookie sur le domaine du backend.
+
+```js
+const response = await fetch('/api/me')
+```
+
+Le navigateur joint le cookie à cette requête de même origine. React reçoit uniquement l’identité. Le contrôle `beforeLoad` décide quelle page afficher. Express vérifie aussi le JWT sur `/api/private` pour protéger les données.
+
+[Comprendre Set-Cookie](https://developer.mozilla.org/fr/docs/Web/HTTP/Reference/Headers/Set-Cookie)
+
+## Tester en local puis publier la connexion
+Créez `backend/.env.local`. Remplacez les deux valeurs entre chevrons. Générez une **autre clé** pour les essais locaux et utilisez un mot de passe de démonstration distinct.
+
+```text
+JWT_SECRET=<64 caractères hexadécimaux>
+FRONTEND_ORIGIN=http://localhost:5189
+DEMO_PASSWORD=<mot de passe local>
+```
+
+Libérez les ports 3101 et 5189 si un autre exemple les utilise. Ouvrez deux terminaux à la racine du dépôt. Dans le premier, lancez Express.
+
+```bash
+cd backend
+node --env-file=.env.local dev.js
+```
+
+Dans le second, lancez Vite.
+
+```bash
+cd frontend
+npm run dev
+```
+
+Ouvrez `http://localhost:5189/dashboard`. La page de connexion apparaît. Utilisez `demo@example.com` et le mot de passe local. Vérifiez que le bouton « Lire les données privées » affiche votre adresse.
+
+### Publier les deux parties
+
+Arrêtez les deux serveurs avec `Ctrl+C`. Dans le terminal du frontend, vérifiez le build et revenez à la racine.
+
+```bash
+npm run build
+cd ..
+git check-ignore backend/.env.local
+git add backend/index.js backend/dev.js backend/package.json backend/package-lock.json
+git add frontend/src/main.jsx frontend/vite.config.js
+git status
+```
+
+`git check-ignore` doit afficher `backend/.env.local`. Ce fichier doit être absent des fichiers prêts à être envoyés. Vérifiez ensuite les modifications et publiez-les.
+
+```bash
+git commit -m "Protège le tableau de bord avec Express et un cookie JWT"
+git push
+```
+
+Attendez que les deux projets soient prêts. Utilisez le domaine de production du frontend. Une adresse de prévisualisation a une origine différente et sera refusée par le contrôle des requêtes POST.
+
+## Vérifier le déploiement complet
+Ouvrez une fenêtre de navigation privée sur le domaine du **frontend**. Dans l’onglet Réseau, observez les réponses de l’API.
+
+| Action | Résultat attendu |
+|---|---|
+| Ouvrir `/api/hello` | `200` et un message JSON. |
+| Ouvrir `/dashboard` sans session | `/api/me` répond `401`. Le routeur affiche `/login`. |
+| Se connecter avec `demo@example.com` et le mot de passe de production | `POST /api/login` répond `200`. Le tableau de bord affiche l’adresse. |
+| Actualiser puis lire les données privées | `/api/me` et `/api/private` répondent `200`. |
+| Se déconnecter puis rouvrir `/dashboard` | Le cookie a disparu. Le formulaire revient. |
+
+**À vous** — Reconnectez-vous. Redéployez uniquement le backend sans changer `JWT_SECRET`. Avant l’expiration des 15 minutes, actualisez le tableau de bord. Expliquez pourquoi la même session est encore reconnue.
 
 ### Si le résultat diffère
 
 | Symptôme | Vérification |
 |---|---|
-| Vercel ne trouve pas `package.json`. | Vérifiez le dossier choisi dans **Root Directory**. |
-| Le build échoue. | Ouvrez les logs du déploiement, repérez la première erreur et reproduisez-la avec `npm run build`. |
-| Le site affiche encore l’ancien titre. | Comparez le dernier commit de `main` au déploiement de production et vérifiez le domaine ouvert. |
-| Seul le rechargement renvoie une 404. | Vérifiez la présence de `vercel.json` sur GitHub à la racine du projet déployé. |
+| Vercel ne trouve pas `package.json`. | Vérifiez **Root Directory** pour chaque projet. |
+| `/dashboard` renvoie une 404 après actualisation. | Vérifiez les règles de `frontend/vercel.json`. |
+| `/api/hello` renvoie du HTML. | Vérifiez la destination de la règle `/api/:path*` et testez directement le domaine de production du backend. |
+| Le formulaire reçoit `403`. | Comparez l’en-tête `Origin` à `FRONTEND_ORIGIN`, port compris. |
+| L’API répond `503` sur `/api/me`. | Vérifiez les trois variables du backend, puis redéployez-le. |
 
-**Pour aller plus loin.** Si votre application appelle `localhost`, chaque visiteur contactera sa propre machine. Il faudra héberger l’API séparément et utiliser son adresse HTTPS. Les [variables Vite préfixées par `VITE_`](https://vite.dev/guide/env-and-mode) sont lisibles dans le navigateur. La clé de signature d’un JWT doit rester sur le serveur.
+**À remettre** — Fournissez le lien du dépôt et les deux adresses de production. Expliquez le trajet d’une requête `/api/me`. Ne transmettez ni la clé, ni le mot de passe, ni le cookie.
+
+Ce compte unique sert à étudier le déploiement. Pour gérer de vrais utilisateurs, il faudra un stockage persistant externe et une gestion des comptes adaptée.

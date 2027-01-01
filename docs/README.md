@@ -61,7 +61,7 @@ Les six chapitres sont hors barème. L’exercice 29 du jour 4 peut servir d’i
 - [TanStack Router](tanstack-router.html) aborde les adresses partageables, puis la lecture d’un catalogue avec Query.
 - [Le tableau de bord sécurisé](dashboard-securise.html) reprend les rôles du jour 3 et introduit les routes parentes protégées. Les exercices 39 à 41 fournissent le formulaire de connexion.
 - Pour introduire le [rendu côté serveur](ssr.html), comparez le HTML reçu par le navigateur, puis testez le [compteur avant et après hydratation](ssr.html#2).
-- Terminez par [Déployer une application React sur Vercel](deploiement.html). Les trois ateliers se font dans le même dépôt personnel, créé en dehors du dépôt du cours. Vérifiez le [domaine de production](deploiement.html#5) et [l’accès direct au tableau de bord](deploiement.html#7). Ce TP porte uniquement sur le frontend.
+- Terminez par [Déployer React et Express sur Vercel](deploiement.html). Les cinq ateliers utilisent un dépôt personnel et deux projets Vercel. Vérifiez [le routage de l’API](deploiement.html#10) puis [la session après redéploiement](deploiement.html#14). Le [complément JWT](exemples/vercel-jwt.zip) ne contient aucun secret.
 
 ## Après les cinq jours de React
 

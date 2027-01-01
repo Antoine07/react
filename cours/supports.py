@@ -7,6 +7,13 @@ def build_supports():
     destination = course.parent / 'docs' / 'exemples'
     common = ['README.md', 'package.json', 'package-lock.json', 'index.html',
               'vite.config.js', 'src/main.jsx']
+    # Le complément conserve le projet Vite et les domaines propres à chaque étudiant.
+    with ZipFile(destination / 'vercel-jwt.zip', 'w') as archive:
+        for filename in ['README.md', 'frontend/src/main.jsx', 'frontend/vite.config.js',
+                         'backend/index.js', 'backend/dev.js']:
+            data = (course / 'departs' / 'vercel-jwt' / filename).read_bytes()
+            archive.writestr(ZipInfo('vercel-jwt/' + filename), data, ZIP_DEFLATED)
+
     renewal = ['server.js', 'src/client.js', 'COURS.md']
     for name, extra in {
         'mini-blog': ['src/style.css'],

@@ -6,7 +6,7 @@ Les exemples 18 à 22 couvrent le code masqué (`visibility.jsx`), les deux éta
 
 Le chapitre facultatif [Rendu côté serveur et hydratation](../docs/ssr.html) suit le tableau de bord sécurisé. La [deuxième fiche](../docs/ssr.html#2) compare `createRoot` et `hydrateRoot`. `hydratation.cjs` utilise `renderToString` au moment de la génération. Le bouton « Activer React » appelle `hydrateRoot` dans le navigateur avec le même composant. Le fichier fonctionne hors ligne avec `lib/react19.js`.
 
-Le dernier chapitre React, [Déployer une application React sur Vercel](../docs/deploiement.html), est généré depuis `deploiement.md`. Ses trois ateliers utilisent un seul projet Vite autonome. Le dépôt GitHub appartient à l’étudiant. Les deux schémas sont statiques.
+Le dernier chapitre React, [Déployer React et Express sur Vercel](../docs/deploiement.html), est généré depuis `deploiement.md`. Ses cinq ateliers utilisent un dépôt GitHub personnel et deux projets Vercel. La commande `python3 supports.py` reconstruit [le complément JWT](../docs/exemples/vercel-jwt.zip) à partir des fichiers de `departs/vercel-jwt/`. Les trois schémas sont statiques.
 
 ## Jour 3 · Navigation et JWT
 

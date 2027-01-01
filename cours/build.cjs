@@ -104,7 +104,7 @@ const extensions = [
   ['tanstack-router', 'TanStack Router · Navigation et filtres', 'Partager les filtres du catalogue et ouvrir la fiche d’un concert.', 'Navigation'],
   ['dashboard-securise', 'Un tableau de bord sécurisé', 'Protéger les pages avec TanStack Router et contrôler les droits avec l’API.', 'Accès privés'],
   ['ssr', 'Rendu côté serveur et hydratation', 'Afficher le HTML du compteur et activer les interactions avec React.', 'SSR'],
-  ['deploiement', 'Déployer une application React sur Vercel', 'Publiez un projet Vite depuis GitHub, mettez-le à jour et testez une route de TanStack Router.', 'TP · Vercel']
+  ['deploiement', 'Déployer React et Express sur Vercel', 'Reliez deux projets Vercel au même dépôt GitHub et protégez le tableau de bord avec un cookie JWT.', 'TP · Vercel']
 ].map(([slug,title,desc,kind])=>({slug,title,desc,kind,optional:true,items:slides(fs.readFileSync(slug+'.md','utf8'))}))
 const other = [['approfondir','Hooks · Pour aller plus loin','Démonstrations facultatives et repères de version. Retournez au guide pour les exercices essentiels.'],['projet','Projet fil rouge','Un tableau de bord pour suivre les exercices de la promotion.'],['ressources','Exemples et ressources','Pour démarrer, réviser ou retrouver les fichiers du projet.']].map(([slug,title,desc])=>({slug,title,desc,kind:'CODA',items:slides(fs.readFileSync(slug+'.md','utf8'))}))
 const exerciseIndex = days.map(([name], dayIndex) => {
