@@ -172,7 +172,7 @@
     "day": 3,
     "chapter": "recherche.html#2",
     "id": "20",
-    "topic": "React Router",
+    "topic": "TanStack Router",
     "url": "/exercices/20/",
     "level": "Projet fil rouge"
   },
@@ -186,7 +186,7 @@
   },
   {
     "day": 3,
-    "chapter": "intro-tanstack-router.html#7",
+    "chapter": "mini-blog.html#2",
     "id": "21A",
     "topic": "TanStack Router",
     "url": "/exercices/21A/",

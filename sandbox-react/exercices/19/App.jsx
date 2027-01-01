@@ -1,8 +1,8 @@
 import { useState, useEffect } from 'react'
-import { Route, Routes, Link, useParams } from 'react-router'
-function PostPage({ posts }) {
-  const { id } = useParams()
-  const post = posts.find(post => post.id === id)
+import { createRootRoute, createRoute, Link } from '@tanstack/react-router'
+
+function PostPage({ posts, articleId }) {
+  const post = posts.find(post => post.id === articleId)
   return <>
     <Link to="/">Retour à la liste</Link>
     {post ? <article><h1>{post.title}</h1><p>{post.body}</p></article>
@@ -18,7 +18,7 @@ async function fetchPosts(signal) {
   return list
 }
 
-export default function App() {
+function App({ articleId }) {
   const [state, setState] = useState({ status: 'loading' })
   useEffect(() => {
     const request = new AbortController()
@@ -31,16 +31,31 @@ export default function App() {
       })
     return () => request.abort()
   }, [])
-  return <main>
-    <Routes>
-      <Route path="/" element={<ul>
-        {(state.posts ?? []).map(post =>
-          <li key={post.id}><Link to={'/articles/' + post.id}>{post.title}</Link></li>
-        )}
-      </ul>} />
+  const posts = state.posts ?? []
+  if (articleId) return <PostPage posts={posts} articleId={articleId} />
 
-      <Route path="/articles/:id" element={<PostPage posts={state.posts ?? []} />} />
-      <Route path="*" element={<p>Page introuvable</p>} />
-    </Routes>
-  </main>
+  return <ul>{posts.map(post =>
+    <li key={post.id}>
+      <Link to="/articles/$articleId" params={{ articleId: post.id }}>{post.title}</Link>
+    </li>
+  )}</ul>
 }
+
+function Article() {
+  const { articleId } = articleRoute.useParams()
+  return <App articleId={articleId} />
+}
+
+const rootRoute = createRootRoute()
+const listRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: '/',
+  component: App
+})
+const articleRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: '/articles/$articleId',
+  component: Article
+})
+
+export const routeTree = rootRoute.addChildren([listRoute, articleRoute])

@@ -10,7 +10,7 @@ Le dernier chapitre React, [Déployer React et Express sur Vercel](../docs/deplo
 
 ## Jour 3 · Navigation et JWT
 
-Le parcours de navigation et d’authentification du jour 3 utilise cinq projets autonomes dans `departs/`. Après le mini-blog et les deux premiers projets JWT, `jwt-refresh-minimal` introduit le renouvellement avec le proxy Vite. Le complément `jwt-docker-cors` reprend cette application sur deux origines. `python3 supports.py` en génère les archives à partir des seuls fichiers de démonstration. La compilation complète les prépare aussi. Les énoncés 21A à 21E partagent la numérotation des dossiers de travail. Le projet Bearer des activités 22 à 24 reste indépendant.
+Le jour 3 commence par [TanStack Router](../docs/intro-tanstack-router.html). Les exercices 19 et 20 appliquent les routes dynamiques. Le [mini-blog de voyage](../docs/mini-blog.html) sert de synthèse avant le JWT. Le parcours de navigation et d’authentification utilise cinq projets autonomes dans `departs/`. Après le mini-blog et les deux premiers projets JWT, `jwt-refresh-minimal` introduit le renouvellement avec le proxy Vite. Le complément `jwt-docker-cors` reprend cette application sur deux origines. `python3 supports.py` en génère les archives à partir des seuls fichiers de démonstration. La compilation complète les prépare aussi. Les énoncés 21A à 21E partagent la numérotation des dossiers de travail. Le projet Bearer des activités 22 à 24 reste indépendant.
 
 ## Schémas interactifs
 

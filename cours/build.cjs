@@ -14,7 +14,7 @@ const pad = n=>String(n).padStart(2,'0')
 const days = [
   ['Fondamentaux','Du DOM aux composants','Réservez des places, composez un menu et comptez les points de deux équipes. Terminez par le tableau de bord de la promotion.'],
   ['Interactions','Hooks et formulaires','Manipulez une horloge, convertissez un nombre en binaire et validez une inscription.'],
-  ['Routes et accès','Des routes à l’API privée','Créez un mini-blog avec TanStack Router. Protégez le tableau de bord, renouvelez le JWT et vérifiez les droits d’accès.'],
+  ['Routes et accès','Des routes à l’API privée','Découvrez TanStack Router, chargez les articles du blog puis protégez le tableau de bord avec une API.'],
   ['Architecture','Organiser le tableau de bord','Filtrez deux étagères de livres et regroupez les actions d’un panier.'],
   ['Qualité','Tests et soutenance','Testez un filtre, corrigez le tri de morceaux et présentez votre projet.']
 ]
@@ -101,7 +101,7 @@ const chapters=days.flatMap((_,i)=>[
 const extensions = [
   ['zustand', 'Zustand · Partager un état', 'Garder la sélection à jour dans les cartes et le bandeau.', 'État partagé'],
   ['tanstack-query', 'TanStack Query · Actualiser les données', 'Afficher les places restantes après une réservation.', 'Données distantes'],
-  ['tanstack-router', 'TanStack Router · Navigation et filtres', 'Partager les filtres du catalogue et ouvrir la fiche d’un concert.', 'Navigation'],
+  ['tanstack-router', 'TanStack Router · Filtres dans l’URL', 'Partager les filtres du catalogue et ouvrir la fiche d’un concert.', 'Navigation'],
   ['dashboard-securise', 'Un tableau de bord sécurisé', 'Protéger les pages avec TanStack Router et contrôler les droits avec l’API.', 'Accès privés'],
   ['ssr', 'Rendu côté serveur et hydratation', 'Afficher le HTML du compteur et activer les interactions avec React.', 'SSR'],
   ['deploiement', 'Déployer React et Express sur Vercel', 'Reliez deux projets Vercel au même dépôt GitHub et protégez le tableau de bord avec un cookie JWT.', 'TP · Vercel']
@@ -150,7 +150,7 @@ function card(c){
   const tp=c.kind.startsWith('TP'), quiz=c.kind==='QCM'
   const tasks=c.items.filter(item=>item.practice).map(item=>item.title.split(' · ')[0])
   const workshops=c.items.filter(item=>/^\d+ · /.test(item.title)).length
-  const label=tp && !tasks.length && workshops ? workshops+' ateliers' : tasks.length>1 ? 'Exercices '+tasks[0].split(' ').at(-1)+' à '+tasks.at(-1).split(' ').at(-1) : tasks[0] || (quiz ? 'QCM J'+c.day : 'Démonstration')
+  const label=c.slug==='intro-tanstack-router' ? 'Introduction' : tp && !tasks.length && workshops ? workshops+' ateliers' : tasks.length>1 ? 'Exercices '+tasks[0].split(' ').at(-1)+' à '+tasks.at(-1).split(' ').at(-1) : tasks[0] || (quiz ? 'QCM J'+c.day : 'Démonstration')
   return `<a href="${c.slug}.html" class="path-card ${tp?'problem-card':quiz?'quiz-card':'course-card'}"><span class="card-top"><span class="step-number">${esc(label)}</span><span class="pill">${c.kind}</span></span><h3>${c.title}</h3><p>${c.desc}</p><span class="card-bottom">${c.items.length} slides <span>${tp?'Passer au TP':quiz?'Se tester':'Ouvrir le cours'} ↗</span></span></a>`
 }
 write('index.html',page('React · 3ᵉ année',`<main class="home" id="contenu"><section class="hero"><div>
@@ -175,7 +175,7 @@ write('index.html',page('React · 3ᵉ année',`<main class="home" id="contenu">
 <p class="catalogue-legend"><span class="legend-dot course-dot"></span>Cours et exercices<span class="legend-dot problem-dot"></span>Projet fil rouge<span class="legend-dot quiz-dot"></span>QCM</p>
 ${days.map(([,heading,goal],i)=>`<section class="home-path-section" id="j${i+1}"><div class="section-heading"><div><p class="eyebrow">Jour ${pad(i+1)}</p><h2>${heading}</h2></div><p>${goal}</p></div>
 <nav class="path-grid" aria-label="Jour ${i+1}">${chapters.filter(c=>c.day===i+1).map(card).join('\n')}</nav></section>`).join('\n')}
-<section class="home-path-section" id="suite"><div class="section-heading"><div><p class="eyebrow">Après le jour 5 · Facultatif</p><h2>Approfondissements</h2></div><p>Hors évaluation. Pour le tableau de bord sécurisé, commencez par TanStack Query et TanStack Router.</p></div>
+<section class="home-path-section" id="suite"><div class="section-heading"><div><p class="eyebrow">Après le jour 5 · Facultatif</p><h2>Approfondissements</h2></div><p>Hors évaluation. Le jour 3 présente TanStack Router. Ici, vous pouvez approfondir les filtres dans l’adresse, la mise en cache et les droits d’accès.</p></div>
 <nav class="path-grid further-grid" aria-label="Approfondissements">${extensions.map(card).join('\n')}</nav></section>
 <aside class="project-banner"><div><p class="eyebrow">Projet fil rouge · 5 jalons</p><h2>Suivre les progrès d’une promotion</h2><p>Retrouvez le cahier des charges, les scénarios de validation et la grille de soutenance.</p></div><div class="project-actions"><a class="button primary" href="projet.html">Ouvrir le projet →</a><a class="source-link" href="ressources.html">Exemples et fichiers de départ ↗</a></div></aside>
 <aside class="project-banner"><div><p class="eyebrow">Après les cinq jours de React · Support autonome</p><h2>TypeScript appliqué à React</h2><p>Découvrez le typage puis migrez le tableau de bord JWT.</p></div><a class="button primary" href="typescript/index.html">Ouvrir TypeScript →</a></aside>

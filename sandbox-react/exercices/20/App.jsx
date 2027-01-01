@@ -1,15 +1,18 @@
-import { useState } from 'react'
-import { Route, Routes, Link, useParams } from 'react-router'
+import { createContext, useContext, useState } from 'react'
+import { createRootRoute, createRoute, Link, Outlet } from '@tanstack/react-router'
 import Counter from './Counter.jsx'
 import initialStudents from './eleves.json'
+
+const StudentsContext = createContext(null)
 
 function filterStudents(students, query) {
   const searchTerm = query.trim().toLowerCase()
   return students.filter(student => student.name.toLowerCase().includes(searchTerm))
 }
 
-function StudentProfile({ students }) {
-  const { id } = useParams()
+function StudentProfile() {
+  const { students } = useContext(StudentsContext)
+  const { id } = studentRoute.useParams()
   const student = students.find(student => student.id === id)
   return <>
     <Link to="/">Retour à la liste</Link>
@@ -18,7 +21,8 @@ function StudentProfile({ students }) {
   </>
 }
 
-function StudentList({ students, validateExercise }) {
+function StudentList() {
+  const { students, validateExercise } = useContext(StudentsContext)
   const [query, setQuery] = useState('')
   const visibleStudents = filterStudents(students, query)
   const resultCount = visibleStudents.length
@@ -32,12 +36,12 @@ function StudentList({ students, validateExercise }) {
     <p role="status">{resultCount ? resultCount + ' résultat(s)' : 'Aucun résultat. Effacez le filtre.'}</p>
     {visibleStudents.map(student => <section key={student.id}>
       <Counter name={student.name} value={student.completed} increment={() => validateExercise(student.id)} />
-      <Link to={'/eleves/' + student.id}>Voir {student.name}</Link>
+      <Link to="/eleves/$id" params={{ id: student.id }}>Voir {student.name}</Link>
     </section>)}
   </>
 }
 
-export default function App() {
+function App() {
   const [state, setState] = useState({ students: initialStudents })
 
   function validateExercise(id) {
@@ -47,11 +51,22 @@ export default function App() {
         ? { ...student, completed: Math.min(5, student.completed + 1) } : student)
     }))
   }
-  return <main>
-    <Routes>
-      <Route path="/" element={<StudentList students={state.students} validateExercise={validateExercise} />} />
-      <Route path="/eleves/:id" element={<StudentProfile students={state.students} />} />
-      <Route path="*" element={<p>Page introuvable</p>} />
-    </Routes>
-  </main>
+  const value = { students: state.students, validateExercise }
+  return <StudentsContext value={value}>
+    <main><Outlet /></main>
+  </StudentsContext>
 }
+
+const rootRoute = createRootRoute({ component: App })
+const listRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: '/',
+  component: StudentList
+})
+const studentRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: '/eleves/$id',
+  component: StudentProfile
+})
+
+export const routeTree = rootRoute.addChildren([listRoute, studentRoute])

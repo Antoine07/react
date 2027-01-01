@@ -1,5 +1,5 @@
 ## Fiche de révision · La session
-Vous ouvrez le lien d’une fiche privée. Le routeur reconnaît l’adresse. Que reste-t-il à vérifier avant de montrer les scores ?
+Vous ouvrez le lien d’une fiche privée. TanStack Router reconnaît l’adresse. Que reste-t-il à vérifier avant de montrer les scores ?
 
 - L’adresse choisit la fiche. Le parent garde la recherche.
 - Pendant la lecture, la page indique qu’elle attend. Ensuite, elle affiche la liste, un message de liste vide ou une erreur.
@@ -43,7 +43,7 @@ Le serveur peut avoir traité l’action avant la coupure. Une nouvelle lecture 
 ? Le composant est démonté avant la réponse de fetch. Que doit faire le nettoyage de l’effet ?
 Relancer la lecture|Ignorer le démontage|Vider le DOM à la main|*Annuler la requête et ignorer la réponse obsolète
 Le nettoyage protège contre les réponses devenues inutiles.
-? Avec /eleves/:id, que fournit useParams pour /eleves/ada ?
+? Dans TanStack Router, que renvoie studentRoute.useParams() pour /eleves/ada avec le chemin /eleves/$id ?
 Le dossier complet|*La chaîne ada dans id|Le nombre de fiches|Le nom de la route
 Le paramètre identifie la ressource. La liste ou l’API fournit ses données.
 ? Le serveur renvoie HTTP 404 à fetch. Comment détecter cette erreur avant de lire le JSON ?

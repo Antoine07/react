@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#f7f8f2"><title>TanStack Router · Navigation et filtres · Le labo React</title>
+<meta name="theme-color" content="#f7f8f2"><title>TanStack Router · Filtres dans l’URL · Le labo React</title>
 <link rel="stylesheet" href="assets/site.css"><link rel="stylesheet" href="assets/slides.css"><link rel="stylesheet" href="assets/labo.css">
 
 <link rel="stylesheet" href="assets/routes.css"><noscript><style>.slide-card[hidden]{display:block!important}.slide-card{margin-bottom:24px}.card-controls,.deck-toolbar,.edit-actions,.editor,.qcm-submit{display:none!important}.print-answer{display:block!important}</style></noscript></head>
@@ -8,7 +8,7 @@
 <header class="site-header"><a class="brand" href="index.html"><span class="brand-icon" aria-hidden="true">r.</span> Le labo React <span class="brand-course">/ CODA</span></a>
 <nav class="header-actions" aria-label="Navigation principale"><a class="back-link" href="index.html#suite">← Le parcours</a><button class="icon-button" id="fullscreen" title="Plein écran (F)" aria-label="Passer en plein écran">⤢</button></nav></header>
 <main class="learning-main" id="contenu">
-<div class="page-heading"><div><p class="eyebrow">Approfondissement facultatif · Navigation</p><h1>TanStack Router · Navigation et filtres</h1><p>Partager les filtres du catalogue et ouvrir la fiche d’un concert.</p></div><span class="chapter-count">8 slides</span></div>
+<div class="page-heading"><div><p class="eyebrow">Approfondissement facultatif · Navigation</p><h1>TanStack Router · Filtres dans l’URL</h1><p>Partager les filtres du catalogue et ouvrir la fiche d’un concert.</p></div><span class="chapter-count">8 slides</span></div>
 <div class="deck-toolbar"><div class="mode-switch" role="group" aria-label="Mode d’affichage"><button id="mode-slides" aria-pressed="true">Slides</button><button id="mode-reading" aria-pressed="false">Lecture continue</button></div>
 <div class="toolbar-actions"><button class="text-button" id="print">Imprimer / PDF ↗</button><button class="text-button mobile-only" id="toggle-outline" aria-expanded="false" aria-controls="outline">Sommaire ☰</button></div></div>
 <div class="progress-line"><span id="position" role="status" aria-live="polite">Slide 1 sur 8</span><span id="progress-label"></span></div><progress id="progress" max="8" value="1" aria-label="Progression du chapitre"></progress>
@@ -24,7 +24,7 @@
 <p class="keyboard-note"><kbd>←</kbd> <kbd>→</kbd> Naviguer · <kbd>F</kbd> Plein écran</p><a class="source-link" href="projet.html">Projet fil rouge ↗</a><a class="source-link" href="ressources.html">Exemples et ressources ↗</a></aside>
 <div class="content-column"><div id="slides">
 <article id="slide-1" class="slide-card" aria-labelledby="titre-0" >
-<p class="question-kicker">TanStack Router · Navigation et filtres<span class="pill">01 / 08</span></p>
+<p class="question-kicker">TanStack Router · Filtres dans l’URL<span class="pill">01 / 08</span></p>
 <div class="prose"><h2 id="titre-0">Partager une recherche avec son adresse</h2><p>Une URL peut décrire à la fois la page ouverte et les filtres sélectionnés. Dans ce catalogue, le chemin indique que vous consultez les concerts et les paramètres de recherche précisent le style et le prix maximal.</p>
 <figure class="route-map">
 <figcaption>Une adresse que l’on peut partager</figcaption>
@@ -40,7 +40,7 @@
 </div>
 </article>
 <article id="slide-2" class="slide-card" aria-labelledby="titre-1" hidden>
-<p class="question-kicker">TanStack Router · Navigation et filtres<span class="pill">02 / 08</span></p>
+<p class="question-kicker">TanStack Router · Filtres dans l’URL<span class="pill">02 / 08</span></p>
 <div class="prose"><h2 id="titre-1">Déclarer les routes du catalogue</h2><p>Le catalogue et les fiches des concerts utilisent deux composants. Vous pouvez afficher autant de fiches que nécessaire en faisant varier l’identifiant du concert.</p>
 <div class="table-wrap"><table>
 <thead>
@@ -78,7 +78,7 @@
   <span class="hljs-attr">component</span>: <span class="hljs-title class_">ConcertPage</span>
 })
 </code></pre>
-<p>Une <strong>route</strong> associe un chemin à une page. Dans la route de la fiche, <code>$concertId</code> représente la partie qui varie. Elle joue le même rôle que <code>:concertId</code> avec React Router.</p>
+<p>Une <strong>route</strong> associe un chemin à une page. Dans la route de la fiche, <code>$concertId</code> représente la partie qui varie. Vous avez déjà utilisé ce principe pour <a href="intro-tanstack-router.html#4">ouvrir un article</a>.</p>
 <p>On rassemble les routes dans un arbre. <code>RouterProvider</code> affiche la page qui correspond à l’adresse actuelle.</p>
 <pre><code class="language-jsx"><span class="hljs-keyword">const</span> routeTree = rootRoute.<span class="hljs-title function_">addChildren</span>([listRoute, concertRoute])
 <span class="hljs-keyword">const</span> router = <span class="hljs-title function_">createRouter</span>({ routeTree })
@@ -91,7 +91,7 @@
 </div>
 </article>
 <article id="slide-3" class="slide-card" aria-labelledby="titre-2" hidden>
-<p class="question-kicker">TanStack Router · Navigation et filtres<span class="pill">03 / 08</span></p>
+<p class="question-kicker">TanStack Router · Filtres dans l’URL<span class="pill">03 / 08</span></p>
 <div class="prose"><h2 id="titre-2">Link et useParams · Ouvrir une fiche</h2><p>Ajoutez les deux composants suivants dans <code>src/App.jsx</code>. Dans <code>ConcertList</code>, <code>Link</code> indique la route de la fiche et l’identifiant du concert.</p>
 <pre><code class="language-jsx"><span class="hljs-keyword">import</span> { <span class="hljs-title class_">Link</span> } <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;@tanstack/react-router&#x27;</span>
 
@@ -113,7 +113,7 @@
 </div>
 </article>
 <article id="slide-4" class="slide-card" aria-labelledby="titre-3" hidden>
-<p class="question-kicker">TanStack Router · Navigation et filtres<span class="pill">04 / 08</span></p>
+<p class="question-kicker">TanStack Router · Filtres dans l’URL<span class="pill">04 / 08</span></p>
 <div class="prose"><h2 id="titre-3">useSearch · Retrouver les filtres</h2><p>Le prix maximal passe de 30 € à 20 €. Vous restez dans le catalogue. Le chemin <code>/concerts</code> reste donc le même. Seule la partie après le <code>?</code> change. Elle contient les <strong>paramètres de recherche</strong>.</p>
 <p>Un lien peut modifier ces paramètres en restant sur la même page.</p>
 <pre><code class="language-jsx">&lt;<span class="hljs-title class_">Link</span> to=<span class="hljs-string">&quot;/concerts&quot;</span> search={{ <span class="hljs-attr">style</span>: <span class="hljs-string">&#x27;jazz&#x27;</span>, <span class="hljs-attr">maxPrice</span>: <span class="hljs-number">30</span> }}&gt;
@@ -145,7 +145,7 @@
 </div>
 </article>
 <article id="slide-5" class="slide-card" aria-labelledby="titre-4" hidden>
-<p class="question-kicker">TanStack Router · Navigation et filtres<span class="pill">05 / 08</span></p>
+<p class="question-kicker">TanStack Router · Filtres dans l’URL<span class="pill">05 / 08</span></p>
 <div class="prose"><h2 id="titre-4">Valider les paramètres de recherche avec Zod</h2><p>Un lien peut être modifié à la main. Que doit afficher la page si quelqu’un ouvre <code>/concerts?maxPrice=bonjour</code> ? Décidons d’appliquer un plafond de 100 € en l’absence de prix valide, tout en acceptant 0 pour les concerts gratuits.</p>
 <p>Zod décrit les valeurs acceptées. Dans la déclaration de <code>listRoute</code>, on ajoute <code>validateSearch</code>.</p>
 <pre><code class="language-jsx"><span class="hljs-keyword">import</span> { z } <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;zod&#x27;</span>
@@ -197,7 +197,7 @@
 </div>
 </article>
 <article id="slide-7" class="slide-card" aria-labelledby="titre-6" hidden>
-<p class="question-kicker">TanStack Router · Navigation et filtres<span class="pill">07 / 08</span></p>
+<p class="question-kicker">TanStack Router · Filtres dans l’URL<span class="pill">07 / 08</span></p>
 <div class="prose"><h2 id="titre-6">Router et Query · Qui fait quoi ?</h2><p>TanStack Router conserve le style choisi dans l’adresse. TanStack Query conserve une copie des résultats pour chaque style. Pour associer les deux, incluez le style dans la clé de la requête.</p>
 <p>L’extrait suppose que vous avez <a href="tanstack-query.html#1">configuré le fournisseur de requêtes</a> et que votre API fournit une fonction de lecture <code>fetchConcerts(style, signal)</code>.</p>
 <figure class="route-map">

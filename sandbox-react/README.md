@@ -52,6 +52,10 @@ Chaque application dispose de ses propres routes sous `/exercices/NN`. Par exemp
 
 Le contexte du routeur expose `auth.currentUser()` (compte ou `null`), `auth.request('/api/eleves')` (réponse HTTP avec le jeton envoyé dans la requête), `auth.logout()` (oubli local du jeton) et `queryClient`. Le formulaire ouvre `/dashboard` après connexion. Seul un onglet ouvert avec « Ouvrir seul » affiche l’adresse complète de l’exercice.
 
+## Navigation du jour 3
+
+Les exercices 19 et 20 utilisent TanStack Router pour ouvrir un article ou une fiche. En 21A, créez un mini-blog. En 23 et 24, la même bibliothèque gère la navigation entre le formulaire et les pages privées. Les adresses de chaque exercice sont relatives au `basepath` défini dans `main.jsx`.
+
 ## Mini-blog et JWT · 21A à 21E
 
 Pour observer une adresse, ouvrez la fiche seule. Chaque exercice possède sa propre racine. Par exemple, la page `/profile` de 21C se trouve sous `/exercices/21C/profile`. Le routeur tient déjà compte de ce préfixe.
@@ -96,7 +100,7 @@ Depuis le dossier contenant `compose.yaml`, avec le service démarré, lancez un
 
 ## Outils inclus
 
-React 19, React DOM, Vite, React Router, TanStack Router et ses Devtools, Express, cookie-parser, Zod, React Hook Form et ses résolveurs, Zustand, TanStack Query, jose, Markdown-it, Vitest, Testing Library, jsdom, ESLint, Prettier et fflate. Les versions sont fixées dans `package.json` et `package-lock.json`.
+React 19, React DOM, Vite, TanStack Router et ses Devtools, Express, cookie-parser, Zod, React Hook Form et ses résolveurs, Zustand, TanStack Query, jose, Markdown-it, Vitest, Testing Library, jsdom, ESLint, Prettier et fflate. Les versions sont fixées dans `package.json` et `package-lock.json`.
 
 ## Distribution
 

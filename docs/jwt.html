@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#f7f8f2"><title>2 · Comprendre le JWT · Le labo React</title>
+<meta name="theme-color" content="#f7f8f2"><title>2 · Comprendre le JWT sans routeur · Le labo React</title>
 <link rel="stylesheet" href="assets/site.css"><link rel="stylesheet" href="assets/slides.css"><link rel="stylesheet" href="assets/labo.css">
 
 <link rel="stylesheet" href="assets/routes.css"><noscript><style>.slide-card[hidden]{display:block!important}.slide-card{margin-bottom:24px}.card-controls,.deck-toolbar,.edit-actions,.editor,.qcm-submit{display:none!important}.print-answer{display:block!important}</style></noscript></head>
@@ -8,7 +8,7 @@
 <header class="site-header"><a class="brand" href="index.html"><span class="brand-icon" aria-hidden="true">r.</span> Le labo React <span class="brand-course">/ CODA</span></a>
 <nav class="header-actions" aria-label="Navigation principale"><a class="back-link" href="index.html#j3">← Le parcours</a><button class="icon-button" id="fullscreen" title="Plein écran (F)" aria-label="Passer en plein écran">⤢</button></nav></header>
 <main class="learning-main" id="contenu">
-<div class="page-heading"><div><p class="eyebrow">Jour 3 / Routes et accès · React et Express</p><h1>2 · Comprendre le JWT</h1><p>Observer comment le serveur autorise la lecture d’une ressource privée.</p></div><span class="chapter-count">7 slides</span></div>
+<div class="page-heading"><div><p class="eyebrow">Jour 3 / Routes et accès · React et Express</p><h1>2 · Comprendre le JWT sans routeur</h1><p>Observer comment le serveur autorise la lecture d’une ressource privée.</p></div><span class="chapter-count">7 slides</span></div>
 <div class="deck-toolbar"><div class="mode-switch" role="group" aria-label="Mode d’affichage"><button id="mode-slides" aria-pressed="true">Slides</button><button id="mode-reading" aria-pressed="false">Lecture continue</button></div>
 <div class="toolbar-actions"><button class="text-button" id="print">Imprimer / PDF ↗</button><button class="text-button mobile-only" id="toggle-outline" aria-expanded="false" aria-controls="outline">Sommaire ☰</button></div></div>
 <div class="progress-line"><span id="position" role="status" aria-live="polite">Slide 1 sur 7</span><span id="progress-label"></span></div><progress id="progress" max="7" value="1" aria-label="Progression du chapitre"></progress>
@@ -23,7 +23,7 @@
 <p class="keyboard-note"><kbd>←</kbd> <kbd>→</kbd> Naviguer · <kbd>F</kbd> Plein écran</p><a class="source-link" href="projet.html">Projet fil rouge ↗</a><a class="source-link" href="ressources.html">Exemples et ressources ↗</a></aside>
 <div class="content-column"><div id="slides">
 <article id="slide-1" class="slide-card" aria-labelledby="titre-0" >
-<p class="question-kicker">2 · Comprendre le JWT<span class="pill">01 / 07</span></p>
+<p class="question-kicker">2 · Comprendre le JWT sans routeur<span class="pill">01 / 07</span></p>
 <div class="prose"><h2 id="titre-0">Accéder à une ressource privée</h2><p>Un <strong>JSON Web Token</strong> (JWT) permet ici au serveur de reconnaître le compte qui a ouvert une session. Après la connexion, le navigateur joint à chaque demande privée un cookie contenant le jeton signé par Express.</p>
 <p><a href="exemples/jwt-minimal.zip">Téléchargez le projet JWT minimal</a>. Il contient une page React et un serveur Express. Dans le dossier décompressé, exécutez les commandes suivantes.</p>
 <pre><code class="language-bash">npm ci
@@ -60,7 +60,7 @@ npm run dev
 </div>
 </article>
 <article id="slide-2" class="slide-card" aria-labelledby="titre-1" hidden>
-<p class="question-kicker">2 · Comprendre le JWT<span class="pill">02 / 07</span></p>
+<p class="question-kicker">2 · Comprendre le JWT sans routeur<span class="pill">02 / 07</span></p>
 <div class="prose"><h2 id="titre-1">De l’envoi des identifiants à la création du JWT</h2><p>Après avoir vérifié l’e-mail et le mot de passe, Express inscrit dans le JWT l’identité du compte et une date d’expiration, puis signe le jeton. Lors des requêtes suivantes, il vérifie le jeton reçu dans le cookie.</p>
 <figure class="route-map">
 <figcaption>La connexion</figcaption>
@@ -78,7 +78,7 @@ npm run dev
 </div>
 </article>
 <article id="slide-3" class="slide-card" aria-labelledby="titre-2" hidden>
-<p class="question-kicker">2 · Comprendre le JWT<span class="pill">03 / 07</span></p>
+<p class="question-kicker">2 · Comprendre le JWT sans routeur<span class="pill">03 / 07</span></p>
 <div class="prose"><h2 id="titre-2">Que contient le jeton ?</h2><p>Dans cet exemple, Express utilise la bibliothèque <code>jose</code> pour créer un jeton signé. <code>setSubject</code> identifie le compte, <code>setExpirationTime</code> limite la validité à quinze minutes et <code>sign</code> signe le jeton avec la clé du serveur.</p>
 <pre><code class="language-js"><span class="hljs-keyword">const</span> token = <span class="hljs-keyword">await</span> <span class="hljs-keyword">new</span> <span class="hljs-title class_">SignJWT</span>({})
   .<span class="hljs-title function_">setProtectedHeader</span>({ <span class="hljs-attr">alg</span>: <span class="hljs-string">&#x27;HS256&#x27;</span> })
@@ -114,7 +114,7 @@ npm run dev
 </div>
 </article>
 <article id="slide-4" class="slide-card" aria-labelledby="titre-3" hidden>
-<p class="question-kicker">2 · Comprendre le JWT<span class="pill">04 / 07</span></p>
+<p class="question-kicker">2 · Comprendre le JWT sans routeur<span class="pill">04 / 07</span></p>
 <div class="prose"><h2 id="titre-3">Enregistrer le JWT dans un cookie HttpOnly</h2><p>La réponse à <code>POST /api/login</code> contient un message JSON et des en-têtes HTTP. Avec <code>res.cookie</code>, Express ajoute l’en-tête <code>Set-Cookie</code>. Le navigateur le lit et enregistre le jeton sous le nom <code>token</code>. Vous pouvez retrouver cet en-tête dans l’onglet Réseau.</p>
 <pre><code class="language-js">res.<span class="hljs-title function_">cookie</span>(<span class="hljs-string">&#x27;token&#x27;</span>, token, {
   <span class="hljs-attr">httpOnly</span>: <span class="hljs-literal">true</span>,
@@ -133,7 +133,7 @@ res.<span class="hljs-title function_">json</span>({ <span class="hljs-attr">mes
 </div>
 </article>
 <article id="slide-5" class="slide-card" aria-labelledby="titre-4" hidden>
-<p class="question-kicker">2 · Comprendre le JWT<span class="pill">05 / 07</span></p>
+<p class="question-kicker">2 · Comprendre le JWT sans routeur<span class="pill">05 / 07</span></p>
 <div class="prose"><h2 id="titre-4">Vérifier le jeton avec requireAuth</h2><p>Une requête arrive sur <code>/api/private</code>. Avant de préparer le message de bienvenue, Express doit savoir si le jeton est valable. D’autres routes privées auront exactement le même besoin.</p>
 <p>Regroupons cette vérification dans <code>requireAuth</code>. C’est un <strong>middleware</strong>, une fonction qu’Express exécute sur le trajet de la requête. Elle peut répondre immédiatement ou passer la main à la fonction suivante.</p>
 <pre><code class="language-js"><span class="hljs-keyword">async</span> <span class="hljs-keyword">function</span> <span class="hljs-title function_">requireAuth</span>(<span class="hljs-params">req, res, next</span>) {
@@ -158,7 +158,7 @@ res.<span class="hljs-title function_">json</span>({ <span class="hljs-attr">mes
 </div>
 </article>
 <article id="slide-6" class="slide-card" aria-labelledby="titre-5" hidden>
-<p class="question-kicker">2 · Comprendre le JWT<span class="pill">06 / 07</span></p>
+<p class="question-kicker">2 · Comprendre le JWT sans routeur<span class="pill">06 / 07</span></p>
 <div class="prose"><h2 id="titre-5">Supprimer le cookie à la déconnexion</h2><p>Le bouton « Se déconnecter » envoie <code>POST /api/logout</code>. Express demande au navigateur d’effacer le cookie en reprenant le chemin utilisé à la connexion. Si vous cliquez ensuite sur « Privé », le navigateur n’a plus de jeton à transmettre et le serveur répond <code>401</code>.</p>
 <pre><code class="language-js">app.<span class="hljs-title function_">post</span>(<span class="hljs-string">&#x27;/api/logout&#x27;</span>, <span class="hljs-function">(<span class="hljs-params">req, res</span>) =&gt;</span> {
   res.<span class="hljs-title function_">clearCookie</span>(<span class="hljs-string">&#x27;token&#x27;</span>, cookieOptions)

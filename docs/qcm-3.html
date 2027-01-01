@@ -25,14 +25,14 @@
 <a class="slide-link" href="#10" data-slide-link="10"><small>10</small><span>Dans le projet de la promotion sans renouvellement, que faire si la lecture renvoie 401 après expiration du jeton ?</span></a>
 <a class="slide-link" href="#11" data-slide-link="11"><small>11</small><span>Après un clic sur « Valider », la connexion est coupée avant la réponse. Que faire au retour du réseau pour éviter de compter deux fois le clic ?</span></a>
 <a class="slide-link" href="#12" data-slide-link="12"><small>12</small><span>Le composant est démonté avant la réponse de fetch. Que doit faire le nettoyage de l’effet ?</span></a>
-<a class="slide-link" href="#13" data-slide-link="13"><small>13</small><span>Avec /eleves/:id, que fournit useParams pour /eleves/ada ?</span></a>
+<a class="slide-link" href="#13" data-slide-link="13"><small>13</small><span>Dans TanStack Router, que renvoie studentRoute.useParams() pour /eleves/ada avec le chemin /eleves/$id ?</span></a>
 <a class="slide-link" href="#14" data-slide-link="14"><small>14</small><span>Le serveur renvoie HTTP 404 à fetch. Comment détecter cette erreur avant de lire le JSON ?</span></a>
 <a class="slide-link" href="#15" data-slide-link="15"><small>15</small><span>Un changement de thème concerne toutes les cartes. Où garder sa valeur ?</span></a></nav>
 <p class="keyboard-note"><kbd>←</kbd> <kbd>→</kbd> Naviguer · <kbd>F</kbd> Plein écran</p><a class="source-link" href="projet.html">Projet fil rouge ↗</a><a class="source-link" href="ressources.html">Exemples et ressources ↗</a></aside>
 <div class="content-column"><div id="slides">
 <article id="slide-1" class="slide-card" aria-labelledby="titre-0" >
 <p class="question-kicker">Bilan du jour 3<span class="pill">01 / 15</span></p>
-<div class="prose"><h2 id="titre-0">Fiche de révision · La session</h2><p>Vous ouvrez le lien d’une fiche privée. Le routeur reconnaît l’adresse. Que reste-t-il à vérifier avant de montrer les scores ?</p>
+<div class="prose"><h2 id="titre-0">Fiche de révision · La session</h2><p>Vous ouvrez le lien d’une fiche privée. TanStack Router reconnaît l’adresse. Que reste-t-il à vérifier avant de montrer les scores ?</p>
 <ul>
 <li>L’adresse choisit la fiche. Le parent garde la recherche.</li>
 <li>Pendant la lecture, la page indique qu’elle attend. Ensuite, elle affiche la liste, un message de liste vide ou une erreur.</li>
@@ -135,8 +135,8 @@
 </article>
 <article id="slide-13" class="slide-card" aria-labelledby="titre-12" hidden>
 <p class="question-kicker">Bilan du jour 3<span class="pill">13 / 15</span></p>
-<div class="prose"><h2 id="titre-12">Avec /eleves/:id, que fournit useParams pour /eleves/ada ?</h2><div class="qcm-review"><p class="qcm-intro">Question 12 sur 14 · Seul le premier essai compte.</p>
-<div class="qcm-question" data-qcm-question><div class="qcm-options" role="radiogroup" aria-label="Avec /eleves/:id, que fournit useParams pour /eleves/ada ?">
+<div class="prose"><h2 id="titre-12">Dans TanStack Router, que renvoie studentRoute.useParams() pour /eleves/ada avec le chemin /eleves/$id ?</h2><div class="qcm-review"><p class="qcm-intro">Question 12 sur 14 · Seul le premier essai compte.</p>
+<div class="qcm-question" data-qcm-question><div class="qcm-options" role="radiogroup" aria-label="Dans TanStack Router, que renvoie studentRoute.useParams() pour /eleves/ada avec le chemin /eleves/$id ?">
 <label class="qcm-choice"><input type="radio" name="q11" data-qcm-answer data-qcm-correct="false" data-qcm-feedback="Le paramètre identifie la ressource. La liste ou l’API fournit ses données."><span>A. Le dossier complet</span></label><label class="qcm-choice"><input type="radio" name="q11" data-qcm-answer data-qcm-correct="true" data-qcm-feedback="Le paramètre identifie la ressource. La liste ou l’API fournit ses données."><span>B. La chaîne ada dans id</span></label><label class="qcm-choice"><input type="radio" name="q11" data-qcm-answer data-qcm-correct="false" data-qcm-feedback="Le paramètre identifie la ressource. La liste ou l’API fournit ses données."><span>C. Le nombre de fiches</span></label><label class="qcm-choice"><input type="radio" name="q11" data-qcm-answer data-qcm-correct="false" data-qcm-feedback="Le paramètre identifie la ressource. La liste ou l’API fournit ses données."><span>D. Le nom de la route</span></label>
 </div><button class="qcm-submit" data-qcm-submit>Valider ma réponse</button><p class="qcm-feedback" role="status" hidden></p>
 <p hidden class="print-answer">Réponse B. Le paramètre identifie la ressource. La liste ou l’API fournit ses données.</p></div></div></div>

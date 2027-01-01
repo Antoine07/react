@@ -33,8 +33,8 @@ Les exemples locaux utilisent React et React DOM 19.3.1 en mode développement. 
 
 | Chapitre | Projet autonome | Adresse |
 |---|---|---|
-| [1 · Découvrir TanStack Router](intro-tanstack-router.html) | [Mini-blog](exemples/mini-blog.zip) | `localhost:5175` |
-| [2 · Comprendre le JWT](jwt.html) | [JWT minimal](exemples/jwt-minimal.zip) | `localhost:5174` |
+| [Découvrir TanStack Router](intro-tanstack-router.html) · [Exercice 21A](mini-blog.html#2) | [Mini-blog](exemples/mini-blog.zip) | `localhost:5175` |
+| [2 · Comprendre le JWT sans routeur](jwt.html) | [JWT minimal](exemples/jwt-minimal.zip) | `localhost:5174` |
 | [3 · JWT et TanStack Router](jwt-tanstack-router.html) | [Tableau de bord minimal](exemples/jwt-tanstack-minimal.zip) | `localhost:5174` |
 | [4 · Renouveler le JWT](jwt-refresh.html) | [Refresh token](exemples/jwt-refresh-minimal.zip) | `localhost:5174` |
 | [Complément · Cookies et CORS](jwt-cors.html) | [Docker et CORS](exemples/jwt-docker-cors.zip) | `localhost:8080` |
@@ -83,7 +83,7 @@ Pour découvrir une notion, commencez par [Apprendre React](https://fr.react.dev
 
 - [Zustand · créer un store](https://zustand.docs.pmnd.rs/reference/apis/create)
 - [Zod](https://zod.dev/basics), [React Hook Form](https://react-hook-form.com/get-started) et [TanStack Query](https://tanstack.com/query/latest/docs/framework/react/guides/important-defaults)
-- [Vite, guide de démarrage](https://vite.dev/guide/) et [React Router, routes déclaratives](https://reactrouter.com/start/declarative/routing)
+- [Vite, guide de démarrage](https://vite.dev/guide/) et [TanStack Router, navigation](https://tanstack.com/router/latest/docs/framework/react/guide/navigation)
 - [TanStack Router, routes en JavaScript](https://tanstack.com/router/latest/docs/framework/react/routing/code-based-routing) et [accès aux routes privées](https://tanstack.com/router/latest/docs/framework/react/guide/authenticated-routes)
 - [RFC 8725, validation des JWT](https://www.rfc-editor.org/rfc/rfc8725.html) et [OWASP, sécurité des services REST](https://cheatsheetseries.owasp.org/cheatsheets/REST_Security_Cheat_Sheet.html)
 - [Vitest, environnements](https://vitest.dev/guide/environment.html) et [Testing Library, interactions](https://testing-library.com/docs/user-event/intro/)

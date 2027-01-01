@@ -699,8 +699,13 @@ async function verify() {
       diagrams.add(figure.dataset.diagram)
     }
     if(file==='index.html'){
-      assert.equal(all('.path-card').length,40)
+      assert.equal(all('.path-card').length,41)
       assert.deepEqual(all('#j2 .path-card').slice(0,2).map(a=>a.getAttribute('href')), ['regles-hooks.html','guide-hooks.html'])
+      assert.deepEqual(all('#j3 .path-card').map(a=>a.getAttribute('href')), [
+        'intro-tanstack-router.html', 'api.html', 'recherche.html', 'contexte.html',
+        'mini-blog.html', 'jwt.html', 'jwt-tanstack-router.html', 'jwt-refresh.html',
+        'jwt-cors.html', 'jeton-bearer.html', 'session.html', 'acces.html', 'qcm-3.html'
+      ])
       assert.equal(all('#installation').length,1)
       assert.equal($('#installation h2').textContent,'Installation')
       assert.equal(all('a[href*="localhost:5173"]').length,1)
@@ -744,7 +749,22 @@ async function verify() {
         assert.doesNotMatch($('.content-column').textContent, /hydrateRoot|hydratation/i)
         assert(slides.at(-1).classList.contains('exercise'))
       }
-      const sequence = ['intro-tanstack-router.html', 'jwt.html', 'jwt-tanstack-router.html', 'jwt-refresh.html', 'jwt-cors.html', 'jeton-bearer.html']
+      assert.doesNotMatch(w.document.body.textContent, /\bReact Router\b|\bBrowserRouter\b|from ['"]react-router['"]/i, file)
+      assert(!$('a[href*="reactrouter.com"]'), file)
+      if (file === 'intro-tanstack-router.html') {
+        assert($('.chapter-end a[href="api.html"]'))
+        assert($('.prose a[href="exemples/mini-blog.zip"]'))
+        assert.equal(all('.prose figure.route-map').length, 1)
+        assert.equal(all('.prose iframe, .prose button, .prose textarea, [data-lab]').length, 0)
+        for (const name of ['createRootRoute', 'createRouter', 'RouterProvider', 'Link', 'Outlet',
+                            'articleRoute.useParams()', 'useNavigate', 'TanStackRouterDevtools'])
+          assert($('.content-column').textContent.includes(name), name)
+      }
+      if (file === 'mini-blog.html') {
+        assert($('.chapter-end a[href="jwt.html"]'))
+        assert.match(slides.at(-1).querySelector('h2').textContent, /^Exercice 21A/)
+      }
+      const sequence = ['jwt.html', 'jwt-tanstack-router.html', 'jwt-refresh.html', 'jwt-cors.html', 'jeton-bearer.html']
       if (sequence.slice(0, -1).includes(file)) {
         const step = sequence.indexOf(file)
         assert.equal($('.chapter-end a').getAttribute('href'), sequence[step + 1])
@@ -752,7 +772,7 @@ async function verify() {
         assert.equal(all('.prose figure.route-map').length, 1)
         assert.equal(all('.prose a[href$=".zip"]').length, 1)
         assert.equal(slides.length, file === 'jwt-cors.html' ? 6 : 7)
-        assert.equal(slides.at(-1).querySelector('h2').textContent.split(' ')[1], ['21A','21B','21C','21D','21E'][step])
+        assert.equal(slides.at(-1).querySelector('h2').textContent.split(' ')[1], ['21B','21C','21D','21E'][step])
       }
       if (file === 'tanstack-query.html') assert($('.chapter-end a[href="tanstack-router.html"]'))
       if (['tanstack-router.html', 'dashboard-securise.html'].includes(file)) {

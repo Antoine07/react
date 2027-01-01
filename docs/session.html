@@ -8,12 +8,12 @@
 <header class="site-header"><a class="brand" href="index.html"><span class="brand-icon" aria-hidden="true">r.</span> Le labo React <span class="brand-course">/ CODA</span></a>
 <nav class="header-actions" aria-label="Navigation principale"><a class="back-link" href="index.html#j3">← Le parcours</a><button class="icon-button" id="fullscreen" title="Plein écran (F)" aria-label="Passer en plein écran">⤢</button></nav></header>
 <main class="learning-main" id="contenu">
-<div class="page-heading"><div><p class="eyebrow">Jour 3 / Routes et accès · React Router</p><h1>Projet · Gérer une session en mémoire</h1><p>Afficher le formulaire ou le tableau de bord selon la session.</p></div><span class="chapter-count">5 slides</span></div>
+<div class="page-heading"><div><p class="eyebrow">Jour 3 / Routes et accès · TanStack Router</p><h1>Projet · Gérer une session en mémoire</h1><p>Afficher le formulaire ou le tableau de bord selon la session.</p></div><span class="chapter-count">5 slides</span></div>
 <div class="deck-toolbar"><div class="mode-switch" role="group" aria-label="Mode d’affichage"><button id="mode-slides" aria-pressed="true">Slides</button><button id="mode-reading" aria-pressed="false">Lecture continue</button></div>
 <div class="toolbar-actions"><button class="text-button" id="print">Imprimer / PDF ↗</button><button class="text-button mobile-only" id="toggle-outline" aria-expanded="false" aria-controls="outline">Sommaire ☰</button></div></div>
 <div class="progress-line"><span id="position" role="status" aria-live="polite">Slide 1 sur 5</span><span id="progress-label"></span></div><progress id="progress" max="5" value="1" aria-label="Progression du chapitre"></progress>
 <div class="learning-layout"><aside class="sidebar" id="outline"><p class="sidebar-title">DANS CE CHAPITRE</p><nav class="slide-list" aria-label="Sommaire des slides">
-<a class="slide-link" href="#1" data-slide-link="1"><small>01</small><span>Afficher la page qui correspond à la session</span></a>
+<a class="slide-link" href="#1" data-slide-link="1"><small>01</small><span>Quelle page afficher quand le jeton disparaît ?</span></a>
 <a class="slide-link" href="#2" data-slide-link="2"><small>02</small><span>Bloquer un deuxième envoi pendant la connexion</span></a>
 <a class="slide-link" href="#3" data-slide-link="3"><small>03</small><span>Envoyer le jeton lors de la lecture des étudiants</span></a>
 <a class="slide-link" href="#4" data-slide-link="4"><small>04</small><span>Distinguer une session expirée d’une panne réseau</span></a>
@@ -22,37 +22,41 @@
 <div class="content-column"><div id="slides">
 <article id="slide-1" class="slide-card" aria-labelledby="titre-0" >
 <p class="question-kicker">Projet · Gérer une session en mémoire<span class="pill">01 / 05</span></p>
-<div class="prose"><h2 id="titre-0">Afficher la page qui correspond à la session</h2><p><code>App</code> conserve le jeton dans son état. Si aucun jeton n’est disponible, le composant affiche le formulaire. Lorsque la connexion réussit, <code>setToken</code> enregistre le jeton et React affiche le tableau de bord.</p>
-<pre><code class="language-jsx"><span class="hljs-keyword">if</span> (!token) <span class="hljs-keyword">return</span> <span class="language-xml"><span class="hljs-tag">&lt;<span class="hljs-name">LoginForm</span> <span class="hljs-attr">onLogin</span>=<span class="hljs-string">{setToken}</span> /&gt;</span></span>
-<span class="hljs-keyword">return</span> <span class="language-xml"><span class="hljs-tag">&lt;<span class="hljs-name">Dashboard</span> <span class="hljs-attr">token</span>=<span class="hljs-string">{token}</span> /&gt;</span></span>
-</code></pre>
-<p>Une déconnexion appelle <code>setToken(null)</code>. Le formulaire revient. Le serveur vérifie les droits à chaque requête privée.</p>
-<details><summary>Ajouter les adresses et le message d’expiration</summary>
-<pre><code class="language-jsx"><span class="hljs-keyword">function</span> <span class="hljs-title function_">App</span>(<span class="hljs-params"></span>) {
-  <span class="hljs-keyword">const</span> [token, setToken] = <span class="hljs-title function_">useState</span>(<span class="hljs-literal">null</span>)
-  <span class="hljs-keyword">const</span> [expired, setExpired] = <span class="hljs-title function_">useState</span>(<span class="hljs-literal">false</span>)
-  <span class="hljs-keyword">function</span> <span class="hljs-title function_">onLogin</span>(<span class="hljs-params">value</span>) {
-    <span class="hljs-title function_">setExpired</span>(<span class="hljs-literal">false</span>)
-    <span class="hljs-title function_">setToken</span>(value)
-  }
-  <span class="hljs-keyword">return</span> <span class="language-xml"><span class="hljs-tag">&lt;&gt;</span>
-    {expired &amp;&amp; <span class="hljs-tag">&lt;<span class="hljs-name">p</span> <span class="hljs-attr">role</span>=<span class="hljs-string">&quot;alert&quot;</span>&gt;</span>Session expirée. Reconnectez-vous.<span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span>}
-    {token &amp;&amp; <span class="hljs-tag">&lt;<span class="hljs-name">button</span> <span class="hljs-attr">onClick</span>=<span class="hljs-string">{()</span> =&gt;</span> setToken(null)}&gt;
-      Se déconnecter
-    <span class="hljs-tag">&lt;/<span class="hljs-name">button</span>&gt;</span>}
-    <span class="hljs-tag">&lt;<span class="hljs-name">Routes</span>&gt;</span>
-      <span class="hljs-tag">&lt;<span class="hljs-name">Route</span> <span class="hljs-attr">path</span>=<span class="hljs-string">&quot;/connexion&quot;</span> <span class="hljs-attr">element</span>=<span class="hljs-string">{token</span>
-        ? &lt;<span class="hljs-attr">Navigate</span> <span class="hljs-attr">to</span>=<span class="hljs-string">&quot;/&quot;</span> <span class="hljs-attr">replace</span> /&gt;</span> : <span class="hljs-tag">&lt;<span class="hljs-name">LoginForm</span> <span class="hljs-attr">onLogin</span>=<span class="hljs-string">{onLogin}</span> /&gt;</span>} /&gt;
-      <span class="hljs-tag">&lt;<span class="hljs-name">Route</span> <span class="hljs-attr">path</span>=<span class="hljs-string">&quot;*&quot;</span> <span class="hljs-attr">element</span>=<span class="hljs-string">{token</span>
-        ? &lt;<span class="hljs-attr">Dashboard</span> <span class="hljs-attr">token</span>=<span class="hljs-string">{token}</span> <span class="hljs-attr">setToken</span>=<span class="hljs-string">{setToken}</span> <span class="hljs-attr">setExpired</span>=<span class="hljs-string">{setExpired}</span> /&gt;</span>
-        : <span class="hljs-tag">&lt;<span class="hljs-name">Navigate</span> <span class="hljs-attr">to</span>=<span class="hljs-string">&quot;/connexion&quot;</span> <span class="hljs-attr">replace</span> /&gt;</span>} /&gt;
-    <span class="hljs-tag">&lt;/<span class="hljs-name">Routes</span>&gt;</span>
-  <span class="hljs-tag">&lt;/&gt;</span></span>
+<div class="prose"><h2 id="titre-0">Quelle page afficher quand le jeton disparaît ?</h2><p>Une personne ouvre le tableau de bord, puis actualise la page. L’adresse reste la même. En revanche, le jeton Bearer conservé dans l’état de React disparaît. Il faut donc revenir au formulaire.</p>
+<p>Dans ce projet, <code>App</code> conserve le jeton et le partage avec ses pages grâce au <a href="contexte.html#1">contexte React</a>. TanStack Router affiche la page active à la place de <code>Outlet</code>.</p>
+<pre><code class="language-jsx"><span class="hljs-keyword">import</span> { <span class="hljs-title class_">Navigate</span> } <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;@tanstack/react-router&#x27;</span>
+
+<span class="hljs-keyword">function</span> <span class="hljs-title function_">PrivatePage</span>(<span class="hljs-params"></span>) {
+  <span class="hljs-keyword">const</span> { token, setToken, setExpired } = <span class="hljs-title function_">useContext</span>(<span class="hljs-title class_">SessionContext</span>)
+  <span class="hljs-keyword">if</span> (!token) <span class="hljs-keyword">return</span> <span class="language-xml"><span class="hljs-tag">&lt;<span class="hljs-name">Navigate</span> <span class="hljs-attr">to</span>=<span class="hljs-string">&quot;/connexion&quot;</span> <span class="hljs-attr">replace</span> /&gt;</span></span>
+  <span class="hljs-keyword">return</span> <span class="language-xml"><span class="hljs-tag">&lt;<span class="hljs-name">Dashboard</span> <span class="hljs-attr">token</span>=<span class="hljs-string">{token}</span> <span class="hljs-attr">setToken</span>=<span class="hljs-string">{setToken}</span> <span class="hljs-attr">setExpired</span>=<span class="hljs-string">{setExpired}</span> /&gt;</span></span>
 }
 </code></pre>
-<p><code>Navigate</code> redirige vers la page voulue. <code>replace</code> remplace l’adresse courante dans l’historique. <code>expired</code> permet d’expliquer pourquoi le formulaire réapparaît.</p>
-</details>
-<p><a href="https://fr.react.dev/learn/conditional-rendering">Afficher un composant selon une condition</a></p>
+<p><code>Navigate</code> change de page lorsque le composant est affiché. Avec <code>replace</code>, le formulaire remplace l’adresse privée dans l’historique.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Situation</th>
+<th>Résultat</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Aucun jeton en mémoire</td>
+<td>La page privée renvoie vers <code>/connexion</code>.</td>
+</tr>
+<tr>
+<td>Connexion réussie</td>
+<td><code>onLogin</code> conserve le jeton. La page de connexion renvoie vers <code>/</code>.</td>
+</tr>
+<tr>
+<td>Session expirée</td>
+<td>L’API répond <code>401</code>. Le projet retire le jeton et explique pourquoi le formulaire réapparaît.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Qui protège les données ?</strong> Le routeur décide quelle page présenter. Seul le serveur peut vérifier le jeton et les droits associés à chaque requête.</p>
+<p><a href="https://tanstack.com/router/latest/docs/framework/react/guide/navigation">Navigation avec TanStack Router</a></p>
 </div>
 </article>
 <article id="slide-2" class="slide-card" aria-labelledby="titre-1" hidden>

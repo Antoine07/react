@@ -1,6 +1,9 @@
-import { useState, useRef, useEffect } from 'react'
-import { Route, Routes, Link, useParams, Navigate } from 'react-router'
+import { createContext, useContext, useState, useRef, useEffect } from 'react'
+import { createRootRoute, createRoute, Link, Navigate, Outlet } from '@tanstack/react-router'
 import Counter from './Counter.jsx'
+
+const SessionContext = createContext(null)
+const StudentsContext = createContext(null)
 
 async function http(path, { token, signal, method = 'GET', body } = {}) {
   const headers = {}
@@ -52,28 +55,36 @@ function LoginForm({ onLogin }) {
   </main>
 }
 
-export default function App() {
+function App() {
   const [token, setToken] = useState(null)
   const [expired, setExpired] = useState(false)
   function onLogin(value) {
     setExpired(false)
     setToken(value)
   }
-  return <>
+  const session = { token, setToken, setExpired, onLogin }
+  return <SessionContext value={session}>
     {expired && <p role="alert">Session expirée. Reconnectez-vous.</p>}
     {token && <button onClick={() => setToken(null)}>Se déconnecter</button>}
-    <Routes>
-      <Route path="/connexion" element={token
-        ? <Navigate to="/" replace /> : <LoginForm onLogin={onLogin} />} />
-      <Route path="*" element={token
-        ? <Dashboard token={token} setToken={setToken} setExpired={setExpired} />
-        : <Navigate to="/connexion" replace />} />
-    </Routes>
-  </>
+    <Outlet />
+  </SessionContext>
 }
 
-function StudentProfile({ students }) {
-  const { id } = useParams()
+function LoginPage() {
+  const { token, onLogin } = useContext(SessionContext)
+  if (token) return <Navigate to="/" replace />
+  return <LoginForm onLogin={onLogin} />
+}
+
+function PrivatePage() {
+  const { token, setToken, setExpired } = useContext(SessionContext)
+  if (!token) return <Navigate to="/connexion" replace />
+  return <Dashboard token={token} setToken={setToken} setExpired={setExpired} />
+}
+
+function StudentProfile() {
+  const { students } = useContext(StudentsContext)
+  const { id } = studentRoute.useParams()
   const student = students.find(student => student.id === id)
   return <>
     <Link to="/">Retour à la liste</Link>
@@ -82,13 +93,14 @@ function StudentProfile({ students }) {
   </>
 }
 
-function StudentList({ students, validateExercise, pending }) {
+function StudentList() {
+  const { students, validateExercise, pending } = useContext(StudentsContext)
   const total = students.reduce((sum, student) => sum + student.completed, 0)
   return <>
     <h1>Total de la classe · {total}</h1>
     {students.map(student => <section key={student.id}>
       <Counter name={student.name} value={student.completed} increment={() => validateExercise(student.id)} pending={pending} />
-      <Link to={'/eleves/' + student.id}>Voir {student.name}</Link>
+      <Link to="/eleves/$id" params={{ id: student.id }}>Voir {student.name}</Link>
     </section>)}
   </>
 }
@@ -132,11 +144,37 @@ function Dashboard({ token, setToken, setExpired }) {
   return <main>
     {state.error && <p role="alert">Enregistrement incertain.
       <button onClick={reloadStudents}>Recharger la liste</button></p>}
-    <Routes>
-      <Route path="/" element={<StudentList students={state.students}
-        validateExercise={validateExercise} pending={state.pending || state.error} />} />
-      <Route path="/eleves/:id" element={<StudentProfile students={state.students} />} />
-      <Route path="*" element={<p>Page introuvable. <Link to="/">Retour</Link></p>} />
-    </Routes>
+    <StudentsContext value={{
+      students: state.students, validateExercise, pending: state.pending || state.error
+    }}>
+      <Outlet />
+    </StudentsContext>
   </main>
 }
+
+const rootRoute = createRootRoute({ component: App })
+const loginRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: '/connexion',
+  component: LoginPage
+})
+const privateRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  id: 'private',
+  component: PrivatePage
+})
+const listRoute = createRoute({
+  getParentRoute: () => privateRoute,
+  path: '/',
+  component: StudentList
+})
+const studentRoute = createRoute({
+  getParentRoute: () => privateRoute,
+  path: '/eleves/$id',
+  component: StudentProfile
+})
+
+export const routeTree = rootRoute.addChildren([
+  loginRoute,
+  privateRoute.addChildren([listRoute, studentRoute])
+])

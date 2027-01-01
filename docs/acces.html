@@ -34,7 +34,7 @@
 </article>
 <article id="slide-2" class="slide-card exercise" aria-labelledby="titre-1" hidden>
 <p class="question-kicker">Projet fil rouge<span class="pill">Diapo 02 / 04</span></p>
-<div class="prose"><h2 id="titre-1">Atelier 24 · Enregistrer une validation sur le serveur</h2><p>Faites persister les points après déconnexion. Chaque clic doit envoyer une seule requête <code>POST /api/eleves/:id/validation</code> avec le jeton. L’API renvoie la fiche actualisée.</p>
+<div class="prose"><h2 id="titre-1">Atelier 24 · Enregistrer une validation sur le serveur</h2><p>Faites persister les points après déconnexion. Chaque clic doit envoyer une seule requête avec le jeton, par exemple <code>POST /api/eleves/ada/validation</code> pour Ada. L’API renvoie la fiche actualisée.</p>
 <p>Bloquez les clics pendant l’envoi. Si la réponse se perd, proposez de relire la liste avant une nouvelle validation.</p>
 <p><strong>Essai</strong> — Connectez-vous avec <code>prof</code> et le code fictif <code>atelier</code>. Validez un point sous le plafond de 5 puis reconnectez-vous. La carte, la fiche et le total doivent refléter ce point. Le compte <code>visiteur</code> ne doit voir aucun score.</p>
 </div>

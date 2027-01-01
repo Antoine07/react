@@ -44,7 +44,7 @@ const concertRoute = createRoute({
 })
 ```
 
-Une **route** associe un chemin à une page. Dans la route de la fiche, `$concertId` représente la partie qui varie. Elle joue le même rôle que `:concertId` avec React Router.
+Une **route** associe un chemin à une page. Dans la route de la fiche, `$concertId` représente la partie qui varie. Vous avez déjà utilisé ce principe pour [ouvrir un article](intro-tanstack-router.html#4).
 
 On rassemble les routes dans un arbre. `RouterProvider` affiche la page qui correspond à l’adresse actuelle.
 

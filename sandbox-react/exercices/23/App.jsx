@@ -1,5 +1,7 @@
-import { useState, useEffect } from 'react'
-import { Route, Routes, Navigate } from 'react-router'
+import { createContext, useContext, useState, useEffect } from 'react'
+import { createRootRoute, createRoute, Navigate, Outlet } from '@tanstack/react-router'
+
+const SessionContext = createContext(null)
 
 async function http(path, { token, signal, method = 'GET', body } = {}) {
   const headers = {}
@@ -51,24 +53,31 @@ function LoginForm({ onLogin }) {
   </main>
 }
 
-export default function App() {
+function App() {
   const [token, setToken] = useState(null)
   const [expired, setExpired] = useState(false)
   function onLogin(value) {
     setExpired(false)
     setToken(value)
   }
-  return <>
+  const session = { token, setToken, setExpired, onLogin }
+  return <SessionContext value={session}>
     {expired && <p role="alert">Session expirée. Reconnectez-vous.</p>}
     {token && <button onClick={() => setToken(null)}>Se déconnecter</button>}
-    <Routes>
-      <Route path="/connexion" element={token
-        ? <Navigate to="/" replace /> : <LoginForm onLogin={onLogin} />} />
-      <Route path="*" element={token
-        ? <Dashboard token={token} setToken={setToken} setExpired={setExpired} />
-        : <Navigate to="/connexion" replace />} />
-    </Routes>
-  </>
+    <Outlet />
+  </SessionContext>
+}
+
+function LoginPage() {
+  const { token, onLogin } = useContext(SessionContext)
+  if (token) return <Navigate to="/" replace />
+  return <LoginForm onLogin={onLogin} />
+}
+
+function PrivatePage() {
+  const { token, setToken, setExpired } = useContext(SessionContext)
+  if (!token) return <Navigate to="/connexion" replace />
+  return <Dashboard token={token} setToken={setToken} setExpired={setExpired} />
 }
 
 function Dashboard({ token, setToken, setExpired }) {
@@ -104,3 +113,17 @@ function Dashboard({ token, setToken, setExpired }) {
     )}</ul>
   </main>
 }
+
+const rootRoute = createRootRoute({ component: App })
+const loginRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: '/connexion',
+  component: LoginPage
+})
+const privateRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: '/',
+  component: PrivatePage
+})
+
+export const routeTree = rootRoute.addChildren([loginRoute, privateRoute])

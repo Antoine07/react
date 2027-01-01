@@ -34,6 +34,19 @@ test('les deux recherches avec des Hooks personnalisés sont facultatives au jou
   }
 })
 
+test('les parcours de navigation du jour 3 utilisent TanStack Router', () => {
+  for (const id of ['19', '20', '21A', '21C', '21D', '23', '24']) {
+    const source = ['App.jsx', 'main.jsx']
+      .map(name => 'exercices/' + id + '/' + name)
+      .filter(path => existsSync(path))
+      .map(path => readFileSync(path, 'utf8'))
+      .join('\n')
+    expect(source).toContain('@tanstack/react-router')
+    expect(source).not.toMatch(/from ['"]react-router(?:-dom)?['"]/)
+    expect(source).toContain('RouterProvider')
+  }
+})
+
 test.each(activities)('la fiche $id se suffit à elle-même', ({ id, task, files, url, command }) => {
   expect(task.trim().length).toBeGreaterThan(70)
   expect(task).not.toMatch(/\*\*(?:Objectif|Départ|Vérification|À rendre|À préparer)\*\*|^1\. /m)

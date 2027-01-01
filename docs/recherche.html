@@ -21,7 +21,16 @@
 <article id="slide-1" class="slide-card" aria-labelledby="titre-0" >
 <p class="question-kicker">Retrouver un étudiant<span class="pill">01 / 03</span></p>
 <div class="prose"><h2 id="titre-0">Conserver la recherche en changeant de page</h2><p>React conserve l’état d’un composant tant qu’il reste à la même position dans l’arbre. Si <code>StudentList</code> garde la recherche, cette saisie disparaît dès que la fiche de l’étudiant remplace la liste.</p>
-<p>Remontez <code>query</code> dans le parent qui reste à l’écran pendant le passage d’une route à l’autre. Quand la liste revient, elle reçoit la saisie conservée par ce parent.</p>
+<p>Avec TanStack Router, la route racine affiche <code>App</code>. Seul le contenu de <code>Outlet</code> change. <code>App</code> reste donc un bon endroit pour conserver les informations communes aux deux pages.</p>
+<pre><code class="language-text">App
+└── Outlet
+    ├── /            → StudentList
+    └── /eleves/$id  → StudentProfile
+</code></pre>
+<p>Dans cet exemple, <code>App</code> transmet déjà les scores aux deux pages avec <code>StudentsContext</code>. La liste lit les données fournies par ce parent avec le Hook React <code>useContext</code>.</p>
+<pre><code class="language-jsx"><span class="hljs-keyword">const</span> { students, validateExercise } = <span class="hljs-title function_">useContext</span>(<span class="hljs-title class_">StudentsContext</span>)
+</code></pre>
+<p>Observez ce qui change quand vous ouvrez une fiche. Les scores restent disponibles, car ils appartiennent à <code>App</code>. La saisie, elle, est encore stockée dans <code>StudentList</code>. <a href="contexte.html#1">Le chapitre sur le contexte</a> explique comment transmettre une valeur commune.</p>
 <p>Cette solution préserve le texte pendant la navigation dans l’application. Si la recherche doit aussi survivre à un rechargement ou être partagée par un lien, vous pourrez <a href="tanstack-router.html#1">l’inscrire dans l’adresse</a>.</p>
 <div class="table-wrap"><table>
 <thead>
@@ -61,7 +70,7 @@
 <li>Naviguez avec Tab et Entrée jusqu’à la fiche. Revenez en utilisant le bouton précédent du navigateur.</li>
 <li>Cherchez un nom inexistant. Vérifiez que le message suggère d’effacer le filtre.</li>
 <li>Ouvrez directement une adresse terminée par <code>/eleves/inconnu</code>. Vérifiez le message et le lien de retour.</li>
-<li>Expliquez pourquoi un fichier sous <code>public/</code> doit rester réservé aux données publiques. Au chapitre sur la session, la liste sera servie par une API qui contrôle les droits.</li>
+<li>Expliquez pourquoi les données intégrées au code du navigateur doivent être publiques. Au chapitre sur la session, la liste sera servie par une API qui contrôle les droits.</li>
 </ol>
 </div>
 <div class="chapter-end"><a class="button primary" href="contexte.html">Partager une préférence avec useContext →</a></div></article>

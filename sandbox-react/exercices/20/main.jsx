@@ -1,5 +1,11 @@
 import { createRoot } from 'react-dom/client'
-import App from './App.jsx'
-import { BrowserRouter } from 'react-router'
+import { createRouter, RouterProvider } from '@tanstack/react-router'
+import { routeTree } from './App.jsx'
 
-createRoot(document.getElementById('root')).render(<BrowserRouter basename="/exercices/20"><App /></BrowserRouter>)
+const router = createRouter({
+  routeTree,
+  basepath: '/exercices/20',
+  defaultNotFoundComponent: () => <p>Page introuvable</p>
+})
+
+createRoot(document.getElementById('root')).render(<RouterProvider router={router} />)

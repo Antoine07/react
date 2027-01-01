@@ -36,7 +36,9 @@ Les [49 activités](ressources.html#exercices) se font indépendamment. Laissez 
 
 ## Jour 3 · Navigation et authentification
 
-1. [Mini-blog et TanStack Router](intro-tanstack-router.html) · Exercice 21A.
+Commencez par [TanStack Router](intro-tanstack-router.html). Faites ouvrir une fiche par son adresse avant d’introduire [le chargement des articles](api.html), [le retour à la liste](recherche.html) et [le contexte](contexte.html). Les filtres d’URL et TanStack Query restent facultatifs.
+
+1. [Mini-blog de voyage](mini-blog.html) · Exercice 21A.
 2. [JWT et cookie HttpOnly](jwt.html) · Exercice 21B.
 3. [JWT et navigation privée](jwt-tanstack-router.html) · Exercice 21C.
 4. [Renouveler le JWT](jwt-refresh.html) · Exercice 21D.

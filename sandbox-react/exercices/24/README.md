@@ -2,7 +2,7 @@
 
 Fichier de travail · `exercices/24/App.jsx`
 
-Faites persister les points après déconnexion. Chaque clic doit envoyer une seule requête `POST /api/eleves/:id/validation` avec le jeton. L’API renvoie la fiche actualisée.
+Faites persister les points après déconnexion. Chaque clic doit envoyer une seule requête avec le jeton, par exemple `POST /api/eleves/ada/validation` pour Ada. L’API renvoie la fiche actualisée.
 
 Bloquez les clics pendant l’envoi. Si la réponse se perd, proposez de relire la liste avant une nouvelle validation.
 
