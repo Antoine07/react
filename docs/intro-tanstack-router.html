@@ -160,52 +160,39 @@ npm i @tanstack/react-router-devtools
 </article>
 <article id="slide-5" class="slide-card" aria-labelledby="titre-4" hidden>
 <p class="question-kicker">Découvrir TanStack Router<span class="pill">05 / 06</span></p>
-<div class="prose"><h2 id="titre-4">useNavigate · Revenir à la liste après une suppression</h2><p>Vous êtes sur la fiche du produit 12. Un lien « Tous les produits » peut ouvrir directement <code>/products</code>. Que doit faire le bouton « Supprimer le produit » si le serveur refuse la suppression ?</p>
-<p><strong>La fiche doit rester ouverte.</strong> Appelez <code>useNavigate()</code> en haut du composant pour obtenir la fonction <code>navigate</code>. Dans le gestionnaire du clic, attendez la confirmation du serveur avant d’appeler cette fonction.</p>
+<div class="prose"><h2 id="titre-4">useNavigate · Revenir à la liste après une suppression</h2><p>Vous êtes sur la fiche du produit 12. Un lien « Tous les produits » ouvre directement la liste. Quand vous cliquez sur « Supprimer le produit », il faut d’abord attendre la confirmation de la suppression.</p>
+<p><a href="exemples/use-navigate.html">Essayer la simulation</a> · <a href="exemples/use-navigate.zip">Télécharger la simulation et son code JSX</a></p>
+<p>Cochez « Simuler un refus du serveur » et cliquez sur « Supprimer le produit ». Observez la route affichée. Décochez la case et réessayez.</p>
 <figure class="route-map">
 <figcaption>Quand quitter la fiche du produit 12 ?</figcaption>
 <div class="route-url">Clic sur « Supprimer le produit »</div>
-<div class="delete-request"><span aria-hidden="true">↓</span> DELETE /api/products/12</div>
+<div class="delete-request"><span aria-hidden="true">↓</span> Attente simulée de 2 secondes</div>
 <div class="delete-outcomes">
 <div><b>Suppression confirmée</b><strong>Ouvrir /products</strong></div>
-<div><b>Refus ou erreur réseau</b><strong>Rester sur /products/12</strong></div>
+<div><b>Suppression refusée</b><strong>Rester sur /products/12</strong></div>
 </div>
 </figure>
-<p><a href="exemples/use-navigate.html">Essayer la simulation</a> · <a href="exemples/use-navigate.zip">Télécharger la simulation et son code JSX</a></p>
-<p>Cochez « Simuler un refus du serveur » et cliquez sur « Supprimer le produit ». Observez la route affichée. Décochez la case et réessayez. La simulation fonctionne hors ligne.</p>
-<h3>Avec une API</h3>
-<p>Dans cet exemple, l’API confirme la suppression par une réponse HTTP <code>204</code>. Pendant l’attente, le bouton est désactivé pour éviter un second envoi.</p>
-<pre><code class="language-jsx"><span class="hljs-keyword">import</span> { useState } <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;react&#x27;</span>
-<span class="hljs-keyword">import</span> { useNavigate } <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;@tanstack/react-router&#x27;</span>
+<h3>Simuler la réponse du serveur</h3>
+<p>Dans le composant <code>Product</code>, <code>useNavigate()</code> fournit la fonction <code>navigate</code>. La case à cocher détermine la valeur de <code>simulateError</code>. Pendant l’attente, l’état <code>pending</code> désactive le bouton.</p>
+<pre><code class="language-jsx"><span class="hljs-keyword">const</span> navigate = <span class="hljs-title function_">useNavigate</span>()
+<span class="hljs-keyword">const</span> [simulateError, setSimulateError] = <span class="hljs-title function_">useState</span>(<span class="hljs-literal">false</span>)
+<span class="hljs-keyword">const</span> [status, setStatus] = <span class="hljs-title function_">useState</span>(<span class="hljs-string">&#x27;idle&#x27;</span>)
 
-<span class="hljs-keyword">function</span> <span class="hljs-title function_">Product</span>(<span class="hljs-params"></span>) {
-  <span class="hljs-keyword">const</span> navigate = <span class="hljs-title function_">useNavigate</span>()
-  <span class="hljs-keyword">const</span> [status, setStatus] = <span class="hljs-title function_">useState</span>(<span class="hljs-string">&#x27;idle&#x27;</span>)
+<span class="hljs-keyword">function</span> <span class="hljs-title function_">handleDelete</span>(<span class="hljs-params"></span>) {
+  <span class="hljs-title function_">setStatus</span>(<span class="hljs-string">&#x27;pending&#x27;</span>)
 
-  <span class="hljs-keyword">async</span> <span class="hljs-keyword">function</span> <span class="hljs-title function_">handleDelete</span>(<span class="hljs-params"></span>) {
-    <span class="hljs-title function_">setStatus</span>(<span class="hljs-string">&#x27;pending&#x27;</span>)
-    <span class="hljs-keyword">try</span> {
-      <span class="hljs-keyword">const</span> response = <span class="hljs-keyword">await</span> <span class="hljs-title function_">fetch</span>(<span class="hljs-string">&#x27;/api/products/12&#x27;</span>, { <span class="hljs-attr">method</span>: <span class="hljs-string">&#x27;DELETE&#x27;</span> })
-      <span class="hljs-keyword">if</span> (!response.<span class="hljs-property">ok</span>) {
-        <span class="hljs-title function_">setStatus</span>(<span class="hljs-string">&#x27;error&#x27;</span>)
-        <span class="hljs-keyword">return</span>
-      }
-      <span class="hljs-title function_">navigate</span>({ <span class="hljs-attr">to</span>: <span class="hljs-string">&#x27;/products&#x27;</span>, <span class="hljs-attr">replace</span>: <span class="hljs-literal">true</span> })
-    } <span class="hljs-keyword">catch</span> {
+  <span class="hljs-built_in">setTimeout</span>(<span class="hljs-function">() =&gt;</span> {
+    <span class="hljs-keyword">if</span> (simulateError) {
       <span class="hljs-title function_">setStatus</span>(<span class="hljs-string">&#x27;error&#x27;</span>)
+      <span class="hljs-keyword">return</span>
     }
-  }
 
-  <span class="hljs-keyword">return</span> <span class="language-xml"><span class="hljs-tag">&lt;&gt;</span>
-    <span class="hljs-tag">&lt;<span class="hljs-name">button</span> <span class="hljs-attr">onClick</span>=<span class="hljs-string">{handleDelete}</span> <span class="hljs-attr">disabled</span>=<span class="hljs-string">{status</span> === <span class="hljs-string">&#x27;pending&#x27;</span>}&gt;</span>
-      Supprimer le produit
-    <span class="hljs-tag">&lt;/<span class="hljs-name">button</span>&gt;</span>
-    {status === &#x27;error&#x27; &amp;&amp; <span class="hljs-tag">&lt;<span class="hljs-name">p</span> <span class="hljs-attr">role</span>=<span class="hljs-string">&quot;alert&quot;</span>&gt;</span>Suppression non confirmée.<span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span>}
-  <span class="hljs-tag">&lt;/&gt;</span></span>
+    <span class="hljs-title function_">navigate</span>({ <span class="hljs-attr">to</span>: <span class="hljs-string">&#x27;/products&#x27;</span>, <span class="hljs-attr">replace</span>: <span class="hljs-literal">true</span> })
+  }, <span class="hljs-number">2000</span>)
 }
 </code></pre>
-<p><code>response.ok</code> indique que le serveur a répondu avec un statut de succès. Si la requête échoue avant de recevoir une réponse, <code>catch</code> affiche aussi le message d’erreur.</p>
-<p><code>replace: true</code> remplace la fiche dans l’historique. Le bouton « Précédent » du navigateur évite ainsi de rouvrir le produit supprimé.</p>
+<p><code>setTimeout</code> exécute la fonction une seule fois après le délai. En cas de refus, <code>return</code> arrête la fonction avant l’appel à <code>navigate</code>. Si la suppression réussit, <code>replace: true</code> remplace la fiche par la liste dans l’historique.</p>
+<p><strong>Avec une vraie API</strong>, attendez la réponse à <code>DELETE /api/products/12</code> et vérifiez <code>response.ok</code>. Le délai sert uniquement à simuler l’attente.</p>
 <p><a href="https://tanstack.com/router/latest/docs/framework/react/guide/navigation">Choisir entre Link et useNavigate</a></p>
 </div>
 </article>

@@ -12,27 +12,22 @@ import {
   useNavigate,
 } from '@tanstack/react-router'
 
-// Cette fonction simule la réponse du serveur, sans requête réseau.
-async function deleteProduct(simulateError) {
-  await new Promise((resolve) => setTimeout(resolve, 1200))
-  return { ok: !simulateError }
-}
-
 function Product() {
   const navigate = useNavigate()
   const [simulateError, setSimulateError] = useState(false)
   const [status, setStatus] = useState('idle')
 
-  async function handleDelete() {
+  function handleDelete() {
     setStatus('pending')
-    const response = await deleteProduct(simulateError)
 
-    if (!response.ok) {
-      setStatus('error')
-      return
-    }
+    setTimeout(() => {
+      if (simulateError) {
+        setStatus('error')
+        return
+      }
 
-    navigate({ to: '/products', replace: true })
+      navigate({ to: '/products', replace: true })
+    }, 2000)
   }
 
   return (
@@ -56,7 +51,7 @@ function Product() {
       </button>
       <p role="status" className={status}>
         {status === 'idle' && 'Essayez avec puis sans le refus du serveur.'}
-        {status === 'pending' && 'En attente de la réponse. La fiche reste ouverte.'}
+        {status === 'pending' && 'Attente simulée de 2 secondes. La fiche reste ouverte.'}
         {status === 'error' && 'Suppression refusée. Le produit est toujours disponible.'}
       </p>
     </article>

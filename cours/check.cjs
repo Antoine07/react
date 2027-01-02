@@ -759,8 +759,10 @@ async function verify() {
         assert($('#slide-5 a[href="exemples/use-navigate.zip"]'))
         assert.equal(all('#slide-5 .delete-outcomes strong').length, 2)
         const snippet = $('#slide-5 pre code').textContent
-        assert.match(snippet, /await fetch\('\/api\/products\/12', \{ method: 'DELETE' \}\)/)
-        assert.match(snippet, /if \(!response\.ok\)[\s\S]*return[\s\S]*navigate\(\{ to: '\/products'/)
+        assert.match(snippet, /setTimeout\(\(\) => \{[\s\S]*if \(simulateError\)[\s\S]*return[\s\S]*navigate\(\{ to: '\/products'[\s\S]*\}, 2000\)/)
+        const demo = fs.readFileSync(resolve(__dirname, 'departs/use-navigate/main.jsx'), 'utf8')
+        assert(demo.replace(/^  /gm, '').includes(snippet.trim()), 'La simulation doit reprendre le code de la fiche')
+
         assert.equal(all('.prose iframe, .prose button, .prose textarea, [data-lab]').length, 0)
         for (const name of ['createRootRoute', 'createRouter', 'RouterProvider', 'Link', 'Outlet',
                             'articleRoute.useParams()', 'useNavigate', 'TanStackRouterDevtools'])

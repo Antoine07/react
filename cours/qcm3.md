@@ -11,8 +11,8 @@ Vous ouvrez le lien d’une fiche privée. TanStack Router reconnaît l’adress
 
 **À l’oral** — Pourquoi un visiteur connecté peut-il recevoir un refus ?
 ? Quand faut-il appeler navigate pour revenir à la liste après une suppression ?
-Dès le clic sur « Supprimer »|Dès que fetch reçoit une réponse|*Quand le serveur confirme la suppression|À chaque rendu de la fiche
-useNavigate fournit la fonction navigate. Appelez-la après avoir vérifié response.ok. En cas de refus, gardez la fiche ouverte pour afficher l’erreur.
+Dès le clic sur « Supprimer »|Toujours après deux secondes|*Quand le serveur confirme la suppression|À chaque rendu de la fiche
+Les deux secondes simulent l’attente. Seule la confirmation de la suppression déclenche la navigation. En cas de refus, la fiche reste ouverte.
 ? Comment le navigateur envoie-t-il le JWT de la démonstration Express ?
 React lit le cookie avec document.cookie|Le routeur décode le jeton|*Le navigateur joint le cookie à la requête concernée|Le formulaire écrit le jeton dans l’adresse
 HttpOnly empêche le code de la page de lire le cookie. Le navigateur peut le transmettre à l’API.
