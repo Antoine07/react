@@ -1,4 +1,4 @@
-# Sandbox React · 5 jours, 42 activités et 7 exercices facultatifs
+# Sandbox React · 5 jours, 47 activités et 9 exercices d’approfondissement
 
 Le dossier `sandbox-react` contient tout le nécessaire pour travailler indépendamment du support de cours. La sandbox est réservée aux exercices. Les consignes sont en français. Le code utilise des noms de variables et de fonctions en anglais.
 
@@ -46,6 +46,8 @@ Après les cinq jours, les activités 35 à 41 sont facultatives. Leur progressi
 - [36 · TanStack Query](http://localhost:5173/#36) — Modifiez `exercices/36/Groups.jsx` pour que chaque groupe conserve sa progression.
 
 - [37 · Librairie](http://localhost:5173/#37) et [38 · Genres](http://localhost:5173/#38) utilisent TanStack Router. Le catalogue est disponible localement et via `GET /api/books`.
+- [38A · Nombres amis](http://localhost:5173/#38A) — Pour tester une adresse directe, utilisez `/exercices/38A/amis/220`. Dans le routeur, le chemin reste `/amis/$nombre`. Le serveur Express de l’extension est monté sous `/api/amis`. Il renvoie le statut 501 tant que le calcul reste à écrire.
+- [38B · Monty Hall](http://localhost:5173/#38B) — La page de jeu se trouve sous `/exercices/38B/monty/jouer`. Pour tester une simulation par son adresse, ouvrez `/exercices/38B/monty/statistiques/10000`. L’API du bonus est montée sous `/api/monty` et répond avec le statut 501 tant que la simulation reste à écrire.
 - [39 · Espace privé](http://localhost:5173/#39), [40 · Autorisations](http://localhost:5173/#40) et [41 · Tableau de bord](http://localhost:5173/#41) disposent chacun d’un formulaire de connexion et d’une page vide à compléter.
 
 Chaque application dispose de ses propres routes sous `/exercices/NN`. Par exemple, la route `/dashboard/profil` du 39 s’ouvre à l’adresse `/exercices/39/dashboard/profil`. Dans les composants, les chemins sont relatifs à la racine de l’application. Les exercices fournissent le routeur et un `QueryClientProvider`.

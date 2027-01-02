@@ -699,7 +699,7 @@ async function verify() {
       diagrams.add(figure.dataset.diagram)
     }
     if(file==='index.html'){
-      assert.equal(all('.path-card').length,41)
+      assert.equal(all('.path-card').length,42)
       assert.deepEqual(all('#j2 .path-card').slice(0,2).map(a=>a.getAttribute('href')), ['regles-hooks.html','guide-hooks.html'])
       assert.deepEqual(all('#j3 .path-card').map(a=>a.getAttribute('href')), [
         'intro-tanstack-router.html', 'api.html', 'recherche.html', 'contexte.html',
@@ -711,7 +711,7 @@ async function verify() {
       assert.equal(all('a[href*="localhost:5173"]').length,1)
       assert($('#installation a[href="http://localhost:5173/"]'))
       assert.match($('#installation').textContent,/docker compose up --build/)
-      assert.deepEqual(all('#suite .path-card').map(a=>a.getAttribute('href')), ['zustand.html','tanstack-query.html','tanstack-router.html','dashboard-securise.html','ssr.html','deploiement.html'])
+      assert.deepEqual(all('#suite .path-card').map(a=>a.getAttribute('href')), ['zustand.html','tanstack-query.html','tanstack-router.html','monty-hall.html','dashboard-securise.html','ssr.html','deploiement.html'])
       assert.equal($('#suite a[href="deploiement.html"] .step-number').textContent, '5 ateliers')
       assert.equal($('#suite a[href="ssr.html"] .step-number').textContent, 'Démonstration')
       for(let i=0;i<6;i++) $('[data-plus]').click()
@@ -775,11 +775,24 @@ async function verify() {
         assert.equal(slides.at(-1).querySelector('h2').textContent.split(' ')[1], ['21B','21C','21D','21E'][step])
       }
       if (file === 'tanstack-query.html') assert($('.chapter-end a[href="tanstack-router.html"]'))
-      if (['tanstack-router.html', 'dashboard-securise.html'].includes(file)) {
-        const next = file === 'tanstack-router.html' ? 'dashboard-securise.html' : 'ssr.html'
+      const routingSequence = ['tanstack-router.html', 'monty-hall.html', 'dashboard-securise.html', 'ssr.html']
+      if (routingSequence.slice(0, -1).includes(file)) {
+        const next = routingSequence[routingSequence.indexOf(file) + 1]
         assert.equal($('.chapter-end a').getAttribute('href'), next)
         assert.equal(all('.prose iframe, .prose button, .prose input, .prose textarea, [data-lab], [data-diagram]').length, 0)
-        assert.equal(all('.prose figure.route-map').length, 2)
+        assert.equal(all('.prose figure.route-map').length, file === 'tanstack-router.html' ? 3 : 2)
+        if (file === 'monty-hall.html') {
+          assert.match($('#slide-3').textContent, /38B · Le paradoxe de Monty Hall/)
+          assert.match($('#slide-3').textContent, /monty\/statistiques\/\$nombreParties/)
+          assert.match($('#slide-5').textContent, /statsRoute\.useLoaderData\(\)/)
+          assert.equal(all('#slide-6 ol li').length, 6)
+          assert.match($('#slide-7').textContent, /GET \/api\/monty\/10000/)
+        }
+        if (file === 'tanstack-router.html') {
+          assert.match($('#slide-9').textContent, /concertRoute.useLoaderData\(\)/)
+          assert.match($('#slide-11').textContent, /amis\/\$nombre/)
+          assert.match($('#slide-12').textContent, /pendingComponent/)
+        }
         assert($('link[href="assets/routes.css"]'))
       }
       if (file === 'ssr.html') {
@@ -950,7 +963,7 @@ async function verify() {
     const source = fs.readFileSync(resolve(docs, 'exemples', name), 'utf8')
     assert.doesNotMatch(source, /class\s+\w+\s+extends\s+(?:React\.)?(?:Pure)?Component\b/, name)
   }
-  assert.equal(index.size,49)
+  assert.equal(index.size,56)
   assert.deepEqual(index,exercises)
   if(errors.length)throw errors[0]
   assert.equal(diagrams.size,13)

@@ -153,7 +153,16 @@
   },
   {
     "day": 2,
-    "chapter": "formulaires.html#8",
+    "chapter": "formulaires.html#7",
+    "id": "17A",
+    "topic": "Zod et nombres premiers jumeaux",
+    "url": "/exercices/17A/",
+    "level": "Défi",
+    "optional": true
+  },
+  {
+    "day": 2,
+    "chapter": "formulaires.html#9",
     "id": "18",
     "topic": "React Hook Form",
     "url": "/exercices/18/",
@@ -258,6 +267,15 @@
   },
   {
     "day": 4,
+    "chapter": "architecture.html#6",
+    "id": "25A",
+    "topic": "Fonction pure et nombres amicaux",
+    "url": "/exercices/25A/",
+    "level": "Défi",
+    "optional": true
+  },
+  {
+    "day": 4,
     "chapter": "patterns.html#3",
     "id": "26",
     "topic": "Hook personnalisé · useSearch",
@@ -281,6 +299,15 @@
     "topic": "useReducer",
     "url": null,
     "level": "Débogage"
+  },
+  {
+    "day": 4,
+    "chapter": "patterns.html#8",
+    "id": "27A",
+    "topic": "useReducer et transitions",
+    "url": "/exercices/27A/",
+    "level": "Défi",
+    "optional": true
   },
   {
     "day": 4,
@@ -317,7 +344,16 @@
   },
   {
     "day": 5,
-    "chapter": "tests.html#6",
+    "chapter": "tests.html#5",
+    "id": "31A",
+    "topic": "Vitest et nombres parfaits",
+    "url": null,
+    "level": "Défi",
+    "optional": true
+  },
+  {
+    "day": 5,
+    "chapter": "tests.html#7",
     "id": "32",
     "topic": "Testing Library",
     "url": null,
@@ -330,6 +366,15 @@
     "topic": "Clés de liste",
     "url": "/exercices/33/",
     "level": "Débogage"
+  },
+  {
+    "day": 5,
+    "chapter": "qualite.html#5",
+    "id": "33A",
+    "topic": "Observable Plot et accessibilité",
+    "url": "/exercices/33A/",
+    "level": "Défi",
+    "optional": true
   },
   {
     "day": 5,
@@ -373,6 +418,24 @@
     "topic": "Router, Query et Zod",
     "url": "/exercices/38/books",
     "level": "Synthèse",
+    "optional": true
+  },
+  {
+    "day": null,
+    "chapter": "tanstack-router.html#11",
+    "id": "38A",
+    "topic": "TanStack Router et loader",
+    "url": "/exercices/38A/",
+    "level": "TP avancé",
+    "optional": true
+  },
+  {
+    "day": null,
+    "chapter": "monty-hall.html#3",
+    "id": "38B",
+    "topic": "TanStack Router et simulation",
+    "url": "/exercices/38B/",
+    "level": "TP avancé",
     "optional": true
   },
   {

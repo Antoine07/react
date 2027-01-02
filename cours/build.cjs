@@ -101,7 +101,8 @@ const chapters=days.flatMap((_,i)=>[
 const extensions = [
   ['zustand', 'Zustand · Partager un état', 'Garder la sélection à jour dans les cartes et le bandeau.', 'État partagé'],
   ['tanstack-query', 'TanStack Query · Actualiser les données', 'Afficher les places restantes après une réservation.', 'Données distantes'],
-  ['tanstack-router', 'TanStack Router · Filtres dans l’URL', 'Partager les filtres du catalogue et ouvrir la fiche d’un concert.', 'Navigation'],
+  ['tanstack-router', 'TanStack Router · Filtres et loaders', 'Partager les filtres du catalogue et analyser un nombre à partir de son adresse.', 'Navigation'],
+  ['monty-hall', 'Le paradoxe de Monty Hall', 'Jouer une manche, puis comparer deux stratégies sur 10 000 parties avec TanStack Router.', 'TP · Simulation'],
   ['dashboard-securise', 'Un tableau de bord sécurisé', 'Protéger les pages avec TanStack Router et contrôler les droits avec l’API.', 'Accès privés'],
   ['ssr', 'Rendu côté serveur et hydratation', 'Afficher le HTML du compteur et activer les interactions avec React.', 'SSR'],
   ['deploiement', 'Déployer React et Express sur Vercel', 'Reliez deux projets Vercel au même dépôt GitHub et protégez le tableau de bord avec un cookie JWT.', 'TP · Vercel']

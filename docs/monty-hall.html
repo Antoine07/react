@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f7f8f2"><title>Le paradoxe de Monty Hall · Le labo React</title>
+<link rel="stylesheet" href="assets/site.css"><link rel="stylesheet" href="assets/slides.css"><link rel="stylesheet" href="assets/labo.css">
+
+<link rel="stylesheet" href="assets/routes.css"><noscript><style>.slide-card[hidden]{display:block!important}.slide-card{margin-bottom:24px}.card-controls,.deck-toolbar,.edit-actions,.editor,.qcm-submit{display:none!important}.print-answer{display:block!important}</style></noscript></head>
+<body class="deck-page"><a class="skip-link" href="#contenu">Aller au contenu</a>
+<header class="site-header"><a class="brand" href="index.html"><span class="brand-icon" aria-hidden="true">r.</span> Le labo React <span class="brand-course">/ CODA</span></a>
+<nav class="header-actions" aria-label="Navigation principale"><a class="back-link" href="index.html#suite">← Le parcours</a><button class="icon-button" id="fullscreen" title="Plein écran (F)" aria-label="Passer en plein écran">⤢</button></nav></header>
+<main class="learning-main" id="contenu">
+<div class="page-heading"><div><p class="eyebrow">Approfondissement facultatif · TP · Simulation</p><h1>Le paradoxe de Monty Hall</h1><p>Jouer une manche, puis comparer deux stratégies sur 10 000 parties avec TanStack Router.</p></div><span class="chapter-count">7 slides</span></div>
+<div class="deck-toolbar"><div class="mode-switch" role="group" aria-label="Mode d’affichage"><button id="mode-slides" aria-pressed="true">Slides</button><button id="mode-reading" aria-pressed="false">Lecture continue</button></div>
+<div class="toolbar-actions"><button class="text-button" id="print">Imprimer / PDF ↗</button><button class="text-button mobile-only" id="toggle-outline" aria-expanded="false" aria-controls="outline">Sommaire ☰</button></div></div>
+<div class="progress-line"><span id="position" role="status" aria-live="polite">Slide 1 sur 7</span><span id="progress-label"></span></div><progress id="progress" max="7" value="1" aria-label="Progression du chapitre"></progress>
+<div class="learning-layout"><aside class="sidebar" id="outline"><p class="sidebar-title">DANS CE CHAPITRE</p><nav class="slide-list" aria-label="Sommaire des slides">
+<a class="slide-link" href="#1" data-slide-link="1"><small>01</small><span>Quelle porte choisissez-vous ?</span></a>
+<a class="slide-link" href="#2" data-slide-link="2"><small>02</small><span>Trois pages, une navigation commune</span></a>
+<a class="slide-link" href="#3" data-slide-link="3"><span>Atelier 38B · Le paradoxe de Monty Hall</span></a>
+<a class="slide-link" href="#4" data-slide-link="4"><small>04</small><span>Deux stratégies pour une même partie</span></a>
+<a class="slide-link" href="#5" data-slide-link="5"><small>05</small><span>De l’adresse au résultat</span></a>
+<a class="slide-link" href="#6" data-slide-link="6"><small>06</small><span>Que montrent vos résultats ?</span></a>
+<a class="slide-link" href="#7" data-slide-link="7"><small>07</small><span>Bonus · Déplacer la simulation dans Express</span></a></nav>
+<p class="keyboard-note"><kbd>←</kbd> <kbd>→</kbd> Naviguer · <kbd>F</kbd> Plein écran</p><a class="source-link" href="projet.html">Projet fil rouge ↗</a><a class="source-link" href="ressources.html">Exemples et ressources ↗</a></aside>
+<div class="content-column"><div id="slides">
+<article id="slide-1" class="slide-card" aria-labelledby="titre-0" >
+<p class="question-kicker">Le paradoxe de Monty Hall<span class="pill">01 / 07</span></p>
+<div class="prose"><h2 id="titre-0">Quelle porte choisissez-vous ?</h2><p>Trois portes sont fermées. Derrière l’une se trouve une voiture, derrière chacune des deux autres une chèvre. Vous choisissez la porte 1.</p>
+<p>Le présentateur connaît l’emplacement de la voiture. Il ouvre toujours une porte que vous n’avez pas choisie et qui cache une chèvre. S’il a deux possibilités, il en tire une au hasard.</p>
+<figure class="route-map">
+<figcaption>Le présentateur vient d’ouvrir la porte 3</figcaption>
+<div class="route-parts"><span>Porte 1<strong>Votre choix</strong></span><span>Porte 2<strong>Encore fermée</strong></span><span>Porte 3<strong>Une chèvre</strong></span></div>
+</figure>
+<p>Gardez-vous la porte 1 ou passez-vous à la porte 2 ? Notez votre intuition avant de jouer. Vous la comparerez aux résultats de la simulation.</p>
+</div>
+</article>
+<article id="slide-2" class="slide-card" aria-labelledby="titre-1" hidden>
+<p class="question-kicker">Le paradoxe de Monty Hall<span class="pill">02 / 07</span></p>
+<div class="prose"><h2 id="titre-1">Trois pages, une navigation commune</h2><p>Pour créer votre propre dépôt, démarrez un projet React en JavaScript avec Vite.</p>
+<pre><code class="language-bash">npm create vite@latest monty-hall -- --template react
+<span class="hljs-built_in">cd</span> monty-hall
+npm install
+npm install @tanstack/react-router
+npm run dev
+</code></pre>
+<p>La route racine contient la navigation commune. Son composant <code>Outlet</code> affiche la page qui correspond à l’adresse.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Chemin</th>
+<th>Ce que voit le joueur</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/</code></td>
+<td>Les règles et les liens vers les deux autres pages</td>
+</tr>
+<tr>
+<td><code>/monty/jouer</code></td>
+<td>Trois portes et les décisions à prendre</td>
+</tr>
+<tr>
+<td><code>/monty/statistiques/$nombreParties</code></td>
+<td>Les résultats pour le nombre de parties demandé</td>
+</tr>
+</tbody>
+</table></div>
+<p>Le premier choix appartient à la partie en cours. Le nombre de manches à simuler, lui, se lit dans l’adresse. Ouvrir <code>/monty/statistiques/10000</code> doit donc fonctionner même si personne n’a encore joué.</p>
+</div>
+</article>
+<article id="slide-3" class="slide-card exercise" aria-labelledby="titre-2" hidden>
+<p class="question-kicker">TP avancé · Facultatif<span class="pill">Diapo 03 / 07</span></p>
+<div class="prose"><h2 id="titre-2">Atelier 38B · Le paradoxe de Monty Hall</h2><p>Faut-il changer de porte pour gagner la voiture ? Créez un jeu et une simulation pour comparer les deux stratégies.</p>
+<p>Sur <code>/</code>, expliquez les règles. Placez la navigation commune et <code>Outlet</code> dans la route racine.</p>
+<p><strong>Jouer</strong> — Sur <code>/monty/jouer</code>, cachez au hasard une voiture et deux chèvres derrière trois portes. Après le premier choix, le présentateur ouvre une autre porte qui cache une chèvre. Bloquez les portes et proposez « Conserver » ou « Changer ». Révélez alors la voiture, annoncez le résultat et proposez « Rejouer ». Gardez la partie dans <code>useState</code>. La voiture reste en place jusqu’à la fin de la manche.</p>
+<p><strong>Comparer</strong> — Dans <code>simulation.js</code>, écrivez <code>simulateMontyHall(rounds)</code> en JavaScript, sans React. Pour chaque manche, tirez au hasard la position de la voiture et le premier choix. Comparez les deux stratégies sur ces mêmes tirages.</p>
+<p><strong>Afficher</strong> — Sur <code>/monty/statistiques/$nombreParties</code>, validez le nombre de parties dans le <code>loader</code> et lancez la simulation. Affichez les victoires et les pourcentages avec <code>useLoaderData()</code>, sans <code>useEffect</code> ni <code>useState</code>. Proposez des liens pour 10, 100, 1 000 et 10 000 parties.</p>
+<p><strong>Essais</strong> — Ouvrez directement <code>/monty/statistiques/10000</code>. Le total des victoires doit valoir 10 000. Acceptez les entiers de 1 à 100 000 inclus. Pour <code>abc</code>, <code>-10</code>, <code>0</code>, <code>2.5</code> ou <code>100001</code>, affichez une erreur avec <code>errorComponent</code>.</p>
+<p><strong>À remettre</strong> — Un dépôt GitHub avec l’application et un README qui présente vos résultats et répond aux questions du TP. L’application doit démarrer avec <code>npm install</code> puis <code>npm run dev</code>.</p>
+<p><strong>Bonus</strong> — Faites calculer les statistiques par Express avec <code>GET /api/monty/10000</code>. Gérez l’attente, les erreurs HTTP et le préchargement au survol.</p>
+</div>
+</article>
+<article id="slide-4" class="slide-card" aria-labelledby="titre-3" hidden>
+<p class="question-kicker">Le paradoxe de Monty Hall<span class="pill">04 / 07</span></p>
+<div class="prose"><h2 id="titre-3">Deux stratégies pour une même partie</h2><p>Imaginez que la voiture soit derrière la porte 2 et que le candidat choisisse la porte 1. Le présentateur ouvre la porte 3. Que gagne le candidat s’il conserve sa porte ? Et s’il change ?</p>
+<p>Pour que la comparaison soit équitable, évaluez les deux décisions sur la même manche. Tirez une nouvelle position et un nouveau premier choix seulement à la manche suivante.</p>
+<p>Dans <code>simulation.js</code>, la fonction <code>simulateMontyHall(1000)</code> pourrait renvoyer cet objet.</p>
+<pre><code class="language-js">{
+  <span class="hljs-attr">rounds</span>: <span class="hljs-number">1000</span>,
+  <span class="hljs-attr">stayWins</span>: <span class="hljs-number">338</span>,
+  <span class="hljs-attr">switchWins</span>: <span class="hljs-number">662</span>,
+  <span class="hljs-attr">stayRate</span>: <span class="hljs-number">0.338</span>,
+  <span class="hljs-attr">switchRate</span>: <span class="hljs-number">0.662</span>
+}
+</code></pre>
+<p>Ces chiffres illustrent le format attendu. Présentez les taux sous forme de pourcentages. Sur chaque manche, une seule stratégie gagne. Le total des victoires doit donc toujours correspondre au nombre de manches.</p>
+</div>
+</article>
+<article id="slide-5" class="slide-card" aria-labelledby="titre-4" hidden>
+<p class="question-kicker">Le paradoxe de Monty Hall<span class="pill">05 / 07</span></p>
+<div class="prose"><h2 id="titre-4">De l’adresse au résultat</h2><p>Lorsque vous ouvrez <code>/monty/statistiques/10000</code>, <code>params.nombreParties</code> vaut la chaîne <code>'10000'</code>. Le <code>loader</code> doit convertir et valider ce paramètre avant de lancer le calcul.</p>
+<figure class="route-map">
+<figcaption>Une simulation de 10 000 manches</figcaption>
+<div class="route-flow"><span>Adresse<strong>10 000 parties</strong></span><i aria-hidden="true">→</i><span>loader<strong>Simulation</strong></span><i aria-hidden="true">→</i><span>useLoaderData()<strong>Résultats</strong></span></div>
+</figure>
+<p>Dans le composant de statistiques, lisez les données de la route.</p>
+<pre><code class="language-jsx"><span class="hljs-keyword">const</span> results = statsRoute.<span class="hljs-title function_">useLoaderData</span>()
+</code></pre>
+<p><strong>Essais</strong> — Passez de 10 à 100 puis à 10 000 parties. Vérifiez le total après chaque navigation. Testez aussi les bornes 1 et 100 000. Avec <code>/monty/statistiques/2.5</code>, la page doit expliquer pourquoi le nombre de parties est invalide.</p>
+</div>
+</article>
+<article id="slide-6" class="slide-card" aria-labelledby="titre-5" hidden>
+<p class="question-kicker">Le paradoxe de Monty Hall<span class="pill">06 / 07</span></p>
+<div class="prose"><h2 id="titre-5">Que montrent vos résultats ?</h2><p>Dans le README de votre dépôt GitHub, présentez les résultats de plusieurs simulations. Précisez le nombre de parties, le nombre de victoires et le pourcentage obtenu pour chaque stratégie.</p>
+<ol>
+<li>Quelle est la probabilité de choisir la voiture dès le premier essai ?</li>
+<li>Si le premier choix est incorrect, quelle stratégie gagne ? Pourquoi ?</li>
+<li>Quelle stratégie recommandez-vous ? Comparez ses chances théoriques à vos mesures.</li>
+<li>Pourquoi deux simulations de même taille donnent-elles parfois des taux différents ?</li>
+<li>Pourquoi conserver la partie dans <code>useState</code> et confier la simulation au <code>loader</code> ?</li>
+<li>Si React affiche à nouveau le composant de statistiques sans relancer le <code>loader</code>, que deviennent les résultats ?</li>
+</ol>
+<p>Vérifiez que le projet démarre après <code>npm install</code> puis <code>npm run dev</code>. Le choix du design est libre. Réalisez le TP en JavaScript, sans bibliothèque graphique supplémentaire.</p>
+</div>
+</article>
+<article id="slide-7" class="slide-card" aria-labelledby="titre-6" hidden>
+<p class="question-kicker">Le paradoxe de Monty Hall<span class="pill">07 / 07</span></p>
+<div class="prose"><h2 id="titre-6">Bonus · Déplacer la simulation dans Express</h2><p>La page React conserve la même adresse. Le calcul se fait maintenant sur le serveur. Dans un projet autonome, installez Express avec <code>npm install express</code> et dirigez les appels à <code>/api</code> vers ce serveur avec le proxy de Vite.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Requête</th>
+<th>Réponse attendue</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>GET /api/monty/10000</code></td>
+<td>Statut 200 et le même objet de résultats que dans la version locale</td>
+</tr>
+<tr>
+<td><code>GET /api/monty/0</code></td>
+<td>Statut 400 et un message explicite</td>
+</tr>
+</tbody>
+</table></div>
+<p>Validez aussi le nombre de parties côté serveur. Dans le <code>loader</code> asynchrone, appelez l’API avec <code>fetch</code>. Vérifiez <code>response.ok</code> et levez une erreur si la requête échoue.</p>
+<p><strong>Essai</strong> — Ralentissez le réseau et ouvrez directement la page pour voir <code>pendingComponent</code>. Vérifiez qu’une erreur HTTP déclenche <code>errorComponent</code>.</p>
+<p><strong>Préchargement</strong> — Ajoutez <code>preload=&quot;intent&quot;</code> aux liens. Survolez un lien encore jamais ouvert et observez l’onglet Réseau. À quel moment la simulation démarre-t-elle ?</p>
+</div>
+<div class="chapter-end"><a class="button primary" href="dashboard-securise.html">Un tableau de bord sécurisé →</a></div></article>
+</div><nav class="card-controls" aria-label="Navigation des slides"><button class="button" id="previous" disabled>← Précédente</button><span class="page-number" id="page-number"></span><button class="button primary" id="next">Suivante →</button></nav>
+</div></div></main>
+<footer class="site-footer"><span>Le labo React / CODA</span><a href="index.html#suite">Retour au parcours ↑</a></footer>
+
+<script defer src="assets/slides.js"></script></body></html>

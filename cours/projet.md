@@ -26,7 +26,7 @@ Chaque étudiant peut valider cinq exercices. Un clic ajoute un point. Le compte
 | Jour | Travail à réaliser | Comment vérifier le résultat |
 |---|---|---|
 | [J1](dashboard.html) | Cartes React, props et état commun | Validez une fois pour Lin. Lin passe à 1, Ada reste à 2 et le total passe à 3. |
-| [J2](formulaires.html#9) | Recherche, focus et titre | Tapez « LIN » puis « xyz ». Le total reste à 2. Effacez et tapez de nouveau sans cliquer. |
+| [J2](formulaires.html#10) | Recherche, focus et titre | Tapez « LIN » puis « xyz ». Le total reste à 2. Effacez et tapez de nouveau sans cliquer. |
 | [J3](acces.html) | Routes, lecture, connexion et écriture | [Vérifiez le retour de fiche](recherche.html#2) et les quatre vues réseau. Le professeur peut valider. Le visiteur voit un refus. Vérifiez que le fichier public ne fournit plus la liste. |
 | [J4](refactorisation.html) | Service HTTP, Hook et reducer | Rejouez le scénario du jour 3. Un clic sur « Valider » doit produire une seule requête de validation. |
 | [J5](soutenance.html) | Tests et soutenance | Montrez le test du sixième clic, puis vérifiez dans le navigateur le total après filtrage et le refus du visiteur. |

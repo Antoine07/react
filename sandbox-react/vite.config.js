@@ -5,6 +5,8 @@ import react from '@vitejs/plugin-react'
 import { api } from './api/api.js'
 import { createLessonApi } from './api/lesson.js'
 import { addRoutes } from './exercices/21B/server.js'
+import { friendsApi } from './exercices/38A/server.js'
+import { montyApi } from './exercices/38B/server.js'
 
 const routes = [
   'exercices/19',
@@ -16,6 +18,8 @@ const routes = [
   'exercices/24',
   'exercices/37',
   'exercices/38',
+  'exercices/38A',
+  'exercices/38B',
   'exercices/39',
   'exercices/40',
   'exercices/41',
@@ -51,13 +55,17 @@ function setup(server) {
   server.middlewares.use('/exercices/21B', createLessonApi('/exercices/21B', addRoutes))
   server.middlewares.use('/exercices/21C', createLessonApi('/exercices/21C', undefined, true))
   server.middlewares.use('/exercices/21D', createLessonApi('/exercices/21D', undefined, true, true))
+  server.middlewares.use('/api/amis', friendsApi)
+  server.middlewares.use('/api/monty', montyApi)
   server.middlewares.use(api)
   server.middlewares.use((request, response, next) => {
     const path = request.url.split('?')[0]
     const app = routes.find((name) => path.startsWith('/' + name + '/'))
     if (
       app &&
-      !path.includes('.') &&
+      (!path.includes('.') ||
+        /^\/exercices\/38A\/amis\/[^/]+\/?$/.test(path) ||
+        /^\/exercices\/38B\/monty\/statistiques\/[^/]+\/?$/.test(path)) &&
       existsSync(app + '/index.html') &&
       request.headers.accept?.includes('text/html')
     ) {

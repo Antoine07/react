@@ -8,23 +8,24 @@
 <header class="site-header"><a class="brand" href="index.html"><span class="brand-icon" aria-hidden="true">r.</span> Le labo React <span class="brand-course">/ CODA</span></a>
 <nav class="header-actions" aria-label="Navigation principale"><a class="back-link" href="index.html#j5">← Le parcours</a><button class="icon-button" id="fullscreen" title="Plein écran (F)" aria-label="Passer en plein écran">⤢</button></nav></header>
 <main class="learning-main" id="contenu">
-<div class="page-heading"><div><p class="eyebrow">Jour 5 / Qualité · Vitest</p><h1>Tester les règles et l’interface</h1><p>Écrire un test de fonction, un test utilisateur et une vérification de parcours.</p></div><span class="chapter-count">8 slides</span></div>
+<div class="page-heading"><div><p class="eyebrow">Jour 5 / Qualité · Vitest</p><h1>Tester les règles et l’interface</h1><p>Écrire un test de fonction, un test utilisateur et une vérification de parcours.</p></div><span class="chapter-count">9 slides</span></div>
 <div class="deck-toolbar"><div class="mode-switch" role="group" aria-label="Mode d’affichage"><button id="mode-slides" aria-pressed="true">Slides</button><button id="mode-reading" aria-pressed="false">Lecture continue</button></div>
 <div class="toolbar-actions"><button class="text-button" id="print">Imprimer / PDF ↗</button><button class="text-button mobile-only" id="toggle-outline" aria-expanded="false" aria-controls="outline">Sommaire ☰</button></div></div>
-<div class="progress-line"><span id="position" role="status" aria-live="polite">Slide 1 sur 8</span><span id="progress-label"></span></div><progress id="progress" max="8" value="1" aria-label="Progression du chapitre"></progress>
+<div class="progress-line"><span id="position" role="status" aria-live="polite">Slide 1 sur 9</span><span id="progress-label"></span></div><progress id="progress" max="9" value="1" aria-label="Progression du chapitre"></progress>
 <div class="learning-layout"><aside class="sidebar" id="outline"><p class="sidebar-title">DANS CE CHAPITRE</p><nav class="slide-list" aria-label="Sommaire des slides">
 <a class="slide-link" href="#1" data-slide-link="1"><small>01</small><span>Choisir le comportement à vérifier</span></a>
 <a class="slide-link" href="#2" data-slide-link="2"><small>02</small><span>Préparer Vitest et le navigateur simulé</span></a>
 <a class="slide-link" href="#3" data-slide-link="3"><small>03</small><span>Tester une règle de prix sans afficher la page</span></a>
 <a class="slide-link" href="#4" data-slide-link="4"><span>Exercice 31 · Tester une adresse e-mail invalide</span></a>
-<a class="slide-link" href="#5" data-slide-link="5"><small>05</small><span>Vérifier l’appel d’une fonction au clic</span></a>
-<a class="slide-link" href="#6" data-slide-link="6"><span>Exercice 32 · Tester la limite de cinq validations</span></a>
-<a class="slide-link" href="#7" data-slide-link="7"><small>07</small><span>Attendre le résultat d’un clic</span></a>
-<a class="slide-link" href="#8" data-slide-link="8"><small>08</small><span>Éviter un test qui réussit avant le chargement</span></a></nav>
+<a class="slide-link" href="#5" data-slide-link="5"><span>Exercice 31A · Tester les nombres parfaits</span></a>
+<a class="slide-link" href="#6" data-slide-link="6"><small>06</small><span>Vérifier l’appel d’une fonction au clic</span></a>
+<a class="slide-link" href="#7" data-slide-link="7"><span>Exercice 32 · Tester la limite de cinq validations</span></a>
+<a class="slide-link" href="#8" data-slide-link="8"><small>08</small><span>Attendre le résultat d’un clic</span></a>
+<a class="slide-link" href="#9" data-slide-link="9"><small>09</small><span>Éviter un test qui réussit avant le chargement</span></a></nav>
 <p class="keyboard-note"><kbd>←</kbd> <kbd>→</kbd> Naviguer · <kbd>F</kbd> Plein écran</p><a class="source-link" href="projet.html">Projet fil rouge ↗</a><a class="source-link" href="ressources.html">Exemples et ressources ↗</a></aside>
 <div class="content-column"><div id="slides">
 <article id="slide-1" class="slide-card" aria-labelledby="titre-0" >
-<p class="question-kicker">Tester les règles et l’interface<span class="pill">01 / 08</span></p>
+<p class="question-kicker">Tester les règles et l’interface<span class="pill">01 / 09</span></p>
 <div class="prose"><h2 id="titre-0">Choisir le comportement à vérifier</h2><p>Un <strong>test automatisé</strong> décrit une situation de départ, une action et le résultat attendu. Vous pouvez l’exécuter après chaque modification pour détecter les changements involontaires.</p>
 <p>Prenons la règle des cinq exercices. Un test de l’interface vérifie que le bouton est désactivé à 5 / 5. Un test de l’API vérifie que le serveur refuse une sixième validation, même si la demande lui parvient directement.</p>
 <div class="table-wrap"><table>
@@ -62,7 +63,7 @@
 </div>
 </article>
 <article id="slide-2" class="slide-card" aria-labelledby="titre-1" hidden>
-<p class="question-kicker">Tester les règles et l’interface<span class="pill">02 / 08</span></p>
+<p class="question-kicker">Tester les règles et l’interface<span class="pill">02 / 09</span></p>
 <div class="prose"><h2 id="titre-1">Préparer Vitest et le navigateur simulé</h2><p>Pour vérifier un calcul, Vitest peut exécuter directement votre fonction dans Node. Pour cliquer sur un bouton, il lui faut aussi une page. <code>jsdom</code> fournit les éléments du DOM et Testing Library permet de les retrouver comme le ferait un utilisateur.</p>
 <p>Dans un projet React sous Node 24, installez ces outils comme dépendances de développement.</p>
 <pre><code class="language-bash">npm install -D vitest@4 jsdom@26 @testing-library/react@16 @testing-library/dom@10 @testing-library/user-event@14
@@ -74,7 +75,7 @@ npm pkg <span class="hljs-built_in">set</span> scripts.test=<span class="hljs-st
 </div>
 </article>
 <article id="slide-3" class="slide-card" aria-labelledby="titre-2" hidden>
-<p class="question-kicker">Tester les règles et l’interface<span class="pill">03 / 08</span></p>
+<p class="question-kicker">Tester les règles et l’interface<span class="pill">03 / 09</span></p>
 <div class="prose"><h2 id="titre-2">Tester une règle de prix sans afficher la page</h2><p>Pour vérifier une règle de prix, choisissez une valeur à la limite du tarif autorisé. Si chaque livre coûte moins de 20 €, le test réussit aussi bien avec <code>&lt;</code> qu’avec <code>&lt;=</code>. Un livre à 20 € permet de distinguer les deux cas.</p>
 <p>Créez le fichier <strong><code>src/prices.test.js</code></strong>.</p>
 <pre><code class="language-js"><span class="hljs-keyword">import</span> { expect, test } <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;vitest&#x27;</span>
@@ -100,15 +101,22 @@ npm pkg <span class="hljs-built_in">set</span> scripts.test=<span class="hljs-st
 </div>
 </article>
 <article id="slide-4" class="slide-card exercise" aria-labelledby="titre-3" hidden>
-<p class="question-kicker">Pratique<span class="pill">Diapo 04 / 08</span></p>
+<p class="question-kicker">Pratique<span class="pill">Diapo 04 / 09</span></p>
 <div class="prose"><h2 id="titre-3">Exercice 31 · Tester une adresse e-mail invalide</h2><p>Ajoutez un test Vitest pour une inscription avec l’adresse <code>ada@</code>. Tous les autres champs sont valides.</p>
 <p>Le test doit vérifier que l’inscription est refusée et que l’erreur concerne <code>email</code>.</p>
 <p><strong>Essai</strong> — Retirez temporairement la règle de validation de l’e-mail. Le nouveau test doit échouer. Rétablissez ensuite la règle.</p>
 </div>
 </article>
-<article id="slide-5" class="slide-card" aria-labelledby="titre-4" hidden>
-<p class="question-kicker">Tester les règles et l’interface<span class="pill">05 / 08</span></p>
-<div class="prose"><h2 id="titre-4">Vérifier l’appel d’une fonction au clic</h2><p>Pour tester une carte indépendamment de son parent, vous pouvez lui transmettre une fonction qui enregistre ses appels. Dans ce test du tableau de bord, Ada a quatre points. Un clic doit appeler <code>increment</code> exactement une fois.</p>
+<article id="slide-5" class="slide-card exercise" aria-labelledby="titre-4" hidden>
+<p class="question-kicker">Défi · Facultatif<span class="pill">Diapo 05 / 09</span></p>
+<div class="prose"><h2 id="titre-4">Exercice 31A · Tester les nombres parfaits</h2><p>Écrivez les tests de <code>isPerfect(number)</code> avec Vitest, puis complétez la fonction pour les faire réussir.</p>
+<p>Un entier positif est parfait s’il est égal à la somme de ses diviseurs positifs, lui-même exclu. Par exemple, 6 est parfait car 1 + 2 + 3 = 6.</p>
+<p><strong>Essais</strong> — Acceptez 6, 28 et 496. Refusez 1, 12 et 0. Vérifiez que vos tests détectent une fonction qui renvoie toujours <code>true</code>.</p>
+</div>
+</article>
+<article id="slide-6" class="slide-card" aria-labelledby="titre-5" hidden>
+<p class="question-kicker">Tester les règles et l’interface<span class="pill">06 / 09</span></p>
+<div class="prose"><h2 id="titre-5">Vérifier l’appel d’une fonction au clic</h2><p>Pour tester une carte indépendamment de son parent, vous pouvez lui transmettre une fonction qui enregistre ses appels. Dans ce test du tableau de bord, Ada a quatre points. Un clic doit appeler <code>increment</code> exactement une fois.</p>
 <p>L’exemple suppose que <code>src/features/students/Counter.jsx</code> exporte le composant par défaut. Placez le test dans <code>src/Counter.test.jsx</code>.</p>
 <pre><code class="language-jsx"><span class="hljs-keyword">import</span> { afterEach, expect, test, vi } <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;vitest&#x27;</span>
 <span class="hljs-keyword">import</span> { render, screen, cleanup } <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;@testing-library/react&#x27;</span>
@@ -130,16 +138,16 @@ npm pkg <span class="hljs-built_in">set</span> scripts.test=<span class="hljs-st
 <p><a href="https://testing-library.com/docs/user-event/intro/">Simuler un clic</a></p>
 </div>
 </article>
-<article id="slide-6" class="slide-card exercise" aria-labelledby="titre-5" hidden>
-<p class="question-kicker">Application<span class="pill">Diapo 06 / 08</span></p>
-<div class="prose"><h2 id="titre-5">Exercice 32 · Tester la limite de cinq validations</h2><p>Ajoutez un test qui vérifie qu’à 5 / 5, le bouton « Valider pour Ada » est désactivé et qu’un clic ne déclenche aucun appel à <code>increment</code>.</p>
+<article id="slide-7" class="slide-card exercise" aria-labelledby="titre-6" hidden>
+<p class="question-kicker">Application<span class="pill">Diapo 07 / 09</span></p>
+<div class="prose"><h2 id="titre-6">Exercice 32 · Tester la limite de cinq validations</h2><p>Ajoutez un test qui vérifie qu’à 5 / 5, le bouton « Valider pour Ada » est désactivé et qu’un clic ne déclenche aucun appel à <code>increment</code>.</p>
 <p>Conservez le test existant à 4 / 5.</p>
 <p><strong>Essai</strong> — Décalez temporairement le plafond à 6 dans le composant. Votre nouveau test doit échouer. Rétablissez ensuite le plafond à 5.</p>
 </div>
 </article>
-<article id="slide-7" class="slide-card" aria-labelledby="titre-6" hidden>
-<p class="question-kicker">Tester les règles et l’interface<span class="pill">07 / 08</span></p>
-<div class="prose"><h2 id="titre-6">Attendre le résultat d’un clic</h2><p>Le total vaut 2. Vous cliquez sur « Valider pour Lin ». Le clic peut être terminé alors que la réponse du serveur se fait encore attendre. Si vous cherchez immédiatement le texte « Total de la classe · 3 », le test risque d’échouer.</p>
+<article id="slide-8" class="slide-card" aria-labelledby="titre-7" hidden>
+<p class="question-kicker">Tester les règles et l’interface<span class="pill">08 / 09</span></p>
+<div class="prose"><h2 id="titre-7">Attendre le résultat d’un clic</h2><p>Le total vaut 2. Vous cliquez sur « Valider pour Lin ». Le clic peut être terminé alors que la réponse du serveur se fait encore attendre. Si vous cherchez immédiatement le texte « Total de la classe · 3 », le test risque d’échouer.</p>
 <pre><code class="language-jsx"><span class="hljs-keyword">await</span> user.<span class="hljs-title function_">click</span>(screen.<span class="hljs-title function_">getByRole</span>(<span class="hljs-string">&#x27;button&#x27;</span>, { <span class="hljs-attr">name</span>: <span class="hljs-string">&#x27;Valider pour Lin&#x27;</span> }))
 <span class="hljs-keyword">await</span> screen.<span class="hljs-title function_">findByText</span>(<span class="hljs-string">&#x27;Total de la classe · 3&#x27;</span>)
 </code></pre>
@@ -168,9 +176,9 @@ npm pkg <span class="hljs-built_in">set</span> scripts.test=<span class="hljs-st
 <p><a href="https://testing-library.com/docs/queries/about/">Choisir une méthode de recherche</a></p>
 </div>
 </article>
-<article id="slide-8" class="slide-card" aria-labelledby="titre-7" hidden>
-<p class="question-kicker">Tester les règles et l’interface<span class="pill">08 / 08</span></p>
-<div class="prose"><h2 id="titre-7">Éviter un test qui réussit avant le chargement</h2><p>Une vérification d’absence peut réussir pour une mauvaise raison. Si la page reste bloquée sur « Chargement… », le nom d’Ada est déjà absent. Pour tester le filtre, commencez par vérifier qu’Ada figure dans la liste.</p>
+<article id="slide-9" class="slide-card" aria-labelledby="titre-8" hidden>
+<p class="question-kicker">Tester les règles et l’interface<span class="pill">09 / 09</span></p>
+<div class="prose"><h2 id="titre-8">Éviter un test qui réussit avant le chargement</h2><p>Une vérification d’absence peut réussir pour une mauvaise raison. Si la page reste bloquée sur « Chargement… », le nom d’Ada est déjà absent. Pour tester le filtre, commencez par vérifier qu’Ada figure dans la liste.</p>
 <pre><code class="language-jsx"><span class="hljs-keyword">await</span> screen.<span class="hljs-title function_">findByText</span>(<span class="hljs-string">&#x27;Ada&#x27;</span>)
 <span class="hljs-keyword">await</span> user.<span class="hljs-title function_">type</span>(screen.<span class="hljs-title function_">getByLabelText</span>(<span class="hljs-string">&#x27;Chercher un étudiant&#x27;</span>), <span class="hljs-string">&#x27;LIN&#x27;</span>)
 <span class="hljs-title function_">expect</span>(screen.<span class="hljs-title function_">queryByText</span>(<span class="hljs-string">&#x27;Ada&#x27;</span>)).<span class="hljs-title function_">toBeNull</span>()

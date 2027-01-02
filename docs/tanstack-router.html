@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#f7f8f2"><title>TanStack Router · Filtres dans l’URL · Le labo React</title>
+<meta name="theme-color" content="#f7f8f2"><title>TanStack Router · Filtres et loaders · Le labo React</title>
 <link rel="stylesheet" href="assets/site.css"><link rel="stylesheet" href="assets/slides.css"><link rel="stylesheet" href="assets/labo.css">
 
 <link rel="stylesheet" href="assets/routes.css"><noscript><style>.slide-card[hidden]{display:block!important}.slide-card{margin-bottom:24px}.card-controls,.deck-toolbar,.edit-actions,.editor,.qcm-submit{display:none!important}.print-answer{display:block!important}</style></noscript></head>
@@ -8,10 +8,10 @@
 <header class="site-header"><a class="brand" href="index.html"><span class="brand-icon" aria-hidden="true">r.</span> Le labo React <span class="brand-course">/ CODA</span></a>
 <nav class="header-actions" aria-label="Navigation principale"><a class="back-link" href="index.html#suite">← Le parcours</a><button class="icon-button" id="fullscreen" title="Plein écran (F)" aria-label="Passer en plein écran">⤢</button></nav></header>
 <main class="learning-main" id="contenu">
-<div class="page-heading"><div><p class="eyebrow">Approfondissement facultatif · Navigation</p><h1>TanStack Router · Filtres dans l’URL</h1><p>Partager les filtres du catalogue et ouvrir la fiche d’un concert.</p></div><span class="chapter-count">8 slides</span></div>
+<div class="page-heading"><div><p class="eyebrow">Approfondissement facultatif · Navigation</p><h1>TanStack Router · Filtres et loaders</h1><p>Partager les filtres du catalogue et analyser un nombre à partir de son adresse.</p></div><span class="chapter-count">12 slides</span></div>
 <div class="deck-toolbar"><div class="mode-switch" role="group" aria-label="Mode d’affichage"><button id="mode-slides" aria-pressed="true">Slides</button><button id="mode-reading" aria-pressed="false">Lecture continue</button></div>
 <div class="toolbar-actions"><button class="text-button" id="print">Imprimer / PDF ↗</button><button class="text-button mobile-only" id="toggle-outline" aria-expanded="false" aria-controls="outline">Sommaire ☰</button></div></div>
-<div class="progress-line"><span id="position" role="status" aria-live="polite">Slide 1 sur 8</span><span id="progress-label"></span></div><progress id="progress" max="8" value="1" aria-label="Progression du chapitre"></progress>
+<div class="progress-line"><span id="position" role="status" aria-live="polite">Slide 1 sur 12</span><span id="progress-label"></span></div><progress id="progress" max="12" value="1" aria-label="Progression du chapitre"></progress>
 <div class="learning-layout"><aside class="sidebar" id="outline"><p class="sidebar-title">DANS CE CHAPITRE</p><nav class="slide-list" aria-label="Sommaire des slides">
 <a class="slide-link" href="#1" data-slide-link="1"><small>01</small><span>Partager une recherche avec son adresse</span></a>
 <a class="slide-link" href="#2" data-slide-link="2"><small>02</small><span>Déclarer les routes du catalogue</span></a>
@@ -20,11 +20,15 @@
 <a class="slide-link" href="#5" data-slide-link="5"><small>05</small><span>Valider les paramètres de recherche avec Zod</span></a>
 <a class="slide-link" href="#6" data-slide-link="6"><span>Exercice 37 · Partager une recherche de livres</span></a>
 <a class="slide-link" href="#7" data-slide-link="7"><small>07</small><span>Router et Query · Qui fait quoi ?</span></a>
-<a class="slide-link" href="#8" data-slide-link="8"><span>Exercice 38 · Charger un catalogue par genre</span></a></nav>
+<a class="slide-link" href="#8" data-slide-link="8"><span>Exercice 38 · Charger un catalogue par genre</span></a>
+<a class="slide-link" href="#9" data-slide-link="9"><small>09</small><span>Préparer les données d’une page avec un loader</span></a>
+<a class="slide-link" href="#10" data-slide-link="10"><small>10</small><span>Comment trouver l’ami d’un nombre ?</span></a>
+<a class="slide-link" href="#11" data-slide-link="11"><span>Atelier 38A · À la recherche des nombres amis</span></a>
+<a class="slide-link" href="#12" data-slide-link="12"><small>12</small><span>Prolongement du TP · Confier le calcul à Express</span></a></nav>
 <p class="keyboard-note"><kbd>←</kbd> <kbd>→</kbd> Naviguer · <kbd>F</kbd> Plein écran</p><a class="source-link" href="projet.html">Projet fil rouge ↗</a><a class="source-link" href="ressources.html">Exemples et ressources ↗</a></aside>
 <div class="content-column"><div id="slides">
 <article id="slide-1" class="slide-card" aria-labelledby="titre-0" >
-<p class="question-kicker">TanStack Router · Filtres dans l’URL<span class="pill">01 / 08</span></p>
+<p class="question-kicker">TanStack Router · Filtres et loaders<span class="pill">01 / 12</span></p>
 <div class="prose"><h2 id="titre-0">Partager une recherche avec son adresse</h2><p>Une URL peut décrire à la fois la page ouverte et les filtres sélectionnés. Dans ce catalogue, le chemin indique que vous consultez les concerts et les paramètres de recherche précisent le style et le prix maximal.</p>
 <figure class="route-map">
 <figcaption>Une adresse que l’on peut partager</figcaption>
@@ -40,7 +44,7 @@
 </div>
 </article>
 <article id="slide-2" class="slide-card" aria-labelledby="titre-1" hidden>
-<p class="question-kicker">TanStack Router · Filtres dans l’URL<span class="pill">02 / 08</span></p>
+<p class="question-kicker">TanStack Router · Filtres et loaders<span class="pill">02 / 12</span></p>
 <div class="prose"><h2 id="titre-1">Déclarer les routes du catalogue</h2><p>Le catalogue et les fiches des concerts utilisent deux composants. Vous pouvez afficher autant de fiches que nécessaire en faisant varier l’identifiant du concert.</p>
 <div class="table-wrap"><table>
 <thead>
@@ -91,7 +95,7 @@
 </div>
 </article>
 <article id="slide-3" class="slide-card" aria-labelledby="titre-2" hidden>
-<p class="question-kicker">TanStack Router · Filtres dans l’URL<span class="pill">03 / 08</span></p>
+<p class="question-kicker">TanStack Router · Filtres et loaders<span class="pill">03 / 12</span></p>
 <div class="prose"><h2 id="titre-2">Link et useParams · Ouvrir une fiche</h2><p>Ajoutez les deux composants suivants dans <code>src/App.jsx</code>. Dans <code>ConcertList</code>, <code>Link</code> indique la route de la fiche et l’identifiant du concert.</p>
 <pre><code class="language-jsx"><span class="hljs-keyword">import</span> { <span class="hljs-title class_">Link</span> } <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;@tanstack/react-router&#x27;</span>
 
@@ -113,7 +117,7 @@
 </div>
 </article>
 <article id="slide-4" class="slide-card" aria-labelledby="titre-3" hidden>
-<p class="question-kicker">TanStack Router · Filtres dans l’URL<span class="pill">04 / 08</span></p>
+<p class="question-kicker">TanStack Router · Filtres et loaders<span class="pill">04 / 12</span></p>
 <div class="prose"><h2 id="titre-3">useSearch · Retrouver les filtres</h2><p>Le prix maximal passe de 30 € à 20 €. Vous restez dans le catalogue. Le chemin <code>/concerts</code> reste donc le même. Seule la partie après le <code>?</code> change. Elle contient les <strong>paramètres de recherche</strong>.</p>
 <p>Un lien peut modifier ces paramètres en restant sur la même page.</p>
 <pre><code class="language-jsx">&lt;<span class="hljs-title class_">Link</span> to=<span class="hljs-string">&quot;/concerts&quot;</span> search={{ <span class="hljs-attr">style</span>: <span class="hljs-string">&#x27;jazz&#x27;</span>, <span class="hljs-attr">maxPrice</span>: <span class="hljs-number">30</span> }}&gt;
@@ -145,7 +149,7 @@
 </div>
 </article>
 <article id="slide-5" class="slide-card" aria-labelledby="titre-4" hidden>
-<p class="question-kicker">TanStack Router · Filtres dans l’URL<span class="pill">05 / 08</span></p>
+<p class="question-kicker">TanStack Router · Filtres et loaders<span class="pill">05 / 12</span></p>
 <div class="prose"><h2 id="titre-4">Valider les paramètres de recherche avec Zod</h2><p>Un lien peut être modifié à la main. Que doit afficher la page si quelqu’un ouvre <code>/concerts?maxPrice=bonjour</code> ? Décidons d’appliquer un plafond de 100 € en l’absence de prix valide, tout en acceptant 0 pour les concerts gratuits.</p>
 <p>Zod décrit les valeurs acceptées. Dans la déclaration de <code>listRoute</code>, on ajoute <code>validateSearch</code>.</p>
 <pre><code class="language-jsx"><span class="hljs-keyword">import</span> { z } <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;zod&#x27;</span>
@@ -190,14 +194,14 @@
 </div>
 </article>
 <article id="slide-6" class="slide-card exercise" aria-labelledby="titre-5" hidden>
-<p class="question-kicker">Application · Facultatif<span class="pill">Diapo 06 / 08</span></p>
+<p class="question-kicker">Application · Facultatif<span class="pill">Diapo 06 / 12</span></p>
 <div class="prose"><h2 id="titre-5">Exercice 37 · Partager une recherche de livres</h2><p>Créez un catalogue à partir des cinq livres fournis. Affichez les titres et les prix. Ajoutez une recherche par titre et un prix maximal. Un clic sur un livre ouvre sa fiche.</p>
 <p>Les filtres doivent apparaître dans l’adresse. Le bouton « Précédent » doit retrouver la liste filtrée.</p>
 <p><strong>Essai</strong> — Cherchez « React » avec un budget de 30 €. Copiez l’adresse dans un nouvel onglet. Seul « React en pratique » doit apparaître.</p>
 </div>
 </article>
 <article id="slide-7" class="slide-card" aria-labelledby="titre-6" hidden>
-<p class="question-kicker">TanStack Router · Filtres dans l’URL<span class="pill">07 / 08</span></p>
+<p class="question-kicker">TanStack Router · Filtres et loaders<span class="pill">07 / 12</span></p>
 <div class="prose"><h2 id="titre-6">Router et Query · Qui fait quoi ?</h2><p>TanStack Router conserve le style choisi dans l’adresse. TanStack Query conserve une copie des résultats pour chaque style. Pour associer les deux, incluez le style dans la clé de la requête.</p>
 <p>L’extrait suppose que vous avez <a href="tanstack-query.html#1">configuré le fournisseur de requêtes</a> et que votre API fournit une fonction de lecture <code>fetchConcerts(style, signal)</code>.</p>
 <figure class="route-map">
@@ -220,12 +224,147 @@
 </div>
 </article>
 <article id="slide-8" class="slide-card exercise" aria-labelledby="titre-7" hidden>
-<p class="question-kicker">Synthèse · Facultatif<span class="pill">Diapo 08 / 08</span></p>
+<p class="question-kicker">Synthèse · Facultatif<span class="pill">Diapo 08 / 12</span></p>
 <div class="prose"><h2 id="titre-7">Exercice 38 · Charger un catalogue par genre</h2><p>Affichez les livres avec TanStack Query. Le lecteur peut choisir « Tous », « Roman » ou « Technique ». Conservez le genre dans l’adresse et vérifiez-le avec Zod.</p>
 <p>L’API <code>GET /api/books</code> renvoie tous les livres. Ajoutez <code>?genre=roman</code> ou <code>?genre=technique</code> pour limiter la réponse. Prévoyez un message pendant le chargement et en cas d’erreur.</p>
 <p><strong>Essai</strong> — Passez de « Roman » à « Technique ». La liste doit passer de deux à trois titres. Avec <code>?genre=inconnu</code> dans l’adresse de la page, les cinq livres doivent apparaître.</p>
 </div>
-<div class="chapter-end"><a class="button primary" href="dashboard-securise.html">Un tableau de bord sécurisé →</a></div></article>
+</article>
+<article id="slide-9" class="slide-card" aria-labelledby="titre-8" hidden>
+<p class="question-kicker">TanStack Router · Filtres et loaders<span class="pill">09 / 12</span></p>
+<div class="prose"><h2 id="titre-8">Préparer les données d’une page avec un loader</h2><p>Vous ouvrez <code>/concerts/42</code> dans un nouvel onglet. Comment afficher le nom du concert si vous n’avez jamais consulté la liste ?</p>
+<p>TanStack Router lit l’identifiant dans l’adresse et le transmet au <code>loader</code> de la route. Cette fonction prépare les données de la page. Le composant les lit avec <code>useLoaderData()</code>.</p>
+<pre><code class="language-jsx"><span class="hljs-keyword">const</span> concerts = [{ <span class="hljs-attr">id</span>: <span class="hljs-string">&#x27;42&#x27;</span>, <span class="hljs-attr">title</span>: <span class="hljs-string">&#x27;Jazz au parc&#x27;</span> }]
+
+<span class="hljs-keyword">const</span> concertRoute = <span class="hljs-title function_">createRoute</span>({
+  <span class="hljs-attr">getParentRoute</span>: <span class="hljs-function">() =&gt;</span> rootRoute,
+  <span class="hljs-attr">path</span>: <span class="hljs-string">&#x27;/concerts/$concertId&#x27;</span>,
+  <span class="hljs-attr">loader</span>: <span class="hljs-function">(<span class="hljs-params">{ params }</span>) =&gt;</span> {
+    <span class="hljs-keyword">const</span> concert = concerts.<span class="hljs-title function_">find</span>(<span class="hljs-function"><span class="hljs-params">item</span> =&gt;</span> item.<span class="hljs-property">id</span> === params.<span class="hljs-property">concertId</span>)
+    <span class="hljs-keyword">if</span> (!concert) <span class="hljs-keyword">throw</span> <span class="hljs-keyword">new</span> <span class="hljs-title class_">Error</span>(<span class="hljs-string">&#x27;Concert introuvable&#x27;</span>)
+    <span class="hljs-keyword">return</span> concert
+  },
+  <span class="hljs-attr">component</span>: <span class="hljs-title class_">ConcertPage</span>,
+  <span class="hljs-attr">errorComponent</span>: <span class="hljs-function">(<span class="hljs-params">{ error }</span>) =&gt;</span> <span class="language-xml"><span class="hljs-tag">&lt;<span class="hljs-name">p</span> <span class="hljs-attr">role</span>=<span class="hljs-string">&quot;alert&quot;</span>&gt;</span>{error.message}<span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span></span>
+})
+
+<span class="hljs-keyword">function</span> <span class="hljs-title function_">ConcertPage</span>(<span class="hljs-params"></span>) {
+  <span class="hljs-keyword">const</span> concert = concertRoute.<span class="hljs-title function_">useLoaderData</span>()
+  <span class="hljs-keyword">return</span> <span class="language-xml"><span class="hljs-tag">&lt;<span class="hljs-name">h1</span>&gt;</span>{concert.title}<span class="hljs-tag">&lt;/<span class="hljs-name">h1</span>&gt;</span></span>
+}
+</code></pre>
+<p>Dans cet exemple, <code>/concerts/42</code> affiche « Jazz au parc ». Pour <code>/concerts/73</code>, le <code>loader</code> lève une erreur et le routeur affiche « Concert introuvable ».</p>
+<p>Le calcul peut être synchrone. Vous n’avez besoin ni de <code>useState</code> pour recopier le résultat, ni de <code>useEffect</code> pour surveiller l’adresse.</p>
+<p><a href="https://tanstack.com/router/latest/docs/framework/react/guide/data-loading">Charger les données d’une route</a></p>
+</div>
+</article>
+<article id="slide-10" class="slide-card" aria-labelledby="titre-9" hidden>
+<p class="question-kicker">TanStack Router · Filtres et loaders<span class="pill">10 / 12</span></p>
+<div class="prose"><h2 id="titre-9">Comment trouver l’ami d’un nombre ?</h2><p>Partons de 220. Ses diviseurs propres sont les entiers positifs qui le divisent sans reste, à l’exception de 220 lui-même.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Nombre</th>
+<th>Diviseurs propres</th>
+<th>Somme</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>220</td>
+<td>1, 2, 4, 5, 10, 11, 20, 22, 44, 55, 110</td>
+<td>284</td>
+</tr>
+<tr>
+<td>284</td>
+<td>1, 2, 4, 71, 142</td>
+<td>220</td>
+</tr>
+</tbody>
+</table></div>
+<p>La première somme donne un candidat, 284. La seconde nous ramène à 220. Les deux nombres sont distincts et chacun est la somme des diviseurs propres de l’autre. On les appelle <strong>nombres amis</strong> ou <strong>nombres amicaux</strong>.</p>
+<figure class="route-map">
+<figcaption>Pourquoi 42 n’a-t-il pas d’ami ?</figcaption>
+<div class="route-flow"><span>Départ<strong>42</strong></span><i aria-hidden="true">→</i><span>Première somme<strong>54</strong></span><i aria-hidden="true">→</i><span>Deuxième somme<strong>66</strong></span></div>
+</figure>
+<p>On obtient 66 au lieu de 42. La paire ne convient donc pas.</p>
+</div>
+</article>
+<article id="slide-11" class="slide-card exercise" aria-labelledby="titre-10" hidden>
+<p class="question-kicker">TP avancé · Facultatif<span class="pill">Diapo 11 / 12</span></p>
+<div class="prose"><h2 id="titre-10">Atelier 38A · À la recherche des nombres amis</h2><p>Créez deux pages avec TanStack Router. Sur <code>/</code>, expliquez la règle et proposez des liens vers quelques nombres. Sur <code>/amis/$nombre</code>, affichez le nombre choisi, les deux sommes successives et le verdict. Si la première somme vaut zéro, arrêtez-vous là.</p>
+<p>Un diviseur propre est un diviseur positif autre que le nombre lui-même. Additionnez les diviseurs propres du nombre, puis recommencez avec la somme obtenue. Si vous revenez au nombre de départ en passant par un nombre différent, les deux nombres sont amis.</p>
+<p>Dans le <code>loader</code>, lisez <code>params.nombre</code>, validez la saisie et faites le calcul. Affichez le résultat avec <code>useLoaderData()</code>, sans <code>useState</code> ni <code>useEffect</code>. Acceptez les entiers de 1 à 1 000 000 inclus. Sinon, affichez « Nombre invalide » avec <code>errorComponent</code>.</p>
+<p><strong>Essais</strong> — Ouvrez directement chaque adresse, puis rechargez la page.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Adresse</th>
+<th>Calcul attendu</th>
+<th>Verdict</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/amis/220</code></td>
+<td>220 → 284 → 220</td>
+<td>Amis</td>
+</tr>
+<tr>
+<td><code>/amis/42</code></td>
+<td>42 → 54 → 66</td>
+<td>Pas de paire</td>
+</tr>
+<tr>
+<td><code>/amis/6</code></td>
+<td>6 → 6 → 6</td>
+<td>Pas de paire</td>
+</tr>
+<tr>
+<td><code>/amis/1</code></td>
+<td>1 → 0, arrêt du calcul</td>
+<td>Pas de paire</td>
+</tr>
+<tr>
+<td><code>/amis/abc</code>, <code>/amis/0</code>, <code>/amis/1000001</code></td>
+<td>Aucun calcul</td>
+<td>Nombre invalide</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Prolongement facultatif</strong> — Déplacez le calcul dans Express. Le <code>loader</code> interroge alors <code>GET /api/amis/220</code> pour 220. Prévoyez un message d’attente avec <code>pendingComponent</code> et traitez les erreurs HTTP.</p>
+</div>
+</article>
+<article id="slide-12" class="slide-card" aria-labelledby="titre-11" hidden>
+<p class="question-kicker">TanStack Router · Filtres et loaders<span class="pill">12 / 12</span></p>
+<div class="prose"><h2 id="titre-11">Prolongement du TP · Confier le calcul à Express</h2><p>Que faut-il changer si le serveur calcule les deux sommes ? Gardez la même adresse dans le navigateur et renvoyez les mêmes données au composant.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Adresse</th>
+<th>Rôle</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/amis/220</code></td>
+<td>TanStack Router affiche la page d’analyse.</td>
+</tr>
+<tr>
+<td><code>GET /api/amis/220</code></td>
+<td>Express renvoie le résultat au format JSON.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Dans Express, validez le nombre avant le calcul. Pour 220, la réponse attendue est la suivante.</p>
+<pre><code class="language-json"><span class="hljs-punctuation">{</span> <span class="hljs-attr">&quot;number&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">220</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;sum&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">284</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;nextSum&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">220</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;areAmicable&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-literal"><span class="hljs-keyword">true</span></span> <span class="hljs-punctuation">}</span>
+</code></pre>
+<p>Dans le <code>loader</code> asynchrone, appelez l’API avec <code>fetch</code>. Vérifiez <code>response.ok</code> avant de lire les données. Pour une saisie invalide, le serveur répond avec le statut <code>400</code>. Le <code>loader</code> doit alors lever une erreur que la route peut afficher.</p>
+<p><strong>Essai</strong> — Ralentissez le réseau dans les outils du navigateur. Ouvrez directement <code>/amis/220</code> et vérifiez que <code>pendingComponent</code> affiche « Calcul en cours… » pendant l’attente. Testez ensuite <code>/amis/0</code>.</p>
+<p><strong>Bonus</strong> — Ajoutez <code>preload=&quot;intent&quot;</code> aux liens de l’accueil. Survolez un lien encore jamais ouvert. Dans l’onglet Réseau, observez à quel moment la requête démarre.</p>
+<p><a href="https://tanstack.com/router/latest/docs/framework/react/guide/preloading">Précharger une route avec TanStack Router</a></p>
+</div>
+<div class="chapter-end"><a class="button primary" href="monty-hall.html">Le paradoxe de Monty Hall →</a></div></article>
 </div><nav class="card-controls" aria-label="Navigation des slides"><button class="button" id="previous" disabled>← Précédente</button><span class="page-number" id="page-number"></span><button class="button primary" id="next">Suivante →</button></nav>
 </div></div></main>
 <footer class="site-footer"><span>Le labo React / CODA</span><a href="index.html#suite">Retour au parcours ↑</a></footer>

@@ -175,3 +175,76 @@ Le composant appelle `useConcerts()` pour obtenir les données, l’état de cha
 [Choisir une clé de requête](https://tanstack.com/query/latest/docs/framework/react/guides/query-keys)
 
 ## @exercice 38
+
+## Préparer les données d’une page avec un loader
+Vous ouvrez `/concerts/42` dans un nouvel onglet. Comment afficher le nom du concert si vous n’avez jamais consulté la liste ?
+
+TanStack Router lit l’identifiant dans l’adresse et le transmet au `loader` de la route. Cette fonction prépare les données de la page. Le composant les lit avec `useLoaderData()`.
+
+```jsx
+const concerts = [{ id: '42', title: 'Jazz au parc' }]
+
+const concertRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: '/concerts/$concertId',
+  loader: ({ params }) => {
+    const concert = concerts.find(item => item.id === params.concertId)
+    if (!concert) throw new Error('Concert introuvable')
+    return concert
+  },
+  component: ConcertPage,
+  errorComponent: ({ error }) => <p role="alert">{error.message}</p>
+})
+
+function ConcertPage() {
+  const concert = concertRoute.useLoaderData()
+  return <h1>{concert.title}</h1>
+}
+```
+
+Dans cet exemple, `/concerts/42` affiche « Jazz au parc ». Pour `/concerts/73`, le `loader` lève une erreur et le routeur affiche « Concert introuvable ».
+
+Le calcul peut être synchrone. Vous n’avez besoin ni de `useState` pour recopier le résultat, ni de `useEffect` pour surveiller l’adresse.
+
+[Charger les données d’une route](https://tanstack.com/router/latest/docs/framework/react/guide/data-loading)
+
+## Comment trouver l’ami d’un nombre ?
+Partons de 220. Ses diviseurs propres sont les entiers positifs qui le divisent sans reste, à l’exception de 220 lui-même.
+
+| Nombre | Diviseurs propres | Somme |
+|---|---|---|
+| 220 | 1, 2, 4, 5, 10, 11, 20, 22, 44, 55, 110 | 284 |
+| 284 | 1, 2, 4, 71, 142 | 220 |
+
+La première somme donne un candidat, 284. La seconde nous ramène à 220. Les deux nombres sont distincts et chacun est la somme des diviseurs propres de l’autre. On les appelle **nombres amis** ou **nombres amicaux**.
+
+<figure class="route-map">
+<figcaption>Pourquoi 42 n’a-t-il pas d’ami ?</figcaption>
+<div class="route-flow"><span>Départ<strong>42</strong></span><i aria-hidden="true">→</i><span>Première somme<strong>54</strong></span><i aria-hidden="true">→</i><span>Deuxième somme<strong>66</strong></span></div>
+</figure>
+
+On obtient 66 au lieu de 42. La paire ne convient donc pas.
+
+## @exercice 38A
+
+## Prolongement du TP · Confier le calcul à Express
+Que faut-il changer si le serveur calcule les deux sommes ? Gardez la même adresse dans le navigateur et renvoyez les mêmes données au composant.
+
+| Adresse | Rôle |
+|---|---|
+| `/amis/220` | TanStack Router affiche la page d’analyse. |
+| `GET /api/amis/220` | Express renvoie le résultat au format JSON. |
+
+Dans Express, validez le nombre avant le calcul. Pour 220, la réponse attendue est la suivante.
+
+```json
+{ "number": 220, "sum": 284, "nextSum": 220, "areAmicable": true }
+```
+
+Dans le `loader` asynchrone, appelez l’API avec `fetch`. Vérifiez `response.ok` avant de lire les données. Pour une saisie invalide, le serveur répond avec le statut `400`. Le `loader` doit alors lever une erreur que la route peut afficher.
+
+**Essai** — Ralentissez le réseau dans les outils du navigateur. Ouvrez directement `/amis/220` et vérifiez que `pendingComponent` affiche « Calcul en cours… » pendant l’attente. Testez ensuite `/amis/0`.
+
+**Bonus** — Ajoutez `preload="intent"` aux liens de l’accueil. Survolez un lien encore jamais ouvert. Dans l’onglet Réseau, observez à quel moment la requête démarre.
+
+[Précharger une route avec TanStack Router](https://tanstack.com/router/latest/docs/framework/react/guide/preloading)

@@ -54,6 +54,8 @@ Pour le complément CORS, suivez le README de l’archive Docker. React utilise 
 - [Zustand · exercice 35](zustand.html) pour retrouver ses favoris dans une autre vue.
 - [TanStack Query · exercice 36](tanstack-query.html) pour relire les scores du groupe modifié.
 - [TanStack Router · exercices 37 et 38](tanstack-router.html) pour filtrer un catalogue et partager la recherche.
+- [38A · À la recherche des nombres amis](tanstack-router.html#11) pour calculer un résultat dans un `loader`, puis interroger Express.
+- [38B · Le paradoxe de Monty Hall](monty-hall.html) pour distinguer l’état du jeu et les résultats d’une simulation.
 - [Tableau de bord sécurisé · exercices 39 à 41](dashboard-securise.html) pour gérer la session, les droits et les données privées.
 - [Rendu côté serveur et hydratation](ssr.html) pour [tester le compteur avant et après hydratation](ssr.html#2).
 - [Déployer React et Express sur Vercel](deploiement.html) · [Publier React](deploiement.html#2) · [Mettre à jour le site](deploiement.html#5) · [Tester une route directe](deploiement.html#6) · [Déployer Express](deploiement.html#8) · [Configurer le JWT](deploiement.html#11). Les [fichiers de connexion](exemples/vercel-jwt.zip) complètent le dernier atelier.
