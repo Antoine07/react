@@ -17,7 +17,7 @@
 <a class="slide-link" href="#2" data-slide-link="2"><small>02</small><span>Déclarer une première route</span></a>
 <a class="slide-link" href="#3" data-slide-link="3"><small>03</small><span>Link et Outlet · Garder le menu à l’écran</span></a>
 <a class="slide-link" href="#4" data-slide-link="4"><small>04</small><span>Lire l’identifiant d’un article avec useParams</span></a>
-<a class="slide-link" href="#5" data-slide-link="5"><small>05</small><span>useNavigate · Ouvrir un article après une action</span></a>
+<a class="slide-link" href="#5" data-slide-link="5"><small>05</small><span>useNavigate · Revenir à la liste après une suppression</span></a>
 <a class="slide-link" href="#6" data-slide-link="6"><small>06</small><span>Devtools · Lire l’arbre des routes</span></a></nav>
 <p class="keyboard-note"><kbd>←</kbd> <kbd>→</kbd> Naviguer · <kbd>F</kbd> Plein écran</p><a class="source-link" href="projet.html">Projet fil rouge ↗</a><a class="source-link" href="ressources.html">Exemples et ressources ↗</a></aside>
 <div class="content-column"><div id="slides">
@@ -160,28 +160,53 @@ npm i @tanstack/react-router-devtools
 </article>
 <article id="slide-5" class="slide-card" aria-labelledby="titre-4" hidden>
 <p class="question-kicker">Découvrir TanStack Router<span class="pill">05 / 06</span></p>
-<div class="prose"><h2 id="titre-4">useNavigate · Ouvrir un article après une action</h2><p>Vous connaissez l’adresse d’un article quand vous affichez son titre. Un lien suffit. Sur l’accueil, le lecteur peut aussi saisir le code d’un article. Cette fois, la destination dépend de ce qu’il aura écrit au moment de valider.</p>
-<p>La fonction fournie par <code>useNavigate</code> permet de déclencher la navigation depuis le gestionnaire du formulaire. Essayez avec <code>velo</code>.</p>
-<pre><code class="language-jsx"><span class="hljs-keyword">import</span> { useNavigate } <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;@tanstack/react-router&#x27;</span>
+<div class="prose"><h2 id="titre-4">useNavigate · Revenir à la liste après une suppression</h2><p>Vous êtes sur la fiche du produit 12. Un lien « Tous les produits » peut ouvrir directement <code>/products</code>. Que doit faire le bouton « Supprimer le produit » si le serveur refuse la suppression ?</p>
+<p><strong>La fiche doit rester ouverte.</strong> Appelez <code>useNavigate()</code> en haut du composant pour obtenir la fonction <code>navigate</code>. Dans le gestionnaire du clic, attendez la confirmation du serveur avant d’appeler cette fonction.</p>
+<figure class="route-map">
+<figcaption>Quand quitter la fiche du produit 12 ?</figcaption>
+<div class="route-url">Clic sur « Supprimer le produit »</div>
+<div class="delete-request"><span aria-hidden="true">↓</span> DELETE /api/products/12</div>
+<div class="delete-outcomes">
+<div><b>Suppression confirmée</b><strong>Ouvrir /products</strong></div>
+<div><b>Refus ou erreur réseau</b><strong>Rester sur /products/12</strong></div>
+</div>
+</figure>
+<p><a href="exemples/use-navigate.html">Essayer la simulation</a> · <a href="exemples/use-navigate.zip">Télécharger la simulation et son code JSX</a></p>
+<p>Cochez « Simuler un refus du serveur » et cliquez sur « Supprimer le produit ». Observez la route affichée. Décochez la case et réessayez. La simulation fonctionne hors ligne.</p>
+<h3>Avec une API</h3>
+<p>Dans cet exemple, l’API confirme la suppression par une réponse HTTP <code>204</code>. Pendant l’attente, le bouton est désactivé pour éviter un second envoi.</p>
+<pre><code class="language-jsx"><span class="hljs-keyword">import</span> { useState } <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;react&#x27;</span>
+<span class="hljs-keyword">import</span> { useNavigate } <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;@tanstack/react-router&#x27;</span>
 
-<span class="hljs-keyword">function</span> <span class="hljs-title function_">ArticleSearch</span>(<span class="hljs-params"></span>) {
+<span class="hljs-keyword">function</span> <span class="hljs-title function_">Product</span>(<span class="hljs-params"></span>) {
   <span class="hljs-keyword">const</span> navigate = <span class="hljs-title function_">useNavigate</span>()
+  <span class="hljs-keyword">const</span> [status, setStatus] = <span class="hljs-title function_">useState</span>(<span class="hljs-string">&#x27;idle&#x27;</span>)
 
-  <span class="hljs-keyword">function</span> <span class="hljs-title function_">openArticle</span>(<span class="hljs-params">event</span>) {
-    event.<span class="hljs-title function_">preventDefault</span>()
-    <span class="hljs-keyword">const</span> articleId = <span class="hljs-keyword">new</span> <span class="hljs-title class_">FormData</span>(event.<span class="hljs-property">currentTarget</span>).<span class="hljs-title function_">get</span>(<span class="hljs-string">&#x27;code&#x27;</span>).<span class="hljs-title function_">trim</span>()
-    <span class="hljs-keyword">if</span> (articleId) <span class="hljs-title function_">navigate</span>({ <span class="hljs-attr">to</span>: <span class="hljs-string">&#x27;/articles/$articleId&#x27;</span>, <span class="hljs-attr">params</span>: { articleId } })
+  <span class="hljs-keyword">async</span> <span class="hljs-keyword">function</span> <span class="hljs-title function_">handleDelete</span>(<span class="hljs-params"></span>) {
+    <span class="hljs-title function_">setStatus</span>(<span class="hljs-string">&#x27;pending&#x27;</span>)
+    <span class="hljs-keyword">try</span> {
+      <span class="hljs-keyword">const</span> response = <span class="hljs-keyword">await</span> <span class="hljs-title function_">fetch</span>(<span class="hljs-string">&#x27;/api/products/12&#x27;</span>, { <span class="hljs-attr">method</span>: <span class="hljs-string">&#x27;DELETE&#x27;</span> })
+      <span class="hljs-keyword">if</span> (!response.<span class="hljs-property">ok</span>) {
+        <span class="hljs-title function_">setStatus</span>(<span class="hljs-string">&#x27;error&#x27;</span>)
+        <span class="hljs-keyword">return</span>
+      }
+      <span class="hljs-title function_">navigate</span>({ <span class="hljs-attr">to</span>: <span class="hljs-string">&#x27;/products&#x27;</span>, <span class="hljs-attr">replace</span>: <span class="hljs-literal">true</span> })
+    } <span class="hljs-keyword">catch</span> {
+      <span class="hljs-title function_">setStatus</span>(<span class="hljs-string">&#x27;error&#x27;</span>)
+    }
   }
 
-  <span class="hljs-keyword">return</span> <span class="language-xml"><span class="hljs-tag">&lt;<span class="hljs-name">form</span> <span class="hljs-attr">onSubmit</span>=<span class="hljs-string">{openArticle}</span>&gt;</span>
-    <span class="hljs-tag">&lt;<span class="hljs-name">label</span>&gt;</span>Code de l’article <span class="hljs-tag">&lt;<span class="hljs-name">input</span> <span class="hljs-attr">name</span>=<span class="hljs-string">&quot;code&quot;</span> <span class="hljs-attr">required</span> /&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">label</span>&gt;</span>
-    <span class="hljs-tag">&lt;<span class="hljs-name">button</span>&gt;</span>Ouvrir<span class="hljs-tag">&lt;/<span class="hljs-name">button</span>&gt;</span>
-  <span class="hljs-tag">&lt;/<span class="hljs-name">form</span>&gt;</span></span>
+  <span class="hljs-keyword">return</span> <span class="language-xml"><span class="hljs-tag">&lt;&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">button</span> <span class="hljs-attr">onClick</span>=<span class="hljs-string">{handleDelete}</span> <span class="hljs-attr">disabled</span>=<span class="hljs-string">{status</span> === <span class="hljs-string">&#x27;pending&#x27;</span>}&gt;</span>
+      Supprimer le produit
+    <span class="hljs-tag">&lt;/<span class="hljs-name">button</span>&gt;</span>
+    {status === &#x27;error&#x27; &amp;&amp; <span class="hljs-tag">&lt;<span class="hljs-name">p</span> <span class="hljs-attr">role</span>=<span class="hljs-string">&quot;alert&quot;</span>&gt;</span>Suppression non confirmée.<span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span>}
+  <span class="hljs-tag">&lt;/&gt;</span></span>
 }
 </code></pre>
-<p><strong>Résultat</strong> — Le navigateur ouvre <code>/articles/velo</code>. Le composant <code>Article</code> affiche « Une balade à vélo ».</p>
-<p><code>Link</code> convient au titre cliquable d’un article. <code>useNavigate</code> permet de changer de page après une action, par exemple la validation du formulaire.</p>
-<p><a href="https://tanstack.com/router/latest/docs/framework/react/guide/navigation">Choisir comment naviguer</a></p>
+<p><code>response.ok</code> indique que le serveur a répondu avec un statut de succès. Si la requête échoue avant de recevoir une réponse, <code>catch</code> affiche aussi le message d’erreur.</p>
+<p><code>replace: true</code> remplace la fiche dans l’historique. Le bouton « Précédent » du navigateur évite ainsi de rouvrir le produit supprimé.</p>
+<p><a href="https://tanstack.com/router/latest/docs/framework/react/guide/navigation">Choisir entre Link et useNavigate</a></p>
 </div>
 </article>
 <article id="slide-6" class="slide-card" aria-labelledby="titre-5" hidden>

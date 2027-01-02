@@ -49,6 +49,27 @@
 }
 .route-map strong {display:block; font-size:1.04rem; line-height:1.35; margin-top:.3rem}
 .route-line {padding: .7rem .8rem 0; font-size:.95rem}
+.delete-request {
+  display: grid;
+  justify-items: center;
+  padding: .5rem;
+  font: 600 .95rem/1.6 ui-monospace, monospace;
+}
+.delete-request span { font-size: 1.2rem }
+.delete-outcomes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  gap: .75rem;
+  text-align: center;
+}
+.delete-outcomes div {
+  padding: .85rem;
+  border-radius: .65rem;
+  background: #e2f1d0;
+  color: #193d34;
+}
+.delete-outcomes div + div { background: #f9e7dd; color: #76381c }
+.delete-outcomes b { font-size: .88rem; font-weight: 500 }
 @media (max-width: 650px) {
   .route-parts {grid-template-columns:1fr}
   .route-parts span {display:flex;justify-content:space-between;align-items:center;padding:.5rem;gap:.45rem}

@@ -31,6 +31,8 @@ Les exemples locaux utilisent React et React DOM 19.3.1 en mode développement. 
 
 ### Jour 3 · Navigation et authentification
 
+[useNavigate · Supprimer un produit](intro-tanstack-router.html#5) · [Essayer la simulation](exemples/use-navigate.html) · [Télécharger la version hors ligne et le JSX](exemples/use-navigate.zip)
+
 | Chapitre | Projet autonome | Adresse |
 |---|---|---|
 | [Découvrir TanStack Router](intro-tanstack-router.html) · [Exercice 21A](mini-blog.html#2) | [Mini-blog](exemples/mini-blog.zip) | `localhost:5175` |

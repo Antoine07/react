@@ -1,7 +1,7 @@
 import { createRoot } from 'react-dom/client'
 import {
   createRootRoute, createRoute, createRouter, RouterProvider,
-  Link, Outlet, useNavigate
+  Link, Outlet
 } from '@tanstack/react-router'
 import { TanStackRouterDevtools } from '@tanstack/react-router-devtools'
 import './style.css'
@@ -27,23 +27,10 @@ function Layout() {
   </>
 }
 
-// Un lien suffit pour une adresse connue. Ici le code dépend du formulaire.
 function Home() {
-  const navigate = useNavigate()
-
-  function openArticle(event) {
-    event.preventDefault()
-    const articleId = new FormData(event.currentTarget).get('code').trim()
-    if (articleId) navigate({ to: '/articles/$articleId', params: { articleId } })
-  }
-
   return <>
     <h1>Où sortir ce week-end ?</h1>
-    <p><Link to="/articles">Parcourir les articles</Link> ou ouvrir une fiche par son code.</p>
-    <form onSubmit={openArticle}>
-      <label>Code de l’article <input name="code" placeholder="port ou velo" required /></label>
-      <button>Ouvrir</button>
-    </form>
+    <p><Link to="/articles">Parcourir les articles</Link></p>
   </>
 }
 
@@ -55,7 +42,7 @@ function Articles() {
         <Link to="/articles/$articleId" params={{ articleId: article.id }}>
           {article.title}
         </Link>
-        <span>Code · {article.id}</span>
+        <span>Identifiant · {article.id}</span>
       </article>
     )}
   </>

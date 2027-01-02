@@ -12,6 +12,8 @@ Le dernier chapitre React, [Déployer React et Express sur Vercel](../docs/deplo
 
 Le jour 3 commence par [TanStack Router](../docs/intro-tanstack-router.html). Les exercices 19 et 20 appliquent les routes dynamiques. Le [mini-blog de voyage](../docs/mini-blog.html) sert de synthèse avant le JWT. Le parcours de navigation et d’authentification utilise cinq projets autonomes dans `departs/`. Après le mini-blog et les deux premiers projets JWT, `jwt-refresh-minimal` introduit le renouvellement avec le proxy Vite. Le complément `jwt-docker-cors` reprend cette application sur deux origines. `python3 supports.py` en génère les archives à partir des seuls fichiers de démonstration. La compilation complète les prépare aussi. Les énoncés 21A à 21E partagent la numérotation des dossiers de travail. Le projet Bearer des activités 22 à 24 reste indépendant.
 
+La [fiche useNavigate](../docs/intro-tanstack-router.html#5) s’accompagne d’une simulation autonome. Si vous modifiez `departs/use-navigate/`, utilisez les dépendances de `sandbox-react` (`npm --prefix ../sandbox-react ci` si nécessaire). Depuis `cours`, lancez `node departs/use-navigate/build.cjs` pour reconstruire le HTML hors ligne, puis `python3 supports.py` pour actualiser son ZIP avec le JSX et les styles.
+
 ## Schémas interactifs
 
 Placez un marqueur `@schema props` sur sa propre ligne entre deux lignes vides. Les 13 figures sont définies dans `diagrams.cjs`. Leur mise en page et les interactions sont dans `../docs/assets/diagrams.css` et `../docs/assets/diagrams.js`. Elles simulent les étapes de l’exemple en local. Les démonstrations React du cours permettent ensuite de tester le code lui-même.

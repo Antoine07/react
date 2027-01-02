@@ -754,7 +754,13 @@ async function verify() {
       if (file === 'intro-tanstack-router.html') {
         assert($('.chapter-end a[href="api.html"]'))
         assert($('.prose a[href="exemples/mini-blog.zip"]'))
-        assert.equal(all('.prose figure.route-map').length, 1)
+        assert.equal(all('.prose figure.route-map').length, 2)
+        assert($('#slide-5 a[href="exemples/use-navigate.html"]'))
+        assert($('#slide-5 a[href="exemples/use-navigate.zip"]'))
+        assert.equal(all('#slide-5 .delete-outcomes strong').length, 2)
+        const snippet = $('#slide-5 pre code').textContent
+        assert.match(snippet, /await fetch\('\/api\/products\/12', \{ method: 'DELETE' \}\)/)
+        assert.match(snippet, /if \(!response\.ok\)[\s\S]*return[\s\S]*navigate\(\{ to: '\/products'/)
         assert.equal(all('.prose iframe, .prose button, .prose textarea, [data-lab]').length, 0)
         for (const name of ['createRootRoute', 'createRouter', 'RouterProvider', 'Link', 'Outlet',
                             'articleRoute.useParams()', 'useNavigate', 'TanStackRouterDevtools'])
@@ -763,6 +769,7 @@ async function verify() {
       if (file === 'mini-blog.html') {
         assert($('.chapter-end a[href="jwt.html"]'))
         assert.match(slides.at(-1).querySelector('h2').textContent, /^Exercice 21A/)
+        assert.match(slides.at(-1).textContent, /Surprise/)
       }
       const sequence = ['jwt.html', 'jwt-tanstack-router.html', 'jwt-refresh.html', 'jwt-cors.html', 'jeton-bearer.html']
       if (sequence.slice(0, -1).includes(file)) {

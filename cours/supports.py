@@ -14,6 +14,12 @@ def build_supports():
             data = (course / 'departs' / 'vercel-jwt' / filename).read_bytes()
             archive.writestr(ZipInfo('vercel-jwt/' + filename), data, ZIP_DEFLATED)
 
+    with ZipFile(destination / 'use-navigate.zip', 'w') as archive:
+        for name in ['index.html', 'main.jsx', 'style.css', 'README.md']:
+            source = (destination / 'use-navigate.html' if name == 'index.html'
+                      else course / 'departs' / 'use-navigate' / name)
+            archive.writestr(ZipInfo('use-navigate/' + name), source.read_bytes(), ZIP_DEFLATED)
+
     renewal = ['server.js', 'src/client.js', 'COURS.md']
     for name, extra in {
         'mini-blog': ['src/style.css'],
